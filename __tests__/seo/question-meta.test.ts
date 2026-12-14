@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { AP_QUESTIONS } from "@/data/questions/ap";
 import type { Question } from "@/lib/questions/types";
 import { questionSnippet, questionSocialTitle, questionTitle } from "@/lib/seo/question-meta";
 
@@ -39,6 +40,64 @@ describe("questionSnippet", () => {
 });
 
 describe("questionTitle", () => {
+  const autumnAfternoon = (year: number) =>
+    AP_QUESTIONS.filter(q => q.year === year && q.season === "autumn" && q.session === "pm");
+
+  it("応用情報の2025年秋期午後11問は大問の主題に続けて出典を一度だけ表示する", () => {
+    const questions = autumnAfternoon(2025);
+    expect(questions).toHaveLength(11);
+    const subjects = questions.map(q => {
+      const title = questionTitle(q);
+      const subject = title.split("｜")[0];
+      const opening = q.question.split("次の記述", 1)[0]
+        .replace(/^問\d+\s*/u, "").replace("（Longest Common Subsequence）", "");
+      expect([subject + "に関する", subject + "について，"]).toContain(opening);
+      expect(title).toBe(`${subject}｜答えと解説｜AP 令和7年度 秋期 午後 問${q.qNumber}`);
+      return subject;
+    });
+    expect(new Set(subjects).size).toBe(11);
+    expect(subjects).toContain("二つの列の最長共通部分列の長さを求めるアルゴリズム");
+    expect(subjects).toContain("エッジコンピューティング");
+    expect(subjects).toContain("社内手続を扱うサービスデスク");
+    expect(subjects).toContain("情報システムのアクセス管理状況の点検に関する監査");
+  });
+
+  it.each([
+    [2024, "令和6年度"],
+    [2018, "2018年度"],
+  ] as const)("応用情報の%d年秋期午後11問は定型指示の前の主題を使う", (year, edition) => {
+    const questions = autumnAfternoon(year);
+    expect(questions).toHaveLength(11);
+    for (const q of questions) {
+      const subject = q.question.split("。", 1)[0].replace(/^問\d+\s*/u, "");
+      expect(questionTitle(q)).toBe(`${subject}｜答えと解説｜AP ${edition} 秋期 午後 問${q.qNumber}`);
+    }
+  });
+
+  it.each([
+    "障害対応の事例を示す。",
+    "問1 障害対応について説明する。",
+    "問10 障害対応に関する次の記述を読んで，設問に答えよ。",
+    "注意事項\n問1 障害対応に関する次の記述を読んで，設問に答えよ。",
+    "問1 障害対応。次の記録を確認せよ。",
+    "問1 障害対応。原本の設問に答えよ。続きがある。",
+    "問1 障害対応。復旧作業。原本の設問に答えよ。",
+    "問10 障害対応。次の本文・図表を読み、設問に答えよ。",
+  ])("応用情報の午後でも先頭行から主題を確定できなければ従来の設問を使う（%s）", firstLine => {
+    const q: Question = { ...baseQuestion, session: "pm", type: "descriptive", question: firstLine + "\n復旧の手順を答えよ。" };
+    expect(questionTitle(q)).toBe("復旧の手順を答えよ。｜答えと解説｜AP 令和6年度 春期 午後 問1");
+  });
+
+  it("同じ書式でも午前・他試験・記述式以外では従来の設問を使う", () => {
+    const q: Question = {
+      ...baseQuestion, session: "pm", type: "descriptive",
+      question: "問1 障害対応に関する次の記述を読んで，設問に答えよ。\n復旧の手順を答えよ。",
+    };
+    expect(questionTitle({ ...q, session: "am" })).toBe("復旧の手順を答えよ。｜答えと解説｜AP 令和6年度 春期 午前 問1");
+    expect(questionTitle({ ...q, exam: "sc" })).toBe("復旧の手順を答えよ。｜答えと解説｜SC 令和6年度 春期 午後 問1");
+    expect(questionTitle({ ...q, type: "multiple-choice" })).toBe("復旧の手順を答えよ。｜答えと解説｜AP 令和6年度 春期 午後 問1");
+  });
+
   it("検索・共有用の題名には技能検定の方式と元の問題番号を出す", () => {
     const question: Question = {
       ...baseQuestion, exam: "tobi1", year: 2025, season: "early", session: "gakka",

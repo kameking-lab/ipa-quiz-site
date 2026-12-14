@@ -1,6 +1,7 @@
 export const LS_KEYS = {
   funnelFirstTouch: "ipa-quiz:funnel-first-touch:v1",
   referral: "ipa-quiz:referral:v1",
+  billingTrialCheckout: "ipa-quiz:billing-trial-checkout:v1",
   mobileInstalled: "ipa-quiz:mobile-installed:v1",
   mobileInstallNudge: "ipa-quiz:mobile-install-nudge:v1",
   achievementFirstDay: "ipa-quiz:achievement-first-day:v1",
@@ -75,7 +76,9 @@ export const LS_KEYS = {
   characterEnabled: "ipa-quiz:character-enabled:v1",
   copilotResponseLength: "ipa-quiz:copilot-response-length:v1",
   reviewSchedule: "ipa-quiz:review:v1",
+  reviewScheduleBackup: "ipa-quiz:review-backup:v1",
   reviewSeen: "ipa-quiz:review-seen:v1",
+  explanationContinuation: "ipa-quiz:explanation-continuation:v1",
   activeQuizPool: "ipa-quiz:active-pool:v1:",
   quizSession: "ipa-quiz:session:current:v1",
   weaknessWeek: "ipa-quiz:weakness-week:v1:",

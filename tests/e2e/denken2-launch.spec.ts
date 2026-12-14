@@ -33,7 +33,8 @@ test("blank units have direct pages with official iroha labels and all-choice re
   await expect(page.getByRole("radio")).toHaveCount(15);
   // 法規 問1(2) の公式正答は (ヘ) 保安教育。誤答 (イ) を選ぶと正答と理由が出る。
   await page.getByRole("radio", { name: /選択肢 \(イ\)/ }).click();
-  await expect(page.getByText(/不正解 — 正解は \(ヘ\)/).first()).toBeVisible();
+  await expect(page.getByRole("group", { name: "採点結果" }).getByText("不正解", { exact: true })).toBeVisible();
+  await expect(page.getByRole("group", { name: "採点結果" }).getByText(/^正解: \(ヘ\)(?:$| —)/).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "各選択肢の解説" })).toBeVisible();
   await page.goto("/q/denken2/2026-primary/houki/q1-3");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("問1(3)");

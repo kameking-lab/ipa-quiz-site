@@ -1,3 +1,4 @@
+import type { PracticeAccess } from "@/lib/billing/practice-contract";
 import type { ChoiceKey, ExamCode } from "@/lib/questions/types";
 
 /**
@@ -17,6 +18,7 @@ export interface SlimMockQuestion {
 }
 
 export interface MockExamFetchResponse {
+  access?: PracticeAccess;
   exam: string;
   total: number;
   questions: SlimMockQuestion[];

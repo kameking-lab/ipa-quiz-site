@@ -51,6 +51,19 @@ describe("original source presentation", () => {
     expect(html).not.toContain("命題の検討");
   });
 
+  it("collapses only the attribution on compact question pages", () => {
+    const html = renderToStaticMarkup(<QuestionSourcePresentation question={sentinel} phase="before" compactSource />);
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const details = doc.querySelector('aside[aria-label="原問の出典と加工表示"] details')!;
+    expect(details.hasAttribute("open")).toBe(false);
+    expect(details.querySelector("summary")?.textContent).toContain("架空の問題紙");
+    expect(details.querySelector("a")?.textContent).toBe("利用条件");
+    for (const element of ["table", "h3", '[role="note"]']) {
+      expect(doc.querySelector(element)).toBeTruthy();
+      expect(doc.querySelector(element)?.closest("details")).toBeNull();
+    }
+  });
+
   it("shows every explanation section and repeats the notice after answering", () => {
     const html = renderToStaticMarkup(<QuestionSourcePresentation question={sentinel} phase="after" />);
     expect(html).toContain("命題の検討");

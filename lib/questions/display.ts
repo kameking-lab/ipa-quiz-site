@@ -3,12 +3,16 @@ import type { ChoiceKey, ExamCode, Question } from "./types";
 import { formatNumericAnswer } from "./numeric";
 import { CHOICE_KEYS, getChoiceKeys } from "./answers";
 import { questionFormatCopy } from "./format-copy";
-import { officialChoiceStyles } from "./official-choice-labels";
+import { officialChoiceStyles, officialChoiceStylesByQuestion } from "./official-choice-labels";
 
-type ChoiceContext = Pick<Question, "exam" | "sourcePdfUrl"> & Partial<Pick<Question, "choices" | "type" | "qNumber">>;
+type ChoiceContext = Pick<Question, "exam" | "sourcePdfUrl"> & Partial<Pick<Question, "choices" | "type" | "qNumber" | "officialChoiceLabels">>;
 
 export function officialChoiceStyle(question: ChoiceContext) {
-  return officialChoiceStyles[(question.sourcePdfUrl ?? "").split("#", 1)[0]];
+  const booklet = (question.sourcePdfUrl ?? "").split("#", 1)[0];
+  const number = question.qNumber;
+  const style = number === undefined ? undefined : officialChoiceStylesByQuestion[booklet]
+    ?.find(({ first, last }) => number >= first && number <= last)?.style;
+  return style ?? officialChoiceStyles[booklet];
 }
 
 const DENKEN_CHOICE_KEYS: readonly ChoiceKey[] = ["ア", "イ", "ウ", "エ", "オ"];
@@ -74,6 +78,7 @@ const PLAIN_NUMBER_CHOICE_EXAMS: readonly ExamCode[] = ["unko-kanrisha-ryokaku",
   "kyoin-nagasaki",
   "kyoin-okinawa",
   "kyoin-shimane",
+  "maff-chikusan",
   "shokuhin-eisei-kanshiin",
   "tohan-chugoku-shikoku",
   "tohan-hokkaido-tohoku",
@@ -220,6 +225,8 @@ const IROHA_CHOICE_EXAMS = new Set<ExamCode>([
 export function choiceDisplayLabel(context: ExamCode | ChoiceContext, key: ChoiceKey): string {
   const exam = typeof context === "string" ? context : context.exam;
   if (typeof context !== "string") {
+    const printedLabel = context.officialChoiceLabels?.[key];
+    if (printedLabel) return printedLabel;
     const style = officialChoiceStyle(context);
     const position = CHOICE_KEYS.indexOf(key);
     if (style && position >= 0) {
@@ -233,6 +240,7 @@ export function choiceDisplayLabel(context: ExamCode | ChoiceContext, key: Choic
       if (style === "parenthesized-number") return `(${position + 1})`;
       if (style === "number-close") return `${position + 1})`;
       if (style === "number") return String(position + 1);
+      if (style === "number-1-to-0") return position === 9 ? "0" : String(position + 1);
     }
     if (TRUE_FALSE_ANSWER_EXAMS.has(exam) && context.type === "multiple-choice" && getChoiceKeys(context.choices).length === 2) {
       return key === "ア" ? "○" : key === "イ" ? "×" : key;

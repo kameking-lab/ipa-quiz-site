@@ -86,12 +86,17 @@ export default async function StatsPage() {
     fetchReferrerBreakdown(),
   ]);
 
-  const impressions = totals?.impressions ?? null;
-  const clicks = totals?.clicks ?? null;
   const trend = trendRaw ?? [];
   const topQueries = topQueriesRaw ?? [];
   const features = featuresRaw ?? [];
   const referrers = referrersRaw ?? [];
+  const analyticsSources = [];
+  if (totals || trend.length > 0 || topQueries.length > 0) {
+    analyticsSources.push("Google Search Console");
+  }
+  if (features.length > 0 || referrers.length > 0) {
+    analyticsSources.push("PostHog");
+  }
 
   const examRows = counts.byExam
     .filter((r) => r.total > 0)
@@ -150,41 +155,27 @@ export default async function StatsPage() {
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           無料の学習機能と月額プランを提供する資格学習サイト「過去問AI」の利用状況を公開しています。
-          数値は Google Search Console と PostHog の実データです。
+          {analyticsSources.length > 0 && `数値は ${analyticsSources.join(" と ")} の実データです。`}
         </p>
 
-        <div className="mt-6 overflow-hidden rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card p-6 shadow-sm sm:p-8">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-primary">
-            <Globe className="h-3.5 w-3.5" />
-            Google 検索での表示回数（直近 30 日間）
-          </div>
-          <div className="mt-3 flex flex-wrap items-end gap-3">
-            {impressions !== null ? (
-              <>
-                <div className="text-5xl font-bold tracking-tight text-foreground sm:text-6xl">
-                  {impressions.toLocaleString("ja-JP")}
-                </div>
-                <div className="pb-2 text-sm text-muted-foreground">回 / 月</div>
-              </>
-            ) : (
-              <div className="text-2xl font-semibold text-muted-foreground sm:text-3xl">
-                検索データを取得できませんでした
+        {totals && (
+          <div className="mt-6 overflow-hidden rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card p-6 shadow-sm sm:p-8">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-primary">
+              <Globe className="h-3.5 w-3.5" />
+              Google 検索での表示回数（直近 30 日間）
+            </div>
+            <div className="mt-3 flex flex-wrap items-end gap-3">
+              <div className="text-5xl font-bold tracking-tight text-foreground sm:text-6xl">
+                {totals.impressions.toLocaleString("ja-JP")}
               </div>
-            )}
+              <div className="pb-2 text-sm text-muted-foreground">回 / 月</div>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              クリック数は {totals.clicks.toLocaleString("ja-JP")} 回。
+              Google 検索結果に表示された累計回数を Search Console から自動取得しています。
+            </p>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            {impressions !== null ? (
-              <>
-                クリック数は {clicks?.toLocaleString("ja-JP") ?? 0} 回。
-                Google 検索結果に表示された累計回数を Search Console から自動取得しています。
-              </>
-            ) : (
-              <>
-                検索データは現在表示できません。
-              </>
-            )}
-          </p>
-        </div>
+        )}
       </header>
 
       {/* Section 1: Content count */}
@@ -360,7 +351,7 @@ export default async function StatsPage() {
       </Section>
 
       <p className="mt-10 text-center text-[11px] text-muted-foreground">
-        データソース: Google Search Console / PostHog / リポジトリ内コンテンツデータ。 30 分キャッシュ。
+        データソース: {[...analyticsSources, "リポジトリ内コンテンツデータ"].join(" / ")}。 30 分キャッシュ。
       </p>
     </main>
   );

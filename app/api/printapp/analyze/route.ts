@@ -1,5 +1,5 @@
 import { getProvider, type ChatMessage, type StreamCompletion } from "@/lib/ai/provider";
-import { checkMonthlyCostCap, recordAiCost, textBudget } from "@/lib/ai/cost-guard";
+import { budgetCallerHash, cancelNonLearningReservation, checkMonthlyCostCap, recordAiCost, retainNonLearningCost, textBudget } from "@/lib/ai/cost-guard";
 import { tierForModel } from "@/lib/ai/cost-tracker";
 import { providerErrorDiagnostic } from "@/lib/ai/provider-error";
 import { COPILOT_MODEL } from "@/lib/copilot/model";
@@ -109,9 +109,14 @@ export async function POST(req: Request): Promise<Response> {
     const tier = tierForModel(MODEL);
     const budget = textBudget(tier, system, messages, MAX_OUTPUT_TOKENS);
     if (hasImage) budget.inputTokens = IMAGE_INPUT_TOKEN_BOUND;
-    const cap = await checkMonthlyCostCap(provider.name, budget);
+    const label = "printapp-analyze";
+    const cap = await checkMonthlyCostCap(provider.name, { ...budget, label, scope: "non-learning" });
     if (!cap.allowed) return reply({ error: "現在解析を利用できません。", code: cap.reason }, 503);
 
+    if (req.signal.aborted) {
+      await cancelNonLearningReservation(cap.reservation);
+      req.signal.throwIfAborted();
+    }
     let completion: StreamCompletion | undefined;
     let output = "";
     stage = "stream";
@@ -128,12 +133,17 @@ export async function POST(req: Request): Promise<Response> {
     } finally {
       // Always await KV settlement before responding. If usage is missing (for
       // example, a failed stream), retain the conservative reserved charge.
+      const attribution = { label, callerHash: budgetCallerHash(getClientIp(req), cap.reservation) };
       const valid = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n >= 0;
-      if (!mock && valid(completion?.promptTokens) && valid(completion?.outputTokens)) {
+      if (!mock && valid(completion?.promptTokens) && valid(completion?.outputTokens)
+        && (completion.thoughtsTokens === undefined || valid(completion.thoughtsTokens))
+        && (completion.totalTokens === undefined || valid(completion.totalTokens))) {
         const billedOutput = Math.max(completion.outputTokens + (completion.thoughtsTokens ?? 0),
           (completion.totalTokens ?? 0) - completion.promptTokens);
-        await recordAiCost({ tier, label: "printapp-analyze", inputTokens: completion.promptTokens,
+        await recordAiCost({ tier, ...attribution, inputTokens: completion.promptTokens,
           outputTokens: billedOutput, reservation: cap.reservation });
+      } else if (!mock) {
+        await retainNonLearningCost(cap.reservation, attribution);
       }
       console.info("[printapp-analyze] completion", { provider: provider.name, model: MODEL,
         costKey: cap.reservation?.key,

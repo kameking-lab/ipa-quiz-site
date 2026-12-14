@@ -13,7 +13,7 @@ import { EXAM_CATALOG, EXAM_LIBRARY_PATH } from "@/lib/exam-library-catalog";
 import { getExamPaperStats } from "@/lib/exam-library-papers";
 import { qualificationHubForEntry } from "@/lib/exam-qualification-hubs";
 import { frequentExamKeys, HOME_EXAM_CALENDAR, upcomingExamPicks } from "@/lib/home/featured-exams";
-import { getQuestionsByExamStrict, groupByYearSeason } from "@/lib/seo/exam-meta";
+import { examMetaDescription, getQuestionsByExamStrict, groupByYearSeason } from "@/lib/seo/exam-meta";
 
 describe("home directory", () => {
   const domains = getHomeDirectory();
@@ -107,6 +107,23 @@ describe("home directory", () => {
     expect(item?.href).toBe("/riyoshi");
     expect(item?.questionCount).toBe(195);
     expect(item?.periodLabel).toBe(`${groupByYearSeason(getQuestionsByExamStrict("riyoshi")).length}期分`);
+  });
+
+  it.each([
+    ["biyoshi", 547, /第53・54回は計108問/, /第53回53問・第54回55問の計108問/],
+    ["kikenbutsu-otsu1", 36, /類別10問・共通25問/, /性質・消火10問.*法令・物理化学25問/],
+    ["kikenbutsu-otsu2", 35, /類別10問・共通25問/, /性質・消火10問.*法令・物理化学25問/],
+    ["kikenbutsu-otsu6", 35, /類別10問・共通25問/, /性質・消火10問.*法令・物理化学25問/],
+  ] as const)("aligns the %s directory, catalog and SEO counts with the published pool", (exam, total, short, full) => {
+    expect(getQuestionsByExamStrict(exam)).toHaveLength(total);
+    const item = all.find(entry => entry.key === exam);
+    expect(item?.questionCount).toBe(total);
+    expect(item?.sub).toMatch(short);
+    const catalog = QUALIFICATION_CATALOG.find(entry => entry.examCode === exam);
+    for (const description of [catalog?.reuseSummary, examMetaDescription(exam, total)]) {
+      expect(description).toMatch(full);
+      expect(description).toContain(`全${total}問`);
+    }
   });
 
   it("never advertises an empty qualification and sums domain totals from cards", () => {

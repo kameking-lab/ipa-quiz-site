@@ -17,10 +17,16 @@ export async function POST(request: Request) {
   try {
     sameOrigin(request);
     const userId = await billingIdentity();
-    const { terms, examDate, exam, returnTo, quoteStart } = z.object({ terms: z.string().length(64), examDate: z.string().length(10).nullish(), returnTo: z.string().max(8192).nullish(),
-      exam: z.enum(ALL_QUIZ_EXAM_CODES).nullish(), quoteStart: z.number().int().positive().optional() }).strict().parse(await request.json());
+    const parsed = z.object({ terms: z.string().length(64), renewal: z.enum(["exam", "monthly"]).optional(),
+      examDate: z.string().length(10).nullish(), returnTo: z.string().max(8192).nullish(),
+      exam: z.enum(ALL_QUIZ_EXAM_CODES).nullish(), quoteStart: z.number().int().positive().optional() }).strict().safeParse(await request.json().catch(() => null));
+    if (!parsed.success) throw new BillingError("invalid_request", 400);
+    const { terms, renewal, examDate, exam, returnTo, quoteStart } = parsed.data;
     let result: { orderId: string; url: string };
     if (monthlySelected()) {
+      // Only an explicit choice may start a subscription without an end date.
+      if (renewal === "monthly" ? examDate || exam || quoteStart : !examDate)
+        throw new BillingError("invalid_renewal", 400);
       const { config, service, provider } = (await import("@/lib/billing/subscription/runtime")).monthlyRuntime(true);
       if (examDate) await assertExamSignupsOpen(config);
       const examEndAt = examDate ? examEndTimestamp(examDate, new Date(), config.examFullMonth) : null;
@@ -36,6 +42,7 @@ export async function POST(request: Request) {
       examEndAt ?? undefined, exam ?? undefined, returnTo, { quoteStart, beforeCreate: examDate ? () => assertExamSignupsOpen(config) : undefined });
       if ("recovered" in result) return json(result);
     } else {
+      if (renewal !== undefined) throw new BillingError("invalid_request", 400);
       await appStorePurchaseCheck(userId);
       const { service, provider } = billingRuntime();
       result = await service.checkout(userId, terms, provider);

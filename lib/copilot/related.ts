@@ -3,7 +3,7 @@ import "server-only";
 import type { RelatedQuestion } from "./header-codec";
 import { questionPagePath } from "@/lib/seo/question-url";
 import type { ExamCode } from "@/lib/questions/types";
-import { retrieve } from "./retriever";
+import { retrieve, type QuestionFilter } from "./retriever";
 import type { CopilotSource } from "./source";
 import { buildRetrievalQuery, isQueryRetrievable, type RerankContext } from "./reranker";
 
@@ -103,6 +103,7 @@ interface FindRelatedInput {
   limit?: number;
   /** 問題データと索引の入手口（rag-pipeline は getCopilotSource() の結果を渡す）。 */
   source: Pick<CopilotSource, "getQuestion" | "index">;
+  canUseQuestion?: QuestionFilter;
 }
 
 /**
@@ -131,7 +132,7 @@ export async function findRelatedQuestions(input: FindRelatedInput): Promise<Rel
   const index = await input.source.index();
 
   // citation top-N 用より少し広めに取り、フィルタ後に limit へ落とす。
-  const candidates = retrieve(index, query, Math.max(limit * 4, 12));
+  const candidates = retrieve(index, query, Math.max(limit * 4, 12), input.canUseQuestion);
   if (candidates.length === 0) return [];
 
   // When a question is being viewed, gate to its subfield: prefer candidates

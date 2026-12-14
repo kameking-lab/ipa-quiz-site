@@ -1,6 +1,27 @@
 // Official booklets checked for their printed choice labels. Page fragments
 // identify individual questions in the same booklet.
-export type OfficialChoiceStyle = "number" | "number-close" | "parenthesized-number" | "circled-number" | "lowercase-letter" | "kana" | "fp3-academic";
+export type OfficialChoiceStyle = "number" | "number-1-to-0" | "number-close" | "parenthesized-number" | "circled-number" | "lowercase-letter" | "kana" | "fp3-academic";
+
+// 長野の冊子では設問ごとに語群の記号が異なる。番号はサイトでの通し番号。
+export const officialChoiceStylesByQuestion: Readonly<Partial<Record<string, readonly {
+  first: number;
+  last: number;
+  style: OfficialChoiceStyle;
+}[]>>> = {
+  "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/05_onngaku.pdf": [
+    { first: 8, last: 17, style: "kana" }, // 問3(1)① a～j
+  ],
+  "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/08_gijutu.pdf": [
+    { first: 21, last: 28, style: "lowercase-letter" }, // 問5 A～H
+  ],
+  "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/12_yougo.pdf": [
+    { first: 1, last: 13, style: "kana" }, // 問1(1)①～⑬
+  ],
+  "https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/13_eiyou.pdf": [
+    { first: 12, last: 19, style: "lowercase-letter" }, // 問2-2 ①～⑧
+    { first: 34, last: 43, style: "lowercase-letter" }, // 問4-1 ①～⑩
+  ],
+};
 
 export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoiceStyle>>> = {
   // biru-kan
@@ -252,7 +273,18 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_14.pdf": "parenthesized-number",
 
   // kokka-ippan-dai
+  "https://www.jinji.go.jp/content/000007504.pdf": "number",
+  "https://www.jinji.go.jp/content/000007506.pdf": "number",
+  "https://www.jinji.go.jp/content/000007516.pdf": "number",
   "https://www.jinji.go.jp/content/000016344.pdf": "number",
+  "https://www.jinji.go.jp/content/000016347.pdf": "number",
+  "https://www.jinji.go.jp/content/000016349.pdf": "number",
+  "https://www.jinji.go.jp/content/000016351.pdf": "number",
+  "https://www.jinji.go.jp/content/000018471.pdf": "number",
+
+  // kyoin-kobe
+  "https://www.city.kobe.lg.jp/documents/85876/02_youchien.pdf": "number-1-to-0",
+  "https://www.city.kobe.lg.jp/documents/85876/17_tokushi.pdf": "number-1-to-0",
 
   // kokuzei-senmonkan
   "https://www.jinji.go.jp/content/000007526.pdf": "number",

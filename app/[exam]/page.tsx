@@ -1,3 +1,6 @@
+import { ExamQuestionLinks } from "@/components/seo/ExamQuestionLinks";
+import { getIpPracticeQuestions, IpYearPractice } from "@/components/exam/IpYearPractice";
+import { languageExamGuides, languageReviewTopics } from "@/lib/seo/language-exam-guides";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { qualificationOgImage } from "@/lib/seo/og-image";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
@@ -6,7 +9,7 @@ import { RegionalExamScheduleLink } from "@/components/exam/RegionalExamSchedule
 import { HYGIENE_SCHEDULE_URL } from "@/lib/exam-qualification-hubs";
 import { EditionPracticeLinks } from "@/components/exam/EditionPracticeLinks";
 import { DENKO2_2026_SKILL } from "@/lib/denko2/skill-entry";
-import { editionPracticeLinks } from "@/lib/seo/edition-practice";
+import { EDITION_QUESTION_LIST_ID, editionPracticeLinks } from "@/lib/seo/edition-practice";
 import { juniorNursingEntries, regionalExamScheduleUrls } from "@/lib/qualifications/groups";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { ReferralPracticeLink } from "@/components/analytics/ReferralPracticeLink";
@@ -37,7 +40,7 @@ import {
 } from "@/lib/seo/exam-meta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { VideoExplanations } from "@/components/youtube/VideoExplanations";
-import { listLatestExamVideos } from "@/lib/youtube/catalog";
+import { listExamListeningVideos, listLatestExamVideos } from "@/lib/youtube/catalog";
 import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
@@ -47,11 +50,13 @@ import { FirstPracticeEntry, FIRST_PRACTICE_EXAMS } from "@/components/exam/Firs
 import { ExamBrowseTabs, ExamYearLink } from "@/components/exam/ExamBrowseTabs";
 import { StudyListeningEntry } from "@/components/exam/StudyListeningEntry";
 import { ExamTopBrowse } from "@/components/exam/ExamTopBrowse";
+import { ExamStudyGuide } from "@/components/exam/ExamStudyGuide";
 import { ExamTopGuide } from "@/components/exam/ExamTopGuide";
 import { ExamPastQuestionGuide } from "@/components/exam/ExamPastQuestionGuide";
-import { ExamCbtSummary } from "@/components/exam/ExamCbtGuide";
+import { ExamCbtFaq } from "@/components/exam/ExamCbtGuide";
 import { isExamEntryCode } from "@/lib/seo/exam-entry";
 import { examSearchMetadata } from "@/lib/seo/exam-search-metadata";
+import { EXAM_TOP_GUIDES, getExamTopGuide } from "@/lib/seo/exam-top-guide";
 import { KanriCoverageNote } from "@/components/exam/KanriCoverageNote";
 import { Tsushin1CoverageNote } from "@/components/exam/Tsushin1CoverageNote";
 import { ExamOfficialResources } from "@/components/exam/ExamOfficialResources";
@@ -112,6 +117,7 @@ export async function generateMetadata({
     "exam",
     code === "literas" ? "公式例題" : "過去問",
   );
+  if (getExamTopGuide(code) && count === 0) image.alt = title;
   return {
     title: { absolute: title },
     description,
@@ -137,7 +143,13 @@ export default async function ExamTopPage({
   const { exam } = await params;
   if (!getAvailableExams().includes(exam as ExamCode)) notFound();
   const code = exam as ExamCode;
-  const questions = getQuestionsByExamStrict(code);
+  const questions = code === "ip" ? getIpPracticeQuestions() : getQuestionsByExamStrict(code);
+  const hasStudyGuide = Boolean(EXAM_TOP_GUIDES[code]);
+  const showPractice = !getExamTopGuide(code) || questions.length > 0;
+  const videos = [
+    ...listLatestExamVideos(code),
+    ...listExamListeningVideos(code),
+  ];
   const name = entryExamName(code);
   const rigakuCoverage = code === "rigaku-ryohoshi" ? {
     sixtyFirstAm: questions.filter((question) => question.year === 2026 && question.session === "am").length,
@@ -148,14 +160,25 @@ export default async function ExamTopPage({
   // 作業療法士の第61・60回と視能訓練士の第56・55回は、データ上の年度 2025・2024（2026・2025年実施）。
   const latestTwoRoundCount = questions.filter((question) => question.year === 2025 || question.year === 2024).length;
   const publishedOriginalCount = questions.length + (code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0);
+  const showYearProgress = code === "ip" || code === "fe" || code === "takken";
   const years = groupByYearSeason(questions).map((group) => {
     const items = questions.filter((q) => q.year === group.year && q.season === group.season);
     const sessions = orderedEntrySessions(code, items.map(q => q.session));
     const coverageLabels = [...new Set(sessions.flatMap(session =>
       items.filter(q => q.session === session).map(questionPracticeSessionLabel)))];
     const limited = entryEditionCoverage(items);
+    // Preserve exact membership, including gaps and multiple sessions, without
+    // repeating the qualification, year and session for every question in Flight.
+    const groups: Record<string, string[]> = {};
+    if (showYearProgress) {
+      for (const { id } of items) {
+        const prefix = id.slice(0, id.lastIndexOf("-") + 1);
+        (groups[prefix] ??= []).push(id.slice(prefix.length));
+      }
+    }
     return {
       ...group,
+      progressGroups: showYearProgress ? groups : undefined,
       label: entryEditionLabel(items),
       // The card's badge owns the total question count. Keep this line for the
       // covered range only so assistive technology and visual readers do not
@@ -176,8 +199,9 @@ export default async function ExamTopPage({
     : code === "kikenbutsu-otsu4" ? regionalExamScheduleUrls.hazard
     : code.startsWith("shobo-setsubishi-") ? regionalExamScheduleUrls.fireEquipment : null;
   const nursingRegion = Object.hasOwn(juniorNursingEntries, code) ? juniorNursingEntries[code as keyof typeof juniorNursingEntries] : null;
-  const categories = groupByCategory(questions);
-  const topicPages = categories.filter(c => !mergedTopic(exam, c.category));
+  const rawCategories = groupByCategory(questions);
+  const categories = languageExamGuides[code] ? languageReviewTopics(code, rawCategories) : rawCategories;
+  const topicPages = languageExamGuides[code] ? rawCategories : categories.filter(c => !mergedTopic(exam, c.category));
   const absUrl = `${SITE_BASE_URL}/${exam}`;
   const externalQualification = getQualificationByExamCode(code);
 
@@ -208,7 +232,7 @@ export default async function ExamTopPage({
     <main data-native-banner-page className="p3-page p3-exam flex-1">
       <div className="study-column pb-12">
         <JsonLd data={jsonLd} />
-      {!isExamEntryCode(code) && code !== "takken" && <TsuginoWelcome href={referralPracticeHref(questions, '/' + exam)} qualification={examLabel(code)} />}
+      {showPractice && !isExamEntryCode(code) && code !== "takken" && <TsuginoWelcome href={referralPracticeHref(questions, '/' + exam)} qualification={examLabel(code)} />}
 
         <nav aria-label="パンくずリスト" className="mb-1 text-xs text-muted-foreground">
           <ol className="flex flex-wrap items-center gap-1.5">
@@ -236,17 +260,19 @@ export default async function ExamTopPage({
         <header className="mb-4">
           <div className="p3-landscape p3-hero p3-exam-hero" data-auto-ad-keep-clear="exam-hero">
             <div className="min-w-0 self-center">
-              <h1 className="text-[clamp(1.35rem,5.65vw,1.625rem)] font-bold leading-tight tracking-tight wrap-anywhere sm:text-3xl">
-                <span className="block text-balance">{name}{code === "junkango-kansai" && "（関西広域連合）"}</span>{" "}
-                <span className="block text-xl">{code === "literas" ? "公式例題・解説" : "過去問・解説"}</span>
+              <h1 className="study-title wrap-anywhere">
+                <span className="block text-balance break-keep">{name}{code === "junkango-kansai" && "（関西広域連合）"}</span>{" "}
+                <span className="mt-1 block text-lg">{!showPractice ? "試験ガイド" : code === "literas" ? "公式例題・解説" : "過去問・解説"}</span>
               </h1>
-              <p className="mt-2 text-sm leading-relaxed">{years[0]?.label} ／ 収録{publishedOriginalCount.toLocaleString("ja-JP")}問。登録なしで1日{PLAN_OFFER.freeDaily}問まで無料。</p>
+              <p className="mt-2 text-[13px] leading-relaxed">{showPractice
+                ? `${years[0]?.label ?? ""} ／ 収録${publishedOriginalCount.toLocaleString("ja-JP")}問。${hasStudyGuide ? "演習は" : "登録なしで"}1日${PLAN_OFFER.freeDaily}問まで無料。`
+                : "現在、このページで公開している演習問題はありません。"}</p>
             </div>
             <P3Mascot exam={code} />
           </div>
-          {isExamEntryCode(code) && <FirstPracticeEntry exam={code} referralHref={referralPracticeHref(questions, "/" + exam)} qualification={examLabel(code)} />}
+          {showPractice && isExamEntryCode(code) && <FirstPracticeEntry exam={code} referralHref={referralPracticeHref(questions, "/" + exam)} qualification={examLabel(code)} />}
         {/* Big CTA */}
-        {!FIRST_PRACTICE_EXAMS.some((entry) => entry === code) && <section aria-label="今すぐ解く" className="mt-2">
+        {showPractice && !FIRST_PRACTICE_EXAMS.some((entry) => entry === code) && <section aria-label="今すぐ解く" className="mt-4">
           {code === "fp2" || code === "fp3" ? (
             <div className="grid gap-3 sm:grid-cols-2">
               <Button asChild variant="gradient" size="lg" className="w-full font-semibold min-h-12 min-w-11 h-auto whitespace-normal py-2.5">
@@ -292,7 +318,7 @@ export default async function ExamTopPage({
               asChild
               variant="gradient"
               size="xl"
-              className="w-full font-semibold shadow-md hover:shadow-lg min-h-14 min-w-11 h-auto whitespace-normal py-2.5"
+              className="w-full text-lg font-bold shadow-paper min-h-14 min-w-11 h-auto whitespace-normal py-2.5"
             >
               <ReferralPracticeLink href={'/quiz?mode=random&exam=' + exam} referralHref={code === "takken" ? referralPracticeHref(questions, "/" + exam) : null} qualification={examLabel(code)}>
                 今すぐ解く
@@ -301,10 +327,10 @@ export default async function ExamTopPage({
             </Button>
           )}
         </section>}
-          <StudyListeningEntry key={code} exam={code} />
-          <ExamListeningLink exam={code} />
+          {showPractice && <StudyListeningEntry key={code} exam={code} />}
+          <ExamListeningLink exam={code} listedYoutubeIds={videos.map((video) => video.youtubeId)} />
           {latest && hygiene && <ul className="mt-3" aria-label="最新の公表問題"><ExamYearLink item={latest} exam={code} /></ul>}
-          {!regionalScheduleUrl && <NextExamSchedule exam={code} />}
+          {!regionalScheduleUrl && <NextExamSchedule exam={code} withCbtGuide />}
           {code === "denko2" && (
             <Button asChild variant="outline" className="mt-3 min-h-11 h-auto whitespace-normal py-2.5">
               <Link href={DENKO2_2026_SKILL.href}>{DENKO2_2026_SKILL.title} <ChevronRight className="h-4 w-4" /></Link>
@@ -317,11 +343,10 @@ export default async function ExamTopPage({
               <Link key={exam} href={`/${exam}`} prefetch={false} className="inline-flex min-h-11 items-center underline">{region}の過去問</Link>
             )}
           </nav>}
-          {isExamEntryCode(code) && <ExamCbtSummary exam={code} />}
-          <div className="mt-3 flex flex-wrap gap-2 text-xs">
+          {showPractice && <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <Badge variant="outline">{years.length} 期分</Badge>
             <Badge variant="outline">{categories.length} 分野</Badge>
-          </div>
+          </div>}
           {code === "fp1" && <p className="mt-3 text-sm">
             <Link href="/fp1/applied/202605" className="inline-flex min-h-[44px] items-center text-primary underline">2026年5月 学科応用編の問題一覧を見る（問51〜65・15原問・62回答欄）</Link>
           </p>}
@@ -356,25 +381,31 @@ export default async function ExamTopPage({
           </section>
         )}
 
+        {code === "ip" && <IpYearPractice pool={questions} />}
+
         {/* Browse tabs */}
-        {isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={topicPages} /> : <section aria-label="問題を探す" className="mb-8">
+        {showPractice && (isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={topicPages} /> : <section aria-label="問題を探す" className="mb-8">
           <ExamBrowseTabs exam={code} years={hygiene ? years.slice(1) : years} categories={topicPages} />
-        </section>}
+        </section>)}
 
-        <VideoExplanations videos={listLatestExamVideos(code)} />
+        <ExamQuestionLinks exam={code} questions={questions} editionListAnchor={EDITION_QUESTION_LIST_ID} />
 
-        {isExamEntryCode(code) && <>
+        <VideoExplanations videos={videos} />
+
+        {isExamEntryCode(code) && (showPractice ? <>
           <ExamTopGuide exam={code} />
           <details className="mb-6 rounded-xl border border-border px-4">
             <summary className="min-h-11 cursor-pointer py-3 font-semibold">科目・収録範囲</summary>
             <ExamPastQuestionGuide exam={code} questions={questions} />
           </details>
-        </>}
+        </> : <ExamCbtFaq exam={code} />)}
+
+        <ExamStudyGuide exam={code} hasQuestions={questions.length > 0} topics={categories} />
 
         {/* Progress */}
-        <section aria-label="進捗" className="mb-8 empty:hidden">
+        {showPractice && <section aria-label="進捗" className="mb-8 empty:hidden">
           <ExamProgressBar exam={code} totalQuestions={questions.length} />
-        </section>
+        </section>}
 
         {/* Stats: pass rate / study hours / topic trend */}
         {(() => {
@@ -447,12 +478,11 @@ export default async function ExamTopPage({
           {code === "fp1" && <p className="mt-3 text-sm text-muted-foreground">金融財政事情研究会の1級学科試験を収録。2026年5月は基礎全50問と応用全15原問62回答欄、2026年9月は基礎全50問と応用全15原問57回答欄を掲載しています。</p>}
           {code === "denko1" && <p className="mt-3 text-sm text-muted-foreground">令和7年度下期の学科試験50問と、令和8年度上期CBT方式で試験センターが公表した出題例50問を収録しています。いずれも一般問題40問・配線図問題10問です。</p>}
           {code === "shakai" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34回〜第38回（令和3〜7年度）の社会福祉士国家試験を収録しています。第37回は129問です。「2つ選びなさい」の問題は2つ選ぶと採点します。出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。</p>}
-          {code === "seishin" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第24回〜第28回の精神保健福祉士国家試験を収録しています。第26回は専門科目のみ。第27・28回はそれぞれ共通84問と専門48問です。出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。</p>}
+          {code === "seishin" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第24回〜第28回の精神保健福祉士国家試験を収録しています。第26回は共通83問と専門80問です。第27・28回はそれぞれ共通84問と専門48問です。出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。</p>}
           {code === "kaigo" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34回〜第38回（令和3〜7年度）介護福祉士国家試験の過去問を収録しています。出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。</p>}
           {code === "tohan" && <p className="mt-3 text-sm text-muted-foreground">令和6年度（2024年8月31日）・令和7年度（2025年8月23日）の試験を各120問、計240問収録しています。出典は関西広域連合の公式問題・正答です。解説は厚生労働省「試験問題の作成に関する手引き（令和7年4月）」に沿って作成しています。</p>}
           {code === "kanri" && <KanriCoverageNote questions={questions} />}
           {code === "civil2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期と令和7年度10月実施分の第一次検定（土木）各全66問を収録。実試験ではNo.1〜5とNo.48〜66が必須、No.6〜16から9問、No.17〜36から6問、No.37〜47から6問を選びます。演習では全問を自由に解けます。</p>}
-          {code === "kankoji2" && <p className="mt-3 text-sm text-muted-foreground">掲載している第一次検定は各回52問。実試験ではNo.1〜6・No.24〜28・No.49〜52が必須、No.7〜23から9問、No.29〜38から8問、No.39〜48から8問を選びます。No.49〜52は正解が二つあり、両方を選ぶと正解です。演習では全問を自由に解けます。</p>}
           {code === "zoen2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期と令和7年度後期の第一次検定を各全40問、計80問収録しています。各回とも実試験は40問全て必須です。公式問題・正答、図表、全選択肢の解説を確認できます。No.37〜40は複数の正答を全て選ぶ形式です。</p>}
           {code === "zoen1" && <p className="mt-3 text-sm text-muted-foreground">令和8年度の第一次検定の設問を収録しています。実試験は問題Aの36問と問題Bの29問が全て必須です。問題BのNo.24〜29は正解番号を全て選びます。</p>}
           {code === "tsushin2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期の第一次検定の設問を収録しています。実試験は全65問のうち、設問群ごとの選択・必須条件に従って40問を解答します。</p>}
@@ -467,7 +497,7 @@ export default async function ExamTopPage({
             </p>
           )}
           {code === "sharoushi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第55〜58回の択一式{questions.length}原問（第56・58回は各全70問）と、第57・58回の選択式{PUBLISHED_SENTAKU.length}原問を収録しています。選択式は1原問に5空欄です。択一式は各回7科目70問で、科目ごとに問1〜10があります。このサイトでは科目別に番号を保持し、選択式とは分けて表示します。選択肢は原本どおりA〜Eで表示します。法令・行政解釈の基準日は第56回が2024年4月12日、第57回が2025年4月11日、第58回が2026年4月10日です。統計問題は各問題文が指定する調査年度に基づきます。出典：全国社会保険労務士会連合会 試験センター（問題・正答）。解説は過去問AIの独自作成です。</p>}
-          {code === "kangoshi" && externalQualification && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{questionFormatCopy(externalQualification.reuseSummary)}</p>}
+          {(code === "kangoshi" || code.startsWith("keiryoshi")) && externalQualification && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{questionFormatCopy(externalQualification.reuseSummary)}</p>}
           {rigakuCoverage && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第61・60回の午前・午後、計400原問のうち{rigakuCoverage.sixtyFirstAm + rigakuCoverage.sixtyFirstPm + rigakuCoverage.sixtiethAm + rigakuCoverage.sixtiethPm}原問を収録しています（第61回は午前{rigakuCoverage.sixtyFirstAm}問・午後{rigakuCoverage.sixtyFirstPm}問、第60回は午前{rigakuCoverage.sixtiethAm}問・午後{rigakuCoverage.sixtiethPm}問）。それ以前の回も収録しています。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
           {code === "sagyo-ryohoshi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{questions.length}原問を部分収録しています。うち第61・60回の午前・午後は400原問中{latestTwoRoundCount}原問で、未収録は{400 - latestTwoRoundCount}原問です。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
           {code === "shino-kunrenshi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{questions.length}原問を部分収録しています。うち第56・55回の午前・午後は{latestTwoRoundCount}原問です。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}

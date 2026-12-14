@@ -66,7 +66,7 @@ export async function GET(
   const selected = permitted.rows.map(shuffleChoices).map(toSlim);
 
   return NextResponse.json(
-    { exam, mode, total: selected.length, questions: selected },
+    { exam, mode, total: selected.length, questions: selected, access: permitted.access },
     {
       headers: {
         // Per-request randomization — cache is fine for repeat-tab reloads

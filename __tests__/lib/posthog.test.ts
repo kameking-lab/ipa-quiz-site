@@ -121,3 +121,32 @@ describe("isPostHogConfigured / POSTHOG_CONFIG", () => {
     expect(mod.POSTHOG_CONFIG.host).toBe("https://eu.i.posthog.com");
   });
 });
+
+describe("checkout across document navigation", () => {
+  it.each(["checkout_started", "checkout_completed", "checkout_canceled"] as const)(
+    "retains %s through delayed SDK initialization and marks only an accepted capture", async name => {
+      sessionStorage.clear();
+      const env = { NEXT_PUBLIC_POSTHOG_KEY: "phc_test" };
+      const props = { plan: "monthly", test_mode: true };
+      const order = "private-order";
+      const before = await loadWithEnv(env);
+      before.posthogCapture(name, props, order);
+      before.posthogCapture(name, props, order);
+      const rejected = vi.fn().mockReturnValue(undefined);
+      const landing = await loadWithEnv(env);
+      landing.setPostHogClient(fakeClient(rejected));
+      expect(rejected).toHaveBeenCalledTimes(1);
+      const accepted = vi.fn().mockReturnValue({ event: name });
+      const retry = await loadWithEnv(env);
+      retry.setPostHogClient(fakeClient(accepted));
+      expect(accepted).toHaveBeenCalledExactlyOnceWith(name, props, { send_instantly: true, transport: "sendBeacon", timestamp: expect.any(Date) });
+      const revisit = await loadWithEnv(env);
+      revisit.setPostHogClient(fakeClient(accepted));
+      revisit.posthogCapture(name, props, order);
+      expect(accepted).toHaveBeenCalledTimes(1);
+      revisit.posthogCapture(name, props, "another-order");
+      expect(accepted).toHaveBeenCalledTimes(2);
+      expect(JSON.stringify(accepted.mock.calls)).not.toContain("order");
+      sessionStorage.clear();
+    });
+});

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
-  auth: vi.fn(),
+  auth: vi.fn(), transaction: vi.fn(), lock: vi.fn(),
   history: { findMany: vi.fn(), createMany: vi.fn() },
   bookmarks: { findMany: vi.fn(), upsert: vi.fn() },
   tags: { findMany: vi.fn(), upsert: vi.fn() },
@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/auth", () => ({ auth: mocks.auth }));
 vi.mock("@/lib/db/prisma", () => ({ prisma: {
-  studyRecord: mocks.history, bookmark: mocks.bookmarks, customTag: mocks.tags, studyPlan: mocks.plans,
+  $transaction: mocks.transaction, studyRecord: mocks.history, bookmark: mocks.bookmarks, customTag: mocks.tags, studyPlan: mocks.plans,
 } }));
 import { POST as history } from "@/app/api/account/history-sync/route";
 import { POST as bookmarks } from "@/app/api/account/bookmark-sync/route";
@@ -17,6 +17,9 @@ import { POST as tags } from "@/app/api/account/custom-tag-sync/route";
 import { POST as plans } from "@/app/api/account/study-plan-sync/route";
 beforeEach(() => {
   vi.resetAllMocks();
+  mocks.transaction.mockImplementation(work => work({ $queryRaw: mocks.lock, studyPlan: mocks.plans }));
+  vi.stubEnv("KV_REST_API_URL", undefined);
+  vi.stubEnv("KV_REST_API_TOKEN", undefined);
   vi.stubEnv("DATABASE_URL", "postgresql://unit.invalid/mock-only");
   mocks.auth.mockResolvedValue({ user: { id: "authenticated-A" } });
   for (const model of [mocks.history, mocks.bookmarks, mocks.tags, mocks.plans]) model.findMany.mockResolvedValue([]);
@@ -61,6 +64,7 @@ describe.each([["history", history], ["bookmarks", bookmarks], ["tags", tags], [
     [null, 400],
   ] as const)("rejects invalid or switched expected account before any database access", async (body, status) => {
     expect((await handler(request(body))).status).toBe(status);
+    expect(mocks.transaction).not.toHaveBeenCalled();
     for (const model of [mocks.history, mocks.bookmarks, mocks.tags, mocks.plans]) {
       for (const fn of Object.values(model)) expect(fn).not.toHaveBeenCalled();
     }

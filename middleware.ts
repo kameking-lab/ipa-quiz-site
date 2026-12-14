@@ -1,3 +1,4 @@
+import { repeatDestination } from "@/lib/seo/question-paper";
 import { canonicalTopicEncoding, ipaArchiveDestination } from "@/lib/seo/ipa-archive";
 import { NextRequest, NextResponse } from "next/server";
 import { topicRedirectForPath } from "@/lib/seo/topic-destinations";
@@ -146,7 +147,8 @@ export function middleware(req: NextRequest) {
 
   // Resolve alternate encodings and merged topics together to avoid a second redirect.
   const encoded = canonicalTopicEncoding(path);
-  const destination = archive ?? topicRedirectForPath(encoded ?? path.replace(/\/$/, "")) ?? encoded;
+  const clean = path.replace(/\/$/, "");
+  const destination = repeatDestination(archive ?? clean, req.nextUrl.searchParams) ?? archive ?? topicRedirectForPath(encoded ?? clean) ?? encoded;
   if (destination) {
     const target = new URL(req.url);
     target.pathname = destination;
