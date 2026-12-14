@@ -1,0 +1,217 @@
+[
+  {
+    "id": "au-2014h-am1-q2",
+    "exam": "au",
+    "year": 2014,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "有限オートマトン",
+      "状態遷移"
+    ],
+    "difficulty": 3,
+    "question": "表は，入力記号の集合が{0, 1}，状態集合が{a, b, c, d}である有限オートマトンの状態遷移表である。長さ3以上の任意のビット列を左（上位ビット）から順に読み込んで最後が110で終わっているものを受理するには，どの状態を受理状態とすればよいか。\n\n| 現在の状態 | 入力0 | 入力1 |\n|---|---|---|\n| a | a | b |\n| b | c | d |\n| c | a | b |\n| d | c | d |",
+    "choices": {
+      "ア": "a",
+      "イ": "b",
+      "ウ": "c",
+      "エ": "d"
+    },
+    "answer": "ウ",
+    "explanation": "末尾の110を読む直前の状態がいずれであっても，1を二つ読むとd，続いて0を読むとcに着きます。設問の公式正答はこのcです。表では010など，110ではない末尾でもcに着く場合があります。",
+    "choiceExplanations": {
+      "ア": "最後の0の直前はdです。状態aに着くのは，a又はcから0を読んだ場合です。",
+      "イ": "bに着くにはa又はcで1を読む必要があります。末尾の最後の文字は0なので，最終状態にはなりません。",
+      "ウ": "末尾の110を読むと，どの状態からでも最後はdからcに移ります。したがって末尾が110の入力は全てcに着きます。",
+      "エ": "dは1を二つ読んだ直後の状態です。次の0でcに移るため，最後まで読んだ状態はdになりません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "publicAllowed": false,
+    "needsReview": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000001dzu-att/2014h26h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000001dzu-att/2014h26h_koudo_am1_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成26年度春期 高度試験共通 午前I 問2」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "au-2014h-am1-q4",
+    "exam": "au",
+    "year": 2014,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "多重割込み",
+      "CPU時間"
+    ],
+    "difficulty": 3,
+    "question": "メイン処理，及び表に示す二つの割込みA，Bの処理があり，多重割込みが許可されている。割込みA，Bが図のタイミングで発生するとき，0ミリ秒から5ミリ秒までの間にメイン処理が利用できるCPU時間は何ミリ秒か。ここで，割込み処理の呼出し及び復帰に伴うオーバヘッドは無視できるものとする。",
+    "choices": {
+      "ア": "2",
+      "イ": "2.5",
+      "ウ": "3.5",
+      "エ": "5"
+    },
+    "answer": "ア",
+    "explanation": "時刻0のBは1ミリ秒実行した後，Aに中断されます。Aが時刻1～1.5，Bの残りが1.5～2，後続のAが2.5～3と3.5～4を使います。時刻5で発生したBは計測区間の終端です。割込みは合計3ミリ秒なので，残りの2ミリ秒をメイン処理が使えます。",
+    "choiceExplanations": {
+      "ア": "Aの3回で1.5ミリ秒，区間内に処理するBの1回で1.5ミリ秒です。5ミリ秒から合計3ミリ秒を引くと2ミリ秒です。",
+      "イ": "Bは時刻1で中断された後，1.5～2にも0.5ミリ秒実行します。中断前の1ミリ秒だけを差し引くと，メインの時間を0.5ミリ秒多く数えてしまいます。",
+      "ウ": "3.5ミリ秒は割込みを1.5ミリ秒分だけ差し引いた値です。AとBのどちらも区間内にCPUを消費します。",
+      "エ": "5ミリ秒は観測区間の全体です。メイン処理は割込みの処理中にはCPUを使えません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2014h-am1-q4.png"
+    ],
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000001dzu-att/2014h26h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000001dzu-att/2014h26h_koudo_am1_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成26年度春期 高度試験共通 午前I 問4」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "au-2014h-am1-q7",
+    "exam": "au",
+    "year": 2014,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "論理回路",
+      "ド・モルガンの法則"
+    ],
+    "difficulty": 3,
+    "question": "NAND素子を用いた次の組合せ回路の出力Zを表す式はどれか。ここで，論理式中の「・」は論理積，「＋」は論理和，「¬」は否定を表す。",
+    "choices": {
+      "ア": "X・Y",
+      "イ": "X＋Y",
+      "ウ": "¬(X・Y)",
+      "エ": "¬(X＋Y)"
+    },
+    "answer": "イ",
+    "explanation": "最初の2個のNAND素子では，同じ信号を二つの入力端子に入れるので，それぞれ¬Xと¬Yが出力されます。最終段はその二つのNANDを取るため，Z＝¬(¬X・¬Y)です。ド・モルガンの法則でX＋Yになります。",
+    "choiceExplanations": {
+      "ア": "論理積はX＝1，Y＝0で0です。この回路では最終段の入力が0と1になり，Zは1です。",
+      "イ": "最終段の入力は¬Xと¬Yです。その論理積の否定は，ド・モルガンの法則によりX＋Yになります。",
+      "ウ": "X・Yの否定はX＝0，Y＝0で1です。この回路では最終段の入力がともに1になり，Zは0です。",
+      "エ": "論理和の否定はX＝1，Y＝1で0です。この回路では最終段の入力がともに0になり，Zは1です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2014h-am1-q7.png"
+    ],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000001dzu-att/2014h26h_koudo_am1_qs.pdf#page=6",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000001dzu-att/2014h26h_koudo_am1_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成26年度春期 高度試験共通 午前I 問7」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "au-2014h-am1-q8",
+    "exam": "au",
+    "year": 2014,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "UML",
+      "多重度"
+    ],
+    "difficulty": 3,
+    "question": "UMLを用いて表した部門と社員の関係を表すデータモデルの説明のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "社員が1人も所属していない部門は登録できない。",
+      "イ": "社員は複数の部門に所属することができる。",
+      "ウ": "どの部門にも所属しない社員は登録できない。",
+      "エ": "一つの部門に複数の社員は所属できない。"
+    },
+    "answer": "ウ",
+    "explanation": "部門側の1は，社員1人に対応する部門が必ず1つあることを示します。社員側の＊は，部門1つに対応する社員が0人以上であることを示します。",
+    "choiceExplanations": {
+      "ア": "社員側が＊なので，社員の人数には0人も含みます。社員が所属していない部門も登録できます。",
+      "イ": "社員1人から部門を見た多重度は1です。同じ社員に複数の部門を対応させることはできません。",
+      "ウ": "社員から見た部門の多重度は1なので，部門が0件の社員はこの関連を満たしません。",
+      "エ": "部門から見た社員の多重度は＊です。1人が上限ではなく，複数の社員が同じ部門に所属できます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2014h-am1-q8.png"
+    ],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000001dzu-att/2014h26h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000001dzu-att/2014h26h_koudo_am1_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成26年度春期 高度試験共通 午前I 問8」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "au-2014h-am1-q9",
+    "exam": "au",
+    "year": 2014,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "分散データベース",
+      "二相コミット"
+    ],
+    "difficulty": 3,
+    "question": "分散データベースにおいて図のようなコマンドシーケンスがあった。調停者がシーケンスaで発行したコマンドはどれか。ここで，コマンドシーケンスの記述にUMLのシーケンス図の記法を用いる。",
+    "choices": {
+      "ア": "COMMITの実行要求",
+      "イ": "ROLLBACKの実行要求",
+      "ウ": "判定レコードの書出し要求",
+      "エ": "ログ書出しの実行要求"
+    },
+    "answer": "イ",
+    "explanation": "二相コミットでは，調停者が各システムのコミット可否を問い合わせ，全員が可を返した場合にだけコミットを指示します。図ではシステム2が否を返すため，両方にロールバックを指示して更新結果をそろえます。",
+    "choiceExplanations": {
+      "ア": "コミット実行を指示するには両方から可の応答が必要です。図ではシステム2が否を返しています。",
+      "イ": "否の参加者がいるので，調停者は全体を中止します。既に可と答えた側にも取り消しを指示します。",
+      "ウ": "判定の記録は復旧時に決定を特定するための処理です。矢印aは参加システムへの最終決定の通知です。",
+      "エ": "ログの永続化は障害回復のための処理です。可否への応答が出そろった後に両システムへ通知する内容は更新をどう処置するかです。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2014h-am1-q9.png"
+    ],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000001dzu-att/2014h26h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000001dzu-att/2014h26h_koudo_am1_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成26年度春期 高度試験共通 午前I 問9」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  }
+]
