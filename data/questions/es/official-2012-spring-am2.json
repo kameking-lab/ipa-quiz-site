@@ -1,0 +1,960 @@
+[
+  {
+    "id": "es-2012h-am2-q1",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "プロセッサ",
+    "topicTags": [
+      "パワーゲーティングによる低消費電力化"
+    ],
+    "difficulty": 3,
+    "question": "プロセッサの省電力技術の一つであるパワーゲーティングの説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "仕事量に応じて，プロセッサへ供給する電源電圧やクロック周波数を変える。",
+      "イ": "動作していない回路ブロックへのクロックを停止する。",
+      "ウ": "動作していない回路ブロックへの電源を遮断する。",
+      "エ": "マルチコアプロセッサにおいて，使用していないコアの消費電力枠を，動作しているコアに割り当てる。"
+    },
+    "answer": "ウ",
+    "explanation": "待機するときに回路ブロックへの給電を停止するのがパワーゲーティングである。電源スイッチを切れば、クロックを止めても残るリーク電流を抑えられる。",
+    "choiceExplanations": {
+      "ア": "必要な性能に合わせて電圧や周波数を調整する DVFS の説明である。",
+      "イ": "クロック信号を止めるクロックゲーティングであり、給電は続く。",
+      "ウ": "ブロックへの電源そのものを遮断するので、使っていない部分の待機電力を抑えられる。",
+      "エ": "消費電力の枠を稼働中のコアに再配分する制御であり、回路の給電を遮断する仕組みを説明していない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問1",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q2",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "プロセッサ",
+    "topicTags": [
+      "ブロック転送"
+    ],
+    "difficulty": 3,
+    "question": "同一メモリ上で転送するとき，転送元の開始アドレス，転送先の開始アドレス，方向フラグ及び転送語数をパラメタとして指定することでブロック転送ができるCPUがある。図のようにアドレス1001から1004の内容をアドレス1003から1006に転送するとき，パラメタとして適切なものはどれか。ここで，転送は開始アドレスから1語ずつ行われ，方向フラグに0を指定するとアドレスの昇順に，1を指定するとアドレスの降順に転送を行うものとする。\n\n| アドレス | 実行前 | 実行後 |\n| --- | --- | --- |\n| 1000 | | |\n| 1001 | 転送元の先頭 | |\n| 1002 | 転送元 | |\n| 1003 | 転送元 | 転送先の先頭 |\n| 1004 | 転送元の末尾 | 転送先 |\n| 1005 | | 転送先 |\n| 1006 | | 転送先の末尾 |\n| 1007 | | |",
+    "choices": {
+      "ア": "転送元の開始アドレス 1001、転送先の開始アドレス 1003、方向フラグ 0、転送語数 4",
+      "イ": "転送元の開始アドレス 1001、転送先の開始アドレス 1003、方向フラグ 1、転送語数 4",
+      "ウ": "転送元の開始アドレス 1004、転送先の開始アドレス 1006、方向フラグ 0、転送語数 4",
+      "エ": "転送元の開始アドレス 1004、転送先の開始アドレス 1006、方向フラグ 1、転送語数 4"
+    },
+    "answer": "エ",
+    "explanation": "転送元と転送先が 1003 と 1004 で重なり、転送先の方が高位側にある。高いアドレスから転送すれば、これから読み取る語を上書きしない。最初に 1004 から 1006 へ書き、1003→1005、1002→1004、1001→1003 と続ける。",
+    "choiceExplanations": {
+      "ア": "最初の 1001→1003 が、後で読む元の 1003 の内容を消してしまう。",
+      "イ": "1001 と 1003 から降順で始めると、2 語目で 1000→1002 となり、必要な範囲を外れる。",
+      "ウ": "高い側から昇順で始めると、2 語目は 1005→1007 となり、元の 1001〜1003 を読めない。",
+      "エ": "転送元と転送先を末尾から開始し、4 語を降順で移せば重なる箇所も安全に転送できる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問2",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q3",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "通信方式",
+    "topicTags": [
+      "CAN"
+    ],
+    "difficulty": 3,
+    "question": "車載LANの規格の一つであるCAN（Controller Area Network）の説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "信号チャネルが2チャネルあるので，片方のチャネルで障害があっても，もう一方のチャネルで通信を継続することができる。",
+      "イ": "ネットワーク内の一つのノードだけがマスタノードとなり，通信スケジュールを管理する。",
+      "ウ": "ネットワークに接続されたノードに対し，決められたサイクルタイムで通信を行う。",
+      "エ": "ネットワークに接続されたノードに対し，優先度の高いデータフレームを送信するノードが優先的に通信を行う。"
+    },
+    "answer": "エ",
+    "explanation": "CAN の複数ノードが同時に送信を始めると、フレームの識別子に基づくビット単位の調停が働く。優先度の低いノードは送信を譲り、勝ったフレームはそのまま送信を続ける。",
+    "choiceExplanations": {
+      "ア": "一般の CAN の 2 本の信号線は差動信号の対であり、独立した冗長チャネル二つという意味ではない。",
+      "イ": "CAN は調停を行う専用マスタが送信順を配る方式ではなく、各送信ノードがバス上で調停する。",
+      "ウ": "標準的な CAN は送信要求が発生したノードが調停に参加する。固定サイクルで順番を配る仕組みではない。",
+      "エ": "同時に送信要求があれば識別子を比較する調停によって高優先度のフレームが先に通る。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問3",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q4",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "通信方式",
+    "topicTags": [
+      "I²C"
+    ],
+    "difficulty": 3,
+    "question": "I²C（Inter-Integrated Circuit）バスの特徴として，適切なものはどれか。",
+    "choices": {
+      "ア": "2線式のシリアルインタフェースで複数のデバイスを接続する。",
+      "イ": "4線式のシリアルインタフェースで複数のデバイスを接続する。",
+      "ウ": "ハブを介して1対多のツリー型に接続する。",
+      "エ": "一つのチャネルに1台のデバイスを接続する。"
+    },
+    "answer": "ア",
+    "explanation": "I²C では SDA がデータ、SCL がクロックを運ぶ。同じ2本を複数デバイスで共用し、アドレスで通信先を選ぶ。",
+    "choiceExplanations": {
+      "ア": "シリアルデータ線とクロック線を共用し、2本で複数機器を接続する。",
+      "イ": "データの入出力とクロック、選択信号などを分ける4線式の例は SPI である。",
+      "ウ": "I²C の基本は同じ線を共有するバスであり、各デバイス用にハブの枝を設ける方式ではない。",
+      "エ": "個別のアドレスで選択するので、一つのバスに複数機器を載せられる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問4",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q5",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "システム稼働率"
+    ],
+    "difficulty": 4,
+    "question": "図のように3個の装置を並列と直列に組み合わせて構成したシステムがある。装置単体の稼働率と，システムの稼働率の関係を示したグラフはどれか。ここで，3個の装置の稼働率は，全て等しいものとする。",
+    "choices": {
+      "ア": "図ア",
+      "イ": "図イ",
+      "ウ": "図ウ",
+      "エ": "図エ"
+    },
+    "answer": "エ",
+    "explanation": "各装置の稼働率を p とすると、並列の2台が同時に止まる確率は (1−p)² である。並列部の稼働率 1−(1−p)² に直列の1台の稼働率 p を掛けると、全体は p{1−(1−p)²} になる。p＝0.5 なら 0.375 で、0＜p＜1 では常に対角線より下になる。",
+    "choiceExplanations": {
+      "ア": "対角線より上にあるが、直列の1台が止まれば全体も止まるため、全体の稼働率は p を超えられない。",
+      "イ": "対角線では全体が常に p と等しい。図の並列部も稼働する必要があるので、p＝0.5 では 0.375 に下がる。",
+      "ウ": "p＝0.5 の点で対角線と交わる。図の構成では p＝0.5 で全体は 0.5 に達しない。",
+      "エ": "一端に直列の1台が必要になり、全体の稼働率は 0＜p＜1 で p より小さくなる。この関係を示す曲線である。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問5",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa/es/2012-spring-am2/q05.webp"
+    ],
+    "imageAltTexts": [
+      "装置3台の直並列構成と、装置単体の稼働率とシステム全体の稼働率を比較するグラフ、ア〜エ。"
+    ],
+    "isCalculation": true
+  },
+  {
+    "id": "es-2012h-am2-q6",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "セマフォ"
+    ],
+    "difficulty": 3,
+    "question": "セマフォの基本操作である P 操作、V 操作に関する記述のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "P 操作と V 操作は交互に行わなければならない。",
+      "イ": "P 操作は資源のロック、V 操作は資源のアンロックを実現するのに使用できる。",
+      "ウ": "P 操作は事象の発生通知、V 操作は事象の待合せに用いられる。",
+      "エ": "P 操作はセマフォ変数の値を増加させ、V 操作は減少させる。"
+    },
+    "answer": "イ",
+    "explanation": "P 操作は資源を確保して利用可能数を減らし、資源がなければ待つ。V 操作で資源を返して利用可能数を戻すので、初期値 1 のセマフォでロックとアンロックを表現できる。",
+    "choiceExplanations": {
+      "ア": "利用可能数が複数なら連続して P 操作が成功し得る。P と V を交互に呼ぶ決まりはない。",
+      "イ": "P で資源を取得し、V で解放して待機タスクに取得の機会を与えられる。",
+      "ウ": "イベント同期に使う場合、待つ側が P で待機し、通知する側が V で資源の到着を知らせる。",
+      "エ": "通常は P が利用可能数を減らし、V が増やす。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問6",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q7",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "メールボックス"
+    ],
+    "difficulty": 3,
+    "question": "FIFOで処理されるメールボックスに関する操作で、タスクが待ち状態に遷移するものはどれか。",
+    "choices": {
+      "ア": "受信待ちをしているタスクが存在するメールボックスに対して受信要求をしたとき",
+      "イ": "受信待ちをしているタスクが存在するメールボックスに対して送信要求をしたとき",
+      "ウ": "メッセージが存在するメールボックスに対して受信要求をしたとき",
+      "エ": "メッセージが存在するメールボックスに対して送信要求をしたとき"
+    },
+    "answer": "ア",
+    "explanation": "FIFO のメールボックスに受信待ちタスクがいることは、受け渡せるメッセージが存在しないことを意味する。そこで新たに受信を要求したタスクは、自分の順番まで待ち状態になる。",
+    "choiceExplanations": {
+      "ア": "待機者が既にいるメールボックスには未受信のメッセージがなく、新たな受信要求も待ち行列に入る。",
+      "イ": "送信したメッセージを待っている受信タスクに渡せるので、送信側を待たせる理由がない。",
+      "ウ": "先頭の未受信メッセージを直ちに受け取れる。",
+      "エ": "メッセージは待ち行列の末尾に追加される。メッセージが既にあることだけでは送信側は待たない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問7",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q8",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "アプリケーションタスク型ドライバ"
+    ],
+    "difficulty": 3,
+    "question": "デバイスドライバをアプリケーションタスクとして作成する場合の記述として、適切なものはどれか。",
+    "choices": {
+      "ア": "カーネルがデバイスに対するアクセスを統一的に管理できる。",
+      "イ": "カーネル内部のインタフェースに従って作成しなくてはならない。",
+      "ウ": "通常のタスクと異なり、割込み処理をそのタスク内に定義する。",
+      "エ": "リクエスト処理部はシステムコールのサブルーチンとして実行される。"
+    },
+    "answer": "ウ",
+    "explanation": "カーネルの外でデバイスドライバをタスクとして実装する形でも、ハードウェアからの要求を受ける割込み処理が必要である。この方式では、その処理をドライバタスクの実装に含める。",
+    "choiceExplanations": {
+      "ア": "デバイスごとの処理が個別のアプリケーションタスクに置かれるので、カーネル内部でドライバ処理を一元化する構成とは異なる。",
+      "イ": "アプリケーション側のタスクとして作るため、カーネル内部のドライバ用インタフェースへの組込みは前提にならない。",
+      "ウ": "装置の完了やデータ到着に応答する割込み処理を、ドライバタスクの一部として定義する。",
+      "エ": "アプリケーション側からリクエストを受ける処理はタスクとして動作する。カーネルのシステムコール内のサブルーチンとして処理する構成とは異なる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問8",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q9",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "リアルタイムスケジューリング"
+    ],
+    "difficulty": 4,
+    "question": "優先度に基づくプリエンプティブスケジューリングが行われる二つのタスク A, B がある。優先度は A の方が高く、制約条件は表のとおりである。B が実行中、割込みによって A に実行を移すとき、A, B ともにデッドラインを超えないためには、割込みハンドラを何マイクロ秒以内で処理する必要があるか。ここで、割込み発生から割込みハンドラが起動するまでの時間、及びタスク切替えによるオーバヘッドの時間は無視するものとする。\n\n| タスク | タスクの実行時間（μs） | 起動してからデッドラインまでの時間（μs） |\n| --- | --- | --- |\n| A | 30 | 60 |\n| B | 50 | 100 |",
+    "choices": {
+      "ア": "20",
+      "イ": "30",
+      "ウ": "40",
+      "エ": "50"
+    },
+    "answer": "ア",
+    "explanation": "割込みハンドラを x μs とすると、A の期限から x＋30≦60、B の期限から x＋30＋50≦100 が必要となる。通常のタスク処理だけで B の期限までの 80 μs を使うため、より厳しい条件は x≦20 である。",
+    "choiceExplanations": {
+      "ア": "ハンドラが 20 μs なら A は 50 μs 以内、B は 100 μs 以内に終了する。",
+      "イ": "30 μs は A 単独の余裕で、B には 110 μs 必要になり期限を 10 μs 超える。",
+      "ウ": "40 μs では A に 70 μs 必要となり、A の期限 60 μs を超える。",
+      "エ": "50 μs では A に 80 μs、B に計 130 μs 必要となり、両方の期限を超える。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問9",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2012h-am2-q10",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "メモリ保護"
+    ],
+    "difficulty": 3,
+    "question": "仮想記憶方式において、記憶保護を実現するために、階層的に保護レベルを設定し、自分の属する階層よりも高い階層へのアクセスを禁止するものはどれか。",
+    "choices": {
+      "ア": "ドメイン",
+      "イ": "ページキー",
+      "ウ": "リング",
+      "エ": "割込み禁止"
+    },
+    "answer": "ウ",
+    "explanation": "保護リングは権限を階層化し、通常は内側のリングほど高い権限をもつ。低権限の実行コードから高権限の領域への直接アクセスを制限する。",
+    "choiceExplanations": {
+      "ア": "保護ドメインはアクセス権の集合を表すが、ドメインの呼称自体には権限が順に並ぶ階層という指定がない。",
+      "イ": "ページキーはページの保護キーでアクセスを制限する仕組みで、階層状の保護レベルとは別である。",
+      "ウ": "同心のリングで保護レベルを表し、外側の低権限コードのアクセスを制限する。",
+      "エ": "割込み禁止は割込みを一時抑止する制御で、メモリ領域のアクセス権は設定しない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問10",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q11",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "多重割込み"
+    ],
+    "difficulty": 3,
+    "question": "多重割込みを処理するリアルタイム OS の割込みハンドラ処理として、適切なものはどれか。",
+    "choices": {
+      "ア": "処理の中断を極力避けるために、先頭で一時的に割込みを可能にした後は割込み禁止状態で処理を行う。",
+      "イ": "先頭でタイマを設定し、一定期間は割込み禁止状態にして処理を行う。",
+      "ウ": "タスクで行う処理を少なくするために、割込みに起因する多くのタスク処理も割込み可能状態にしたまま割込みハンドラの中で行う。",
+      "エ": "割込み禁止状態での処理を極力減らして、割込み可能状態で動作する。"
+    },
+    "answer": "エ",
+    "explanation": "割込み禁止状態が長いほど、新たに来た優先度の高い割込みも待たされる。ハンドラは不可分に行う短い処理だけ禁止にし、残りは割込みを受けられるようにする。",
+    "choiceExplanations": {
+      "ア": "処理の大半を禁止状態にすると、先頭の一瞬を過ぎて発生した高優先度割込みの受付が遅れる。",
+      "イ": "タイマで一定期間禁止しても、その間の高優先度割込みへの応答が遅れる。",
+      "ウ": "緊急性の低い処理をハンドラに集中させると、タスクと下位割込みを長時間待たせる。後続処理はタスクへ委譲できる。",
+      "エ": "禁止する区間を最小にすると、優先度の高い割込みを受け付けられる時間が増える。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問11",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q12",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "トランジスタ回路"
+    ],
+    "difficulty": 3,
+    "question": "LED点灯回路の動作として、適切な組合せはどれか。\n\n**LED点灯回路**\n\n- SW の A 側端子は接地、B 側端子はマイコンの出力ポートへ接続。可動接点から抵抗を介して NPN トランジスタのベースへ接続する。\n- ベースを別の抵抗を介して接地する。エミッタは接地する。LED のカソードをコレクタへ、アノードを電流制限抵抗を介して Vcc へ接続する。",
+    "choices": {
+      "ア": "SW A側：点灯、SW B側かつ出力ポート High：点灯、SW B側かつ出力ポート Low：消灯",
+      "イ": "SW A側：点灯、SW B側かつ出力ポート High：消灯、SW B側かつ出力ポート Low：点灯",
+      "ウ": "SW A側：消灯、SW B側かつ出力ポート High：点灯、SW B側かつ出力ポート Low：消灯",
+      "エ": "SW A側：消灯、SW B側かつ出力ポート High：消灯、SW B側かつ出力ポート Low：点灯"
+    },
+    "answer": "ウ",
+    "explanation": "SW を A 側にするとベース入力が接地される。B 側では出力ポートが High のときだけベース電流が流れ、トランジスタが導通して LED に電流が流れる。",
+    "choiceExplanations": {
+      "ア": "A 側では入力が接地されてベース電流が流れず、点灯しない。",
+      "イ": "A 側の点灯と B 側 High での消灯の両方が、ベースを High にしたときに導通する回路と合わない。",
+      "ウ": "A 側では接地、B 側の High では導通、B 側の Low では遮断となる。",
+      "エ": "B 側で High と Low の作用が逆である。High でベースを駆動すると点灯する。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf#page=9",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問12",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q13",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "PLL"
+    ],
+    "difficulty": 3,
+    "question": "PLLのブロック図中のa〜cに入れるべき回路の組合せとして、適切なものはどれか。\n\n| 経路 | 接続 |\n| --- | --- |\n| 入力から出力 | 入力信号 → a → 低域通過フィルタ → c → 出力信号 |\n| 帰還 | 出力信号から分岐 → b → a のもう一方の入力 |",
+    "choices": {
+      "ア": "a：位相比較器、b：電圧制御発振器、c：分周器",
+      "イ": "a：位相比較器、b：分周器、c：電圧制御発振器",
+      "ウ": "a：電圧制御発振器、b：位相比較器、c：分周器",
+      "エ": "a：電圧制御発振器、b：分周器、c：位相比較器"
+    },
+    "answer": "イ",
+    "explanation": "a が入力信号と帰還信号の位相差を検出する。低域通過フィルタを通した信号で c の発振周波数を変え、出力を b で分周して比較器へ戻す。",
+    "choiceExplanations": {
+      "ア": "位相比較器の位置は合っているが、フィルタ後で制御される発振器と帰還経路の分周器が入れ替わっている。",
+      "イ": "a に位相比較器、b に帰還用分周器、c に電圧制御発振器を置くと負帰還ループが成立する。",
+      "ウ": "a には入力と帰還の比較機能が要る。発振器を a に置くと両信号の位相差を作れない。",
+      "エ": "c はフィルタの制御電圧から出力信号を発生する段であり、位相比較器ではない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問13",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q14",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "SSCG"
+    ],
+    "difficulty": 3,
+    "question": "PC 又は組込み機器のクロックジェネレータに SSCG（Spread Spectrum Clock Generator）が用いられることがある。この効果として適切なものはどれか。",
+    "choices": {
+      "ア": "クロックからの放射ノイズの影響を低減する。",
+      "イ": "クロック周期の精度を上げる。",
+      "ウ": "クロックのジッタを抑える。",
+      "エ": "クロックの波形を正弦波に近づけ高調波を減らす。"
+    },
+    "answer": "ア",
+    "explanation": "SSCG はクロック周波数をわずかに変調し、特定の周波数に集中していたエネルギーを周辺に分散させる。電磁放射ノイズのピークが下がる。",
+    "choiceExplanations": {
+      "ア": "周波数スペクトルを広げ、特定の周波数での放射レベルを下げる。",
+      "イ": "時間的に周波数を変調するため、各周期を理想値に厳密に固定する技術ではない。",
+      "ウ": "クロックの瞬時周波数を意図的に変えるので、ジッタ低減を目的とした方式ではない。",
+      "エ": "波形を正弦波に整形するのではなく、スイッチングに由来するエネルギーが集中する周波数を分散させる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問14",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q15",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "スイッチのチャタリング"
+    ],
+    "difficulty": 3,
+    "question": "スイッチのチャタリングを除去する方法のうち，スイッチの変化を最も遅延が少なく読み込めるのはどれか。",
+    "choices": {
+      "ア": "CR 積分回路でスイッチ信号を受け，シュミットトリガ回路で整形する。",
+      "イ": "RS フリップフロップでスイッチ信号を受ける。",
+      "ウ": "スイッチが接続された入力ポートの値を 2 回読み込んで判定する。",
+      "エ": "ディジタルフィルタで振動成分だけを除去する。"
+    },
+    "answer": "イ",
+    "explanation": "RS フリップフロップは、切替え接点が最初にセット又はリセット側に達した時点の状態を保持する。同じ側の接点が跳ねても、一度保持した状態は反対側の入力が有効になるまで変わらない。",
+    "choiceExplanations": {
+      "ア": "積分回路はコンデンサ電圧がしきい値に達するまで待つため、時定数による遅れが生じる。",
+      "イ": "最初の有効な接触で状態が切り替わり、その後の同じ接点の跳ねを保持回路が吸収する。",
+      "ウ": "2回目の読取りまで確定できず、少なくとも読取り間隔の待ち時間が掛かる。",
+      "エ": "時間方向にサンプルを処理するフィルタには、過渡現象を判定するための遅れが生じる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問15",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q16",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "熱電変換"
+    ],
+    "difficulty": 3,
+    "question": "エネルギーハーベスティング（環境発電）に用いられる熱電変換素子の説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "自然光や人工光のエネルギーを，光起電力効果によって電気エネルギーに変換する。",
+      "イ": "ゼーベック効果によって，温度差から電気エネルギーを発生する。",
+      "ウ": "素子に照射される赤外線エネルギーの変化を，焦電効果によって検出する。",
+      "エ": "ピエゾ効果によって，振動などの機械的エネルギーから電気エネルギーを発生する。"
+    },
+    "answer": "イ",
+    "explanation": "異なる温度に置かれた熱電材料の両端には、ゼーベック効果で起電力が生じる。温度差を利用して電力を回収するのが熱電変換である。",
+    "choiceExplanations": {
+      "ア": "光を電力に変えるのは太陽電池などの光起電力効果であり、熱電素子が利用する温度差とは入力が異なる。",
+      "イ": "素子の高温側と低温側に温度差をつけると起電力が生じる。",
+      "ウ": "焦電効果は素子の温度が変化したときの分極変化を利用する。一定の温度差で起電するゼーベック効果とは異なる。",
+      "エ": "振動で生じた力を電気に変えるのは圧電効果であり、温度差は発電の入力ではない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問16",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q17",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "LEDダイナミック駆動"
+    ],
+    "difficulty": 3,
+    "question": "マイコンを使用し，図に示す回路で8桁の7セグメントLEDを，ダイナミック駆動によって表示する場合，ポートの使い方として適切なものはどれか。ここで，各LEDはカソードコモンとする。\n\n| ポート | 図の接続 |\n| --- | --- |\n| ポートA | 各桁の対応するセグメント端子に共通に接続。各信号線は抵抗群を介して電源に接続。 |\n| ポートB | LED1〜LED8 の各共通カソードに、それぞれ信号線1本ずつで接続。 |",
+    "choices": {
+      "ア": "表示LED選択信号：ポートA、High／LED表示パターンデータ出力：ポートB",
+      "イ": "表示LED選択信号：ポートA、Low／LED表示パターンデータ出力：ポートB",
+      "ウ": "表示LED選択信号：ポートB、High／LED表示パターンデータ出力：ポートA",
+      "エ": "表示LED選択信号：ポートB、Low／LED表示パターンデータ出力：ポートA"
+    },
+    "answer": "エ",
+    "explanation": "ポートAが全桁に共通のセグメントパターンを出力する。カソードコモンの各桁のうち、表示する桁の共通カソードをポートBで Low にすると、High にしたセグメントにだけ電流が流れる。",
+    "choiceExplanations": {
+      "ア": "桁ごとのカソードはポートBにつながっている。ポートAはセグメント用であり桁選択には使えない。",
+      "イ": "選択レベルは Low で合うが、桁選択とパターン出力のポート割当てが逆である。",
+      "ウ": "ポートBが桁選択を行うが、共通カソードを High にすると点灯用の順方向電圧を確保できない。",
+      "エ": "ポートBの Low で1桁を選び、ポートAにその桁のパターンを出力する。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問17",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q18",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "通信方式",
+    "topicTags": [
+      "ICMP"
+    ],
+    "difficulty": 3,
+    "question": "IPv4ネットワークにおけるICMPの機能として，適切なものはどれか。",
+    "choices": {
+      "ア": "MACアドレスだけが分かっているときにIPアドレスの解決を可能にする。",
+      "イ": "グローバルIPアドレスとプライベートIPアドレスを相互に変換する。",
+      "ウ": "送信元ホストへ，IPパケットの送信エラー報告などの制御メッセージを通知する。",
+      "エ": "ネットワーク内のIPアドレスを一元管理し，クライアントに動的に割り当てる。"
+    },
+    "answer": "ウ",
+    "explanation": "ICMP は IP の配送状況などを伝える制御プロトコルである。例えばルータは宛先へ届けられないときに到達不能メッセージを送信元へ返せる。",
+    "choiceExplanations": {
+      "ア": "MAC アドレスから IP アドレスを求める方向は RARP に相当する。",
+      "イ": "アドレス書換えは NAT の機能である。",
+      "ウ": "到達不能や時間超過など、IPパケットに関する制御メッセージを返す。",
+      "エ": "動的に IP アドレスを配布するのは DHCP である。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問18",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q19",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "情報セキュリティ",
+    "topicTags": [
+      "情報セキュリティ基本方針"
+    ],
+    "difficulty": 3,
+    "question": "ISMS 適合性評価制度における情報セキュリティ基本方針に関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "重要な基本方針を定めた機密文書であり，社内の関係者以外の目に触れないようにする。",
+      "イ": "情報セキュリティの基本方針を述べたものであり，ビジネス環境や技術が変化しても変更してはならない。",
+      "ウ": "情報セキュリティのための経営陣の方向性及び支持を規定する。",
+      "エ": "特定のシステムについてリスク分析を行い，そのセキュリティ対策とシステム運用の詳細を記述する。"
+    },
+    "answer": "ウ",
+    "explanation": "情報セキュリティ基本方針は、組織として情報資産をどう保護するかについて、経営陣の方向性と関与を示す。個別の手順や対策はこの方針に基づいて具体化する。",
+    "choiceExplanations": {
+      "ア": "実施を担う要員や関係者が理解できるよう周知が必要で、常に機密として関係者以外に伏せるものとは限らない。",
+      "イ": "業務や脅威の変化を反映するため、基本方針も定期的に見直す。",
+      "ウ": "経営陣が取り組みの方向と支援を明確にする組織全体の方針である。",
+      "エ": "特定システムのリスク対応や運用手順は、基本方針を受けた下位の規程や計画に記述する。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問19",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q20",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "問題解決手法"
+    ],
+    "difficulty": 3,
+    "question": "問題解決に際し，状況把握，問題分析，決定分析，潜在的問題分析の四つの思考プロセスがある手法はどれか。",
+    "choices": {
+      "ア": "SWOT 分析",
+      "イ": "ケプナートリゴー法（KT法）",
+      "ウ": "デルファイ法",
+      "エ": "ブレーンストーミング"
+    },
+    "answer": "イ",
+    "explanation": "KT法では、何から対応するかを状況把握で決め、原因を問題分析で絞り、意思決定を決定分析で行い、将来の失敗を潜在的問題分析で予防する。",
+    "choiceExplanations": {
+      "ア": "組織の強み・弱み・機会・脅威を整理する手法であり、原因究明や予防などの四手順を指すものではない。",
+      "イ": "状況の整理、原因特定、代替案決定、将来リスクへの対処をそれぞれの分析で扱う。",
+      "ウ": "専門家への質問を反復して見解を集約する手法で、一つの問題を四つの分析段階で解くのとは異なる。",
+      "エ": "発想を広げるための集団討議であり、原因や意思決定の分析手順を定義していない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問20",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q21",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "UML"
+    ],
+    "difficulty": 3,
+    "question": "UML 2.0 で使用される表記法のうち，システムの動的な振舞いを記述するために有効なものの組はどれか。",
+    "choices": {
+      "ア": "オブジェクト図，クラス図",
+      "イ": "コミュニケーション図，パッケージ図",
+      "ウ": "コンポーネント図，配置図",
+      "エ": "シーケンス図，状態マシン図"
+    },
+    "answer": "エ",
+    "explanation": "シーケンス図は時系列に沿ったメッセージのやり取りを表す。状態マシン図はイベントで状態がどう遷移するかを表し、どちらもシステムの振舞いを記述する。",
+    "choiceExplanations": {
+      "ア": "オブジェクト図は特定時点の構成を、クラス図は型や関係を示す構造図である。",
+      "イ": "コミュニケーション図は相互作用を示すが、パッケージ図は要素の分類と依存関係を示す構造図である。",
+      "ウ": "コンポーネント図は部品の構成、配置図はノードへの配置を示す。どちらも構造図である。",
+      "エ": "通信の時間順とイベントによる状態変化を記述できる組合せである。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問21",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q22",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "インスタンス"
+    ],
+    "difficulty": 3,
+    "question": "（私の父：公務員）が“私の父は公務員である”というインスタンスとクラスの関係を表すとき，同じ関係となるものはどれか。",
+    "choices": {
+      "ア": "（俸給生活者：公務員）",
+      "イ": "（日本：国）",
+      "ウ": "（私の父：私の母）",
+      "エ": "（私の部屋：私の家）"
+    },
+    "answer": "イ",
+    "explanation": "「私の父」は特定の一人で、「公務員」はその人が属する分類である。同じ関係になるのは、具体的な一国である「日本」と分類の「国」の組合せである。",
+    "choiceExplanations": {
+      "ア": "二つとも人を分類する言葉で、左側が特定の一人を指していない。",
+      "イ": "「日本」は特定の存在であり、「国」というクラスのインスタンスに相当する。",
+      "ウ": "両方とも特定の人を表し、左側を分類するクラスが右側にない。",
+      "エ": "部屋は家の一部分である。「私の部屋は私の家である」という型と個体の関係にはならない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問22",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q23",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "リアルタイム構造化分析"
+    ],
+    "difficulty": 3,
+    "question": "リアルタイム構造化分析技法に関する記述として，適切なものはどれか。",
+    "choices": {
+      "ア": "DFDを用いて，現行の業務をモデル化する。",
+      "イ": "E-R図を用いて，管理すべきデータの構造を視覚的に表現する。",
+      "ウ": "オブジェクト図を用いて，業務処理の内容を表現する。",
+      "エ": "変換図を用いて，制御とタイミングを表現する。"
+    },
+    "answer": "エ",
+    "explanation": "リアルタイムのシステムは、データの流れだけでなく、イベントによって処理を始める条件や動作の時系列をモデル化する必要がある。このため変換図で制御やタイミングを表す。",
+    "choiceExplanations": {
+      "ア": "DFD はデータの流れを示せるが、ここで問われるリアルタイムの制御とタイミングの表現ではない。",
+      "イ": "E-R図はエンティティと関連を可視化するデータモデルであり、制御イベントによる動作を扱わない。",
+      "ウ": "オブジェクト図はある時点のインスタンス構成を表す。タイミングを分析する変換図とは役割が異なる。",
+      "エ": "制御イベントによる処理の切替えや時間的な条件を変換図で表せる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問23",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q24",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "ソフトウェア実装"
+    ],
+    "difficulty": 3,
+    "question": "MISRA-Cの説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "可変長配列，複素数型などをサポートする，ISOが制定したC言語の規格",
+      "イ": "協調設計（コデザイン）でシステムをシミュレートするために使用する，C++を利用したシステム記述言語",
+      "ウ": "車載システムの品質向上を目的に制定された，C言語実装法のガイドライン",
+      "エ": "スマートフォンの開発などに使用されている，オブジェクト指向の機能をもつC言語の上位互換言語"
+    },
+    "answer": "ウ",
+    "explanation": "MISRA Cは、車載などの安全性を重視するソフトウェアで C を使う際に、未定義動作や処理系依存の問題を招きやすい書き方を制限するガイドラインである。",
+    "choiceExplanations": {
+      "ア": "可変長配列などを追加した C99 のような言語規格の説明であり、Cの安全な使用を定める指針とは異なる。",
+      "イ": "C++を用いて協調設計をモデル化するものには SystemC がある。MISRA C は C のコーディングを制約する。",
+      "ウ": "車載システムなどで問題になりやすい C 言語の使い方を制限し、実装の品質を高める。",
+      "エ": "Cにオブジェクト指向を加えた言語の説明であり、C自体に適用する実装上の制約ではない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問24",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2012h-am2-q25",
+    "exam": "es",
+    "year": 2012,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "ソフトウェア開発プロセス"
+    ],
+    "difficulty": 3,
+    "question": "CMMI の目的として，最も適切なものはどれか。",
+    "choices": {
+      "ア": "各種のソフトウェア設計・開発技法を使って開発作業を自動化し，ソフトウェア開発の生産性の向上を図る。",
+      "イ": "製品やサービスについて，組織が開発と保守のプロセスを改善するのを助ける。",
+      "ウ": "ソフトウェアライフサイクルを，主，支援及び組織に関する三つのライフサイクルプロセスに分けてアクティビティを定め，ソフトウェアプロセスの標準化を図る。",
+      "エ": "特定の購入者と製作者の間で授受されるソフトウェア製品の品質保証を行い，顧客満足度の向上を図る。"
+    },
+    "answer": "イ",
+    "explanation": "CMMIは組織の現在のプロセス能力や成熟度を把握して、開発・保守などの活動を継続的に改善するために用いるモデルである。",
+    "choiceExplanations": {
+      "ア": "開発作業の自動化は CASE などの支援技法の目的である。CMMI 自体が成果物の生成などを自動化するわけではない。",
+      "イ": "開発・保守の進め方を評価し、組織が改善すべき実践の指針を得られる。",
+      "ウ": "主・支援・組織というライフサイクルプロセスの体系は共通フレームの考え方である。",
+      "エ": "CMMIは組織のプロセス能力の改善を対象とし、特定取引で納品する製品の品質保証とは目的が異なる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2012年度春期 午前II 問25",
+    "license": "IPA-public"
+  }
+]
