@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { ST_QUESTIONS, ST_PR718_ADOPTED_IDS, ST_PR757_ADOPTED_IDS } from "@/data/questions/st";
 import { SC_ST_TRANSCRIPTIONS } from "@/data/questions/corrections/sc-st-transcriptions-20261119";
 import { BY_YEAR_QUESTIONS } from "@/data/questions/st/by-year";
+import { ST_SHARED_AUTUMN_AM1_QUESTIONS } from "@/data/questions/st/shared-autumn-am1";
 import corrections from "@/docs/evidence/st-residual11-20261011/source-corrections.json";
 import receipt from "@/docs/evidence/st-all-choice-explanations-20261011/RECHECK-20261110.json";
 import official from "@/docs/evidence/st-all-choice-explanations-20261011/official-keys.json";
@@ -12,7 +13,11 @@ import releaseRuntimePins from "@/__tests__/fixtures/cx-release-20261110-runtime
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 describe("PR718 gap-only adoption on current main", () => {
   it("preserves every original and all previously reviewed explanations", () => {
-    const receiptQuestions = ST_QUESTIONS.filter(q => q.session === "am1" || q.session === "am2");
+    const morningQuestions = ST_QUESTIONS.filter(q => q.session === "am1" || q.session === "am2");
+    // PR #1065 で旧年度の午前Ⅰ90問を追加。
+    expect(morningQuestions).toHaveLength(969);
+    const addedIds = new Set(ST_SHARED_AUTUMN_AM1_QUESTIONS.map(q => q.id));
+    const receiptQuestions = morningQuestions.filter(q => !addedIds.has(q.id));
     expect(receiptQuestions).toHaveLength(879);
     expect(new Set(ST_QUESTIONS.map(q => q.id)).size).toBe(ST_QUESTIONS.length);
     const residual = new Set(ST_PR757_ADOPTED_IDS);
