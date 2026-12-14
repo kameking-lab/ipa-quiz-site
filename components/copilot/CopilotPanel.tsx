@@ -6,6 +6,8 @@ import { AiProcessingNotice } from "@/components/ai/AiProcessingNotice";
 
 import * as React from "react";
 import dynamic from "next/dynamic";
+import { createPortal } from "react-dom";
+import { choiceDisplayLabel } from "@/lib/questions/display";
 import {
   MessageCircle,
   Send,
@@ -13,6 +15,7 @@ import {
   Square,
   X,
   ChevronDown,
+  Zap,
   RefreshCw,
   WifiOff,
   Search,
@@ -94,6 +97,10 @@ const STREAM_STATUS_LABEL: Record<Exclude<StreamStatus, "idle">, string> = {
   streaming: "回答を生成中…",
 };
 
+const ACTION_CHOICES: Partial<Record<QuickActionId, "ア" | "イ" | "ウ" | "エ">> = {
+  "analyze-a": "ア", "analyze-i": "イ", "analyze-u": "ウ", "analyze-e": "エ",
+};
+
 interface Props {
   question: Question;
   selectedChoice?: string;
@@ -102,7 +109,8 @@ interface Props {
   onClose?: () => void;
   headerRight?: React.ReactNode;
   className?: string;
-  inline?: boolean;
+  handle?: React.ReactNode;
+  compact?: boolean;
   paper?: boolean;
   focusRequest?: { sequence: number; prompt?: string };
 }
@@ -115,7 +123,8 @@ export function CopilotPanel({
   onClose,
   headerRight,
   className,
-  inline = false,
+  handle,
+  compact = false,
   paper = false,
   focusRequest,
 }: Props) {
@@ -126,6 +135,7 @@ export function CopilotPanel({
   const [online, setOnline] = React.useState(true);
   const [restriction, setRestriction] = React.useState<CopilotRestriction | null>(null);
   const inputRef = React.useRef<HTMLTextAreaElement>(null);
+  const [showActions, setShowActions] = React.useState(false);
   const [streaming, setStreaming] = React.useState(false);
   const [streamStatus, setStreamStatus] = React.useState<StreamStatus>("idle");
   const [errorState, setErrorState] = React.useState<{
@@ -188,7 +198,6 @@ export function CopilotPanel({
     // A follow-up is a focus request, never a new chat or an automatic send.
     if (requestedPrompt) setInput((draft) => draft.trim() ? draft : requestedPrompt);
     inputRef.current?.focus({ preventScroll: true });
-    inputRef.current?.scrollIntoView({ block: "nearest" });
   }, [requestSequence, requestedPrompt]);
 
   React.useEffect(() => {
@@ -203,10 +212,46 @@ export function CopilotPanel({
     }
   }, []);
 
-  React.useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, streaming]);
+  // Older WebViews do not yet expand textareas with field-sizing: content.
+  React.useLayoutEffect(() => {
+    const field = inputRef.current;
+    if (!field || window.CSS?.supports?.("field-sizing", "content")) return;
+    const fit = () => {
+      field.style.height = "auto";
+      field.style.height = field.scrollHeight + 2 + "px";
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [input, requestSequence]);
 
+  // Follow only the start of a new bubble. Markdown can load asynchronously,
+  // so wait for enough content to scroll there, unless the reader scrolls first.
+  React.useLayoutEffect(() => {
+    const log = scrollRef.current;
+    const latest = log?.children[messages.length - 1];
+    if (!log || !(latest instanceof HTMLElement)) return;
+    let lastTop = log.scrollTop;
+    const stop = () => {
+      observer?.disconnect();
+      log.removeEventListener("scroll", onScroll);
+    };
+    const onScroll = () => {
+      if (log.scrollTop !== lastTop) stop();
+    };
+    const reveal = () => {
+      if (log.scrollTop !== lastTop) return stop();
+      const target = latest.offsetTop - 8;
+      log.scrollTop = target;
+      lastTop = log.scrollTop;
+      if (lastTop >= target - 1) stop();
+    };
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(reveal);
+    observer?.observe(latest);
+    log.addEventListener("scroll", onScroll);
+    reveal();
+    return stop;
+  }, [messages.length]);
 
   const send = React.useCallback(
     async (text: string, quickAction?: QuickActionId) => {
@@ -481,28 +526,15 @@ export function CopilotPanel({
     abortRef.current?.abort();
   }, [streaming]);
 
+  const collapseActions = messages.length > 0 || compact;
   const inputForm = (
     <>
-      {!online && (
-        <p role="status" className="px-3 py-2 text-sm text-amber-800 dark:text-amber-200">
-          オフラインのためAIに接続できません。
-        </p>
-      )}
-      {restriction && (
-        <aside aria-label="AIの利用制限" className="space-y-1 px-3 py-2 text-sm text-amber-800 dark:text-amber-200">
-          <p role="status">{restriction.reason} {restriction.resume}</p>
-          <a href="/contact" target="_blank" rel="noopener noreferrer" className="inline-block min-h-11 py-2 underline">問い合わせ</a>
-        </aside>
-      )}
-      <AiAccessNotice quota={quota} denials={denials} draft={input} draftId={draftId}
-        returnTo={typeof window === "undefined" ? "" : window.location.pathname + window.location.search}
-        onDismiss={() => inputRef.current?.focus()} />
       <form
         onSubmit={(e) => {
           e.preventDefault();
           send(input);
         }}
-        className={cn("flex items-end gap-2 border-t py-3", paper ? "border-hairline" : "border-zinc-200 px-3 dark:border-zinc-800")}
+        className="flex shrink-0 items-end gap-2 border-t border-hairline px-3 pt-2"
       >
         <textarea
           ref={inputRef}
@@ -515,10 +547,10 @@ export function CopilotPanel({
               if (!streaming) send(input);
             }
           }}
-          rows={2}
+          rows={1}
           aria-label="AIへの質問を入力（Enter で送信、Shift+Enter で改行）"
           placeholder="AIに質問…"
-          className="min-w-0 min-h-[44px] flex-1 resize-none rounded-xl border border-input bg-card px-3 py-2 text-base placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring sm:text-sm"
+          className="min-h-11 max-h-[calc(4lh+1rem+2px)] min-w-0 flex-1 resize-none field-sizing-content rounded-xl border border-input bg-card px-3 py-2 text-base placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
         />
         {streaming ? (
           // While streaming, the primary action swaps to "Stop". The user can
@@ -546,125 +578,56 @@ export function CopilotPanel({
           </Button>
         )}
       </form>
-      <div className={cn("pb-2", !paper && "px-3")}><AiProcessingNotice /></div>
+      <div className="shrink-0 px-3 text-center [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center"><AiProcessingNotice /></div>
     </>
   );
 
-  return (
-    <div className={cn("flex min-w-0 w-full flex-col bg-card", !inline && "h-full", className)}>
-      {/* Header */}
-      {!paper && <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
-        <div className="flex items-center gap-2">
-          <MessageCircle className="h-4 w-4 text-sky-600 dark:text-sky-400" />
-          <span className="text-sm font-semibold">この問題をAIに質問</span>
-        </div>
-        <div className="flex items-center gap-1">
-          {headerRight}
-          {onClose && (
-            <Button className="min-h-11 min-w-11 h-auto whitespace-normal py-2.5" variant="ghost" size="icon" onClick={onClose} aria-label="閉じる">
-              <X className="h-4 w-4" />
-            </Button>
-          )}
-        </div>
-      </div>}
-
-      {inline && inputForm}
-
-      {/* Messages */}
-      <div
-        ref={scrollRef}
-        className={cn("min-w-0 overflow-y-auto break-words p-3 empty:p-0", inline ? "max-h-[24rem]" : "flex-1")}
-        role="log"
-        aria-live="polite"
-        aria-label="AI コパイロットの応答"
-      >
-        {messages.map((m, i) => (
-          <div
-            key={i}
-            className={cn(
-              "group/message relative mb-3 rounded-xl px-3 py-2",
-              paper ? (m.role === "user" ? "ml-6 bg-primary-soft text-primary-soft-foreground" : "mr-2 bg-background text-foreground")
-                : m.role === "user"
-                ? "ml-6 bg-sky-50 text-sky-900 dark:bg-sky-950/40 dark:text-sky-100"
-                : "mr-2 bg-zinc-50 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100",
-            )}
-          >
-            {m.role === "assistant" ? (
-              <>
-                {m.content.length === 0 ? (
-                  // First-chunk skeleton: three pulsing lines simulate the
-                  // shape of a typical 200-400字 answer so the layout doesn't
-                  // pop when the first token arrives.
-                  <div
-                    className="space-y-2 py-1"
-                    aria-label="回答を生成中"
-                    role="status"
-                  >
-                    <div className="h-3 w-11/12 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
-                    <div className="h-3 w-10/12 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
-                    <div className="h-3 w-7/12 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
-                  </div>
-                ) : (
-                  <Markdown>
-                    {stripCitationFooter(m.content)}
-                  </Markdown>
-                )}
-                {/* Typing cursor: only on the last assistant message while
-                    actively streaming. aria-hidden so SR users aren't told
-                    about a cursor that's just a visual affordance. */}
-                {streaming &&
-                  i === messages.length - 1 &&
-                  m.content.length > 0 && (
-                    <span
-                      aria-hidden="true"
-                      className="ml-0.5 inline-block h-3.5 w-1.5 translate-y-[2px] animate-pulse rounded-sm bg-sky-500 dark:bg-sky-400"
-                    />
-                  )}
-                {m.stoppedByUser && (
-                  <p className="mt-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-                    （ここで停止しました）
-                  </p>
-                )}
-                <CitationCards citations={m.citations ?? []} response={m.content} isStreaming={streaming && i === messages.length - 1} messageIndex={i} />
-                {m.relatedQuestions && m.relatedQuestions.length > 0 && (
-                  <RelatedQuestionsSection
-                    items={m.relatedQuestions}
-                    messageIndex={i}
-                  />
-                )}
-              </>
-            ) : (
-              <div className="text-sm leading-relaxed">
-                {m.quickAction && (
-                  <span className="mr-1 rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-semibold text-sky-700 dark:bg-sky-900 dark:text-sky-200">
-                    {QUICK_ACTIONS[m.quickAction]?.label ?? "旧操作（非採用）"}
-                  </span>
-                )}
-                {m.content}
-              </div>
-            )}
-          </div>
-        ))}
-        {streaming && streamStatus !== "idle" && streamStatus !== "streaming" && (
-          // Pre-stream phase indicator. While the assistant bubble is showing
-          // its skeleton, surface what the system is doing (searching docs,
-          // calling the model). Hidden during "streaming" because the typing
-          // cursor in the message bubble already conveys live progress.
-          <div
-            role="status"
-            aria-live="polite"
-            className="mt-1 flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400"
-          >
-            {streamStatus === "searching" ? (
-              <Search className="h-3 w-3 animate-pulse" aria-hidden="true" />
-            ) : (
-              <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
-            )}
-            <span>{STREAM_STATUS_LABEL[streamStatus]}</span>
-          </div>
+  const header = (
+    <>
+      <div className="relative flex shrink-0 items-center gap-1 border-b border-hairline pr-1 pl-3">
+        <MessageCircle aria-hidden="true" className="size-4 shrink-0 text-primary" />
+        <span className="mr-auto truncate text-sm font-semibold">{handle ? "AIに質問" : "この問題をAIに質問"}</span>
+        {handle}
+        {headerRight}
+        {handle && collapseActions && (
+          <Button type="button" variant="ghost" size="icon" aria-label="クイックアクション"
+            aria-expanded={showActions} onClick={() => setShowActions(!showActions)}>
+            <Zap className="size-4 text-primary" />
+          </Button>
+        )}
+        {onClose && (
+          <Button type="button" variant="ghost" size="icon" onClick={onClose} aria-label="閉じる">
+            <X className="size-5" />
+          </Button>
         )}
       </div>
+      {handle && (!collapseActions || showActions) && (
+        <div role="group" aria-label="クイックアクション"
+          className="flex shrink-0 gap-2 overflow-x-auto overscroll-x-contain px-3 py-1">
+          {(Object.keys(QUICK_ACTIONS) as QuickActionId[]).map((id) => {
+            const choice = ACTION_CHOICES[id];
+            if (choice && (!question.choices?.[choice] || choiceDisplayLabel(question, choice) !== choice)) return null;
+            if (id === "why-wrong" && isCorrect !== false) return null;
+            return (
+              <button key={id} type="button" disabled={!online || streaming}
+                className="study-focus min-h-11 shrink-0 rounded-full bg-primary-soft px-3 text-sm font-semibold text-primary-soft-foreground hover:bg-muted disabled:opacity-50"
+                onClick={() => {
+                  setShowActions(false);
+                  inputRef.current?.focus({ preventScroll: true });
+                  void send("", id);
+                }}>
+                {QUICK_ACTIONS[id].label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </>
+  );
 
+  const notices = (
+    <div className={cn("shrink-0 overflow-y-auto overscroll-contain empty:hidden",
+      compact ? "max-h-[44%] [&>aside]:my-0 [&>aside]:py-1" : "max-h-[36%]")}>
       {/* Error banner — role="alert" forces immediate SR announcement */}
       {errorState && (
         <div
@@ -704,28 +667,270 @@ export function CopilotPanel({
         </div>
       )}
 
-      {!inline && inputForm}
+      {!online && (
+        <p role="status" className="px-3 py-2 text-sm text-amber-800 dark:text-amber-200">
+          オフラインのためAIに接続できません。
+        </p>
+      )}
+      {restriction && (
+        <aside aria-label="AIの利用制限" className="space-y-1 px-3 py-2 text-sm text-amber-800 dark:text-amber-200">
+          <p role="status">{restriction.reason} {restriction.resume}</p>
+          <a href="/contact" target="_blank" rel="noopener noreferrer" className="inline-block min-h-11 py-2 underline">問い合わせ</a>
+        </aside>
+      )}
+      <AiAccessNotice quota={quota} denials={denials} draft={input} draftId={draftId}
+        returnTo={typeof window === "undefined" ? "" : window.location.pathname + window.location.search}
+        onDismiss={() => inputRef.current?.focus()} />
+    </div>
+  );
 
+  // Above the keyboard the sheet grows with the composer. Reserve 132px
+  // for the log and notices, then let them share any extra available height.
+  const conversation = (
+    <div className={cn("flex min-h-0 flex-col", compact ? "flex-[1_1_8.25rem]" : "flex-1")}>
+      <div
+        ref={scrollRef}
+        className="relative min-h-0 min-w-0 flex-1 space-y-2 overflow-y-auto overscroll-contain px-3 py-2 wrap-anywhere empty:p-0"
+        tabIndex={0}
+        role="log"
+        aria-live="polite"
+        aria-label="AI コパイロットの応答"
+      >
+        {messages.map((m, i) => (
+          <div
+            key={i}
+            className={cn(
+              "group/message relative rounded-xl px-3 py-2 text-[15px] leading-relaxed",
+              m.role === "user"
+                ? "ml-auto w-fit max-w-[92%] bg-primary-soft text-primary-soft-foreground"
+                : "bg-background text-foreground [&_p[role=note]]:text-muted-foreground",
+            )}
+          >
+            {m.role === "assistant" ? (
+              <>
+                {m.content.length === 0 ? (
+                  // First-chunk skeleton: three pulsing lines simulate the
+                  // shape of a typical 200-400字 answer so the layout doesn't
+                  // pop when the first token arrives.
+                  <div
+                    className="space-y-2 py-1"
+                    aria-label="回答を生成中"
+                    role="status"
+                  >
+                    <div className="h-3 w-11/12 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
+                    <div className="h-3 w-10/12 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
+                    <div className="h-3 w-7/12 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
+                  </div>
+                ) : (
+                  <Markdown className="text-[15px] text-foreground dark:text-foreground [&>:first-child]:mt-0 [&>:last-child]:mb-0">
+                    {stripCitationFooter(m.content)}
+                  </Markdown>
+                )}
+                {/* Typing cursor: only on the last assistant message while
+                    actively streaming. aria-hidden so SR users aren't told
+                    about a cursor that's just a visual affordance. */}
+                {streaming &&
+                  i === messages.length - 1 &&
+                  m.content.length > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="ml-0.5 inline-block h-3.5 w-1.5 translate-y-[2px] animate-pulse rounded-sm bg-sky-500 dark:bg-sky-400"
+                    />
+                  )}
+                {m.stoppedByUser && (
+                  <p className="mt-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+                    （ここで停止しました）
+                  </p>
+                )}
+                <CitationCards citations={m.citations ?? []} response={m.content} isStreaming={streaming && i === messages.length - 1} messageIndex={i} />
+                {m.relatedQuestions && m.relatedQuestions.length > 0 && (
+                  <RelatedQuestionsSection
+                    items={m.relatedQuestions}
+                    messageIndex={i}
+                  />
+                )}
+              </>
+            ) : (
+              <div className="whitespace-pre-wrap">{m.content}</div>
+            )}
+          </div>
+        ))}
+        {streaming && streamStatus !== "idle" && streamStatus !== "streaming" && (
+          // Pre-stream phase indicator. While the assistant bubble is showing
+          // its skeleton, surface what the system is doing (searching docs,
+          // calling the model). Hidden during "streaming" because the typing
+          // cursor in the message bubble already conveys live progress.
+          <div
+            role="status"
+            aria-live="polite"
+            className="mt-1 flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400"
+          >
+            {streamStatus === "searching" ? (
+              <Search className="h-3 w-3 animate-pulse" aria-hidden="true" />
+            ) : (
+              <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+            )}
+            <span>{STREAM_STATUS_LABEL[streamStatus]}</span>
+          </div>
+        )}
+      </div>
+      {notices}
+    </div>
+  );
+
+  return (
+    <div className={cn("flex min-h-0 w-full min-w-0 flex-col bg-card text-foreground",
+      compact ? "flex-auto" : "h-full", className)}>
+      {header}
+      {conversation}
+      {inputForm}
     </div>
   );
 }
 
-/** One persistent editor for both wide and narrow question screens. */
-export function CopilotInline({ active = true, ...props }: Omit<Props, "onClose" | "inline" | "initialPrompt"> & { active?: boolean }) {
-  React.useEffect(() => {
-    if (!active) return;
+/** Keep the same conversation mounted when dismissed or crossing the desktop breakpoint. */
+export function CopilotSheet({ active, onClose, ...props }: Props & { active: boolean; onClose: () => void }) {
+  const sheet = React.useRef<HTMLElement>(null);
+  const [full, setFull] = React.useState(false);
+  const [compact, setCompact] = React.useState(false);
+  const dragStart = React.useRef<number | null>(null);
+  const dragged = React.useRef(false);
+
+  React.useLayoutEffect(() => {
+    const panel = sheet.current;
+    if (!active || !panel) {
+      setFull(false);
+      return;
+    }
+    const nav = document.querySelector<HTMLElement>('nav[aria-label="問題ナビ"], nav[aria-label="問題の移動"]');
+    // The navigation is fixed to the viewport, so reserve the right column there too.
+    const layout = ["min-[60rem]:[--copilot-width:clamp(400px,35vw,480px)]", "min-[60rem]:mr-(--copilot-width)"];
+    const bar = ["min-[60rem]:right-(--copilot-width)", "min-[60rem]:w-auto"];
+    document.body.classList.add(...layout);
+    nav?.classList.add(...bar);
+
+    const viewport = window.visualViewport;
+    const desktop = window.matchMedia("(min-width: 60rem)");
+    const position = () => {
+      const height = viewport?.height ?? window.innerHeight;
+      const inset = Math.max(0, window.innerHeight - height - (viewport?.offsetTop ?? 0));
+      const keyboard = !desktop.matches && window.innerHeight - height > 1;
+      if (desktop.matches) setFull(false);
+      setCompact(keyboard);
+      panel.style.setProperty("--visible-height", height + "px");
+      panel.style.setProperty("--keyboard", inset + "px");
+      panel.style.setProperty("--bar", keyboard ? "0px" : nav ? nav.offsetHeight + "px" : "var(--safe-bottom)");
+    };
+    position();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(position);
+    if (nav) observer?.observe(nav);
+    desktop.addEventListener("change", position);
+    viewport?.addEventListener("resize", position);
+    viewport?.addEventListener("scroll", position);
+    window.addEventListener("resize", position);
+
+    const card = document.querySelector<HTMLElement>('[data-auto-ad-keep-clear="question-body"], .p3-quiz-hero + .selectable-content');
+    // QuestionBody starts with a paragraph, code block or table. Skip the
+    // optional law date and all nested original material and attribution.
+    const question = card?.querySelector<HTMLElement>(
+      ':scope > p:not(.text-muted-foreground), :scope > pre, :scope > div > table',
+    ) ?? card;
+    if (question) {
+      const sticky = document.querySelector<HTMLElement>('[aria-label="クイズナビゲーション"]');
+      window.scrollBy({ top: question.getBoundingClientRect().top - (sticky?.offsetHeight ?? 0) - 8, behavior: "instant" });
+    }
     setCopilotPanelOpen(true);
-    return () => setCopilotPanelOpen(false);
+    return () => {
+      setCopilotPanelOpen(false);
+      observer?.disconnect();
+      desktop.removeEventListener("change", position);
+      viewport?.removeEventListener("resize", position);
+      viewport?.removeEventListener("scroll", position);
+      window.removeEventListener("resize", position);
+      document.body.classList.remove(...layout);
+      nav?.classList.remove(...bar);
+    };
   }, [active]);
-  return (
+
+  React.useLayoutEffect(() => {
+    const panel = sheet.current;
+    if (!active || !full || !panel) return;
+    if (!panel.contains(document.activeElement)) {
+      panel.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)?.focus({ preventScroll: true });
+    }
+    const background = Array.from(document.body.children).filter(
+      (node): node is HTMLElement => node instanceof HTMLElement && node !== panel && !node.inert,
+    );
+    for (const node of background) node.inert = true;
+    return () => {
+      for (const node of background) node.inert = false;
+    };
+  }, [active, full]);
+
+  const handle = (
+    <button
+      type="button"
+      aria-label={full ? "全画面を解除" : "全画面で表示"}
+      className="study-focus absolute left-1/2 flex h-11 w-20 -translate-x-1/2 touch-none items-center justify-center rounded-xl min-[60rem]:hidden"
+      onPointerDown={(event) => {
+        if (!event.isPrimary) return;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        dragStart.current = event.clientY;
+        dragged.current = false;
+      }}
+      onPointerCancel={() => { dragStart.current = null; }}
+      onPointerUp={(event) => {
+        if (!event.isPrimary || dragStart.current === null) return;
+        const delta = event.clientY - dragStart.current;
+        dragStart.current = null;
+        if (Math.abs(delta) < 32) return;
+        dragged.current = true;
+        if (delta > 0 && !full) onClose();
+        else setFull(delta < 0);
+      }}
+      onClick={(event) => {
+        if (!dragged.current || event.detail === 0) setFull(!full);
+      }}
+    >
+      <span className="h-1.5 w-12 rounded-full bg-muted-foreground/60" />
+    </button>
+  );
+
+  return createPortal(
     <section
+      ref={sheet}
+      role={full ? "dialog" : "region"}
+      aria-modal={full || undefined}
       aria-label="この問題についてAIに質問"
-      className={cn("min-w-0 scroll-mt-24", !props.paper && "overflow-hidden rounded-2xl border border-border")}
+      hidden={!active}
+      className={cn(
+        "fixed right-0 z-50 w-full overflow-hidden border-hairline bg-card shadow-2xl print:hidden",
+        compact && "flex flex-col",
+        full ? cn(
+          "bottom-(--keyboard) h-(--visible-height) pt-(--safe-top)",
+          !compact && "pb-(--safe-bottom)",
+        ) : cn(
+          "bottom-[calc(var(--keyboard)+var(--bar))] max-h-[calc(var(--visible-height)-var(--bar))] rounded-t-2xl border-t",
+          compact ? "min-h-[calc(var(--visible-height)*0.6)]" : "h-[max(16rem,calc(var(--visible-height)*0.6))]",
+        ),
+        "min-[60rem]:bottom-(--keyboard) min-[60rem]:h-(--visible-height) min-[60rem]:max-h-none min-[60rem]:w-(--copilot-width) min-[60rem]:rounded-none min-[60rem]:border-t-0 min-[60rem]:border-l min-[60rem]:shadow-paper",
+      )}
+      onKeyDown={(event) => {
+        if (!full || event.key !== "Tab") return;
+        const focusables = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
+          .filter((element) => element.getClientRects().length > 0);
+        const target = trapTabTarget(focusables, document.activeElement, event.shiftKey);
+        if (target instanceof HTMLElement) {
+          event.preventDefault();
+          target.focus();
+        }
+      }}
       onTouchStart={(event) => event.stopPropagation()}
       onTouchEnd={(event) => event.stopPropagation()}
     >
-      <CopilotPanel {...props} key={props.question.id} inline />
-    </section>
+      <CopilotPanel {...props} handle={handle} compact={compact} onClose={onClose} />
+    </section>,
+    document.body,
   );
 }
 

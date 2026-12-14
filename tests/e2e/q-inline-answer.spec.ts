@@ -130,7 +130,9 @@ test.describe("/q inline answer", () => {
     await expect(inline.getByText("Google Geminiで処理します", { exact: false })).toBeVisible();
     const draft = wrongPrompt + " 選んだ選択肢と正解の違いを確認したいです。";
     await input.fill(draft);
-    await questionLink.click();
+    await inline.getByRole("button", { name: "閉じる", exact: true }).click();
+    await expect(inline).toBeHidden();
+    await expect(questionLink).toBeFocused();
     await questionLink.click();
     await expect(input).toHaveValue(draft);
     expect(sent).toHaveLength(0);

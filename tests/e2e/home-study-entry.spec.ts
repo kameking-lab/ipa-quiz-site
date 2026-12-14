@@ -92,7 +92,7 @@ test("answer actions keep focus and next question survives reload on a short pho
   await ask.focus();
   await page.keyboard.press("Enter");
   expect(new URL(page.url()).searchParams.get("question")).toBe(original);
-  // The accepted question UI keeps one editor inline; the action requests focus, not a modal or a send.
+  // Opening the non-modal sheet focuses the only editor without sending.
   const inline = page.getByRole("region", { name: "この問題についてAIに質問", exact: true });
   await expect(inline).toHaveCount(1);
   await expect(page.getByRole("dialog", { name: "AI コパイロット", exact: true })).toHaveCount(0);
@@ -105,7 +105,8 @@ test("answer actions keep focus and next question survives reload on a short pho
   expect(inputBox!.y + inputBox!.height).toBeLessThanOrEqual(606);
   await page.screenshot({ path: (process.env.KP2_SCREENSHOTS ?? "test-results") + "/quiz-ai-400x606.png" });
   await page.keyboard.press("Escape");
-  await expect(inline).toBeVisible();
+  await expect(inline).toBeHidden();
+  await expect(ask).toBeFocused();
   expect(new URL(page.url()).searchParams.get("question")).toBe(original);
   expect(aiSubmissions).toBe(0);
   const nextAction = page.getByRole("button", { name: "次の問題へ", exact: true }).first();
