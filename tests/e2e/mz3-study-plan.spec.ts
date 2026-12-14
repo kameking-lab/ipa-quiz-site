@@ -174,7 +174,7 @@ test("weak list has four unique rows and a score is recorded before next", async
   expect(grants).toEqual([catalog[0].id, catalog[1].id]);
 });
 
-test("the 10th answer is normal and only the next blocked question presents the monthly plan and a smaller free exit", async ({ page }) => {
+test("the 10th answer is normal and only the next blocked question presents the monthly plan and an equally sized free exit", async ({ page }) => {
   await boot(page, plans(undefined, "2026-11-18"));
   await page.route("**/api/auth/session", route => route.fulfill({ json: null }));
   await enableGate(page);
@@ -188,11 +188,18 @@ test("the 10th answer is normal and only the next blocked question presents the 
   await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
   await expect(apply).toHaveAttribute("href", /returnTo=/);
   expect(grants).toEqual([catalog[0].id]);
-  const [a, b] = await Promise.all([apply.boundingBox(), stop.boundingBox()]);
-  expect(a!.width).toBeGreaterThan(b!.width);
-  expect(await apply.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThan(await stop.evaluate(el => parseFloat(getComputedStyle(el).fontSize)));
+  const monthly = page.getByRole("link", { name: "月額プランで続きを解く", exact: true });
+  const dimensions = await Promise.all([monthly, apply, stop].map(link => link.evaluate(el => {
+    const { width, height } = el.getBoundingClientRect();
+    return { width, height, fontSize: getComputedStyle(el).fontSize };
+  })));
+  expect(dimensions[0].height).toBeGreaterThanOrEqual(48);
+  expect(dimensions[0]).toEqual(dimensions[2]);
+  expect(dimensions[1]).toEqual(dimensions[2]);
   await shot(page, "12-daily-limit");
-  await apply.focus();
+  await monthly.focus();
+  await page.keyboard.press("Tab");
+  await expect(apply).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(stop).toBeFocused();
   await page.keyboard.press("Enter");

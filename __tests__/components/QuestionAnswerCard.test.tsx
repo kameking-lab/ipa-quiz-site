@@ -206,6 +206,24 @@ describe("QuestionAnswerCard — number-key selection", () => {
     expect(createHistoryStore().getAllEntries()).toHaveLength(0);
   });
 
+  it("keeps keys in the AI sheet out of the answer history, including when modal focus is lost", () => {
+    render(<>
+      <section data-copilot-sheet="" role="region"><button>全画面で表示</button></section>
+      <QuestionAnswerCard {...baseProps} />
+    </>);
+    const button = screen.getByRole("button", { name: "全画面で表示" });
+    const sheet = screen.getByRole("region");
+    fireEvent.keyDown(button, { key: "1" });
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    fireEvent.keyDown(button, { key: "2" });
+    fireEvent.keyDown(window, { key: "3" });
+    expect(createHistoryStore().getAllEntries()).toHaveLength(0);
+    sheet.hidden = true;
+    fireEvent.keyDown(window, { key: "4" });
+    expect(createHistoryStore().getAllEntries().map(entry => entry.selected)).toEqual(["エ"]);
+  });
+
   it("ignores Ctrl/Cmd+number so browser tab-switch shortcuts are not hijacked", () => {
     render(<QuestionAnswerCard {...baseProps} />);
     // Ctrl+1 / Cmd+1 normally switch browser tabs — must not select a choice.

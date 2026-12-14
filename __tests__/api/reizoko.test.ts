@@ -6,11 +6,11 @@ import { createGeminiProvider } from "@/lib/ai/providers/gemini";
 import { COPILOT_MODEL } from "@/lib/copilot/model";
 import { inputSchemas, MAX_BODY_BYTES, MAX_IMAGE_BYTES, MAX_TEXT_CHARS, type Action } from "@/lib/reizoko/schema";
 
-const f = vi.hoisted(() => ({ provider: vi.fn(), ip: vi.fn(), cap: vi.fn(), cost: vi.fn(), stream: vi.fn() }));
+const f = vi.hoisted(() => ({ provider: vi.fn(), ip: vi.fn(), cap: vi.fn(), cost: vi.fn(), retain: vi.fn(), cancel: vi.fn(), stream: vi.fn() }));
 vi.mock("@/lib/ai/provider", () => ({ getProvider: f.provider }));
 vi.mock("@/lib/rate-limit", () => ({ checkIpRateLimit: f.ip }));
 vi.mock("@/lib/ai/cost-guard", async (original) => ({
-  ...await original<typeof import("@/lib/ai/cost-guard")>(), checkMonthlyCostCap: f.cap, recordAiCost: f.cost,
+  ...await original<typeof import("@/lib/ai/cost-guard")>(), checkMonthlyCostCap: f.cap, recordAiCost: f.cost, retainNonLearningCost: f.retain, cancelNonLearningReservation: f.cancel,
 }));
 
 const proposal = { title: "にんじんスープ", desc: "にんじんのスープ", efficiency_note: "薄く切る", calorie_kcal: 100 };
@@ -62,7 +62,7 @@ describe.each(cases)("reizoko $label", ({ action, input, output, invalid }) => {
     expect(response.headers.get("x-reizoko-mode")).toBe("ai");
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(f.provider).toHaveBeenCalledWith("gemini");
-    expect(f.cap).toHaveBeenCalledWith("gemini", expect.not.objectContaining({ scope: expect.anything() }));
+    expect(f.cap).toHaveBeenCalledWith("gemini", expect.objectContaining({ scope: "non-learning" }));
     expect(f.ip).toHaveBeenCalledWith(expect.any(Request), `reizoko-${action}`, { requireKv: true });
     const params = f.stream.mock.calls[0][0] as StreamChatParams;
     expect(params).toMatchObject({ model: COPILOT_MODEL, maxTokens: 32_768, responseMimeType: "application/json" });
@@ -116,6 +116,21 @@ describe("reizoko shared safety and compatibility", () => {
     });
     expect((await post("generate_recipe", baseRecipe)).status).toBe(200);
     expect(f.cost).not.toHaveBeenCalled();
+    expect(f.retain).toHaveBeenCalledOnce();
+  });
+  it("refunds an image reservation if the client aborts during admission", async () => {
+    const controller = new AbortController();
+    const reservation = { key: "ai_cost:2099-01", receipt: "pending-image", amount: 272.7936 };
+    f.cap.mockImplementationOnce(async () => {
+      controller.abort();
+      return { allowed: true, reservation };
+    });
+    const req = new Request(request("analyze_ingredients_image", image), { signal: controller.signal });
+    expect((await POST(req, { params: Promise.resolve({ action: "analyze_ingredients_image" }) })).status).toBe(502);
+    expect(f.cancel).toHaveBeenCalledExactlyOnceWith(reservation);
+    expect(f.stream).not.toHaveBeenCalled();
+    expect(f.retain).not.toHaveBeenCalled();
+    expect(f.cost).not.toHaveBeenCalled();
   });
   it("does not reserve or generate after admission exhausts the deadline", async () => {
     const aborted = AbortSignal.abort(new DOMException("Timed out", "TimeoutError"));
@@ -163,7 +178,7 @@ describe("reizoko shared safety and compatibility", () => {
     });
     expect((await post("generate_recipe", baseRecipe)).status).toBe(200);
     expect(f.cap).toHaveBeenCalledTimes(2);
-    expect(f.cap.mock.calls.map(([, budget]) => budget.scope)).toEqual([undefined, undefined]);
+    expect(f.cap.mock.calls.map(([, budget]) => budget.scope)).toEqual(["non-learning", "non-learning"]);
     expect(f.cost.mock.calls.map(([cost]) => cost.reservation.receipt)).toEqual(["attempt-0", "attempt-1"]);
     expect(f.stream.mock.calls[1][0].messages.at(-1).content).toContain("再生成");
   });
@@ -216,9 +231,12 @@ describe("reizoko shared safety and compatibility", () => {
     expect(response.status).toBe(502);
     expect(await response.text()).not.toContain("private synthetic");
     expect(f.cost).not.toHaveBeenCalled();
+    expect(f.retain).toHaveBeenCalledWith(expect.objectContaining({ receipt: "synthetic" }),
+      expect.objectContaining({ label: "reizoko-generate_recipe" }));
     f.stream.mockImplementation(async function* (p: StreamChatParams) { yield JSON.stringify(recipe); p.onComplete?.({ finishReason: "STOP", truncated: false }); });
     expect((await post("generate_recipe", baseRecipe)).status).toBe(200);
     expect(f.cost).not.toHaveBeenCalled();
+    expect(f.retain).toHaveBeenCalledTimes(2);
   });
   it("awaits cost settlement before responding", async () => {
     respond(recipe);

@@ -37,7 +37,7 @@ export function FixedQuestionNextLink({
 }
 
 export function ExplanationContinuation({
-  destinations, topic = destinations?.topic, questionId, exam, answered = false, onNavigate, onNext, nextLabel,
+  destinations, topic = destinations?.topic, questionId, exam, answered = false, onNavigate, onNext, nextLabel, navigation,
 }: {
   destinations?: ExplanationDestinations;
   topic?: TopicContinuation;
@@ -47,6 +47,7 @@ export function ExplanationContinuation({
   onNavigate?: () => void;
   onNext?: () => void;
   nextLabel?: string;
+  navigation?: React.ReactNode;
 }) {
   const access = useContext(ExplanationAccess);
   const remaining = access?.kind === "guest" || access?.kind === "trial" ? access.remaining : null;
@@ -59,8 +60,8 @@ export function ExplanationContinuation({
       <p className="min-h-5 text-sm text-muted-foreground" aria-live="polite">
         {remaining !== null && (access?.feedbackBonus ? `今日あと${remaining}問無料（追加枠）` : `今日あと${remaining}問無料`)}
       </p>
-      <div className={cn("grid gap-2", topic && "sm:grid-cols-2")}>
-        {nextHref ? (
+      <div className={cn("grid gap-2", topic && !navigation && "sm:grid-cols-2")}>
+        {navigation || (nextHref ? (
           <OfflineStudyLink href={nextHref}
             className={cn(buttonVariants({ size: "xl" }), buttonClass)}
             onClick={event => trackExplanationContinuation({
@@ -73,7 +74,7 @@ export function ExplanationContinuation({
           <Button size="xl" onClick={onNext} className={buttonClass}>
             {nextLabel}<ArrowRight aria-hidden="true" className="size-4 shrink-0" />
           </Button>
-        )}
+        ))}
         {topic && (
           <Link href={topic.href} prefetch={false}
             className={cn(buttonVariants({ variant: "outline", size: "xl" }), buttonClass)}

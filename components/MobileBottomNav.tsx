@@ -11,7 +11,7 @@ const tabs = [
   { href: "/search", label: "さがす", icon: Search },
   { href: "/me", label: "メニュー", icon: Menu },
 ];
-const tabClass = "flex min-h-(--mobile-tab-height) flex-col items-center justify-center gap-0.5 text-[11px]";
+const tabClass = "flex min-h-(--mobile-tab-height) flex-col items-center justify-center gap-0.5 text-[13px]";
 
 export function MobileBottomNav() {
   const pathname = usePathname();

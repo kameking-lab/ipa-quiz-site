@@ -63,9 +63,13 @@ it("puts the plan first and the feedback bonus second, accepts multiple choices,
   expect(exit).toHaveAttribute("href", "/");
   expect(purchase.nextElementSibling).toBe(exit);
   expect([purchase.tabIndex, exit.tabIndex]).toEqual([0, 0]);
-  expect(purchase).toHaveClass("w-full", "text-base");
-  expect(exit).toHaveClass("justify-self-center", "text-sm");
-  expect(exit).not.toHaveClass("w-full");
+  const monthly = screen.getByRole("link", { name: "月額プランで続きを解く" });
+  expect(monthly.nextElementSibling).toBe(purchase);
+  expect(exit.parentElement).toHaveClass("grid", "auto-rows-fr");
+  for (const action of [monthly, purchase, exit]) {
+    expect(action).toHaveClass("w-full", "min-h-12", "text-base", "font-semibold");
+    expect(action).not.toHaveClass("text-sm");
+  }
   fireEvent.click(button);
   fireEvent.click(screen.getByLabelText("解説をもっと詳しく"));
   fireEvent.click(screen.getByLabelText("スマホでの使いやすさ"));

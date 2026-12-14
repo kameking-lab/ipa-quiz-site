@@ -8,13 +8,13 @@ import { MAX_BODY_BYTES, MAX_IMAGE_BYTES } from "@/lib/printapp/schema";
 import { COPILOT_MODEL } from "@/lib/copilot/model";
 
 const f = vi.hoisted(() => ({
-  provider: vi.fn(), ip: vi.fn(), local: vi.fn(), cap: vi.fn(), cost: vi.fn(), stream: vi.fn(),
+  provider: vi.fn(), ip: vi.fn(), local: vi.fn(), cap: vi.fn(), cost: vi.fn(), retain: vi.fn(), cancel: vi.fn(), stream: vi.fn(),
 }));
 vi.mock("@/lib/ai/provider", () => ({ getProvider: f.provider }));
 vi.mock("@/lib/rate-limit", () => ({ checkIpRateLimit: f.ip }));
 vi.mock("@/lib/rate-limit/server", () => ({ checkRateLimit: f.local, getClientIp: () => "192.0.2.5" }));
 vi.mock("@/lib/ai/cost-guard", async (original) => ({
-  ...await original<typeof import("@/lib/ai/cost-guard")>(), checkMonthlyCostCap: f.cap, recordAiCost: f.cost,
+  ...await original<typeof import("@/lib/ai/cost-guard")>(), checkMonthlyCostCap: f.cap, recordAiCost: f.cost, retainNonLearningCost: f.retain, cancelNonLearningReservation: f.cancel,
 }));
 
 const notice = { type: "お知らせ", fullText: "合成テスト文書", events: [{ eventName: "合成予定", eventDate: "" }] };
@@ -40,6 +40,20 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(); });
 
 describe("printapp analysis API", () => {
+  it("refunds an image reservation if the client aborts during admission", async () => {
+    const controller = new AbortController();
+    const reservation = { key: "ai_cost:2099-01", receipt: "pending-image", amount: 272.7936 };
+    f.cap.mockImplementationOnce(async () => {
+      controller.abort();
+      return { allowed: true, reservation };
+    });
+    const req = new Request(request(), { signal: controller.signal });
+    expect((await POST(req)).status).toBe(502);
+    expect(f.cancel).toHaveBeenCalledExactlyOnceWith(reservation);
+    expect(f.stream).not.toHaveBeenCalled();
+    expect(f.retain).not.toHaveBeenCalled();
+    expect(f.cost).not.toHaveBeenCalled();
+  });
   it("returns the existing notice JSON and awaits measured image cost settlement", async () => {
     let release!: () => void;
     f.cost.mockImplementation(() => new Promise<void>((resolve) => { release = resolve; }));
@@ -55,7 +69,7 @@ describe("printapp analysis API", () => {
     expect(await response.json()).toEqual({ ...notice, analysisMode: "ai", finishReason: "STOP" });
     expect(f.stream.mock.calls[0][0]).toMatchObject({ model: COPILOT_MODEL, messages: [{ images: [{ data: image.imageBase64, mimeType: image.mimeType }] }] });
     expect(f.ip).toHaveBeenCalledWith(expect.any(Request), "printapp-analyze", { requireKv: true });
-    expect(f.cap).toHaveBeenCalledWith("gemini", expect.not.objectContaining({ scope: expect.anything() }));
+    expect(f.cap).toHaveBeenCalledWith("gemini", expect.objectContaining({ scope: "non-learning" }));
     expect(f.cap).toHaveBeenCalledWith("gemini", expect.objectContaining({ tier: "flash-3.8", inputTokens: 1_048_576, outputTokens: 32_768 }));
   });
 
@@ -95,6 +109,8 @@ describe("printapp analysis API", () => {
     });
     expect(await (await POST(request())).json()).toEqual({ ...result, analysisMode: "ai", finishReason: "STOP" });
     expect(f.cost).not.toHaveBeenCalled(); // Retain reservation on missing usage.
+    expect(f.retain).toHaveBeenCalledWith(expect.objectContaining({ receipt: "synthetic" }),
+      expect.objectContaining({ label: "printapp-analyze" }));
   });
 
   it("uses the real keyless mock provider for image, text and reanalysis", async () => {
@@ -106,6 +122,7 @@ describe("printapp analysis API", () => {
     }
     expect(f.cost).not.toHaveBeenCalled();
     expect(f.local).toHaveBeenCalledTimes(3);
+    expect(f.retain).not.toHaveBeenCalled();
   });
 
   it("selects the text prompt and carries additional image instructions", async () => {
@@ -114,7 +131,7 @@ describe("printapp analysis API", () => {
     expect(f.stream.mock.calls[0][0].messages[0].images).toBeUndefined();
     await POST(request({ ...image, userPrompt: "予定をすべて抽出" }));
     expect(f.stream.mock.calls[1][0].messages[0].content).toContain("予定をすべて抽出");
-    expect(f.cap.mock.calls.map(([, budget]) => budget.scope)).toEqual([undefined, undefined]);
+    expect(f.cap.mock.calls.map(([, budget]) => budget.scope)).toEqual(["non-learning", "non-learning"]);
   });
 
   it.each(["cost_capped", "budget_unavailable"])("blocks %s before provider work", async (reason) => {
@@ -158,6 +175,7 @@ describe("printapp analysis API", () => {
     });
     expect((await POST(request())).status).toBe(502);
     expect(f.cost).toHaveBeenCalledOnce();
+    expect(f.retain).not.toHaveBeenCalled();
   });
 
   it("rejects malformed result and retains reservation on a failed stream", async () => {
@@ -167,6 +185,7 @@ describe("printapp analysis API", () => {
     expect(await response.text()).not.toContain("synthetic SDK error");
     expect(f.cap).toHaveBeenCalledOnce();
     expect(f.cost).not.toHaveBeenCalled();
+    expect(f.retain).toHaveBeenCalledOnce();
     f.stream.mockImplementation(async function* (params: StreamChatParams) { yield '{"type":"unknown"}'; params.onComplete?.({ finishReason: "STOP", truncated: false }); });
     expect((await POST(request())).status).toBe(502);
   });

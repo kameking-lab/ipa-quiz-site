@@ -9,7 +9,6 @@ import { ArrowRight, AlertCircle, CheckCircle2 } from "lucide-react";
 import type { Question } from "@/lib/questions/types";
 import { formatQuestionAnswerForDisplay } from "@/lib/questions/display";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { AiTransparencyDisclaimer } from "./AiTransparencyDisclaimer";
 import { WhyWrongButton } from "./WhyWrongButton";
 import { QuestionAiFollowup } from "./QuestionAiFollowup";
@@ -19,7 +18,7 @@ import { QuestionSourcePresentation, QuestionSupplementaryExplanation } from "./
 import { RikuTech2CylinderGuide } from "./RikuTech2CylinderGuide";
 import { ExplanationContinuation, type ExplanationDestinations } from "./ExplanationContinuation";
 import { LearningPetCorner } from "@/components/pet/LearningPetCorner";
-import type { Ref } from "react";
+import type { ReactNode, Ref } from "react";
 
 function isPlaceholderExplanation(explanation: string): boolean {
   return /^正解は[アイウエ]です[。.]?$/.test(explanation.trim()) || explanation.trim() === "";
@@ -36,6 +35,7 @@ interface Props {
   topic?: TopicContinuation;
   onTopicNavigate?: () => void;
   explanationEndRef?: Ref<HTMLSpanElement>;
+  navigation?: ReactNode;
 }
 
 export function ExplanationCard({
@@ -49,6 +49,7 @@ export function ExplanationCard({
   topic,
   onTopicNavigate,
   explanationEndRef,
+  navigation,
 }: Props) {
   const { reason, body } = questionExplanationParts(question);
   const answerLabel = formatQuestionAnswerForDisplay(question, question.answer);
@@ -56,8 +57,8 @@ export function ExplanationCard({
   const next = continuation
     ? <ExplanationContinuation {...continuation} questionId={question.id} exam={question.exam} answered />
     : topic ? <ExplanationContinuation topic={topic} questionId={question.id} exam={question.exam} answered
-        onNext={onNext} nextLabel={nextLabel} onNavigate={onTopicNavigate} />
-    : <Button size="xl" onClick={onNext} className="w-full min-w-11 whitespace-normal px-5 py-2.5 sm:w-auto">
+        navigation={navigation} onNext={onNext} nextLabel={nextLabel} onNavigate={onTopicNavigate} />
+    : navigation || <Button size="xl" onClick={onNext} className="w-full min-w-11 whitespace-normal px-5 py-2.5 sm:w-auto">
         {nextLabel}<ArrowRight aria-hidden="true" className="h-4 w-4" />
       </Button>;
   if (question.type === "native-b" && question.nativeB) return <div className="space-y-4" role="region" aria-label="五枠の解説">
@@ -76,41 +77,32 @@ export function ExplanationCard({
     <div
       role="region"
       aria-label={isCorrect ? "正解の解説" : "不正解の解説"}
-      className={cn(
-        "motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-200",
-        "p3-explanation rounded-2xl border border-hairline bg-card p-4 sm:p-5",
-      )}
+      className="p3-explanation rounded-2xl bg-card p-4 shadow-paper sm:p-5"
     >
-      <div className="p3-question-result p3-landscape mb-4 rounded-2xl p-3" data-outcome={isCorrect ? "correct" : "incorrect"}>
-        <p className="wrap-anywhere text-base font-semibold">正解: {answerLabel}{reason && ` — ${reason}`}</p>
-        <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
+      <div className="p3-question-result mb-4 rounded-xl p-2.5" data-outcome={isCorrect ? "correct" : "incorrect"}>
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           {isCorrect ? (
             <CheckCircle2
               aria-hidden="true"
-              className="h-5 w-5 text-emerald-700 dark:text-emerald-300"
+              className="size-5 text-success"
             />
           ) : (
             <AlertCircle
               aria-hidden="true"
-              className="h-5 w-5 text-red-700 dark:text-red-300"
+              className="size-5 text-destructive"
             />
           )}
-          <span
-            className={cn(
-              "text-xl font-bold",
-              isCorrect
-                ? "text-emerald-900 dark:text-emerald-100"
-                : "text-red-800 dark:text-red-200",
-            )}
-          >
+          <span className="text-lg font-bold">
             {isCorrect ? "正解!" : "不正解"}
           </span>
-          {selected && <span className="wrap-anywhere text-base font-medium text-foreground">
-            あなた: {formatQuestionAnswerForDisplay(question, selected)}
-          </span>}
+          <span className="rounded-full bg-card px-3 py-1 text-[13px] font-semibold wrap-anywhere text-foreground">
+            <span>正解: {answerLabel}{reason && ` — ${reason}`}</span>
+            {selected && <> / <span>あなた: {formatQuestionAnswerForDisplay(question, selected)}</span></>}
+          </span>
         </div>
       </div>
 
+      <h2 className="mb-3 text-lg font-bold">解説</h2>
       {!isCorrect && selected && <WhyWrongButton question={question} selected={selected} />}
       <QuestionChoiceExplanations question={question} incorrectSelections={isCorrect ? undefined : selected?.split("・")} />
 
@@ -127,7 +119,7 @@ export function ExplanationCard({
       <QuestionSupplementaryExplanation question={question} />
       <RikuTech2CylinderGuide questionId={question.id} revealed />
       {end}
-      <div className={continuation || topic ? undefined : "mt-4"}>{next}</div>
+      <div className={continuation || topic || navigation ? undefined : "mt-4"}>{next}</div>
       <LearningPetCorner qualificationId={question.exam} questionId={question.id} compact />
       <QuestionSourcePresentation question={question} phase="after" includeExplanation={false} />
       <QuestionAiFollowup key={question.id} question={question} selectedChoice={selected} isCorrect={isCorrect} />

@@ -113,8 +113,8 @@ describe("cost-guard monthly cap", () => {
       allowed: false, totalJpy: 49_999, capJpy: 50_000, reason: "cost_capped",
     });
     expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual([
-      "EVAL", RESERVE_COST_LUA, 2, november, expect.stringMatching(/^ai_cost:2026-11:reservation:/),
-      60, 50_000, expect.any(Number),
+      "EVAL", RESERVE_COST_LUA, 3, november, expect.stringMatching(/^ai_cost:2026-11:reservation:/), `${november}:learning`,
+      60, 50_000, expect.any(Number), 20_000, "learning",
     ]);
 
     vi.setSystemTime(new Date("2026-11-30T15:00:00.000Z"));
@@ -122,16 +122,16 @@ describe("cost-guard monthly cap", () => {
     const current = await checkMonthlyCostCap("gemini", budget);
     expect(current).toMatchObject({ allowed: true, totalJpy: 60, reservation: { key: december, amount: 60 } });
     expect(JSON.parse(String(fetchMock.mock.lastCall?.[1]?.body))).toEqual([
-      "EVAL", RESERVE_COST_LUA, 2, december, current.reservation?.receipt,
-      60, 50_000, expect.any(Number),
+      "EVAL", RESERVE_COST_LUA, 3, december, current.reservation?.receipt, `${december}:learning`,
+      60, 50_000, expect.any(Number), 20_000, "learning",
     ]);
 
     vi.setSystemTime(new Date("2026-12-31T15:00:00.000Z"));
     fetchMock.mockResolvedValueOnce(Response.json({ result: "0" }));
     expect(await recordAiCost({ ...budget, outputTokens: 0, reservation: current.reservation })).toBe("recorded");
     expect(JSON.parse(String(fetchMock.mock.lastCall?.[1]?.body))).toEqual([
-      "EVAL", SETTLE_COST_LUA, 2, december, current.reservation?.receipt,
-      0, 50_000, expect.any(Number),
+      "EVAL", SETTLE_COST_LUA, 3, december, current.reservation?.receipt, `${december}:learning`,
+      0, 50_000, expect.any(Number), 20_000, "",
     ]);
   });
 

@@ -14,7 +14,7 @@ import { calculatePace, weakQuestions, type AnswerAttempt, type PacePlan } from 
 import { listPacePlans, savePacePlan, deletePacePlan, retainConfirmedExamDays } from "@/lib/study-plan/pace-storage";
 import { answersToday, homeCalendar } from "@/lib/study-plan/home";
 import { loadPlanSchedule, paceAttempts } from "@/lib/study-plan/client";
-import { followsExamSchedule, planCountdownDates } from "@/lib/study-plan/countdown";
+import { dateCountdown, followsExamSchedule, planCountdownDates } from "@/lib/study-plan/countdown";
 import { historyExamLookup, japanDate, upcomingExamPicks } from "@/lib/home/featured-exams";
 import { readHomeStudy, relativeStudyDate } from "@/lib/home/recent-study";
 import { createHistoryStore } from "@/lib/storage/history";
@@ -308,7 +308,7 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
           <div className={styles.introHead}>
             <div className="min-w-0">
               <p className="text-[13px] p3-scene-muted">おかえりなさい</p>
-              <h1 className="mt-1 text-[26px] leading-tight font-bold wrap-anywhere">{resume?.name ?? previousItem?.name}</h1>
+              <h1 className="mt-1 study-title wrap-anywhere">{resume?.name ?? previousItem?.name}</h1>
               <div className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[13px] p3-scene-muted tabular-nums">
                 {resume?.caption && <p>前回 {resume.caption}</p>}
                 <p>今日 {completedToday}問</p>
@@ -331,7 +331,7 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
         </> : <>
           <div className="p3-event-panel" data-event-panel="intro">
             <div className={styles.introHead}>
-              <h1 aria-label="今日も、ひと問ずつ。" className="text-[34px] leading-[1.18] font-bold">今日も、<br />ひと問ずつ。</h1>
+              <h1 aria-label="今日も、ひと問ずつ。" className="study-title">今日も、<br />ひと問ずつ。</h1>
               <TodayCalendar date={today} compact initializeOnDevice />
             </div>
             <div className="mt-3">{search(false)}</div>
@@ -349,25 +349,29 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
       </div>
       {(!firstVisit || restoring) && <div className={styles.secondarySearch}>{search(true)}</div>}
       {!term && recentItems.size > 0 && <section className={styles.recent} aria-labelledby="home-recent-title">
-        <h2 id="home-recent-title" className="mb-1.5 text-base font-bold">最近解いた資格</h2>
+        <h2 id="home-recent-title" className="mb-2 text-lg font-bold">最近解いた資格</h2>
         <ul aria-labelledby="home-recent-title" className="p3-listed divide-y divide-hairline">
           {[...recentItems.values()].map(({ item, at }) => <li key={item.key}>
-            <Link href={item.href} className="study-row study-focus px-3 hover:text-primary">
+            <Link href={item.href} className="study-row study-focus study-press px-4 py-2.5 hover:bg-primary-soft">
               <span className={styles.rowName}><span className="min-w-0 wrap-anywhere">{item.name}</span></span><span className="flex shrink-0 items-center gap-1 text-[13px] text-muted-foreground tabular-nums">{relativeStudyDate(at, today)}<ChevronRight aria-hidden="true" className="size-4" /></span>
             </Link>
           </li>)}
         </ul>
       </section>}
       {(term || firstVisit) && <section className={styles.upcoming} aria-labelledby="home-results-title">
-        <h2 id="home-results-title" className="mb-1.5 text-base font-bold">{term ? "検索結果" : "試験が近い資格"}</h2>
+        <h2 id="home-results-title" className="mb-2 text-lg font-bold">{term ? "検索結果" : "試験が近い資格"}</h2>
         <ul id="home-qualification-results" aria-labelledby="home-results-title" className={matched.length ? "p3-listed divide-y divide-hairline" : undefined}>
           {matched.map(i => {
             const date = picks.find(pick => pick.key === i.key)?.next;
+            const countdown = dateCountdown(date?.date, today);
             return <li key={i.key}>
-              <Link href={i.href} className="study-row study-focus px-3 hover:text-primary">
+              <Link href={i.href} className="study-row study-focus study-press px-4 py-2.5 hover:bg-primary-soft">
                 <span className={styles.rowName}><span className="min-w-0 wrap-anywhere">{i.name}</span></span>
                 <span className="flex max-w-[45%] items-center gap-1 text-right text-[13px] font-semibold text-muted-foreground tabular-nums">
-                  {date && <time dateTime={date.date}>{i.children ? "直近 " : ""}{shortDate(date.date)}{date.endDate ? `〜${shortDate(date.endDate)}` : ""}{date.note ? `（${date.note}）` : ""}</time>}
+                  {date && <span className="flex flex-wrap items-center justify-end gap-x-2 gap-y-0.5">
+                    <time dateTime={date.date}>{i.children ? "直近 " : ""}{shortDate(date.date)}{date.endDate ? `〜${shortDate(date.endDate)}` : ""}{date.note ? `（${date.note}）` : ""}</time>
+                    {countdown && <span className="rounded-full bg-primary-soft px-2 font-bold whitespace-nowrap text-primary">あと{countdown.days}日</span>}
+                  </span>}
                   <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
                 </span>
               </Link>

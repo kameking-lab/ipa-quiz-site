@@ -1,17 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { MAFF_CHIKUSAN_QUESTIONS } from "@/__tests__/fixtures/maff-chikusan";
-import annual2025 from "@/__tests__/fixtures/maff-chikusan/2025-annual.json";
-import annual2026 from "@/__tests__/fixtures/maff-chikusan/2026-annual.json";
+import { getHomeDirectory } from "@/lib/home/home-directory";
+import { getSitemapQuestions } from "@/lib/seo/sitemap-pagination";
+import { MAFF_CHIKUSAN_QUESTIONS } from "@/data/questions/maff-chikusan";
+import annual2025 from "@/data/questions/maff-chikusan/2025-annual.json";
+import annual2026 from "@/data/questions/maff-chikusan/2026-annual.json";
 import { EXAM_CONFIGS } from "@/lib/exam-config";
+import { choiceDisplayLabel } from "@/lib/questions/display";
 import { checkExplanationConsistency } from "@/lib/questions/explanation-consistency";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { getQuestionsForExam, getRegisteredExamCodes } from "@/lib/questions/get-questions";
+import { configuredPracticeSessionLabel } from "@/lib/questions/practice-session";
+import { getQualificationByExamCode, isExamPublished } from "@/lib/qualifications/catalog";
+import { searchQualifications } from "@/lib/qualifications/search";
+import { examFullName, examTopDescription } from "@/lib/seo/exam-meta";
+import { examLabel } from "@/lib/utils";
 import { QUESTIONS_BY_EXAM } from "@/data/questions";
-import { QUALIFICATION_CATALOG } from "@/lib/qualifications/catalog";
-import { EXAM_LABELS } from "@/lib/utils";
-import type { ExamCode } from "@/lib/questions/types";
 
-const exam = "maff-chikusan" as ExamCode;
 const sourceRoot = "https://www.maff.go.jp/j/joinus/recruit/2tikusan/attach/pdf/";
 const choiceKeys = ["ア", "イ", "ウ", "エ", "オ"] as const;
 const editions = [
@@ -55,9 +59,11 @@ describe.each(editions)("農林水産省 畜産系技術職員採用試験 $year
     }
   });
 
-  it("keeps reviewed candidates separate from pending records and public exams", () => {
+  it("makes only reviewed questions available for the published exam", () => {
     expect(questions).toHaveLength(50);
-    expect(questions.every(q => q.exam === exam && q.year === year)).toBe(true);
+    expect(questions.every(q => q.exam === "maff-chikusan" && q.year === year)).toBe(true);
+    expect(isExamPublished("maff-chikusan")).toBe(true);
+    expect(EXAM_CONFIGS["maff-chikusan"].sessions[0].expectedQuestions).toBe(50);
     expect(questions.filter((question) => question.needsReview).map((question) => question.qNumber)).toEqual(pending);
     expect(questions.filter((question) => question.publicAllowed === false).map((question) => question.qNumber)).toEqual(pending);
     const published = MAFF_CHIKUSAN_QUESTIONS.filter((question) => question.year === year);
@@ -68,21 +74,32 @@ describe.each(editions)("農林水産省 畜産系技術職員採用試験 $year
     expect(published.flatMap(checkExplanationConsistency)).toEqual([]);
   });
 
-  it("keeps the 48 reviewed questions for this year out of the quiz loader", async () => {
-    const candidates = MAFF_CHIKUSAN_QUESTIONS.filter(q => q.year === year);
-    expect(candidates).toHaveLength(48);
-    expect(candidates.map(q => q.qNumber)).toEqual(
-      officialAnswers.map((_, i) => i + 1).filter(number => !pending.includes(number)),
+  it("serves the 48 reviewed questions for this year through the quiz loader", async () => {
+    const delivered = (await getQuestionsForExam("maff-chikusan")).filter((question) => question.year === year);
+    expect(delivered).toHaveLength(48);
+    expect(delivered.map((question) => question.qNumber)).toEqual(
+      officialAnswers.map((_, i) => i + 1).filter((number) => !pending.includes(number)),
     );
-    expect(await getQuestionsForExam(exam)).toEqual([]);
   });
 });
 
-it("excludes the candidate from public discovery and both registries", () => {
+it("registers the exam for discovery and describes its published questions", async () => {
+  const exam = "maff-chikusan";
   expect(MAFF_CHIKUSAN_QUESTIONS).toHaveLength(96);
-  expect(getRegisteredExamCodes()).not.toContain(exam);
-  expect(QUALIFICATION_CATALOG.some(item => item.examCode === exam || item.slug === exam)).toBe(false);
-  for (const registry of [EXAM_CONFIGS, EXAM_LABELS, QUESTIONS_BY_EXAM]) {
-    expect(Object.hasOwn(registry, exam)).toBe(false);
-  }
+  expect(QUESTIONS_BY_EXAM[exam]).toEqual(MAFF_CHIKUSAN_QUESTIONS);
+  expect(getQualificationByExamCode(exam)).toMatchObject({ slug: exam, status: "live" });
+  expect(getRegisteredExamCodes()).toContain(exam);
+  expect(examFullName(exam)).toBe(EXAM_CONFIGS[exam].nameFull);
+  expect(examLabel(exam)).toBe(getQualificationByExamCode(exam)?.shortName);
+  const entries = getHomeDirectory().flatMap(domain => [...domain.featured, ...domain.compact]);
+  const searchEntry = entries.find(item => item.key === exam)!;
+  expect(searchEntry).toMatchObject({ name: examLabel(exam), href: "/maff-chikusan", questionCount: 96 });
+  expect(getSitemapQuestions().filter(q => q.exam === exam).map(q => q.id).sort())
+    .toEqual(MAFF_CHIKUSAN_QUESTIONS.map(q => q.id).sort());
+  expect(searchQualifications([searchEntry], "ちくさん")).toEqual([searchEntry]);
+  expect(configuredPracticeSessionLabel("senmon", exam)).toBe("専門試験（多肢選択式）");
+  expect(choiceKeys.map((key) => choiceDisplayLabel(exam, key))).toEqual(["1", "2", "3", "4", "5"]);
+  const questions = await getQuestionsForExam(exam);
+  expect(questions).toHaveLength(96);
+  expect(examTopDescription(exam, questions.length)).toContain("専門試験（選択問題）から96問");
 });

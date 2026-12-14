@@ -11,6 +11,7 @@ import { posthogCapture } from "@/lib/posthog";
 import { flushJourney, observeJourney } from "@/lib/billing/journey-client";
 import { PURCHASE_MESSAGES, purchaseNeedsSignIn } from "@/lib/billing/purchase-messages";
 import { Button } from "@/components/ui/button";
+import { billingPrimary, billingSurface, billingTitle } from "@/components/billing/billingStyles";
 import { MonthlyLegalLinks, MonthlyPrice } from "@/components/billing/MonthlyOffer";
 import { ExamEndFields, type RenewalChoice, type PublishedExamDates } from "@/components/billing/ExamEndFields";
 import { stripeMinimumYenCharge } from "@/lib/billing/subscription/domain";
@@ -37,6 +38,7 @@ const MESSAGES: Record<string, string> = {
 const price = PLAN_OFFER.priceYen.toLocaleString("ja-JP");
 const monthlyAmount = <span className="whitespace-nowrap">{price}円</span>;
 const reconfirm = "内容を確認してから決済へ進んでください。";
+const checkoutButton = billingPrimary + " whitespace-normal motion-reduce:transition-none motion-reduce:active:scale-100";
 
 function monthlyChargeNotice(trialDays: number) {
   return nextChargeNotice(Math.floor(Date.now() / 1000), trialDays);
@@ -283,9 +285,9 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
   const trial = renewal === "exam" && examFullMonth ? 0 : trialDays;
   const notice = renewal === "monthly" ? monthlyNotice
     : quote && nextChargeNotice(Math.floor(quote.getTime() / 1000), trial, examEnd ?? undefined, examFullMonth);
-  return <form onSubmit={submit} className="p3-page p3-limit mx-auto w-full max-w-lg space-y-4 sm:py-4">
-    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h1 className="text-xl font-bold sm:text-2xl">{openingTrial ? "無料体験のお申し込み" : "使う期間を選ぶ"}</h1>
+  return <form onSubmit={submit} className={`p3-page p3-limit mx-auto w-full max-w-lg space-y-3 sm:space-y-4 sm:py-4 ${billingSurface}`}>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-1 gap-y-1 [&>p]:text-[13px] [&_strong]:mx-0.5 [&_strong]:text-[28px] sm:[&_strong]:text-[32px]">
+      <h1 className={billingTitle}>{openingTrial ? "無料体験のお申し込み" : "使う期間を選ぶ"}</h1>
       <MonthlyPrice compact />
     </div>
     {openingTrial && <p role="status" className="text-sm">決済画面を開いています…</p>}
@@ -297,28 +299,28 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
       renewal={renewal} onRenewal={chooseRenewal} dateOption={dateOption} onDateOption={setChosenDateOption}
       manualDate={manualDate} onManualDate={setManualDate} disabled={pending} loading={!ready}
       examTerms={examPaymentTerms(offeredDate, quote, examFullMonth, trialDays)} monthlyTerms={trialTerms} />
-    {hasSelection && <div id="checkout-summary" aria-live="polite" className="space-y-1 text-sm leading-6 aria-hidden:invisible"
+    {hasSelection && <div id="checkout-summary" aria-live="polite" className="space-y-1 text-[13px] leading-[1.7] text-pretty text-muted-foreground aria-hidden:invisible"
       aria-hidden={!ready} inert={!ready}>
-      <p className="font-semibold">{renewal === "exam" ? "期間で自動終了" : "解約まで毎月自動更新"} · 月額{monthlyAmount}（税込）{renewal === "exam" && examFullMonth && "・無料期間なし"}</p>
+      <p className="text-sm font-bold text-[#1E2A24] dark:text-[#E9EEEA]">{renewal === "exam" ? "期間で自動終了" : "解約まで毎月自動更新"} · 月額{monthlyAmount}（税込）{renewal === "exam" && examFullMonth && "・無料期間なし"}</p>
       {notice && <p>{trial > 0 && "無料期間が適用される場合、"}{notice}</p>}
       {trial > 0 && renewal === "exam" && <p>以前に無料期間を使ったカードでは、申込時に{monthlyAmount}を請求します。</p>}
       <p>契約管理の「更新設定を変更・解約」からいつでも解約できます。現在の期間末まで利用できます。</p>
     </div>}
-    {!ready && <div role="status" className="h-14 rounded-xl bg-muted">
+    {!ready && <div role="status" className="h-14 rounded-[14px] bg-muted">
       <span className="sr-only">使う期間を読み込んでいます</span>
     </div>}
     {ready && <>
       {error && <p role="alert" className="text-sm font-semibold text-destructive">{error.message}</p>}
       {error?.signIn
-        ? <Button asChild size="xl" className="min-h-14 w-full"><Link href={`/auth/signin?switchAccount=1&callbackUrl=${encodeURIComponent(retryHref)}`}>ログインし直す</Link></Button>
+        ? <Button asChild size="xl" className={checkoutButton}><Link href={`/auth/signin?switchAccount=1&callbackUrl=${encodeURIComponent(retryHref)}`}>ログインし直す</Link></Button>
         : <Button type="submit" disabled={pending || !canSubmit}
           aria-describedby={renewal ? `${renewal}-billing-summary${canSubmit ? " checkout-summary" : ""}` : undefined}
-          size="xl" className="min-h-14 w-full whitespace-normal px-4 py-3 transition-transform disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100">
+          size="xl" className={checkoutButton + " disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"}>
           {pending ? "決済画面へ移動しています…" : !renewal ? "期間を選んでください" : !canSubmit ? "受験日を選んでください" : "決済へ進む"}
         </Button>}
-      <MonthlyLegalLinks />
-      {error && !error.signIn && <Link href={fallback} className="study-link">料金・契約の画面へ</Link>}
     </>}
+    <MonthlyLegalLinks />
+    {ready && error && !error.signIn && <Link href={fallback} className="study-link">料金・契約の画面へ</Link>}
     </>}
     {returnTo && <Link href={returnTo} onNavigate={() => { leaving.current = true; }}
       className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">元の学習ページに戻る</Link>}

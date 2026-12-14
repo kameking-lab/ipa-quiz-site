@@ -551,6 +551,7 @@ export function examTopTitle(exam: ExamCode): string {
 
 export function examTopDescription(exam: ExamCode, questionCount: number): string {
     if (isIpaTop(exam)) return ipaTopDescription(exam, examFullName(exam), getQuestionsByExamStrict(exam));
+    if (exam === "maff-chikusan") return examMetaDescription(exam, questionCount);
     if (exam === "kokka-ippan-dai" || exam === "kokka-sogo-in" || exam === "toukei1" || exam === "literas" || exam === "cfp" || exam === "boueki-c" || exam === "service2" || exam === "apef3" || exam === "ishi" || exam === "shika-ishi" || exam === "rinsho-kensagishi" || exam === "shinryo-hoshasengishi" || exam === "gijutsushi1-kensetsu")
         return examMetaDescription(exam, questionCount);
     const base = questionFormatCopy(EXAM_DESCRIPTIONS[exam] ?? "");
@@ -558,6 +559,7 @@ export function examTopDescription(exam: ExamCode, questionCount: number): strin
 }
 
 const EXAM_FULL_NAMES: Record<ExamCode, string> = {
+  "maff-chikusan": "農林水産省 畜産系技術職員採用試験",
   "kaijo-hoan-gakko": "海上保安学校学生採用試験",
   keimukan: "刑務官採用試験",
   "kokka-sogo-kyoyo": "国家公務員採用総合職試験（大卒程度試験・教養区分）",
@@ -1082,6 +1084,7 @@ export function examFullName(exam: ExamCode): string {
 }
 
 const EXAM_META_DESC_DIVERSE: Record<ExamCode, (c: string, y: number, k: number) => string> = {
+  "maff-chikusan": (c) => `農林水産省 畜産系技術職員採用試験の${publishedYearRange("maff-chikusan")}の専門試験（多肢選択式）から${c}問を収録。家畜の繁殖、飼料、衛生などを公式正答と全肢解説で学べます。`,
   "kaijo-hoan-gakko": (c) => `海上保安学校学生採用試験の基礎能力試験と学科試験から${c}問を収録。公式正答と全肢の解説で演習できます。`,
   keimukan: (c) => `刑務官採用試験の基礎能力試験から${c}問を収録。公式正答と全肢の解説で演習できます。`,
   "kokka-sogo-kyoyo": (c) => `国家総合職（大卒程度・教養区分）の基礎能力試験Ⅰ部・Ⅱ部から${c}問を収録。公式正答と全肢の解説で演習できます。`,

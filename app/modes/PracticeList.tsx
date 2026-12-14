@@ -24,7 +24,7 @@ export function PracticeList({ exam, title, summary, total, extra, sessions, chi
         </Link>
       </Button>
       <header className="mb-4 space-y-3 sm:mb-6">
-        <h1 className="text-2xl leading-snug font-bold tracking-tight text-balance text-foreground sm:text-3xl">
+        <h1 className="study-title text-balance text-foreground">
           {title}
         </h1>
         <div className="flex flex-wrap gap-2">
@@ -34,7 +34,7 @@ export function PracticeList({ exam, title, summary, total, extra, sessions, chi
         </div>
         {sessions}
       </header>
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">{children}</div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">{children}</div>
     </main>
   );
 }
@@ -51,11 +51,11 @@ export function PracticeLink({ href, title, count, children }: PracticeLinkProps
     <Link
       prefetch={false}
       href={href}
-      className="study-focus flex min-h-16 items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-3 text-card-foreground transition-colors hover:border-primary active:bg-primary-soft"
+      className="study-focus study-press flex min-h-16 items-center gap-3 rounded-2xl bg-card px-4 py-3.5 text-card-foreground shadow-paper hover:bg-primary-soft active:bg-primary-soft"
     >
       <span className="min-w-0 flex-1 wrap-anywhere">
         <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-          <span className="text-base leading-snug font-semibold">{title}</span>
+          <span className="text-base leading-snug font-bold">{title}</span>
           <Badge variant="soft" className="shrink-0 font-semibold tabular-nums">{count}</Badge>
         </span>
         {children}

@@ -15,6 +15,7 @@ import { ContentPage } from "@/mobile/server/ContentPage";
 import { displayQuestionExplanation, questionExplanationParts } from "@/lib/questions/explanation-display";
 import { questionTopicContinuation } from "@/lib/questions/question-topic-practice";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
+import { QuestionWeakMark } from "@/components/quiz/WeakMark";
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
 import { hasUnrenderableContent } from "@/lib/questions/content-quality";
 import { getChoiceKeys } from "@/lib/questions/answers";
@@ -185,6 +186,7 @@ export default async function QuestionPage({
   const imageSizes = await questionPageImageSizes(q);
   const questionNumber = questionNumberForLearner(q);
   const questionContext = questionHeadingContext(q);
+  const edition = questionSourceEdition(q);
   const showRealExplanation = !isPlaceholderExplanation(q);
 
   // 分野見出しリンクは /[exam]/topic/[category] へ張るが、そのページは
@@ -354,11 +356,13 @@ export default async function QuestionPage({
       {/* Header */}
       <header className={`${questionHeroClassName} p3-question-hero mb-2 sm:mb-3`} data-auto-ad-keep-clear="question-hero">
         <div className="min-w-0 self-center">
-        <h1 className="font-semibold leading-tight text-foreground">
-          <span className="block text-sm break-keep wrap-anywhere">{questionContext}</span>{" "}
-          <span className="mt-1 block font-display text-2xl leading-tight tabular-nums sm:text-[32px]">{questionNumber}</span>
-          <span className="block text-xs font-normal leading-normal text-muted-foreground">{questionHeadingDetail(q)}</span>
+        <h1 className="inline font-semibold">
+          <Badge>{edition}</Badge>{" "}
+          <Badge>{questionContext.slice(edition.length).trim()}</Badge>{" "}
+          <br /><span className="study-title mt-1">{questionNumber}</span>
+          <span className="sr-only"> {questionHeadingDetail(q)}</span>
         </h1>
+        {categoryLabel && <Badge className="ml-2 align-middle">{categoryLabel}</Badge>}
         {(q.explanationCoverage === "official-summary" || q.isCalculation) && (
           <div className="mt-2 flex flex-wrap gap-2 text-xs">
             {q.explanationCoverage === "official-summary" && <Badge variant="outline">公式正答と一般解説</Badge>}
@@ -400,8 +404,9 @@ export default async function QuestionPage({
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"
-        className="p3-listed selectable-content px-3.5 py-3 text-base leading-[1.78] text-foreground"
+        className="p3-listed selectable-content flow-root px-4 py-3 text-[17px] leading-[1.85] wrap-anywhere text-foreground sm:p-5"
       >
+        {hasAnswerCard && q.type !== "descriptive" && q.type !== "essay" && <QuestionWeakMark id={q.id} exam={q.exam} compact />}
         {q.lawReferenceDate && (
           <p className="mb-3 text-sm font-medium text-muted-foreground">
             法令基準日: {q.lawReferenceDate}（この日の制度で解答）
@@ -420,8 +425,8 @@ export default async function QuestionPage({
           adds the grading interaction so a search visitor can answer right here
           instead of hopping to /quiz (致命傷⑤). */}
       {hasAnswerCard && (
-        <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-2 sm:mt-4" data-auto-ad-keep-clear="question-choices">
-          <h2 className="mb-1.5 text-sm font-bold">{q.type === "native-b" ? "五つの空欄" : q.type === "numeric" ? "数値記入" : "選択肢"}</h2>
+        <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-3" data-auto-ad-keep-clear="question-choices">
+          <h2 className="mb-1.5 text-lg font-bold">{q.type === "native-b" ? "五つの空欄" : q.type === "numeric" ? "数値記入" : "選択肢"}</h2>
           <QuestionPageAnswerCard key={q.id} question={q} imageSizes={imageSizes} explanation={explanation} explanationSupplement={explanationSupplement}
             source={source} reason={reason} destinations={destinations} />
         </section>
@@ -494,7 +499,7 @@ export default async function QuestionPage({
           {prev && <OfflineStudyLink href={paperQuestionPath(prev)} previous className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
             <ArrowLeft aria-hidden="true" className="size-4 shrink-0" /> 前の問題へ
           </OfflineStudyLink>}
-          <FixedQuestionNextLink nextHref={nextHref} nextQuestionId={destinations.nextQuestionId} questionId={q.id} exam={q.exam} className={`${styles.next} study-focus flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-semibold`}>
+          <FixedQuestionNextLink nextHref={nextHref} nextQuestionId={destinations.nextQuestionId} questionId={q.id} exam={q.exam} className={`${styles.next} study-focus study-press flex min-w-0 flex-1 items-center justify-between gap-2 px-4 py-2 text-base font-bold`}>
             {nextLabel}<ArrowRight aria-hidden="true" className="size-5 shrink-0" />
           </FixedQuestionNextLink>
         </div>

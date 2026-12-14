@@ -67,7 +67,7 @@ test.describe("/q inline answer", () => {
     await expect(result.getByText(/^(正解！|不正解)$/)).toBeVisible();
     await expect(radios.first()).toBeChecked();
     await expect(next).toHaveCSS("background-color", await page.evaluate(() =>
-      document.documentElement.classList.contains("dark") ? "rgb(155, 209, 173)" : "rgb(46, 107, 79)"
+      document.documentElement.classList.contains("dark") ? "rgb(155, 209, 173)" : "rgb(31, 107, 79)"
     ));
     await expect(inlineNext).toHaveCSS("min-height", "54px");
     await expect(continueTopic).toHaveCSS("min-height", "54px");
@@ -133,7 +133,9 @@ test.describe("/q inline answer", () => {
     await expect(inline.getByText("Google Geminiで処理します", { exact: false })).toBeVisible();
     const draft = wrongPrompt + " 選んだ選択肢と正解の違いを確認したいです。";
     await input.fill(draft);
-    await questionLink.click();
+    await inline.getByRole("button", { name: "閉じる", exact: true }).click();
+    await expect(inline).toBeHidden();
+    await expect(questionLink).toBeFocused();
     await questionLink.click();
     await expect(input).toHaveValue(draft);
     expect(sent).toHaveLength(0);

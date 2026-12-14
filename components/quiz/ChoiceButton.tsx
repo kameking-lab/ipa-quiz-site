@@ -59,7 +59,7 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
   },
   ref,
 ) {
-  let state: "idle" | "selected" | "correct" | "wrong" | "revealed-correct" = "idle";
+  let state: "idle" | "selected" | "wrong" | "revealed-correct" = "idle";
   if (revealed) {
     if (correct) state = "revealed-correct";
     else if (selected) state = "wrong";
@@ -96,54 +96,40 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
       aria-keyshortcuts={!revealed && numberKey !== null ? String(numberKey) : undefined}
       data-state={state}
       className={cn(
-        "p3-choice group relative flex w-full items-start gap-3 text-left transition-colors touch-manipulation disabled:cursor-default",
-        paper
-          ? "study-focus min-h-[52px] rounded-lg border px-3 py-[11px]"
-          : "min-h-[64px] rounded-xl border-2 px-4 py-4 sm:gap-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        !revealed &&
-          !disabled &&
-          (paper ? "border-input bg-card hover:border-primary hover:bg-primary-soft active:bg-muted" : "border-border bg-card hover:border-primary hover:bg-primary-soft active:bg-muted"),
-        state === "selected" &&
-          "border-primary bg-primary-soft",
-        state === "revealed-correct" &&
-          (paper ? "border-success-soft-foreground bg-success-soft text-success-soft-foreground" : "border-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-400 dark:bg-emerald-950/50 dark:text-emerald-100"),
-        state === "wrong" &&
-          (paper ? "border-danger-soft-foreground bg-danger-soft text-danger-soft-foreground" : "border-red-500 bg-red-50 text-red-950 dark:border-red-400 dark:bg-red-950/50 dark:text-red-100"),
-        revealed &&
-          state === "idle" &&
-          "border-hairline bg-card text-muted-foreground",
+        "p3-choice group study-focus relative flex w-full touch-manipulation items-center gap-3 rounded-2xl bg-card px-3 py-2 text-left shadow-paper disabled:cursor-default sm:px-4",
+        paper ? "min-h-14" : "min-h-16",
+        !revealed && !disabled && "hover:bg-primary-soft active:bg-primary-soft",
+        state === "selected" && "bg-primary-soft ring-2 ring-primary",
+        state === "revealed-correct" && "bg-success-soft text-success-soft-foreground ring-1 ring-success",
+        state === "wrong" && "bg-danger-soft text-danger-soft-foreground ring-1 ring-destructive",
+        revealed && state === "idle" && "text-muted-foreground",
       )}
     >
       <span
         aria-hidden="true"
         className={cn(
-          "p3-choice-number flex shrink-0 items-center justify-center rounded-full text-sm font-bold",
-          paper ? "size-7" : "size-8",
-          state === "revealed-correct"
-            ? paper ? "bg-success-soft-foreground text-success-soft" : "bg-emerald-700 text-white dark:bg-emerald-400 dark:text-emerald-950"
-            : state === "wrong"
-              ? paper ? "bg-danger-soft-foreground text-danger-soft" : "bg-red-700 text-white dark:bg-red-400 dark:text-red-950"
-              : state === "selected"
-                ? "bg-primary text-primary-foreground"
-                : "bg-muted text-foreground",
+          "p3-choice-number flex min-h-8 min-w-8 shrink-0 items-center justify-center rounded-full px-1 text-sm font-bold",
+          state === "revealed-correct" && (selected
+            ? "bg-success-soft-foreground text-success-soft"
+            : "text-success-soft-foreground ring-1 ring-inset ring-success-soft-foreground"),
+          state === "wrong" && "bg-danger-soft-foreground text-danger-soft",
+          state === "selected" && "bg-primary text-primary-foreground",
+          state === "idle" && "bg-primary-soft text-primary group-active:bg-primary group-active:text-primary-foreground",
         )}
       >
         {displayLabel ?? choiceKey}
       </span>
-      <div className={cn("min-w-0 flex-1 text-base leading-[1.7] wrap-anywhere", !paper && "pt-0.5")}>
+      <div className="min-w-0 flex-1 text-base leading-[1.7] wrap-anywhere">
         <QuestionBody text={text} />
-        {(state === "selected" || state === "revealed-correct" || state === "wrong") && (
-          <span aria-hidden="true" className="mt-1 flex items-center gap-1.5 text-sm font-semibold">
-            {state === "revealed-correct" && <Check className="size-4 shrink-0" />}
-            {state === "wrong" && <X className="size-4 shrink-0" />}
-            {state === "selected" ? "選択中" : state === "wrong" ? "選択した答え（不正解）" : selected ? "正解（選択した答え）" : "正解"}
-          </span>
-        )}
         {imageUrl && imageInAnswer && (
           <CachedImage src={imageUrl} alt={figureAlt} {...imageDimensions} loading="lazy"
             className="mt-3 h-auto w-full max-w-full rounded border border-border bg-white md:w-auto" />
         )}
       </div>
+      <span aria-hidden="true" className="size-5 shrink-0">
+        {state === "revealed-correct" && <Check className="size-5 text-success" strokeWidth={3} />}
+        {state === "wrong" && <X className="size-5 text-destructive" strokeWidth={3} />}
+      </span>
     </button>
   );
   if (!imageUrl) return answer;
