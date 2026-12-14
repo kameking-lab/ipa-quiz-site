@@ -11,7 +11,11 @@ test.describe("1級土木施工管理 第一次検定", () => {
     await expect(page.locator('a[href^="/quiz?mode=year&exam=civil1&year=2026&season=july&session=mondai-a&question="]')).toHaveCount(66);
     await expect(page.locator('a[href^="/quiz?mode=year&exam=civil1&year=2026&season=july&session=mondai-b&question="]')).toHaveCount(34);
     await expect(page.locator('a[href*="question=civil1-2026-july-mondai-b-q7&"]')).toHaveCount(0);
-    await expect(page.getByRole("link", { name: /問題B・施工管理法（応用能力）・必須 21〜35/ })).toBeVisible();
+    const sectionLink = page
+      .getByRole("navigation", { name: "出題区分へ移動", exact: true })
+      .getByRole("link", { name: "問題B・施工管理法（応用能力）・必須 21〜35", exact: true });
+    await expect(sectionLink).toBeVisible();
+    await expect(sectionLink).toHaveAttribute("href", "#civil1-b-required-applied");
     await page.locator('a[href*="question=civil1-2026-july-mondai-a-q3&"]').click();
     const url = new URL(page.url());
     expect(url.pathname).toBe("/quiz");

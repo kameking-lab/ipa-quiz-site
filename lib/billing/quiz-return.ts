@@ -1,7 +1,10 @@
 import type { LimitSource } from "./paywall";
 
+import { jstDateString } from "@/lib/streak/core";
+
 // UI navigation only. Never authorizes practice or changes billing/history data.
 const KEY = "ipa-quiz:billing-return:v1";
+const RETURNED_LIMIT = KEY + ":returned-limit";
 const TTL = 48 * 60 * 60 * 1000;
 type Store = Pick<Storage, "getItem" | "setItem">;
 
@@ -26,19 +29,65 @@ function key(order?: string): string | null {
   return /^[a-zA-Z0-9_-]{1,160}$/.test(order) ? `${KEY}:order:${order}` : null;
 }
 
-export function saveQuizReturn(store: Store, value: unknown, now = Date.now(), order?: string): boolean {
+export function saveQuizReturn(store: Store, value: unknown, now = Date.now(), order?: string, fromLimit = false): boolean {
   const href = safeQuizReturn(value), target = key(order);
   if (!href || !target) return false;
-  try { store.setItem(target, JSON.stringify({ href, expiresAt: now + TTL })); return true; } catch { return false; }
+  const limitDay = order && fromLimit ? jstDateString(new Date(now)) : undefined;
+  try { store.setItem(target, JSON.stringify({ href, expiresAt: now + TTL, limitDay })); return true; } catch { return false; }
 }
 
-export function readQuizReturn(store: Store, now = Date.now(), order?: string): string | null {
+function storedReturn(store: Store, now: number, order?: string) {
   const target = key(order);
   if (!target) return null;
   try {
-    const item = JSON.parse(store.getItem(target) ?? "null");
-    if (!item || !Number.isFinite(item.expiresAt) || item.expiresAt <= now || item.expiresAt > now + TTL) return null;
-    return safeQuizReturn(item.href);
+    const item = JSON.parse(store.getItem(target) ?? "null") as { href?: unknown; expiresAt?: unknown; limitDay?: unknown } | null;
+    if (!item || typeof item.expiresAt !== "number" || !Number.isFinite(item.expiresAt) || item.expiresAt <= now || item.expiresAt > now + TTL) return null;
+    const href = safeQuizReturn(item.href);
+    return href ? { target, href, expiresAt: item.expiresAt, limitDay: item.limitDay } : null;
+  } catch { return null; }
+}
+
+export function readQuizReturn(store: Store, now = Date.now(), order?: string): string | null {
+  return storedReturn(store, now, order)?.href ?? null;
+}
+
+/** Match the server's order before consuming a same-tab, same-day limit return.
+ * Keep the normal resume link intact on refresh. */
+export function takeLimitReturn(store: Store, order: string, returnTo: unknown, now = Date.now()): string | null {
+  const item = storedReturn(store, now, order);
+  if (!item || item.limitDay !== jstDateString(new Date(now)) || item.href !== safeQuizReturn(returnTo)) return null;
+  try {
+    store.setItem(item.target, JSON.stringify({ href: item.href, expiresAt: item.expiresAt }));
+    const path = new URL(item.href, "https://quiz.invalid").pathname;
+    if (path === "/mock-exam" || path === "/review") {
+      store.setItem(RETURNED_LIMIT, JSON.stringify({ order, day: item.limitDay }));
+    }
+    return item.href;
+  } catch { return null; }
+}
+
+/** A paid return may cross midnight. Resume a review question, never a mock-exam limit. */
+export function markPaidReviewReturn(store: Store, order: string, returnTo: string, now = Date.now()) {
+  const href = safeQuizReturn(returnTo);
+  if (!href) return;
+  const url = new URL(href, "https://quiz.invalid");
+  if (url.pathname !== "/review" || !url.searchParams.get("question")) return;
+  if (saveQuizReturn(store, href, now, order)) {
+    store.setItem(RETURNED_LIMIT, JSON.stringify({ order, day: jstDateString(new Date(now)) }));
+  }
+}
+
+/** Only restore the first matching page after a verified checkout return. */
+export function takeReturnedLimit(now = Date.now()): URL | null {
+  try {
+    const store = window.sessionStorage;
+    const item = JSON.parse(store.getItem(RETURNED_LIMIT) ?? "null");
+    if (!item) return null;
+    store.removeItem(RETURNED_LIMIT);
+    if (typeof item.order !== "string" || item.day !== jstDateString(new Date(now))) return null;
+    const href = readQuizReturn(store, now, item.order);
+    const current = new URL(window.location.href);
+    return href === current.pathname + current.search ? current : null;
   } catch { return null; }
 }
 

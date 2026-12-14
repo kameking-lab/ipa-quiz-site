@@ -25,7 +25,8 @@ import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
 import { MockExamRunner } from "./MockExamRunner";
 import { jstDateString } from "@/lib/streak/core";
 import { useJapanDate } from "@/hooks/useJapanDate";
-import { fetchPracticeBatch } from "@/lib/billing/guest-client";
+import { takeReturnedLimit } from "@/lib/billing/quiz-return";
+import { fetchPracticeBatch, reportPracticeLimit } from "@/lib/billing/guest-client";
 import { nativeClient, NATIVE_HEADER } from "@/mobile/shared/contracts";
 
 const AVAILABLE_EXAMS = Object.keys(MOCK_EXAM_CONFIGS) as MockExamCode[];
@@ -120,13 +121,20 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery, allow
   }, []);
 
   // The callback URL identifies the previous step. The current account decides access.
+  const returnedFromLimit = React.useRef(false);
   React.useEffect(() => {
-    if (allowFeedback && location.hash === "#feedback-unlock") {
+    const returned = takeReturnedLimit();
+    if (returned?.pathname === "/mock-exam" && returned.searchParams.get("exam") === initialExam &&
+        returned.searchParams.get("count") === countFromQuery) returnedFromLimit.current = true;
+    // The marker is single-use. Keep it across Strict Mode's abort and restart.
+    if (returnedFromLimit.current) {
+      void checkAccess(initialExam, jstDateString());
+    } else if (allowFeedback && location.hash === "#feedback-unlock") {
       const day = new URLSearchParams(location.search).get("limitedOn");
       if (day === jstDateString()) void checkAccess(initialExam, day);
     }
     return () => pending.current?.abort();
-  }, [allowFeedback, checkAccess, initialExam]);
+  }, [allowFeedback, checkAccess, initialExam, countFromQuery]);
 
   const startMock = async () => {
     pending.current?.abort();
@@ -142,11 +150,13 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery, allow
       const res = await fetchPracticeBatch(`/api/mock-exam/${exam}?mode=balanced&count=${questionCount}`, { signal: request.signal });
       if (!res.ok) {
         const body = (await res.json().catch(() => null)) as
-          | { error?: string; message?: string }
+          | { error?: string; message?: string; access?: unknown }
           | null;
         if (request.signal.aborted) return;
-        if (body?.error === "daily_limit") setDenial({ exam, day: jstDateString() });
-        else setError(body?.message ?? "問題の取得に失敗しました。");
+        if (body?.error === "daily_limit") {
+          reportPracticeLimit(body.access, "denied");
+          setDenial({ exam, day: jstDateString() });
+        } else setError(body?.message ?? "問題の取得に失敗しました。");
         return;
       }
       const data = (await res.json()) as MockExamFetchResponse;
@@ -155,6 +165,7 @@ function SupportedMockExamLanding({ initialExam, returnTo, countFromQuery, allow
         setError("問題が不足しています。");
         return;
       }
+      reportPracticeLimit(data.access, "last_free_question", data.questions.at(-1)?.id);
       // Starting fresh: drop any previous saved session for any exam.
       if (location.hash === "#feedback-unlock") window.history.replaceState(window.history.state, "", location.pathname + location.search);
       clearActiveSession();

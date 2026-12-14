@@ -57,8 +57,8 @@ describe("weak list uses the common assessed history", () => {
     });
     render(<DueReview initialExam="" allowFeedback={false} />);
     fireEvent.change(await screen.findByRole("combobox", { name: "復習する資格" }), { target: { value: "ip" } });
-    const plan = await screen.findByRole("link", { name: "7日間無料で始める" });
-    expect(new URL(plan.getAttribute("href")!, location.origin).searchParams.get("returnTo")).toBe("/review?exam=ip");
+    const plan = await screen.findByRole("link", { name: "7日間無料で始める（自動更新）" });
+    expect(new URL(plan.getAttribute("href")!, location.origin).searchParams.get("returnTo")).toBe(denied === "/api/billing/question" ? `/review?exam=ip&question=${q.id}` : "/review?exam=ip");
     expect(fetch).not.toHaveBeenCalledWith("/api/feedback-unlock", expect.anything());
   });
 
@@ -153,7 +153,7 @@ describe("weak list uses the common assessed history", () => {
     });
     const view = render(<DueReview initialExam="ip" returnTo="/ip" allowFeedback={false} />);
     fireEvent.click(await screen.findByRole("button", { name: "復習予定のない正解を解き直す" }));
-    const plan = await screen.findByRole("link", { name: /毎月更新の申込へ|7日間無料で始める/ });
+    const plan = await screen.findByRole("link", { name: "月額プランで続きを解く" });
     const resume = new URL(plan.getAttribute("href")!, location.origin).searchParams.get("returnTo")!;
     const params = Object.fromEntries(new URL(resume, location.origin).searchParams);
     expect(params).toEqual({ exam: "ip", mode: "unscheduled", returnTo: "/ip" });

@@ -3,7 +3,7 @@ import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { QuestionFigures } from "./QuestionFigures";
 import { hasUnrenderableContent } from "@/lib/questions/content-quality";
-import { P3Mascot } from "@/components/ui/P3Mascot";
+import { P3Mascot, questionHeroClassName } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
 import type { Question } from "@/lib/questions/types";
 import { questionNumberForLearner } from "@/lib/questions/display";
@@ -23,15 +23,16 @@ export function QuestionCard({
   illustrated?: boolean;
 }) {
   const source = hasUnrenderableContent(question) ? questionSourceLinks(question).question : undefined;
+  const progressLabel = progress && `${progress.current + 1}問目 / ${progress.total}問中`;
   return (
-    <div data-study-presence-exam={question.exam} className="space-y-3">
-      <div className={illustrated ? "p3-quiz-hero p3-landscape p3-hero" : undefined}>
+    <div data-study-presence-exam={question.exam} className={illustrated ? "space-y-2 sm:space-y-3" : "space-y-3"}>
+      <div className={illustrated ? `${questionHeroClassName} p3-quiz-hero` : undefined}>
         <div className="flex min-w-0 flex-wrap items-center gap-1.5 self-center text-xs">
-          <Badge variant="outline">
+          <Badge variant="outline" className="break-keep wrap-anywhere">
             {questionSourceExam(question)} {questionSourceEdition(question)}
           </Badge>
           {illustrated
-            ? <strong className="basis-full font-display text-3xl leading-tight tabular-nums">{questionNumberForLearner(question)}</strong>
+            ? <strong className="font-display text-2xl leading-tight tabular-nums sm:basis-full sm:text-3xl">{questionNumberForLearner(question)}</strong>
             : <Badge variant="default">{questionNumberForLearner(question)}</Badge>}
           {question.explanationCoverage === "official-summary" && <Badge variant="outline">公式正答と一般解説</Badge>}
           <Badge variant="default">{practiceCategoryLabel(question.category, question.exam)}</Badge>
@@ -41,16 +42,16 @@ export function QuestionCard({
             </Badge>
           ))}
           {question.isCalculation && <Badge variant="warn">計算</Badge>}
-          {progress && (
-            <span className={illustrated ? "font-medium text-muted-foreground tabular-nums" : "ml-auto font-medium text-zinc-600 dark:text-zinc-300"}>
-              {progress.current + 1}問目 / {progress.total}問中
-            </span>
+          {progressLabel && (
+            illustrated
+              ? <Badge className="tabular-nums">{progressLabel}</Badge>
+              : <span className="ml-auto font-medium text-zinc-600 tabular-nums dark:text-zinc-300">{progressLabel}</span>
           )}
         </div>
         {illustrated && <P3Mascot exam={question.exam} />}
       </div>
       <div className={cn("selectable-content rounded-2xl border bg-card text-base leading-relaxed text-card-foreground shadow-sm",
-        illustrated ? "border-hairline p-3.5" : "border-border p-5")}>
+        illustrated ? "border-hairline px-3.5 py-2.5 sm:py-3.5" : "border-border p-5")}>
         {question.lawReferenceDate && (
           <p className="mb-3 text-sm font-medium text-muted-foreground">
             法令基準日: {question.lawReferenceDate}（この日の制度で解答）

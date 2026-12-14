@@ -69,6 +69,23 @@ it("expiry, sign-out and an online 403 disable already downloaded questions",asy
   await d.updateRights(rights(),publicKey);await expect(d.download("ip",async()=>new Response(null,{status:403}),()=>{},new AbortController().signal)).rejects.toThrow();await expect(d.load("ip")).rejects.toThrow();
   await d.updateRights(rights(),publicKey);vi.spyOn(Date,"now").mockReturnValue(Date.now()+7200000);await expect(d.load("ip")).rejects.toThrow("期限");vi.restoreAllMocks();
 });
+it("hides expired packs without losing the owner required for online renewal", async () => {
+  const {d, request, questions} = await fixture();
+  const signal = new AbortController().signal;
+  await d.download("ip", request, () => {}, signal);
+  const before = await d.rights();
+  const clock = vi.spyOn(Date, "now").mockReturnValue(Date.now() + 7200000);
+  try {
+    await expect(d.inspect("ip", signal)).rejects.toThrow("期限");
+    expect(await d.rights()).toEqual(before);
+    await d.updateRights(rights(), publicKey);
+    expect((await d.inspect("ip", signal)).questions).toEqual(questions);
+    await expect(d.load("ip")).resolves.toEqual(questions);
+    await d.invalidate();
+    await expect(d.inspect("ip", signal)).rejects.toThrow("有料会員専用");
+    expect(await d.rights()).toBeNull();
+  } finally { clock.mockRestore(); }
+});
 it("invalidation wins over an authorization write already in flight",async()=>{
   const {d}=await fixture();
   let release!:()=>void,started!:()=>void;
@@ -232,4 +249,76 @@ it("revokes the live grant at the signed deadline without another question reque
     await vi.waitFor(() => expect(dispatchEvent).toHaveBeenCalledWith(expect.objectContaining({type:"mobile:offline-rights-changed"})));
     await expect(d.rights()).resolves.toBeNull();
   } finally { vi.useRealTimers(); vi.unstubAllGlobals(); }
+});
+
+it("switches FP2 theory and practical together, keeping the old set on a second-part failure", async () => {
+  const {d, entry} = await fixture();
+  const codes = ["fp2", "material.fp2-practical"];
+  async function edition(version: string) {
+    return Promise.all(codes.map(async code => {
+      const questions = [{id:code+"-1", explanation:version}];
+      const revision = hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(questions))));
+      return {entry:{...entry, code, count:1, qualification:"fp2", revision}, questions, nextOffset:null, entitlement:rights()};
+    }));
+  }
+  const old = await edition("old"), fresh = await edition("new");
+  const save = (parts: typeof old, fail = false) => d.downloadGroup(parts.map(p => p.entry), async path => {
+    const params = new URL(path,"https://example.org").searchParams;
+    const page = parts.find(p => p.entry.code === params.get("exam"))!;
+    expect(params.get("revision")).toBe(page.entry.revision);
+    if (fail && page === parts[1]) throw new Error("offline");
+    return Response.json(page);
+  }, () => {}, new AbortController().signal);
+  await expect(save(old, true)).rejects.toThrow("offline");
+  expect(await d.list()).toEqual({});
+  expect(memory.files.size).toBe(0);
+  await save(old);
+  const committed = await d.list();
+  await expect(save(fresh, true)).rejects.toThrow("offline");
+  expect(await d.list()).toEqual(committed);
+  expect(memory.files.size).toBe(2);
+  for (const part of old) expect(await new Downloads(publicKey).load(part.entry.code)).toEqual(part.questions);
+  await save(fresh);
+  for (const part of fresh) expect(await d.load(part.entry.code)).toEqual(part.questions);
+  expect(memory.files.size).toBe(2);
+  await d.removeQualification(codes[1]);
+  expect(memory.files.size).toBe(0);
+});
+
+it("checks the stored body, owner and signed expiry even if the index remains", async () => {
+  const {d,request} = await fixture();
+  await d.download("ip",request,()=>{}, {aborted:false} as AbortSignal);
+  const {file, until} = await d.open("ip");
+  expect(until).toBeGreaterThan(Date.now());
+  await d.updateRights({...rights(token("u2")),userId:"u2"},publicKey);
+  await expect(d.open("ip")).rejects.toThrow();
+  await d.updateRights(rights(),publicKey);
+  memory.files.set(file.path,"[]");
+  await expect(d.open("ip")).rejects.toThrow("壊れ");
+  memory.files.delete(file.path);
+  await expect(d.open("ip")).rejects.toThrow();
+});
+
+it("does not commit a server revision that changed after opening the catalog", async () => {
+  const {d, entry, request} = await fixture();
+  await expect(d.downloadGroup([{...entry,revision:"other"}],request,()=>{},new AbortController().signal)).rejects.toThrow("更新");
+  expect(memory.files.size).toBe(0);
+});
+
+it("allows verified packs without overwriting unreadable history, but never another account's pack", async () => {
+  const {d,request}=await fixture();
+  await d.download("ip",request,()=>{},new AbortController().signal);
+  const {restoreSavedSession} = await import("../src/saved-study");
+  const storage = await import("../src/portable-storage");
+  const restore = vi.spyOn(storage,"restoreStudy").mockRejectedValue(new Error("corrupt history"));
+  try {
+    const session = await restoreSavedSession((await d.rights())!.access.userId);
+    expect(restore).toHaveBeenCalledWith("u1");
+    expect(session).toMatchObject({canPersist:false,owner:null,packOwner:"u1"});
+    expect((await d.open("ip")).file.owner).toBe(session.packOwner);
+    memory.preferences.set("kakomon:portable-study:active:v2",JSON.stringify({owner:"u2"}));
+    expect((await restoreSavedSession("u1")).packOwner).toBeNull();
+    await d.invalidate();
+    await expect(d.open("ip")).rejects.toThrow("有料会員専用");
+  } finally { restore.mockRestore(); }
 });

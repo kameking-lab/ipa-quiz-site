@@ -8,6 +8,7 @@ import { planStartHref, readQuizReturn } from "@/lib/billing/quiz-return";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { PRACTICE_PAYWALL_VERSION } from "@/lib/billing/paywall";
 import { createTrialCheckoutHref } from "@/lib/billing/trial-checkout-client";
+import { LS_KEYS } from "@/lib/storage/keys";
 
 const { auth, redirect, signIn, status, examSignupState, capture, trackEvent } = vi.hoisted(() => ({
   auth: vi.fn<() => Promise<{ user: { id: string } } | null>>(),
@@ -68,7 +69,7 @@ it("takes a signed-out PC learner from the free-trial link through sign-in to ho
   vi.stubGlobal("location", { ...window.location, assign, replace });
 
   render(<PracticeDailyLimit resumeHref={question} allowFeedback={false} />);
-  const trial = await screen.findByRole("link", { name: "7日間無料で始める" });
+  const trial = await screen.findByRole("link", { name: "7日間無料で始める（自動更新）" });
   expect(screen.getByText("このPCで申し込めます。")).toBeVisible();
   expect(screen.getByRole("button", { name: "スマホで続ける" })).toBeVisible();
   fireEvent.click(trial);
@@ -97,15 +98,15 @@ it("takes a signed-out PC learner from the free-trial link through sign-in to ho
   const checkoutRequests = fetcher.mock.calls.filter(([url]) => url === "/api/billing/checkout");
   expect(checkoutRequests).toHaveLength(1);
   expect(checkoutRequests[0][1]?.method).toBe("POST");
-  expect(JSON.parse(checkoutRequests[0][1]?.body as string)).toEqual({ terms: expect.stringMatching(/^[a-f0-9]{64}$/), examDate: null, returnTo: question });
+  expect(JSON.parse(checkoutRequests[0][1]?.body as string)).toEqual({ terms: expect.stringMatching(/^[a-f0-9]{64}$/), renewal: "monthly", examDate: null, returnTo: question });
   expect(readQuizReturn(sessionStorage, Date.now(), "order-1")).toBe(question);
-  expect(capture).toHaveBeenCalledWith("checkout_started", expect.objectContaining({ source: "trial_auto" }));
+  expect(capture).toHaveBeenCalledWith("checkout_started", expect.objectContaining({ source: "trial_auto", renewal: "monthly" }), "order-1");
   expect(capture).not.toHaveBeenCalledWith("checkout_plan_viewed", expect.anything());
   expect(trackEvent).not.toHaveBeenCalledWith(expect.objectContaining({ step: "checkout_click" }));
 
   cleanup();
   render(await StartCheckoutPage({ searchParams: searchParams(callback) }));
-  expect(await screen.findByRole("radio", { name: "毎月更新" })).toBeChecked();
+  expect(await screen.findByRole("radio", { name: "自動更新（いつでも解約できる）" })).not.toBeChecked();
   expect(fetcher.mock.calls.filter(([url]) => url === "/api/billing/checkout")).toHaveLength(1);
   expect(capture).toHaveBeenCalledWith("checkout_plan_viewed", expect.anything());
 });
@@ -117,8 +118,37 @@ it.each([undefined, "c965a749-d7a5-49a2-a193-814771f90b14"])("requires confirmat
   vi.stubGlobal("fetch", fetcher);
   const href = planStartHref(question, PRACTICE_PAYWALL_VERSION, { intent: "trial", trialAttempt });
   render(await StartCheckoutPage({ searchParams: searchParams(href) }));
+  expect(await screen.findByRole("button", { name: "期間を選んでください" })).toBeDisabled();
+  const monthly = screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" });
+  expect(monthly).not.toBeChecked();
+  fireEvent.click(monthly);
   expect(await screen.findByRole("button", { name: "決済へ進む" })).toBeEnabled();
   expect(fetcher).not.toHaveBeenCalled();
+});
+
+it.each(["storage", "expired", "checkout"])("requires a new choice after a failed trial handoff with an available exam date (%s)", async failure => {
+  auth.mockResolvedValue({ user: { id: "learner" } });
+  examSignupState.mockResolvedValue("open");
+  status.mockResolvedValue({ entitled: false, subscription: null, trialDays: PLAN_OFFER.trialDays });
+  localStorage.setItem(LS_KEYS.studyPlans, JSON.stringify([{ input: { exam: "ap", examDate: "2099-01-31" } }]));
+  if (failure === "storage") Reflect.deleteProperty(navigator, "locks");
+  const href = await issueTrial() ?? planStartHref(question, PRACTICE_PAYWALL_VERSION, { intent: "trial" });
+  if (failure === "expired") {
+    const attempt = JSON.parse(localStorage.getItem(LS_KEYS.billingTrialCheckout)!);
+    localStorage.setItem(LS_KEYS.billingTrialCheckout, JSON.stringify({ ...attempt, expiresAt: Date.now() - 1 }));
+  }
+  const checkout = vi.fn(async () => Response.json({}, { status: 503 }));
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => url === "/api/billing/checkout" ? checkout() : Response.json({ sessions: [] })));
+  render(await StartCheckoutPage({ searchParams: searchParams(href) }));
+  expect(await screen.findByText(/無料体験の申込を引き継げませんでした/)).toBeVisible();
+  expect(await screen.findByRole("button", { name: "期間を選んでください" })).toBeDisabled();
+  const exam = screen.getByRole("radio", { name: "期間で自動終了" });
+  expect(exam).not.toBeChecked();
+  expect(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" })).not.toBeChecked();
+  expect(checkout).toHaveBeenCalledTimes(failure === "checkout" ? 1 : 0);
+  fireEvent.click(exam);
+  expect(screen.getByRole("combobox")).toHaveValue("plan");
+  expect(screen.getByRole("button", { name: "決済へ進む" })).toBeEnabled();
 });
 
 it("requires confirmation if the signed-in account already used its trial", async () => {
@@ -128,7 +158,11 @@ it("requires confirmation if the signed-in account already used its trial", asyn
   vi.stubGlobal("fetch", fetcher);
   render(await StartCheckoutPage({ searchParams: searchParams(await issueTrial()) }));
   expect(await screen.findByText(/このアカウントは無料体験の対象外です。/)).toBeVisible();
-  expect(screen.getByRole("radio", { name: "毎月更新" })).toHaveAccessibleDescription(/申込時に\s*980円/);
+  expect(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" })).toHaveAccessibleDescription(/申込時に\s*980円/);
+  expect(await screen.findByRole("button", { name: "期間を選んでください" })).toBeDisabled();
+  const monthly = screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" });
+  expect(monthly).not.toBeChecked();
+  fireEvent.click(monthly);
   expect(screen.getByRole("button", { name: "決済へ進む" })).toBeEnabled();
   expect(screen.getByRole("link", { name: "元の学習ページに戻る" })).toHaveAttribute("href", question);
   expect(fetcher).not.toHaveBeenCalled();
@@ -147,6 +181,10 @@ it("offers a manual retry and a return link when opening hosted checkout fails",
   expect(await screen.findByRole("alert")).toHaveTextContent("購入済みか確認できませんでした。");
   expect(screen.getByRole("link", { name: "元の学習ページに戻る" })).toHaveAttribute("href", question);
   expect(fetcher).toHaveBeenCalledTimes(1);
+  expect(await screen.findByRole("button", { name: "期間を選んでください" })).toBeDisabled();
+  const monthly = screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" });
+  expect(monthly).not.toBeChecked();
+  fireEvent.click(monthly);
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
   await waitFor(() => expect(replace).toHaveBeenCalledExactlyOnceWith(stripe));
   expect(fetcher).toHaveBeenCalledTimes(2);
@@ -172,13 +210,27 @@ it("selects the exam plan linked from the daily limit and waits for a date", asy
   auth.mockResolvedValue({ user: { id: "learner" } });
   status.mockResolvedValue({ entitled: false, subscription: null, trialDays: PLAN_OFFER.trialDays });
   render(await StartCheckoutPage({ searchParams: searchParams(href) }));
-  const exam = screen.getByRole("radio", { name: "試験日まで" });
+  const exam = await screen.findByRole("radio", { name: "期間で自動終了" });
   await waitFor(() => expect(exam).toBeEnabled());
   expect(exam).toBeChecked();
-  expect(screen.getByRole("radio", { name: "毎月更新" })).not.toBeChecked();
+  expect(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" })).not.toBeChecked();
   expect(screen.getByLabelText("受験日")).toBeVisible();
   expect(screen.getByRole("button", { name: "受験日を選んでください" })).toBeDisabled();
   expect(fetcher.mock.calls.some(([url]) => url === "/api/billing/checkout")).toBe(false);
+});
+
+it("finds the blocked qualification without turning an all-exam review into a filtered review", async () => {
+  auth.mockResolvedValue({ user: { id: "learner" } });
+  examSignupState.mockResolvedValue("open");
+  status.mockResolvedValue({ entitled: false, subscription: null, trialDays: PLAN_OFFER.trialDays });
+  const returnTo = "/review?question=ap-2023h-am-q12";
+  const href = planStartHref(returnTo, PRACTICE_PAYWALL_VERSION);
+  const fetcher = vi.fn(async () => Response.json({ sessions: [] }));
+  vi.stubGlobal("fetch", fetcher);
+  render(await StartCheckoutPage({ searchParams: searchParams(href) }));
+  expect(await screen.findByLabelText("受験日")).toBeVisible();
+  expect(fetcher).toHaveBeenCalledWith("/api/exam-schedule/ap", expect.anything());
+  expect(screen.getByRole("link", { name: "元の学習ページに戻る" })).toHaveAttribute("href", returnTo);
 });
 
 it("keeps a manual exam selection and date when retrying after sign-in", async () => {
@@ -193,7 +245,7 @@ it("keeps a manual exam selection and date when retrying after sign-in", async (
     ? checkout(String(init?.body)) : Response.json({ sessions: [] })));
   render(await StartCheckoutPage({ searchParams: searchParams(await issueTrial()) }));
   expect(await screen.findByRole("alert")).toBeVisible();
-  const exam = screen.getByRole("radio", { name: "試験日まで" });
+  const exam = await screen.findByRole("radio", { name: "期間で自動終了" });
   await waitFor(() => expect(exam).toBeEnabled());
   fireEvent.click(exam);
   const examDate = "2099-01-31";
@@ -212,7 +264,7 @@ it("keeps a manual exam selection and date when retrying after sign-in", async (
   cleanup();
   render(await StartCheckoutPage({ searchParams: searchParams(callback) }));
   await waitFor(() => expect(screen.getByRole("button", { name: "決済へ進む" })).toBeEnabled());
-  expect(screen.getByRole("radio", { name: "試験日まで" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "期間で自動終了" })).toBeChecked();
   expect(screen.getByLabelText("受験日")).toHaveValue(examDate);
   expect(checkout).toHaveBeenCalledTimes(2);
 });

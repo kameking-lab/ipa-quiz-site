@@ -3,7 +3,7 @@ import { Filesystem, Directory } from "@capacitor/filesystem";
 import { Preferences } from "@capacitor/preferences";
 import { downloads, hex, type DownloadIndex } from "./downloads";
 import { protectFile, writeProtected } from "./device-protection";
-import { assetHash, localAssetSrc, releaseAsset } from "./offline-assets";
+import { assetHash, localAssetSrc, releaseAsset, requiredImages, type SavedAsset } from "./offline-assets";
 const ORIGIN = "https://www.kakomon-ai.jp", KEY="kakomon:image-cache:v1", MAX_BYTES=100*1048576;
 interface Cached { path: string; bytes: number; at: number; owner?: string; sha256?: string }
 let queue: Promise<unknown>=Promise.resolve();
@@ -17,15 +17,16 @@ export function cachedImage(raw: string): Promise<string> {
 }
 async function authorizedAssets(generation: number, entries: DownloadIndex) {
   const rights = await downloads.authorize();
-  const assets = new Map(Object.values(entries)
-    .filter(entry => entry.owner === rights.access.userId)
-    .flatMap(entry => Object.entries(entry.assets ?? {})));
+  const files = Object.values(entries).filter(entry => entry.owner === rights.access.userId)
+    .flatMap(entry => Object.entries(entry.assets ?? {}));
+  const assets = new Map(files);
+  const paths = new Set(files.map(([, asset]) => asset.path));
   const assertOwner = () => {
     downloads.assertCurrent(generation);
     if (!rights.validatedUntil || Date.now() >= rights.validatedUntil) throw new Error("有料会員の権利期限が切れました。");
   };
   assertOwner();
-  return { assets, assertOwner, owner: rights.access.userId! };
+  return { assets, paths, assertOwner, owner: rights.access.userId! };
 }
 
 // Only known public UI directories share native file URLs across users.
@@ -108,24 +109,34 @@ async function offlineOrCached(url: string): Promise<string> {
   pending.set(requestKey, job);
   return job;
 }
-export async function hydrateImages<T>(value: T): Promise<T> {
+// Use only the files verified with this particular edition. A different pack
+// (or another account) can have a different figure at the very same URL.
+export async function hydrateImages<T>(value: T, assets?: Record<string, SavedAsset>): Promise<T> {
   const generation = downloads.generation;
-  const entries = await downloads.list();
-  const { assets, assertOwner } = await authorizedAssets(generation, entries);
-  const savedUrls = new Set(Object.values(entries).flatMap(entry => Object.keys(entry.assets ?? {})));
-  async function visit(v:unknown):Promise<unknown>{
-    if(typeof v==="string") {
-      let url:string;try{url=new URL(v,ORIGIN).href;}catch{return v;}
-      const asset=assets.get(url);
-      if(asset)return localAssetSrc(asset, assertOwner);
-      if (savedUrls.has(url)) throw new Error("この資格を先にダウンロードしてください。");
-      return imageUrl(v)?await cachedImage(v):v;
+  const permit = Capacitor.isNativePlatform() ? await authorizedAssets(generation, await downloads.list()) : null;
+  const sources = new Map<string, string>();
+  for (const url of requiredImages(value)) {
+    const asset = assets ? assets[url] : permit?.assets.get(url);
+    if (!asset) throw new Error("図表が不足しています。再ダウンロードしてください。");
+    if (permit && !permit.paths.has(asset.path)) throw new Error("この資格を先にダウンロードしてください。");
+    sources.set(url, await localAssetSrc(asset, permit?.assertOwner));
+  }
+  if (!sources.size) return value;
+  function resolve(raw: string) {
+    try { return sources.get(new URL(raw, ORIGIN).href) ?? raw; } catch { return raw; }
+  }
+  function visit(v: unknown): unknown {
+    if (typeof v === "string") {
+      if (v.startsWith("data:")) return v;
+      if (v.includes("![")) return v.replace(/(!\[[^\]]*\]\()([^\s)]+)/g,
+        (_, prefix: string, url: string) => prefix + resolve(url));
+      return resolve(v);
     }
-    if(Array.isArray(v))return Promise.all(v.map(visit));
-    if(v&&typeof v==="object")return Object.fromEntries(await Promise.all(Object.entries(v).map(async([k,w])=>[k,await visit(w)])));
+    if (Array.isArray(v)) return v.map(visit);
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k,w])=>[k,visit(w)]));
     return v;
   }
-  const result = await visit(value) as T;
-  assertOwner();
+  const result = visit(value) as T;
+  permit?.assertOwner();
   return result;
 }

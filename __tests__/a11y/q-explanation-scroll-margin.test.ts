@@ -32,7 +32,8 @@ it("sticky header の下に解説アンカーを表示し、次問、原典、�
 it("年度一覧のHTMLに問指定の演習と閉じた独立解説URLを含める", async () => {
   const page = await ExamYearSeasonPage({ params: Promise.resolve({ exam: "ap", yearSeason: "2025-autumn" }) });
   const html = new DOMParser().parseFromString(renderToStaticMarkup(page), "text/html");
-  const link = html.querySelector('a[href="/q/ap/2025-autumn/am/q12"]')!;
+  // 問題行にも同じURLの解説リンクがあるため、折りたたみ内のリンクを検証する。
+  const link = html.querySelector('details a[href="/q/ap/2025-autumn/am/q12"]')!;
   expect(link.closest("details")?.open).toBe(false);
   expect(link.closest("details")?.querySelector("summary")?.textContent).toBe("問題別の解説");
   expect(html.querySelectorAll('a[aria-label="問12を解く"]')).toHaveLength(1);

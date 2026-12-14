@@ -14,7 +14,10 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "re
 import { sendConversion } from "@/lib/billing/conversion-client";
 import { posthogCapture } from "@/lib/posthog";
 import { nativeClient } from "@/mobile/shared/contracts";
-import { createHistoryStore } from "@/lib/storage/history";
+import { loadPlanCatalog, paceAttempts } from "@/lib/study-plan/client";
+import { practiceExam } from "@/lib/billing/practice-exam";
+import { EXAM_LABELS } from "@/lib/utils";
+import { findQualificationHub } from "@/lib/exam-qualification-hubs";
 import { useJapanDate } from "@/hooks/useJapanDate";
 import { jstDateString } from "@/lib/streak/core";
 import { latestAnswers } from "@/lib/study-plan/pace";
@@ -53,6 +56,7 @@ interface DailyLimitProps {
   resumeHref: string;
   exam?: string | null;
   freeDaily?: number;
+  sessionRemaining?: number;
   onUnlocked?: () => void;
   reserveViewport?: boolean;
   allowFeedback?: boolean;
@@ -64,36 +68,59 @@ export function PracticeDailyLimit(props: DailyLimitProps) {
   return <DailyLimitOffer key={props.exam} {...props} />;
 }
 
-function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, onUnlocked, reserveViewport = true, allowFeedback = true, feedbackResumeHref, children }: DailyLimitProps) {
+function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, onUnlocked, sessionRemaining, allowFeedback = true, feedbackResumeHref, children }: DailyLimitProps) {
   const free = Number.isFinite(freeDaily) && freeDaily > 0 ? freeDaily : PLAN_OFFER.freeDaily;
   const [snapshot] = useState(() => {
     const now = new Date();
     const today = jstDateString(now);
     const todayStart = Date.parse(`${today}T00:00:00+09:00`);
-    const answers = latestAnswers(createHistoryStore().getAllEntries().filter(entry => entry.at >= todayStart), now.getTime());
-    const correct = [...answers.values()].filter(answer => answer.correct).length;
+    const answers = latestAnswers(paceAttempts(), now.getTime());
+    const todayAnswers = [...answers.values()].filter(answer => answer.at >= todayStart);
+    const name = exam && (Object.hasOwn(EXAM_LABELS, exam) ? EXAM_LABELS[exam] : findQualificationHub(exam)?.name);
     const root = typeof document === "undefined" ? undefined : document.documentElement;
     const examFullMonth = !root?.hasAttribute("data-exam-end-legacy");
     const firstExamDate = firstCheckoutExamDate(now, examFullMonth);
-    const checkoutPlanDate = readCheckoutExamPlan(firstExamDate, exam)?.examDate;
+    const checkoutPlanDate = exam ? readCheckoutExamPlan(firstExamDate, exam)?.examDate : undefined;
     return {
       now,
       today,
       checkoutPlanDate,
-      correct: free === PLAN_OFFER.freeDaily && answers.size === free && correct >= 5 ? correct : null,
+      name, answers, todayAnswers,
       native: nativeClient() || root?.classList.contains("native-app") === true,
       examFullMonth,
       firstExamDate,
-      planDate: today === firstExamDate ? checkoutPlanDate : readCheckoutExamPlan(today, exam)?.examDate,
+      planDate: !exam || today === firstExamDate ? checkoutPlanDate : readCheckoutExamPlan(today, exam)?.examDate,
     };
   });
   const [qrOpen, setQrOpen] = useState(false);
   const [sessions, setSessions] = useState<ExamScheduleSession[]>();
   const [examSignupsOpen, setExamSignupsOpen] = useState<boolean | null>(null);
-  const { now, today, correct, native, examFullMonth, firstExamDate, planDate, checkoutPlanDate } = snapshot;
+  const { now, today, name, answers, todayAnswers, native, examFullMonth, firstExamDate, planDate, checkoutPlanDate } = snapshot;
   const published = sessions && publishedExamSessions(sessions, firstExamDate, exam ?? undefined);
   const officialDate = published && (!hasRegionalSchedule(exam, sessions ?? []) && new Set(published.map(session => session.date)).size === 1 ? published[0].date : null);
   const checkoutDate = checkoutPlanDate ?? (exam ? officialDate : null);
+  const [catalog, setCatalog] = useState<Set<string> | null>(null);
+  useEffect(() => {
+    if (!exam || !name) return;
+    const controller = new AbortController();
+    // Only the public catalog is fetched. Answer history stays on this device.
+    void loadPlanCatalog(exam, controller.signal).then(questions => {
+      if (controller.signal.aborted || !questions.length || questions.some(q => q.exam !== exam || !q.id)) return;
+      setCatalog(new Set(questions.map(q => q.id)));
+    }).catch(() => { /* Keep the current session count when offline. */ });
+    return () => controller.abort();
+  }, [exam, name]);
+  const scored = todayAnswers.filter(answer => catalog ? catalog.has(answer.id) : name && practiceExam(answer.id) === exam);
+  const correct = scored.filter(answer => answer.correct).length;
+  const answered = catalog && [...catalog].filter(id => answers.has(id)).length;
+  const date = checkoutDate;
+  const loadingSchedule = !!exam && !checkoutPlanDate && sessions === undefined;
+  let progress = sessionRemaining ? `この演習はあと${sessionRemaining}問` : "続きから演習できます";
+  if (catalog && answered !== null) {
+    const remaining = catalog.size - answered;
+    if (!answered) progress = `演習できる問題 ${catalog.size.toLocaleString("ja-JP")}問`;
+    else progress = remaining ? `未回答はあと${remaining.toLocaleString("ja-JP")}問` : "復習でもう一度解けます";
+  }
   const accountStatus = useAccountStatus(!native);
   const [accountTrial, setAccountTrial] = useState<"available" | "unavailable" | "unknown">("unknown");
   const trial = accountStatus === "unauthenticated" ? "available" : accountStatus === "authenticated" ? accountTrial : "unknown";
@@ -140,24 +167,20 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
     return () => controller.abort();
   }, [exam, checkoutPlanDate]);
 
-  const cohort = checkoutDate === undefined ? undefined : native
-    ? checkoutDate ? "ios_known" : "ios_unknown"
-    : checkoutDate ? "web_known" : "web_unknown";
-  const signupReady = native || !examFullMonth || examSignupsOpen !== null;
+  // The first impression is immediate. A published date may arrive before the click.
+  const cohort = native ? checkoutPlanDate ? "ios_known" : "ios_unknown" : checkoutPlanDate ? "web_known" : "web_unknown";
   const measured = useRef(false);
   useEffect(() => {
-    if (!cohort || !signupReady || measured.current) return;
+    if (measured.current) return;
     measured.current = true;
     sendFunnelEvent("free_limit_reached", cohort);
     sendConversion("offer_viewed");
     trackPaywall("view", native, exam);
     posthogCapture("practice_limit_viewed", {
-      freeDaily: free, platform: native ? "ios" : "web", exam_date_known: !!checkoutDate, paywall_version: PRACTICE_PAYWALL_VERSION,
+      freeDaily: free, platform: native ? "ios" : "web", exam_date_known: !!checkoutPlanDate, paywall_version: PRACTICE_PAYWALL_VERSION,
       ...(!native ? { default_plan: LIMIT_DEFAULT_PLAN } : {}),
     });
-  }, [cohort, checkoutDate, exam, free, native, signupReady]);
-
-  if (!cohort || !signupReady) return <PracticeLoading reserveViewport={reserveViewport} />;
+  }, [cohort, checkoutPlanDate, exam, free, native]);
 
   function trackAction(event: MouseEvent<HTMLElement>) {
     const label = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-paywall-action]")?.dataset.paywallAction : null;
@@ -169,7 +192,7 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
     if (!native) sendConversion("plan_clicked");
     sendFunnelEvent("paywall_plan_click", cohort);
     posthogCapture("practice_upgrade_clicked", {
-      source: "daily_limit", platform: native ? "ios" : "web", exam_date_known: !!checkoutDate, paywall_version: PRACTICE_PAYWALL_VERSION,
+      source: "daily_limit", platform: native ? "ios" : "web", exam_date_known_at_view: !!checkoutPlanDate, exam_date_known: !!checkoutDate, paywall_version: PRACTICE_PAYWALL_VERSION,
       ...(!native ? { default_plan: LIMIT_DEFAULT_PLAN } : {}),
     });
     try { saveQuizReturn(window.sessionStorage, resumeHref); } catch { /* The link itself carries the return path. */ }
@@ -181,34 +204,42 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
     const fallback = event.currentTarget.href;
     void createTrialCheckoutHref(resumeHref, PRACTICE_PAYWALL_VERSION).then(href => window.location.assign(href ?? fallback));
   }
-  return <section onClickCapture={trackAction} data-native-banner-exclude aria-labelledby="practice-limit-title" className="p3-page p3-limit study-column space-y-3 pb-8">
+  return <section onClickCapture={trackAction} data-native-banner-exclude aria-labelledby="practice-limit-title"
+    className="p3-page p3-limit study-column space-y-4 pb-8 sm:pt-4 dark:[&_.p3-hero]:text-white!
+      [&_.p3-listed]:p-4 sm:[&_.p3-listed]:p-5 [&_.p3-listed_p]:text-base [&_.p3-listed_p]:text-balance">
     <div className="p3-landscape p3-hero min-h-[6.75rem]! grid-cols-[minmax(0,1fr)_4.75rem]! items-start! gap-2! overflow-hidden px-3! py-2! sm:grid-cols-[minmax(0,1fr)_5.5rem]! sm:px-4!">
-      <div className="pt-2">
+      <div className="space-y-1 py-1">
+        {name && <p className="text-sm font-semibold">{name}</p>}
         <h2 id="practice-limit-title" className="text-lg leading-snug font-bold sm:text-xl">
-          {native ? `今日の無料${free}問はここまで` : trial === "available"
-            ? `${PLAN_OFFER.trialDays}日間無料で続きを解く` : "毎月更新で続きを解く"}
+          今日の無料{free}問はここまで
         </h2>
-        {!native && <p className="mt-0.5 text-sm leading-5 font-medium">今日の無料{free}問はここまで</p>}
-        {correct !== null && <p className="text-sm">{free}問中 {correct}問正解</p>}
+        {scored.length > 0 && <p className="text-sm tabular-nums">
+          {scored.length}問中{correct}問正解 · 正答率{Math.round(100 * correct / scored.length)}%
+        </p>}
         {countdown && <p className="text-sm font-semibold">
           {countdown.days === 0 ? "試験は今日です" : `試験日まであと${countdown.days}日`}
         </p>}
       </div>
-      <P3Mascot exam="" />
+      <P3Mascot exam={name && exam ? exam : ""} />
     </div>
-    <div className="p3-listed space-y-1 px-4 py-3">
-      {native && <MonthlyPrice compact />}
-      <div id={native ? undefined : "daily-limit-summary"} className="space-y-1 text-sm leading-5">
+    <div className="p3-listed space-y-2 px-4 py-3">
+      {name && <div role="status" aria-busy={loadingSchedule} className="flex min-h-5 flex-wrap justify-between gap-x-2 text-sm font-semibold">
+        <span>{progress}</span>
+        {date && <time dateTime={date}>{planDate ? "受験日" : "公式試験日"} {examDateLabel(date)}</time>}
+      </div>}
+      <MonthlyPrice compact />
+      <div id="daily-limit-summary" className="space-y-1 text-sm leading-5">
         <p className="font-semibold">何問でも解けて、広告なし。</p>
+        <p>解説を読んで、わからない選択肢はAIに質問できます。</p>
         {!native && <MonthlyTrialSummary trial={trial} />}
         {!native && device === "desktop" && <p>このPCで申し込めます。</p>}
-        {startTrial && accountStatus === "unauthenticated" && <p>ログイン後に決済画面へ進みます。</p>}
       </div>
     </div>
     <DailyLimitActions free={free}>
-      <MonthlyPlanLink returnTo={resumeHref} onClick={startMonthly} label={native ? "月額プランで続きを解く" : startTrial ? `${PLAN_OFFER.trialDays}日間無料で始める` : "毎月更新の申込へ"}
-        startTrial={startTrial}
-        describedBy={native ? undefined : "daily-limit-summary monthly-terms"} limitSource={PRACTICE_PAYWALL_VERSION} keepClickInApp />
+      <MonthlyPlanLink returnTo={resumeHref} onClick={start} label="月額プランで続きを解く" limitSource={PRACTICE_PAYWALL_VERSION} keepClickInApp />
+      {startTrial && <MonthlyPlanLink returnTo={resumeHref} onClick={startMonthly}
+        label={`${PLAN_OFFER.trialDays}日間無料で始める（自動更新）`} startTrial
+        describedBy="daily-limit-summary monthly-terms" limitSource={PRACTICE_PAYWALL_VERSION} keepClickInApp />}
     </DailyLimitActions>
     {!native && examSignupsOpen === true && <SiteAnchor href={planStartHref(resumeHref, PRACTICE_PAYWALL_VERSION, { intent: "exam" })}
       data-paywall-action="upgrade" onClick={start} className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">

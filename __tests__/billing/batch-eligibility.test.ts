@@ -109,7 +109,9 @@ describe("permittedBatch", () => {
       .mockImplementationOnce(() => Response.json({ access: { kind: "trial", remaining: 0 } }))
       .mockImplementationOnce(() => Response.json({ access: { kind: "sample" } }));
     const rows = [tenth, choice("eleventh"), choice("unseen"), excluded[0], normal, sample];
-    expect(await permittedBatch(request(), rows)).toEqual({ rows: [tenth, normal, sample], response: null });
+    expect(await permittedBatch(request(), rows)).toEqual({
+      rows: [tenth, normal, sample], response: null, access: { kind: "trial", remaining: 0 },
+    });
     expect(grantedIds()).toEqual([tenth.id, "eleventh", normal.id, sample.id]);
   });
 
@@ -120,7 +122,9 @@ describe("permittedBatch", () => {
     expect(denied.rows).toEqual([]);
     expect(denied.response?.status).toBe(429);
     expect(await denied.response?.json()).toEqual({ error: "daily_limit" });
-    expect(await permittedBatch(request(), [normal, numericRow])).toEqual({ rows: [normal, numericRow], response: null });
+    expect(await permittedBatch(request(), [normal, numericRow])).toEqual({
+      rows: [normal, numericRow], response: null, access: { kind: "trial" },
+    });
     expect(grantedIds()).toEqual([normal.id, normal.id, numericRow.id]);
   });
 

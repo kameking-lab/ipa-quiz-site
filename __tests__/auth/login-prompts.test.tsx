@@ -54,7 +54,7 @@ for (const state of ["authenticated", "loading", "unauthenticated"] as const) {
     });
     it("keeps the existing plan offer and hides login advice at the daily limit", async () => {
       const { container } = render(<PracticeDailyLimit resumeHref="/quiz?mode=year&question=q1" />);
-      expect(await screen.findByRole("heading", { name: guest ? "7日間無料で続きを解く" : "毎月更新で続きを解く" })).toBeVisible();
+      expect(await screen.findByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
       expect(container.querySelector('a[href^="/billing/start?"]')).toBeVisible();
       expect(screen.queryByText(/購入したときと同じ方法/)).toBeNull();
     });
@@ -110,9 +110,9 @@ for (const state of ["authenticated", "loading", "unauthenticated"] as const) {
       vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error }, { status: 403 })));
       const { container } = render(<AuthorizedContent items={[{ id: "q1", title: "問1" }]} />);
       if (error === "daily_limit") {
-        expect(await screen.findByRole("heading", { name: guest ? "7日間無料で続きを解く" : "毎月更新で続きを解く" })).toBeVisible();
+        expect(await screen.findByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
         expect(screen.getByText(/解約は契約管理から/)).toBeVisible();
-        expect(screen.getByRole("link", { name: guest ? "7日間無料で始める" : "毎月更新の申込へ" })).toHaveAttribute("href", expect.stringContaining("/billing/start?"));
+        expect(screen.getByRole("link", { name: guest ? "7日間無料で始める（自動更新）" : "月額プランで続きを解く" })).toHaveAttribute("href", expect.stringContaining("/billing/start?"));
         expect(container.querySelector('a[href*="/auth/signin"]') !== null).toBe(guest);
       } else {
         await screen.findByRole("alert");
@@ -126,7 +126,7 @@ for (const state of ["authenticated", "loading", "unauthenticated"] as const) {
         questionIndex={[{ id: "q1", number: 1, choiceCount: 4, answerAuthority: "official", scorable: true }]}
         resolveQuestion={resolveQuestion} pdfUrl="" indexUrl="" />);
       if (error === "daily_limit") {
-        const purchase = await screen.findByRole("link", { name: guest ? "7日間無料で始める" : "毎月更新の申込へ" });
+        const purchase = await screen.findByRole("link", { name: guest ? "7日間無料で始める（自動更新）" : "月額プランで続きを解く" });
         const destination = new URL(purchase.getAttribute("href")!, location.origin);
         expect(destination.pathname).toBe("/billing/start");
         expect(destination.searchParams.get("returnTo")).toBe(location.pathname + location.search);
@@ -152,13 +152,13 @@ it.each([0, 7, null])("waits for account trial eligibility before promising free
   vi.stubGlobal("fetch", vi.fn(async url => String(url) === "/api/billing/status"
     ? new Promise<Response>(resolve => { finish = resolve; }) : Response.json({ open: false })));
   render(<PracticeDailyLimit resumeHref="/review?exam=ip" />);
-  expect(await screen.findByRole("heading", { name: "毎月更新で続きを解く" })).toBeVisible();
-  expect(screen.getByRole("link", { name: "毎月更新の申込へ" })).toBeVisible();
+  expect(await screen.findByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "月額プランで続きを解く" })).toBeVisible();
   expect(screen.queryByText(/日間無料|無料体験|無料期間内/)).toBeNull();
   await act(async () => finish(trialDays === null ? new Response(null, { status: 503 }) : Response.json({ trialDays })));
   if (trialDays === 7) {
-    expect(screen.getByRole("heading", { name: "7日間無料で続きを解く" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "7日間無料で始める" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "7日間無料で始める（自動更新）" })).toBeVisible();
     return;
   }
   if (trialDays === 0) expect(screen.getByText(/^申込時に/)).toHaveTextContent("申込時に980円（税込）。以後毎月自動更新。いつでも解約可。");

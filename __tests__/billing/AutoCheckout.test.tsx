@@ -8,21 +8,24 @@ vi.mock("@/lib/posthog", () => ({ posthogCapture: capture }));
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 
-it.each([0, 7])("starts with monthly renewal from the daily limit when trialDays=%i", async trialDays => {
+it.each([0, 7])("requires explicit monthly renewal from the daily limit when trialDays=%i", async trialDays => {
   const fetcher = vi.fn(async () => Response.json({ error: "purchase_check_unavailable" }, { status: 503 }));
   vi.stubGlobal("fetch", fetcher);
   render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing?from=limit" today="2026-11-19" limitSource="limit"
     trialDays={trialDays} officialDates={[{ key: "winter", date: "2027-01-31", label: "試験", sourceUrl: "https://example.com/" }]} />);
-  const monthly = screen.getByRole("radio", { name: "毎月更新" });
+  const monthly = screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" });
+  expect(monthly).not.toBeChecked();
+  expect(screen.getByRole("radio", { name: "期間で自動終了" })).toBeChecked();
+  fireEvent.click(monthly);
   expect(monthly).toBeChecked();
-  expect(screen.getByRole("radio", { name: "試験日まで" })).not.toBeChecked();
+  expect(screen.getByRole("radio", { name: "期間で自動終了" })).not.toBeChecked();
   expect(monthly).toHaveAccessibleDescription(trialDays ? /初回7日間無料.*使用済みのカードでは申込時に980円（税込）/ : /申込時に\s*980円/);
   if (!trialDays) expect(monthly).not.toHaveAccessibleDescription(/日間無料/);
   expect(fetcher).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
   await screen.findByRole("alert");
   expect(fetcher).toHaveBeenCalledWith("/api/billing/checkout", expect.objectContaining({
-    body: JSON.stringify({ terms: "terms", examDate: null }),
+    body: JSON.stringify({ terms: "terms", renewal: "monthly", examDate: null }),
   }));
 });
 
@@ -35,20 +38,26 @@ it("shows and measures the limit default once while the exam schedule is pending
   render(<StrictMode><AutoCheckout terms="terms" returnTo="/q/ap/2023-spring/am/q12" fallback="/billing" today="2026-11-19"
     exam="ap" limitSource="trial_first_v1" /></StrictMode>);
 
-  expect(screen.getByRole("radio", { name: "毎月更新" })).toBeChecked();
-  expect(screen.getByRole("radio", { name: "試験日まで" })).toBeDisabled();
-  expect(screen.getByRole("status")).toHaveTextContent("試験日程を読み込んでいます");
+  expect(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）", hidden: true })).not.toBeChecked();
+  const loadingExam = screen.getByRole("radio", { name: "期間で自動終了", hidden: true });
+  expect(loadingExam).toBeChecked();
+  expect(loadingExam).toBeDisabled();
+  expect(screen.getByRole("status")).toHaveTextContent("使う期間を読み込んでいます");
   expect(capture).toHaveBeenCalledExactlyOnceWith("checkout_plan_viewed", {
-    default_plan: "monthly_trial", platform: "web", paywall_version: "trial_first_v1", test_mode: false,
+    default_plan: "exam", platform: "web", paywall_version: "trial_first_v1", test_mode: false,
   });
+  expect(fetcher).not.toHaveBeenCalledWith("/api/billing/checkout", expect.anything());
+  finishSchedule(Response.json({ sessions: [] }));
+  const monthly = await screen.findByRole("radio", { name: "自動更新（いつでも解約できる）" });
+  expect(monthly).not.toBeChecked();
+  fireEvent.click(monthly);
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
   await screen.findByRole("alert");
   expect(fetcher).toHaveBeenCalledWith("/api/billing/checkout", expect.objectContaining({
-    body: JSON.stringify({ terms: "terms", examDate: null, returnTo: "/q/ap/2023-spring/am/q12" }),
+    body: JSON.stringify({ terms: "terms", renewal: "monthly", examDate: null, returnTo: "/q/ap/2023-spring/am/q12" }),
   }));
-  finishSchedule(Response.json({ sessions: [] }));
-  await waitFor(() => expect(screen.getByRole("radio", { name: "試験日まで" })).toBeEnabled());
-  fireEvent.click(screen.getByRole("radio", { name: "試験日まで" }));
+  await waitFor(() => expect(screen.getByRole("radio", { name: "期間で自動終了" })).toBeEnabled());
+  fireEvent.click(screen.getByRole("radio", { name: "期間で自動終了" }));
   expect(screen.getByLabelText("受験日")).toBeVisible();
   expect(capture).toHaveBeenCalledOnce();
 });
@@ -56,8 +65,8 @@ it("shows and measures the limit default once while the exam schedule is pending
 it("prefills the published date for a regular checkout without counting a limit impression", () => {
   render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-11-19"
     officialDates={[{ key: "winter", date: "2027-01-31", label: "試験", sourceUrl: "https://example.com/" }]} />);
-  expect(screen.getByRole("radio", { name: "試験日まで" })).toBeChecked();
-  expect(screen.getByRole("radio", { name: "毎月更新" })).not.toBeChecked();
+  expect(screen.getByRole("radio", { name: "期間で自動終了" })).toBeChecked();
+  expect(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" })).not.toBeChecked();
   expect(capture).not.toHaveBeenCalled();
 });
 
@@ -65,7 +74,7 @@ it.each(["purchase_email_unverified", "duplicate_purchase_google", "duplicate_pu
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: code }, { status: 409 })));
   const returnTo = "/q/ap/2023-spring/am/q12";
   render(<AutoCheckout terms="terms" returnTo={returnTo} fallback="/billing" today="2026-11-19" />);
-  fireEvent.click(screen.getByRole("radio", { name: "毎月更新" }));
+  fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
   expect(await screen.findByRole("alert")).toHaveTextContent(/ログイン/);
   const link = await screen.findByRole("link", { name: "ログインし直す" });
@@ -78,7 +87,7 @@ it.each(["purchase_email_unverified", "duplicate_purchase_google", "duplicate_pu
 it("keeps the plan fallback for a checkout service error", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: "purchase_check_unavailable" }, { status: 503 })));
   render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-11-19" />);
-  fireEvent.click(screen.getByRole("radio", { name: "毎月更新" }));
+  fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
   expect(await screen.findByRole("link", { name: "料金・契約の画面へ" })).toHaveAttribute("href", "/billing");
   expect(screen.queryByRole("link", { name: "ログインし直す" })).toBeNull();
@@ -87,11 +96,8 @@ it("keeps the plan fallback for a checkout service error", async () => {
 it("refreshes the earliest exam date if checkout crosses the booking cutoff", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: "invalid_exam_date", firstExamDate: "2026-11-20" }, { status: 400 })));
   render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-11-19" />);
-  expect(screen.getByRole("radio", { name: "毎月更新" })).not.toBeChecked();
-  expect(screen.getByRole("radio", { name: "試験日まで" })).not.toBeChecked();
-  expect(screen.getByRole("button", { name: "期間を選んでください" })).toBeDisabled();
-  expect(screen.queryByLabelText("受験日")).toBeNull();
-  fireEvent.click(screen.getByRole("radio", { name: "試験日まで" }));
+  expect(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" })).not.toBeChecked();
+  expect(screen.getByRole("radio", { name: "期間で自動終了" })).toBeChecked();
   const date = await screen.findByLabelText("受験日");
   expect(screen.getByRole("button", { name: "受験日を選んでください" })).toBeDisabled();
   expect(date).toHaveAttribute("min", "2026-11-19");

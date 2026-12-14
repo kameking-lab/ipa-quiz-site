@@ -1,3 +1,4 @@
+import { verifiedImageUrls } from "@/lib/verified-image-urls";
 import { checkAbort } from "./abort";
 import { Capacitor, CapacitorHttp } from "@capacitor/core";
 import { Filesystem, Directory } from "@capacitor/filesystem";
@@ -7,7 +8,10 @@ export interface SavedAsset { path: string; sha256: string; bytes: number }
 const urlsByPath = new Map<string, string>();
 export function releaseAsset(path: string) {
   const url = urlsByPath.get(path);
-  if (url) URL.revokeObjectURL(url);
+  if (url) {
+    verifiedImageUrls.delete(url);
+    URL.revokeObjectURL(url);
+  }
   urlsByPath.delete(path);
 }
 export function releaseAssets() {
@@ -30,12 +34,13 @@ export async function localAssetSrc(asset: SavedAsset, assertOwner?: () => void)
   const data = await readAsset(asset);
   assertOwner?.();
   const extension=asset.path.split(".").pop()?.toLowerCase();
-  const mime=extension==="pdf"?"application/pdf":extension==="svg"?"image/svg+xml":extension==="jpg"?"image/jpeg":`image/${extension}`;
+  const mime=extension==="mp3"?"audio/mpeg":extension==="pdf"?"application/pdf":extension==="svg"?"image/svg+xml":extension==="jpg"?"image/jpeg":`image/${extension}`;
   if (!native) return `data:${mime};base64,${data}`;
   const existing = urlsByPath.get(asset.path);
   if (existing) return existing;
   const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
   const url = URL.createObjectURL(new Blob([bytes], {type: mime}));
+  if (mime.startsWith("image/")) verifiedImageUrls.add(url);
   urlsByPath.set(asset.path, url);
   return url;
 }
@@ -58,6 +63,8 @@ export async function saveAssets(value: unknown, prefix: string, signal: AbortSi
       checkAbort(signal);
       const r = await CapacitorHttp.get({url,responseType:"arraybuffer",disableRedirects:true,connectTimeout:10000,readTimeout:30000});
       if (r.status !== 200 || typeof r.data !== "string" || !r.data.length || r.data.length > 32*1048576) throw new Error("必須画像を保存できません。");
+      const mime = Object.entries(r.headers ?? {}).find(([name]) => name.toLowerCase() === "content-type")?.[1];
+      if (mime && /^(?:text\/html|application\/json)/i.test(mime)) throw new Error("教材のファイルを取得できません。");
       const sha256 = await assetHash(r.data), path = `${prefix}/${i}.${new URL(url).pathname.split(".").pop()}`;
       assets[url] = {path,sha256,bytes:atob(r.data).length};
       await writeProtected(path, r.data);
@@ -68,10 +75,11 @@ export async function saveAssets(value: unknown, prefix: string, signal: AbortSi
     return assets;
   } catch(e) { await removeAssets(assets); throw e; }
 }
-export async function checkAssets(value: unknown, assets: Record<string, SavedAsset>) {
+export async function checkAssets(value: unknown, assets: Record<string, SavedAsset>, signal?: AbortSignal) {
   const urls = requiredImages(value);
   if (urls.length !== Object.keys(assets).length) throw new Error("画像が不足しています。再ダウンロードしてください。");
   for (const url of urls) {
+    if (signal) checkAbort(signal);
     const asset = assets[url]; if (!asset) throw new Error("画像が不足しています。");
     await readAsset(asset);
   }

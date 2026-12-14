@@ -6,6 +6,8 @@ import { PAYWALLED_CLASS, PAYWALLED_SELECTOR } from "@/lib/billing/paywall";
 import type { PracticeAccess } from "@/lib/billing/practice-contract";
 import { ExplanationAccess } from "./ExplanationContinuation";
 import { nativeClient } from "@/mobile/shared/contracts";
+import { RememberOfflineQuestion } from "@/components/offline/RememberOfflineQuestion";
+import type { OfflineQuestionLink } from "@/lib/pwa/offline-questions";
 import { PracticeDailyLimit } from "./PracticeTransition";
 
 export const PracticeGateQuestion = createContext<string | null>(null);
@@ -26,13 +28,14 @@ const PAGE_PAYWALL_JSON_LD = JSON.stringify({ "@context": "https://schema.org", 
  * leaves the page as it is.
  */
 export function QuestionPracticeGate({
-  id, exam, enabled, startsAt, paper, declarePaywall = false, reserveHeight = false, children,
+  id, exam, enabled, startsAt, paper, offlineLink, declarePaywall = false, reserveHeight = false, children,
 }: {
   id: string;
   exam?: string;
   enabled: boolean;
   startsAt?: number;
   paper?: string;
+  offlineLink?: OfflineQuestionLink;
   declarePaywall?: boolean;
   reserveHeight?: boolean;
   children: ReactNode;
@@ -40,7 +43,8 @@ export function QuestionPracticeGate({
   const [quota, setQuota] = useState<{ id: string; access: PracticeAccess } | null>(null);
   const managesQuota = enabled || startsAt !== undefined;
   const frame = useRef<HTMLDivElement>(null);
-  const [limitedHeight, setLimitedHeight] = useState<number | null>(null);
+  const [blocked, setBlocked] = useState<{ id: string; height: number } | null>(null);
+  const limitedHeight = managesQuota && blocked?.id === id ? blocked.height : null;
   const limited = limitedHeight !== null;
   const [attempt, setAttempt] = useState(0);
   const [resumeHref, setResumeHref] = useState("/");
@@ -65,14 +69,14 @@ export function QuestionPracticeGate({
         .then(({ access }) => {
           if (controller.signal.aborted) return;
           setQuota({ id, access });
-          setLimitedHeight(null);
+          setBlocked(null);
         })
         .catch((error: unknown) => {
           if (controller.signal.aborted) return;
           setQuota(null);
           const denied = error instanceof PracticeRequestError && error.code === "daily_limit";
           finishExplanationContinuation(id, !denied);
-          setLimitedHeight(denied ? (frame.current?.getBoundingClientRect().height ?? 0) : null);
+          setBlocked(denied ? { id, height: frame.current?.getBoundingClientRect().height ?? 0 } : null);
         });
     }
     checkQuota();
@@ -84,6 +88,8 @@ export function QuestionPracticeGate({
     if (managesQuota && quota?.id === id && !limited) finishExplanationContinuation(id);
   }, [managesQuota, id, quota, limited]);
   const content = <>
+    {offlineLink && !limited && (!enabled || quota?.id === id) &&
+      <RememberOfflineQuestion link={offlineLink} before={quota?.id === id ? undefined : startsAt} />}
     {declarePaywall && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PAGE_PAYWALL_JSON_LD }} />}
     <div className={PAYWALLED_CLASS} hidden={limited}>
       <PracticeGateQuestion.Provider value={managesQuota ? id : null}>

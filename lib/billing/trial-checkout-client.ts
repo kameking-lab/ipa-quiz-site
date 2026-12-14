@@ -10,7 +10,7 @@ export async function createTrialCheckoutHref(returnTo: string, source: LimitSou
   try {
     const href = planStartHref(returnTo, source, { intent: "trial", trialAttempt: crypto.randomUUID() });
     return await navigator.locks.request(key, () => {
-      localStorage.setItem(key, JSON.stringify({ href, expiresAt: Date.now() + maxAge }));
+      localStorage.setItem(key, JSON.stringify({ href, renewal: "monthly", expiresAt: Date.now() + maxAge }));
       return href;
     });
   } catch { return null; }
@@ -20,11 +20,11 @@ export async function consumeTrialCheckout(href: string, signal: AbortSignal): P
   try {
     return await navigator.locks.request(key, { signal }, () => {
       if (signal.aborted) return false;
-      const attempt: { href?: unknown; expiresAt?: unknown } | null = JSON.parse(localStorage.getItem(key) ?? "null");
+      const attempt: { href?: unknown; renewal?: unknown; expiresAt?: unknown } | null = JSON.parse(localStorage.getItem(key) ?? "null");
       if (attempt?.href !== href) return false;
       localStorage.removeItem(key);
       const now = Date.now();
-      return typeof attempt.expiresAt === "number" && attempt.expiresAt > now && attempt.expiresAt <= now + maxAge;
+      return attempt.renewal === "monthly" && typeof attempt.expiresAt === "number" && attempt.expiresAt > now && attempt.expiresAt <= now + maxAge;
     });
   } catch { return false; }
 }

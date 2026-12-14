@@ -40,8 +40,8 @@ for (const fromLimit of [true, false]) {
     await page.getByRole("button", { name: /Google でログイン/ }).click();
     await expect(page.getByRole("heading", { name: "使う期間を選ぶ" })).toBeVisible();
     expect(new URL(page.url()).searchParams.get("from")).toBe(fromLimit ? "limit" : null);
-    const monthly = page.getByRole("radio", { name: "毎月更新" });
-    const exam = page.getByRole("radio", { name: "試験日まで" });
+    const monthly = page.getByRole("radio", { name: "自動更新（いつでも解約できる）" });
+    const exam = page.getByRole("radio", { name: "期間で自動終了" });
     await expect(exam).toBeEnabled();
     await expect(monthly).not.toBeChecked();
     if (fromLimit) {
@@ -50,8 +50,9 @@ for (const fromLimit of [true, false]) {
       await expect(page.getByLabel("受験日")).toBeVisible();
       await expect(page.getByRole("button", { name: "受験日を選んでください" })).toBeDisabled();
     } else {
-      await expect(exam).not.toBeChecked();
-      await expect(page.getByRole("button", { name: "期間を選んでください" })).toBeDisabled();
+      await expect(exam).toBeChecked();
+      await expect(page.getByLabel("受験日")).toBeVisible();
+      await expect(page.getByRole("button", { name: "受験日を選んでください" })).toBeDisabled();
     }
   });
 }

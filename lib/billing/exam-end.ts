@@ -1,6 +1,9 @@
 import { dayNumber, type PacePlan } from "@/lib/study-plan/pace";
 import type { ExamScheduleSession } from "@/lib/study-plan/schedule";
 import { jstDateString } from "@/lib/streak/core";
+import { PLAN_OFFER } from "./plan-offer";
+import { stripeMinimumYenCharge } from "./subscription/domain";
+import { hasRegionalSchedule } from "./paywall-countdown";
 
 export function nextJstDate(date: string): string {
   return new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
@@ -74,6 +77,55 @@ function fullMonthExamQuoteWindow(at: number, examEnd: number) {
   return { expires, anchors };
 }
 
+const localDate = (seconds: number) => jstDateString(new Date(seconds * 1000));
+
+function nextChargeLabel(anchors: number[], trialDays: number, examEnd: number, prorated: boolean, amount: number) {
+  const dates: number[] = [];
+  let conditional = false;
+  for (const anchor of anchors) {
+    const next = trialDays ? trialFirstChargeAt(anchor, trialDays) : monthlyBoundaryAtOrAfter(anchor, anchor + 1);
+    if (next >= examEnd) continue;
+    if (prorated) {
+      // Keep the original day of month after a short month. A trial resets the anchor.
+      const following = monthlyBoundaryAtOrAfter(trialDays ? next : anchor, next + 1);
+      const estimate = amount * (examEnd - next) / (following - next);
+      // Only promise a waiver if even rounding up leaves the invoice below the minimum.
+      if (Math.ceil(estimate) < stripeMinimumYenCharge) continue;
+      if (estimate < stripeMinimumYenCharge) conditional = true;
+    }
+    dates.push(next);
+  }
+  if (!dates.length) return "次回請求なし";
+  const first = examDateLabel(localDate(Math.min(...dates)));
+  const last = examDateLabel(localDate(Math.max(...dates)));
+  const date = first === last ? first : `${first}または${last}`;
+  if (prorated && (conditional || dates.length < anchors.length))
+    return `次回請求日 ${date}（日割り額が${stripeMinimumYenCharge}円以上の場合のみ）`;
+  return `次回請求日 ${date}${dates.length < anchors.length ? "または請求なし（決済時刻による）" : ""}`;
+}
+
+/** Static Checkout copy must cover all possible completion times before expiry. */
+export function nextChargeNotice(at: number, trialDays: number, examEnd?: number, fullMonth = false, amount: number = PLAN_OFFER.priceYen) {
+  if (fullMonth && examEnd !== undefined) {
+    return nextChargeLabel(fullMonthExamQuoteWindow(at, examEnd).anchors, 0, examEnd, false, amount) + "。";
+  }
+  const midnight = Date.parse(`${nextJstDate(localDate(at))}T00:00:00+09:00`) / 1000;
+  // Monthly Checkout can be reused across midnight. Show conditional dates
+  // for completion today and tomorrow without imposing an expiry on Stripe.
+  const last = (examEnd === undefined ? at + 86_400 : examCheckoutWindowEnd(at, examEnd)) - 1;
+  const label = (start: number, end: number) => {
+    // Within each UTC day the amount decreases with time. At 09:00 JST the
+    // Stripe anchor can jump, so check both sides as well as the endpoints.
+    const utc = (Math.floor(start / 86400) + 1) * 86400;
+    const anchors = utc <= end ? [start, utc - 1, utc, end] : [start, end];
+    return nextChargeLabel(anchors, trialDays, examEnd ?? Infinity, examEnd !== undefined, amount);
+  };
+  const today = label(at, Math.min(last, midnight - 1));
+  const tomorrow = last >= midnight ? label(midnight, last) : today;
+  if (today === tomorrow) return today + "。";
+  return `${today}（${examDateLabel(localDate(at))}申込の場合）。${tomorrow}（${examDateLabel(localDate(midnight))}申込の場合）。`;
+}
+
 export function fullMonthExamQuote(at: number, examEnd: number) {
   const { expires, anchors } = fullMonthExamQuoteWindow(at, examEnd);
   const counts = anchors.map(anchor => fullMonthExamChargeCount(anchor, examEnd));
@@ -92,7 +144,6 @@ const examQuoteAmount = (count: number, amount: number) => `${(count * amount).t
 /** Calendar dates for a fixed quote. Local dates may change within the Checkout window. */
 export function fullMonthExamFixedDates(at: number, examEnd: number, amount: number) {
   const { anchors } = fullMonthExamQuoteWindow(at, examEnd);
-  const localDate = (seconds: number) => jstDateString(new Date(seconds * 1000));
   const dates = (anchor: number) => {
     const count = fullMonthExamChargeCount(anchor, examEnd);
     const end = monthlyBoundaryAtOrAfter(anchor, examEnd);
@@ -164,6 +215,8 @@ export function datedPlan(plans: readonly ExamDatePlan[], today: string, exam?: 
 }
 
 export function publishedExamSessions(sessions: readonly ExamScheduleSession[], today: string, exam?: string) {
+  // Check the original labels before trimming venue suffixes and filtering out past sittings.
+  const region = hasRegionalSchedule(exam, sessions) ? { regional: true } : {};
   const finalStage = exam === "denko1" || exam === "denko2";
   const skillsLabel = /技能試験|(?:^|[・\s])技能(?:[（(・\s]|$)/u;
   return sessions.flatMap(session => {
@@ -171,12 +224,12 @@ export function publishedExamSessions(sessions: readonly ExamScheduleSession[], 
     if (finalStage && !skillsLabel.test(session.label)) {
       const sourceUrl = session.sourceUrl;
       return (session.examPhaseWindows ?? []).flatMap((phase, i) => /技能/u.test(phase.label) && phase.start === phase.end && phase.start >= today
-        ? [{ key: `${session.qualificationId}:${session.id}:phase-${i}`, date: phase.start, label: `${session.label} · ${phase.label}`, sourceUrl }]
+        ? [{ ...region, key: `${session.qualificationId}:${session.id}:phase-${i}`, date: phase.start, label: `${session.label} · ${phase.label}`, sourceUrl }]
         : []);
     }
     if (!session.examDate || session.examDate < today || session.examDateEnd && session.examDateEnd !== session.examDate) return [];
     const label = session.label.replace(/\s*[（(・]?\s*試験地指定日(?:[：:\s]|$).*$/u, "").trim();
-    return [{ key: `${session.qualificationId}:${session.id}`, date: session.examDate, label: label || session.label, sourceUrl: session.sourceUrl }];
+    return [{ ...region, key: `${session.qualificationId}:${session.id}`, date: session.examDate, label: label || session.label, sourceUrl: session.sourceUrl }];
   }).sort((a, b) => a.date.localeCompare(b.date));
 }
 

@@ -2,6 +2,7 @@
 
 import { createContext, useContext, type MouseEvent } from "react";
 import { ArrowRight } from "lucide-react";
+import { OfflineStudyLink } from "@/components/offline/RememberOfflineQuestion";
 import Link from "@/components/navigation/SiteLink";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { trackExplanationContinuation } from "@/lib/analytics/explanation-continuation";
@@ -26,13 +27,13 @@ export function FixedQuestionNextLink({
 }: React.PropsWithChildren<{
   className: string; exam: string; questionId: string; nextHref: string; nextQuestionId?: string;
 }>) {
-  return <Link href={nextHref} prefetch={false} className={className} onClick={event => {
+  return <OfflineStudyLink href={nextHref} className={className} onClick={event => {
     const answered = !!event.currentTarget.closest("main")?.querySelector('[data-question-answered="true"]');
     trackExplanationContinuation({
       action: nextQuestionId ? "next_question" : "paper_index", variant: "fixed_navigation",
       exam, questionId, answered, destination: nextHref, nextQuestionId,
     }, isSameTab(event));
-  }}>{children}</Link>;
+  }}>{children}</OfflineStudyLink>;
 }
 
 export function ExplanationContinuation({
@@ -60,14 +61,14 @@ export function ExplanationContinuation({
       </p>
       <div className={cn("grid gap-2", topic && "sm:grid-cols-2")}>
         {nextHref ? (
-          <Link href={nextHref} prefetch={false}
+          <OfflineStudyLink href={nextHref}
             className={cn(buttonVariants({ size: "xl" }), buttonClass)}
             onClick={event => trackExplanationContinuation({
               ...measurement, action: nextQuestionId ? "next_question" : "paper_index", destination: nextHref, nextQuestionId,
             }, isSameTab(event))}
             onNavigate={onNavigate}>
             {nextQuestionId ? "次の問題へ" : "年度の問題一覧へ戻る"}<ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-          </Link>
+          </OfflineStudyLink>
         ) : (
           <Button size="xl" onClick={onNext} className={buttonClass}>
             {nextLabel}<ArrowRight aria-hidden="true" className="size-4 shrink-0" />

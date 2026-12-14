@@ -51,12 +51,12 @@ import { questionHeadingContext, questionHeadingDetail, questionSnippet, questio
 import { questionSearchText, safeSearchLabel, searchCategory, searchExcerpt } from "@/lib/seo/question-search-text";
 import { hasCuratedLearningRelations } from "@/lib/term-relations/curated-origins";
 import { QuestionPageAnswerCard, QuestionPageExplanation } from "@/components/quiz/QuestionAnswerCard";
-import { RememberOfflineQuestion } from "@/components/offline/RememberOfflineQuestion";
-import { offlineQuestionLink } from "@/lib/pwa/offline-questions";
+import { OfflineStudyLink } from "@/components/offline/RememberOfflineQuestion";
+import { offlineQuestionLink, questionAssets } from "@/lib/pwa/offline-questions";
 import { DescriptiveAnswerCard } from "@/components/quiz/DescriptiveAnswerCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
-import { P3Mascot } from "@/components/ui/P3Mascot";
+import { P3Mascot, questionHeroClassName } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
 import { QuestionBody } from "@/components/quiz/QuestionBody";
 import { QuestionChoiceExplanations } from "@/components/quiz/QuestionChoiceExplanations";
@@ -298,10 +298,9 @@ export default async function QuestionPage({
       {next && (
         <link rel="next" href={`${SITE_BASE_URL}${paperQuestionPath(next)}`} />
       )}
-    <main data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
+    <main data-offline-assets={practiceReady ? questionAssets(q) : undefined} data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
       <JsonLd data={jsonLd} />
       <ViewTracker key={`view-${q.id}`} event="question_page_viewed" props={{ exam: q.exam, questionId: q.id, layout_variant: "compact_question_v1" }} />
-      <RememberOfflineQuestion link={offlineQuestionLink(q)} />
 
       {/* Breadcrumb — no viewport prefetch: rarely clicked, and each prefetch
           downloads another page's RSC payload on every question view. */}
@@ -353,11 +352,11 @@ export default async function QuestionPage({
       </nav>
 
       {/* Header */}
-      <header className="p3-landscape p3-hero p3-question-hero mb-2" data-auto-ad-keep-clear="question-hero">
+      <header className={`${questionHeroClassName} p3-question-hero mb-2 sm:mb-3`} data-auto-ad-keep-clear="question-hero">
         <div className="min-w-0 self-center">
         <h1 className="font-semibold leading-tight text-foreground">
-          <span className="block text-[13px] text-muted-foreground">{questionContext}</span>{" "}
-          <span className="block text-xl font-semibold tabular-nums sm:text-[32px]">{questionNumber}</span>
+          <span className="block text-sm break-keep wrap-anywhere">{questionContext}</span>{" "}
+          <span className="mt-1 block font-display text-2xl leading-tight tabular-nums sm:text-[32px]">{questionNumber}</span>
           <span className="block text-xs font-normal leading-normal text-muted-foreground">{questionHeadingDetail(q)}</span>
         </h1>
         {(q.explanationCoverage === "official-summary" || q.isCalculation) && (
@@ -395,6 +394,7 @@ export default async function QuestionPage({
         exam={q.exam}
         enabled={gateEnabled ?? false}
         startsAt={gateEnabled === false ? scheduledPracticeGateStart() : undefined}
+        offlineLink={practiceReady ? offlineQuestionLink(q) : undefined}
         reserveHeight
       >
       <section
@@ -491,9 +491,9 @@ export default async function QuestionPage({
 
       <nav aria-label="問題ナビ" className={`${styles.navigation} fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-card print:hidden`}>
         <div className="mx-auto flex w-full max-w-[44rem] items-center gap-2 px-4 py-2">
-          {prev && <Link href={paperQuestionPath(prev)} prefetch={false} className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
+          {prev && <OfflineStudyLink href={paperQuestionPath(prev)} previous className="study-focus flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-1 rounded-xl border border-input px-2.5 text-sm hover:bg-muted">
             <ArrowLeft aria-hidden="true" className="size-4 shrink-0" /> 前の問題へ
-          </Link>}
+          </OfflineStudyLink>}
           <FixedQuestionNextLink nextHref={nextHref} nextQuestionId={destinations.nextQuestionId} questionId={q.id} exam={q.exam} className={`${styles.next} study-focus flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-semibold`}>
             {nextLabel}<ArrowRight aria-hidden="true" className="size-5 shrink-0" />
           </FixedQuestionNextLink>

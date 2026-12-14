@@ -57,7 +57,7 @@ export function ExplanationCard({
     ? <ExplanationContinuation {...continuation} questionId={question.id} exam={question.exam} answered />
     : topic ? <ExplanationContinuation topic={topic} questionId={question.id} exam={question.exam} answered
         onNext={onNext} nextLabel={nextLabel} onNavigate={onTopicNavigate} />
-    : <Button size="xl" onClick={onNext} className="w-full whitespace-normal px-5 py-2.5 sm:w-auto">
+    : <Button size="xl" onClick={onNext} className="w-full min-w-11 whitespace-normal px-5 py-2.5 sm:w-auto">
         {nextLabel}<ArrowRight aria-hidden="true" className="h-4 w-4" />
       </Button>;
   if (question.type === "native-b" && question.nativeB) return <div className="space-y-4" role="region" aria-label="五枠の解説">
@@ -82,7 +82,7 @@ export function ExplanationCard({
       )}
     >
       <div className="p3-question-result p3-landscape mb-4 rounded-2xl p-3" data-outcome={isCorrect ? "correct" : "incorrect"}>
-        <p className="break-words font-semibold">正解: {answerLabel}{reason && ` — ${reason}`}</p>
+        <p className="wrap-anywhere text-base font-semibold">正解: {answerLabel}{reason && ` — ${reason}`}</p>
         <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
           {isCorrect ? (
             <CheckCircle2
@@ -105,7 +105,7 @@ export function ExplanationCard({
           >
             {isCorrect ? "正解!" : "不正解"}
           </span>
-          {selected && <span className="break-words text-sm text-muted-foreground">
+          {selected && <span className="wrap-anywhere text-base font-medium text-foreground">
             あなた: {formatQuestionAnswerForDisplay(question, selected)}
           </span>}
         </div>
@@ -119,7 +119,7 @@ export function ExplanationCard({
           解説は準備中です。AI コパイロットに詳しい解説を依頼してください。
         </div>
       ) : body && (
-        <div className="selectable-content mb-4 min-w-0 text-sm leading-7 text-zinc-800 [overflow-wrap:anywhere] dark:text-zinc-100">
+        <div className="selectable-content mb-4 min-w-0 text-base leading-[1.8] wrap-anywhere text-foreground">
           <QuestionBody text={body} linkReferences />
         </div>
       )}

@@ -1,6 +1,7 @@
 "use client";
 import { billingHref } from "@/lib/billing/quiz-return";
 import { PRACTICE_PAYWALL_VERSION } from "@/lib/billing/paywall";
+import { reportPracticeLimit } from "@/lib/billing/guest-client";
 import { SiteAnchor } from "@/components/navigation/SiteLink";
 import Link from "@/components/navigation/IntentLink";
 import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
@@ -35,6 +36,8 @@ function AuthorizedPaper({paper,paperIndex=[],paperTitle=paper,initialId,initial
     const response = await fetch("/api/billing/question", {method:"POST",credentials:"same-origin",cache:"no-store",signal,
       headers:{"Content-Type":"application/json","X-Kakomon-Paper":paper},body:JSON.stringify({id,shuffle:false})});
     const body = await response.json();
+    if (!signal.aborted && (response.ok || body.error === "daily_limit"))
+      reportPracticeLimit(body.access, response.ok ? "last_free_question" : "denied", id);
     if (!response.ok) throw new Error(body.error);
     return body.question as ExamQuestion;
   }, [paper,paperIndex]);
@@ -65,8 +68,11 @@ function AuthorizedSingleContent({items,paper,material=false,initialId,explanati
       headers:{"Content-Type":"application/json",...(paper?{"X-Kakomon-Paper":paper}:{}),...(material?{"X-Kakomon-Material":"1"}:{})},body:JSON.stringify({id,shuffle:false})
     }).then(async response => {
       const body = await response.json();
+      if (controller.signal.aborted) return;
+      if (response.ok || body.error === "daily_limit")
+        reportPracticeLimit(body.access, response.ok ? "last_free_question" : "denied", id);
       if (!response.ok) throw new Error(body.error);
-      if (!controller.signal.aborted) setResult({ id, data: body.question, access: body.access ?? null });
+      setResult({ id, data: body.question, access: body.access ?? null });
     }).catch(e => {
       if (!controller.signal.aborted) setResult({ id, error: e instanceof Error ? e.message : "会員状態を確認できません。" });
     });

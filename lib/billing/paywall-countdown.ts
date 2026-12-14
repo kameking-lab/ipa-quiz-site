@@ -3,7 +3,7 @@ import { officialExamSchedules, singleOfficialExamDay } from "@/lib/study-plan/o
 import type { ExamScheduleSession } from "@/lib/study-plan/schedule";
 
 // The fallback feed identifies representative regional dates in the session label.
-export function hasRegionalSchedule(exam: string | null | undefined, sessions: ExamScheduleSession[]) {
+export function hasRegionalSchedule(exam: string | null | undefined, sessions: readonly Pick<ExamScheduleSession, "label">[]) {
   return !!exam && (officialExamSchedules[exam]?.regional === true ||
     /^(kikenbutsu-|shobo-setsubishi-)/.test(exam) ||
     sessions.some(session => /^(東京|関東)$|試験地指定日/.test(session.label)));

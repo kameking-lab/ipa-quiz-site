@@ -1,4 +1,6 @@
 import { trackDailyFunnel } from "@/lib/analytics/daily-funnel-client";
+import { posthogCapture } from "@/lib/posthog";
+import { recordExam } from "@/lib/me/records";
 import type { Question } from "@/lib/questions/types";
 import type { PracticeAccess } from "./practice-contract";
 import { nativeClient, NATIVE_HEADER } from "@/mobile/shared/contracts";
@@ -28,6 +30,19 @@ function readAccess(value: unknown): PracticeAccess | null {
       typeof access.resetAt !== "string" || !Number.isFinite(Date.parse(access.resetAt)) ||
       (access.retryAfter !== null && (typeof access.retryAfter !== "number" || !Number.isFinite(access.retryAfter) || access.retryAfter < 0))) return null;
   return value as PracticeAccess;
+}
+
+// One milestone per quota window across players, including a direct visit to
+// an already blocked question. Never derive a limit from a generic 429.
+let reportedReset: string | undefined;
+export function reportPracticeLimit(raw: unknown, reason: "denied" | "last_free_question", questionId?: string) {
+  const access = readAccess(raw);
+  if (!access || (access.kind !== "guest" && access.kind !== "trial") ||
+      access.remaining !== 0 || access.feedbackBonus || access.resetAt === reportedReset) return;
+  reportedReset = access.resetAt;
+  posthogCapture("practice_free_limit_reached", {
+    exam: questionId ? recordExam(questionId) : undefined, free_daily: access.freeDaily, reset_at: access.resetAt, reason,
+  });
 }
 
 async function postQuestion(id: string, shuffle: boolean, paper?: string, hash?:string) {
@@ -69,14 +84,16 @@ async function performRequest(id: string, shuffle: boolean, signal?: AbortSignal
   if ((access?.kind === "guest" || access?.kind === "trial") && access.remaining === 0 &&
       (response.ok || payload.error === "daily_limit")) void trackDailyFunnel("free_limit_reached");
   if (!response.ok) {
+    if (payload.error === "daily_limit") reportPracticeLimit(access, "denied", id);
     throw new PracticeRequestError(typeof payload.error === "string" ? payload.error : "billing_unavailable", access);
   }
   if (!access || !payload.question || typeof payload.question !== "object" ||
       typeof (payload.question as Record<string, unknown>).id !== "string") {
     throw new PracticeRequestError("billing_unavailable", access);
   }
-  if(payload.cached===true) {
-    if(!cached||!hash)throw new PracticeRequestError("cache_unavailable",access);
+  if (payload.cached === true && (!cached || !hash)) throw new PracticeRequestError("cache_unavailable", access);
+  reportPracticeLimit(access, "last_free_question", id);
+  if (payload.cached === true && cached) {
     return {question:shuffle?shuffleChoices(cached):cached,access};
   }
   return { question: payload.question as Question, access };

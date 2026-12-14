@@ -62,7 +62,7 @@ test("/q pages share the free 10; plan → sign-in → Checkout → back to the 
     await page.goto(url);
     await expect(page.getByRole("region", { name: "問題文" })).toBeVisible();
     await expect.poll(() => granted.size, { timeout: 60_000 }).toBe(n);
-    await expect(page.getByRole("heading", { name: "7日間無料で続きを解く" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toHaveCount(0);
     await expect(page.locator('a[href^="/auth/signin"]:visible')).toHaveCount(0);
     if (n === 1) await shot(page, "01-q-page-free.png");
     visited.push(url);
@@ -73,12 +73,12 @@ test("/q pages share the free 10; plan → sign-in → Checkout → back to the 
   await expect(page.getByRole("region", { name: "問題文" })).toBeVisible();
   await page.waitForTimeout(1000);
   expect(granted.size).toBe(10);
-  await expect(page.getByRole("heading", { name: "7日間無料で続きを解く" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toHaveCount(0);
 
   // The 11th question: the limit screen replaces the question for a person.
   await page.goto(url);
-  const plan = page.getByRole("link", { name: "7日間無料で始める" });
-  await expect(page.getByRole("heading", { name: "7日間無料で続きを解く" })).toBeVisible({ timeout: 60_000 });
+  const plan = page.getByRole("link", { name: "7日間無料で始める（自動更新）" });
+  await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole("region", { name: "問題文" })).toBeHidden();
   const checkoutPath = `/billing/start?returnTo=${encodeURIComponent(url)}&from=limit&paywall_version=trial_first_v1&intent=trial`;
   await expect(plan).toHaveAttribute("href", checkoutPath);
@@ -87,7 +87,7 @@ test("/q pages share the free 10; plan → sign-in → Checkout → back to the 
   const bonus = page.getByRole("link", { name: "意見を送ってあと10問" });
   await expect(bonus).toBeVisible({ timeout: 60_000 });
   await expect(bonus).toHaveAttribute("href", `/auth/signin?callbackUrl=${encodeURIComponent(`${url}#feedback-unlock`)}`);
-  await page.getByRole("heading", { name: "7日間無料で続きを解く" }).scrollIntoViewIfNeeded();
+  await page.getByRole("heading", { name: "今日の無料10問はここまで" }).scrollIntoViewIfNeeded();
   await shot(page, "02-q-11th-limit.png");
   await expect.poll(() => funnel).toContain("free_limit_reached");
 
@@ -124,7 +124,7 @@ test("/q pages share the free 10; plan → sign-in → Checkout → back to the 
   await page.waitForURL(next => next.pathname === url, { timeout: 60_000 });
   await expect(page.getByRole("region", { name: "問題文" })).toBeVisible({ timeout: 60_000 });
   await page.waitForTimeout(1000);
-  await expect(page.getByRole("heading", { name: "7日間無料で続きを解く" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toHaveCount(0);
   await shot(page, "05-back-on-question-paid.png");
   await expect.poll(() => funnel).toContain("purchase_returned");
 });

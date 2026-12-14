@@ -102,3 +102,32 @@ it("retries an interrupted cache index commit at the same protected path", async
   expect(m.files.size).toBe(1);
   expect(m.preferences.has(cacheKey)).toBe(true);
 });
+
+it("renders the verified 2024 refrigeration answer diagram through Markdown on iOS", async () => {
+  const {hydrateImages} = await import("../src/images");
+  const {Markdown} = await import("../../components/ui/markdown");
+  const {createElement} = await import("react");
+  const {renderToStaticMarkup} = await import("react-dom/server");
+  const {default: rows} = await import("../../data/questions/khk-reito-1/latest-two.json");
+  const modelAnswer = rows.find(q => q.id === "khk-reito-1-2024-annual-kogaku-q2")!.modelAnswer!;
+  const url = "https://www.kakomon-ai.jp/questions/khk-reito/2024-gakushiki-q2-answer-diagram.png";
+  await allow("a");
+  const {assetHash} = await import("../src/offline-assets");
+  const assets = {[url]:{path:"offline-assets/reito/1.png",bytes:5,sha256:await assetHash("aW1hZ2U=")}};
+  m.preferences.set("kakomon:downloads:v2",JSON.stringify({reito:{owner:"a",assets}}));
+  const answer = await hydrateImages(modelAnswer, assets);
+  const src = await cachedImage(url);
+  expect(src).toMatch(/^blob:/);
+  expect(m.protect).toHaveBeenCalledWith({path:assets[url].path});
+  expect(answer).toContain("]("+src+")");
+  const html = renderToStaticMarkup(createElement(Markdown,{children:answer}));
+  expect(html.match(/<img [^>]*src="([^"]+)"/)?.[1]).toBe(src);
+  await downloads.invalidate();
+  expect(renderToStaticMarkup(createElement(Markdown,{children:answer}))).not.toContain(src);
+  await allow("a");
+  expect(html).toContain("公式解答例のp–h線図");
+  const unknown = "![図](capacitor://localhost/_capacitor_file_/private.png)";
+  await expect(hydrateImages(unknown,assets)).rejects.toThrow("外部画像は保存できません");
+  expect(renderToStaticMarkup(createElement(Markdown,{children:unknown}))).not.toContain("private.png");
+  expect(m.get).not.toHaveBeenCalled();
+});
