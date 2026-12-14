@@ -1335,7 +1335,7 @@ export class MonthlyService {
         ? { orderId: activeSignup.id, periodEnd, examDate, cancelAtPeriodEnd: sub.cancelAtPeriodEnd && !examDate,
           ...(examEndsAt ? { examEndsAt } : {}),
           ...(examEndPending ? { examEndPending: true } : {}),
-          ...((!examDate || examEndsAt) && sub.status !== "past_due" && !sub.renewalBlocked && !endsByCurrentPeriod(sub) && cutoff > sub.periodEnd
+          ...(!examEndPending && sub.status !== "past_due" && !sub.renewalBlocked && !endsByCurrentPeriod(sub) && cutoff > sub.periodEnd
             ? { nextRenewal: { at: periodEnd, monthlyAmount: sub.amount } } : {}) } : null;
       const current = sub ? Object.values(a.invoices).filter(i => i.subscriptionId === sub.id && within(i.periodStart, i.periodEnd, this.clock().getTime() / 1000)) : [];
       const refunded = current.some(i => fullyRefunded(a, i));
@@ -1361,6 +1361,10 @@ export class MonthlyService {
           expiresAt: paid && sub && paid.subscriptionId === sub.id ? new Date(paid.periodEnd * 1000).toISOString() : null, amount: signup.amount } : null };
     }, true);
   }
+  async practiceQuotaReached(userId: string, day: string, guestIds: readonly string[]) {
+    return this.tx(userId, async a => new Set([...(a.grants[day] ?? []), ...guestIds]).size >= this.config.freeDaily, true);
+  }
+
   async grant(userId: string, questionId: string, snapshots: ReadonlyArray<{ day: string; ids: string[] }> = [], allowNew = true, requestDay?: string) {
     const result = await this.tx(userId, async a => {
       const now = this.clock();

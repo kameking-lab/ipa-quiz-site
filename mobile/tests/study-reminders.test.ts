@@ -13,6 +13,9 @@ const mocks = vi.hoisted(() => ({
   storage: { get: vi.fn(), set: vi.fn() }, plans: vi.fn(), attempts: vi.fn(), flags: vi.fn(),
 }));
 vi.mock("@capacitor/core", () => ({ Capacitor: mocks.device }));
+vi.mock("@capacitor/network", () => ({Network:{getStatus:async()=>({connected:false})}}));
+vi.mock("../src/portable-storage", () => ({studyOwner:async()=>{throw new Error("unreadable history");}}));
+vi.mock("../src/pet-support", () => ({persistStudyAfterPets:vi.fn()}));
 vi.mock("@capacitor/app", () => ({ App: mocks.app }));
 vi.mock("@capacitor/local-notifications", () => ({ LocalNotifications: mocks.plugin }));
 vi.mock("@capacitor/preferences", () => ({ Preferences: mocks.storage }));
@@ -187,4 +190,23 @@ it("forwards a plan notification tap to its quiz, and ignores stale taps after c
   expect([...pending.values()]).toEqual([legacy]);
   stop();
   expect(remove).toHaveBeenCalledOnce();
+});
+
+it("opens the bundled reader with the original plan even if offline history transfer fails",async()=>{
+  await changeStudyReminder(plan.id,"20:00",true);
+  const assign = vi.fn(), open = vi.fn(), report = vi.fn();
+  vi.stubGlobal("navigator",{onLine:false});
+  vi.stubGlobal("location",{assign});
+  const remove = vi.fn();
+  let tap!: (event:ActionPerformed) => void;
+  mocks.app.addListener.mockResolvedValue({remove});
+  plugin.addListener.mockImplementation(async (_event,fn)=>{tap=fn;return {remove};});
+  const stop = startWebStudyReminders(open,report);
+  try {
+    await readStudyReminder(plan.id);
+    tap({actionId:"tap",notification:pending.get(12000)!});
+    await vi.waitFor(()=>expect(assign).toHaveBeenCalledExactlyOnceWith("capacitor://localhost/index.html?local=1&reminder=today&plan=plan-a"));
+    expect(open).not.toHaveBeenCalled();
+    expect(report).toHaveBeenCalledWith(expect.objectContaining({message:"unreadable history"}));
+  } finally { stop(); }
 });

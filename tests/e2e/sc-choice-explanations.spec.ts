@@ -7,7 +7,8 @@ test("SC wrong answer shows its reason, official evidence, and preserves the ret
   await expect(page.getByRole("progressbar", { name: "クイズ進捗" })).toHaveAttribute("aria-valuemax", "25");
 
   await page.getByRole("radio", { name: /^選択肢 ア:/ }).click();
-  const reason = page.getByRole("region", { name: "あなたが選んだ誤答の理由" });
+  const reason = page.getByRole("region", { name: "選択肢ごとの解説" }).locator('[data-selected-choice="true"]');
+  await expect(reason).toContainText("あなたが選んだ誤答の理由");
   await expect(reason).toContainText("ゼロデイ攻撃");
   const source = page.getByRole("group", { name: "出典", exact: true });
   await expect(source.getByRole("link", { name: "公式問題PDF", exact: true })).toHaveAttribute("href", /2025r07h_sc_am2_qs\.pdf$/);

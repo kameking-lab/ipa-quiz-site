@@ -1,5 +1,6 @@
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
-import { ALL_QUESTIONS } from "@/data/questions";
+import { QUESTIONS_BY_EXAM } from "@/data/questions";
+import type { ExamCode, Question } from "@/lib/questions/types";
 import { questionContentDates } from "./question-content-date";
 import { questionPagePath } from "./question-url";
 import { getSitemapQuestions, SITEMAP_CHUNK_SIZE } from "./sitemap-pagination";
@@ -25,49 +26,97 @@ export function orderQuestionChunks(chunks: Chunk[], signals: SearchSignals) {
 }
 
 const pathOrder = new Intl.Collator("en", { numeric: true });
-let cached: { chunks: Chunk[]; priority: Entry[] } | undefined;
+// 旧インデックスは全試験を登録順に 10,000 件ずつ、0.xml から掲載していた。
+export const LEGACY_QUESTION_SITEMAP_SIZE = 10_000;
+type Candidate = { path: string; question: Question };
+type SitemapFile = { exam?: string; entries: () => Entry[] };
+const datesByExam = new Map<ExamCode, ReturnType<typeof questionContentDates>>();
+
+function datedEntry({ path, question }: Candidate): Entry {
+  // 日付は冊子全体のハッシュで検証する。分割の境界で冊子を切らず、必要な試験だけ照合する。
+  const { exam, id } = question;
+  let dates = datesByExam.get(exam);
+  if (!dates) {
+    dates = questionContentDates(QUESTIONS_BY_EXAM[exam] ?? []);
+    datesByExam.set(exam, dates);
+  }
+  const stamp = dates.get(id);
+  return { path, date: stamp?.modified, added: stamp?.added };
+}
+
+function sitemapFile(candidates: Candidate[], exam?: string): SitemapFile {
+  let entries: Entry[] | undefined;
+  return {
+    exam,
+    entries() {
+      if (entries) return entries;
+      entries = candidates.map(datedEntry);
+      // 試験別のみ日付順。旧形式と優先枠は元の順序を保つ。
+      if (exam) {
+        entries.sort((a, b) => (b.added ?? "").localeCompare(a.added ?? "") || (b.date ?? "").localeCompare(a.date ?? ""));
+      }
+      return entries;
+    },
+  };
+}
+
+let cached: { chunks?: Chunk[]; priority: SitemapFile; files: Map<string, SitemapFile> } | undefined;
 
 function questionSitemapEntries() {
   if (cached) return cached;
-  const dates = questionContentDates(ALL_QUESTIONS);
-  const byExam = new Map<string, (Entry & { inPrioritySitemap: boolean })[]>();
-  const priority: Entry[] = [];
-  for (const q of getSitemapQuestions()) {
-    const entries = byExam.get(q.exam) ?? [];
-    const stamp = dates.get(q.id);
-    entries.push({
-      path: questionPagePath(q),
-      date: stamp?.modified,
-      added: stamp?.added,
-      inPrioritySitemap: isPrioritySitemapEntry(q.exam, q.year),
-    });
-    byExam.set(q.exam, entries);
+  const byExam = new Map<string, Candidate[]>();
+  const priority: Candidate[] = [];
+  const legacy: Candidate[] = [];
+  for (const question of getSitemapQuestions()) {
+    const entries = byExam.get(question.exam) ?? [];
+    const entry = { path: questionPagePath(question), question };
+    entries.push(entry);
+    byExam.set(question.exam, entries);
+    legacy.push(entry);
   }
-  const chunks: Chunk[] = [];
+  const files = new Map<string, SitemapFile>();
   for (const [exam, entries] of byExam) {
     // Stable membership when editorial dates change. Order the index separately.
     entries.sort((a, b) => pathOrder.compare(a.path, b.path));
     for (let offset = 0; offset < entries.length; offset += SITEMAP_CHUNK_SIZE) {
       // Assign the existing IDs first so moving URLs out does not shift other chunks.
-      const slice: Entry[] = [];
+      const slice: Candidate[] = [];
       for (const entry of entries.slice(offset, offset + SITEMAP_CHUNK_SIZE)) {
-        (entry.inPrioritySitemap ? priority : slice).push(entry);
+        (isPrioritySitemapEntry(exam, entry.question.year) ? priority : slice).push(entry);
       }
       if (slice.length === 0) continue;
-      slice.sort((a, b) => (b.added ?? "").localeCompare(a.added ?? "") || (b.date ?? "").localeCompare(a.date ?? ""));
-      chunks.push({ id: `${exam}-${1 + offset / SITEMAP_CHUNK_SIZE}.xml`, exam, entries: slice, latest: slice[0].added ?? "" });
+      files.set(`${exam}-${1 + offset / SITEMAP_CHUNK_SIZE}.xml`, sitemapFile(slice, exam));
     }
   }
-  // Optional private, build-time Search Console aggregates; never put metrics in XML.
-  const signals: SearchSignals = JSON.parse(process.env.SEO_SITEMAP_SIGNALS || "{}");
-  cached = { chunks: orderQuestionChunks(chunks, signals), priority };
+  for (let offset = 0; offset < legacy.length; offset += LEGACY_QUESTION_SITEMAP_SIZE) {
+    const id = `${offset / LEGACY_QUESTION_SITEMAP_SIZE}.xml`;
+    files.set(id, sitemapFile(legacy.slice(offset, offset + LEGACY_QUESTION_SITEMAP_SIZE)));
+  }
+  cached = { priority: sitemapFile(priority), files };
   return cached;
 }
 
 export function questionSitemapChunks(): Chunk[] {
-  return strictContentGateEnabled() ? [] : questionSitemapEntries().chunks;
+  if (strictContentGateEnabled()) return [];
+  const data = questionSitemapEntries();
+  if (data.chunks) return data.chunks;
+  const chunks: Chunk[] = [];
+  for (const [id, file] of data.files) {
+    // 旧 URL は過去の送信分の再取得専用で、現行 index には試験別のみを載せる。
+    if (!file.exam) continue;
+    const entries = file.entries();
+    chunks.push({ id, exam: file.exam, entries, latest: entries[0].added ?? "" });
+  }
+  // Optional private, build-time Search Console aggregates; never put metrics in XML.
+  const signals: SearchSignals = JSON.parse(process.env.SEO_SITEMAP_SIGNALS || "{}");
+  data.chunks = orderQuestionChunks(chunks, signals);
+  return data.chunks;
+}
+
+export function questionSitemapFiles(): ReadonlyMap<string, SitemapFile> {
+  return strictContentGateEnabled() ? new Map() : questionSitemapEntries().files;
 }
 
 export function priorityQuestionSitemapEntries(): Entry[] {
-  return strictContentGateEnabled() ? [] : questionSitemapEntries().priority;
+  return strictContentGateEnabled() ? [] : questionSitemapEntries().priority.entries();
 }

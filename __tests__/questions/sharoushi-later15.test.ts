@@ -26,7 +26,7 @@ describe("frozen later 15 social-insurance originals", () => {
     }
     const nativeFile = readFileSync("data/questions/sharoushi/sentaku/originals.json", "utf8").replace(/\r\n/g, "\n");
     expect(sha(nativeFile)).toBe(baseline.native16FileSha256);
-    expect(PUBLISHED_SENTAKU).toHaveLength(16);
+    expect(PUBLISHED_SENTAKU).toHaveLength(24);
     expect(SHAROUSHI_QUESTIONS.length).toBeGreaterThanOrEqual(101);
     expect(byId.size).toBe(SHAROUSHI_QUESTIONS.length);
     expect(SHAROUSHI_QUESTIONS.reduce((count, question) => count + Object.keys(question.choices ?? {}).length, 0)).toBeGreaterThanOrEqual(505);

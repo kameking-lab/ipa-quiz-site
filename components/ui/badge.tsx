@@ -19,24 +19,24 @@ export function Badge({
 }) {
   const styles: Record<BadgeVariant, string> = {
     default:
-      "bg-muted text-foreground border-transparent",
+      "bg-muted text-foreground",
     primary:
-      "bg-primary text-primary-foreground border-transparent",
+      "bg-primary text-primary-foreground",
     soft:
-      "bg-primary-soft text-primary-soft-foreground border-transparent",
+      "bg-primary-soft text-primary-soft-foreground",
     success:
-      "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200 border-transparent",
+      "bg-success-soft text-success-soft-foreground",
     danger:
-      "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200 border-transparent",
+      "bg-danger-soft text-danger-soft-foreground",
     warn:
-      "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100 border-transparent",
+      "bg-warning-soft text-warning-soft-foreground",
     outline:
-      "border border-border text-muted-foreground bg-transparent",
+      "text-muted-foreground bg-muted in-[.p3-landscape]:bg-card",
   };
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-medium",
         styles[variant],
         className,
       )}

@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import { examLabel } from "@/lib/utils";
 import { isMockExamCode } from "@/lib/mock-exam/config";
+import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { MockExamLanding } from "./MockExamLanding";
 
 interface SearchParams {
@@ -81,7 +82,7 @@ export default async function MockExamPage({
   return (
     <>
       <JsonLd data={jsonLd} />
-      <MockExamLanding examFromQuery={sp.exam} returnTo={sp.returnTo} countFromQuery={sp.count} />
+      <MockExamLanding examFromQuery={sp.exam} returnTo={sp.returnTo} countFromQuery={sp.count} allowFeedback={!strictContentGateEnabled()} />
     </>
   );
 }

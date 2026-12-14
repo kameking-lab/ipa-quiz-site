@@ -41,7 +41,8 @@ test("home, question, result, personal records and settings remain connected", a
   await page.getByRole("button", { name: "結果を見る", exact: true }).click();
   await expect(page.getByRole("heading", { name: "クイズ完了！" })).toBeVisible();
   await shot("result");
-  await page.getByRole("navigation", { name: "グローバルナビゲーション" }).getByRole("link", { name: "メニュー", exact: true }).click();
+  await page.getByRole("navigation", { name: "グローバルナビゲーション" }).getByRole("button", { name: "メニュー", exact: true }).click();
+  await page.getByRole("dialog", { name: "メニュー" }).getByRole("link", { name: "学習記録" }).click();
   await expect(page.getByRole("heading", { name: "わたしの記録", exact: true })).toBeVisible();
   await shot("records");
   await page.getByRole("link", { name: "設定", exact: true }).click();

@@ -1,3 +1,4 @@
+import { localReminderUrl } from "./reminder-target";
 import { App } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { LocalNotifications } from "@capacitor/local-notifications";
@@ -219,7 +220,23 @@ export function startWebStudyReminders(href: (path: string) => void, report: (er
   }
   void App.addListener("appStateChange", state => { if (state.isActive) { refresh(); checkFree(true); } })
     .then(listener => keep(() => { void listener.remove(); })).catch(report);
-  void observeStudyReminderTap(href).then(keep).catch(report);
+  void observeStudyReminderTap(path => {
+    void (async () => {
+      const connected = await import("@capacitor/network")
+        .then(({Network}) => Network.getStatus()).then(status => status.connected)
+        .catch(() => navigator.onLine);
+      if (stopped) return;
+      if (connected) { href(path); return; }
+      // A web chunk needed only for history transfer may be unavailable
+      // after losing connectivity. Still open the bundled reader.
+      try {
+        const {studyOwner} = await import("./portable-storage");
+        const {persistStudyAfterPets} = await import("./pet-support");
+        await persistStudyAfterPets(await studyOwner());
+      } catch (error) { report(error); }
+      if (!stopped) location.assign(localReminderUrl(path));
+    })().catch(report);
+  }).then(keep).catch(report);
   const events = ["study-plan:changed", "study-plan:synced", "study-activity:synced", "storage"];
   for (const event of events) window.addEventListener(event, refresh);
   window.addEventListener("mobile:account-deleted", clear);

@@ -111,9 +111,9 @@
     ],
     "difficulty": 4,
     "question": "最短経路探索について、公式問題の設問1〜4に答えよ。",
-    "answer": "設問1 ア：17\n設問2 イ：dist[k]がminDistより小さい\nウ：dist[k]\nエ：dist[curNode] ＋ edge[curNode, k]\n設問3 (1) 代入文：viaNode[k] ← curNode\nオ：25\n(2) カ：ア\n設問4 (1) キ：更新起点ノード\n(2) ク：N2",
-    "modelAnswer": "設問1 ア：17\n\n設問2 イ：dist[k]がminDistより小さい\n\nウ：dist[k]\n\nエ：dist[curNode] ＋ edge[curNode, k]\n\n設問3 (1) 代入文：viaNode[k] ← curNode\n\nオ：25\n\n(2) カ：ア\n\n設問4 (1) キ：更新起点ノード\n\n(2) ク：N2",
-    "explanation": "設問1：V1からの暫定距離はV2が10、V3が16です。V2を確定するとV3は10＋4＝14、V4は10＋3＝13になります。V4からV3に進む距離は13＋2＝15なのでV3は14のままです。V5はV4から13＋6＝19になりますが、V3を確定すると14＋3＝17に短縮されます。設問2：未確定でdist[k]＜minDistのときに最小値をdist[k]に更新し、隣接ノードの候補距離をdist[curNode]＋edge[curNode, k]で計算します。設問3：候補で短縮してdist[k]を書き換える25行目の直後にviaNode[k]←curNodeを置きます。配列の添字を順に見るのではなく、終点から配列に格納された直前の番号をたどると、逆順に経路を復元できます。設問4：更新起点ノードの選択が最大N回、1回の選択・更新で調べるノードも最大N個なので計算量はO(N²)です。\n\n[出典：IPA公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_pm_qs.pdf) ／ [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_pm_ans.pdf)",
+    "answer": "設問1 ア：17\n設問2 イ：dist[k]がminDistより小さい\nウ：dist[k]\nエ：dist[curNode] ＋ edge[curNode, k]\n設問3 (1) 代入文：viaNode[k] ← curNode\nオ：25\n(2) カ：ア\n設問4 (1) キ：更新起点ノード\n(2) ク：N²",
+    "modelAnswer": "設問1 ア：17\n\n設問2 イ：dist[k]がminDistより小さい\n\nウ：dist[k]\n\nエ：dist[curNode] ＋ edge[curNode, k]\n\n設問3 (1) 代入文：viaNode[k] ← curNode\n\nオ：25\n\n(2) カ：ア\n\n設問4 (1) キ：更新起点ノード\n\n(2) ク：N²",
+    "explanation": "設問1：V1からの暫定距離はV2が10、V3が16です。V2を確定するとV3は10＋4＝14、V4は10＋3＝13になります。V4からV3に進む距離は13＋2＝15なのでV3は14のままです。V5はV4から13＋6＝19になりますが、V3を確定すると14＋3＝17に短縮されます。設問2：未確定でdist[k]＜minDistのときに最小値をdist[k]に更新し、隣接ノードの候補距離をdist[curNode]＋edge[curNode, k]で計算します。設問3：候補で短縮してdist[k]を書き換える25行目の直後にviaNode[k]←curNodeを置きます。配列の添字を順に見るのではなく、終点から配列に格納された直前の番号をたどると、逆順に経路を復元できます。設問4：更新起点ノードの選択が最大N回、1回の選択・更新で調べるノードも最大N個なので計算量はO(N²)です。したがって、クに入るのはN×N＝N²です。\n\n[出典：IPA公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_pm_qs.pdf) ／ [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_pm_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/question-assets/qb-11/ap-2024h-pm/p19.webp",

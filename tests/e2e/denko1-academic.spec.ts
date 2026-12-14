@@ -30,7 +30,8 @@ test.describe("第一種電気工事士 学科", () => {
     await expect.poll(() => figure.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(300);
     // 公式正答はイ(サイト表示ア)。イ(公式ロ)を選んで誤答を確認する。
     await page.getByRole("radio", { name: /選択肢 イ/ }).click();
-    await expect(page.getByText(/不正解 — 正解は ア/)).toBeVisible();
+    await expect(page.getByRole("group", { name: "採点結果" }).getByText("不正解", { exact: true })).toBeVisible();
+    await expect(page.getByRole("group", { name: "採点結果" }).getByText(/^正解: ア(?:$| —)/)).toBeVisible();
     const explanations = page.getByRole("heading", { name: "各選択肢の解説" });
     await expect(explanations).toBeVisible();
     await expect(explanations.locator("..").locator("dd")).toHaveCount(4);

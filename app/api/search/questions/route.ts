@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 
 const EXAM_CODES = ALL_QUIZ_EXAM_CODES;
 
-const SEASONS = ["spring", "autumn", "cbt", "published", "first", "second", "early", "may", "september", "january", "october", "late", "annual", "july", "primary", "kansai", "february", "june", "august", "march", "round1", "round2"] as const;
+const SEASONS = ["spring", "autumn", "cbt", "published", "first", "second", "early", "may", "september", "january", "october", "late", "annual", "july", "primary", "kansai", "february", "june", "august", "march", "april", "round1", "round2"] as const;
 const SESSIONS = [...PRACTICE_SESSIONS, "pm1", "pm2"] as const;
 
 const QuerySchema = z.object({
@@ -46,7 +46,7 @@ export async function GET(req: Request) {
   if (!parsed.success) {
     return NextResponse.json(
       { error: "invalid query", issues: parsed.error.flatten() },
-      { status: 400 },
+      { status: 400, headers: { "Cache-Control": "private, no-store" } },
     );
   }
 
@@ -71,7 +71,7 @@ export async function GET(req: Request) {
   const cacheHeader =
     data.sort === "random"
       ? "no-store"
-      : "public, max-age=60, s-maxage=300";
+      : "public, max-age=60, s-maxage=3600, stale-while-revalidate=300";
 
   return NextResponse.json(result, {
     headers: { "Cache-Control": cacheHeader },

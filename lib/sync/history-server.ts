@@ -1,3 +1,4 @@
+import { MAX_ID_BYTES } from "./limits";
 import { prisma } from "@/lib/db/prisma";
 import { answerKey, HISTORY_ACCOUNT_LIMIT, HISTORY_BATCH, type HistoryAnswer, type HistoryCursor, type HistoryWindow } from "./history-protocol";
 
@@ -35,7 +36,9 @@ export async function saveHistoryBatch(userId: string, entries: HistoryAnswer[])
     if (!unique.size) return { merged, limitReached: false };
     const count = await tx.studyRecord.count({ where: { userId }, take: HISTORY_ACCOUNT_LIMIT });
     const capacity = Math.max(0, HISTORY_ACCOUNT_LIMIT - count);
-    const fresh = [...unique.values()].slice(0, capacity);
+    // Reserve one fixed-size slot per answer. Existing long IDs can still be
+    // read, replayed and corrected. Only new question IDs consume a slot.
+    const fresh = [...unique.values()].filter(e => Buffer.byteLength(e.id) <= MAX_ID_BYTES).slice(0, capacity);
     if (fresh.length) {
       const insert = await tx.studyRecord.createMany({
         data: fresh.map(e => ({ userId, questionId: e.id, answeredAt: new Date(e.at), correct: e.correct })),
@@ -84,7 +87,7 @@ export async function readHistoryPage(userId: string, window: HistoryWindow = {}
 
 // One legacy JSON document on the wire, one DB page per consumer pull. A
 // disconnected downloader cannot leave a loop reading the remaining account.
-export function streamHistory(userId: string, metadata: object, includeTotal: boolean, headers?: Record<string, string>) {
+export function streamHistory(userId: string, metadata: object, includeTotal: boolean, headers?: Record<string, string>, status = 200) {
   const encoder = new TextEncoder();
   let cursor: HistoryCursor | undefined;
   let count = 0;
@@ -102,5 +105,5 @@ export function streamHistory(userId: string, metadata: object, includeTotal: bo
       if (page.nextCursor) cursor = page.nextCursor;
       else controller.close();
     },
-  }), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "private, no-store", ...headers } });
+  }), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "private, no-store", ...headers } });
 }

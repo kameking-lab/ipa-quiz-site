@@ -23,7 +23,7 @@ export const DB_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
       "エ": "無相関のときは、相関係数が-1になる。"
     },
     "answer": "ア",
-    "explanation": "相関係数は、二つの変量の線形関係の強さと方向を示す指標です。全ての標本点が完全に正の傾きをもつ直線上に並んでいる場合、相関係数は最大値である+1になります。",
+    "explanation": "相関係数は、二つの変量の線形関係の強さと方向を示す指標です。全ての標本点が完全に正の傾きをもつ直線上に並んでいる場合、相関係数は最大値である+1になります。反対に右下がりの直線上なら−1です。無相関の0は直線的な傾向がないことを表し、非線形の関係が残る場合もあります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2017h-1_2/2017h-1a_db_am1_qs.pdf",
     "license": "IPA-public",

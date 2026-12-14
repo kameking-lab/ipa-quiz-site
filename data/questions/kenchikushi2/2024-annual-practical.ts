@@ -17,7 +17,7 @@ export const KENCHIKUSHI2_2024_PRACTICAL_QUESTIONS: Question[] = [
     "difficulty": 3,
     "question": "観光客向けのゲストハウス（簡易宿所）（鉄筋コンクリート造）",
     "answer": "標準解答例は図面を参照。",
-    "explanation": "設計条件と要求図書に沿って答案用紙に作図します。作図後は、標準解答例で建物の配置、各階の平面、屋外広場と道路・公園の関係を照合します。",
+    "explanation": "屋外広場は道路に接して設け、南側の公園と一体的に使える配置にします。1階の喫茶スペースから広場へ直接出られる出入口と、広場内の緊急車両用駐車スペースを確保します。標準解答例と照合する際は、2階の客室と談話コーナーの配置、上下階の図面の整合、延べ面積が250～300 m²に収まるかも確認します。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [

@@ -1,6 +1,6 @@
 import type { LLMProvider } from "@/lib/ai/provider";
 import type { Question } from "@/lib/questions/types";
-import { maxQueryIdf, retrieve } from "./retriever";
+import { maxQueryIdf, retrieve, type QuestionFilter } from "./retriever";
 import { getCopilotSource, type CopilotSource } from "./source";
 import {
   buildRetrievalQuery,
@@ -30,6 +30,8 @@ export interface RAGRunInput {
   signal?: AbortSignal;
   /** 問題データと索引の入手口（省略時は getCopilotSource()）。 */
   source?: CopilotSource;
+  /** 検索を省略する場合は閲覧履歴を取得しない。 */
+  loadQuestionFilter?: () => Promise<QuestionFilter>;
 }
 
 /** RAG 不要なクイックアクション（雑談・モチベ系 / 既に問題コンテキストで足りる系）。 */
@@ -75,9 +77,10 @@ export async function runRAG(input: RAGRunInput): Promise<RAGResult> {
     return { passages: [], topScore: 0, rerankerUsed: "none" };
   }
 
-  const candidates = retrieve(index, fullQuery, topK);
+  const canUseQuestion = await input.loadQuestionFilter?.();
+  const candidates = retrieve(index, fullQuery, topK, canUseQuestion);
   if (candidates.length === 0) {
-    return { passages: [], topScore: 0, rerankerUsed: "none" };
+    return { passages: [], topScore: 0, rerankerUsed: "none", retrievalEmpty: true };
   }
   const topScore = candidates[0].score;
 

@@ -1,17 +1,26 @@
 import "server-only";
+import { APP_REVIEW_USER_ID } from "@/lib/auth/app-review-config";
 import { billingFailure, json, optionalBillingSession, sameOrigin } from "@/lib/billing/runtime";
 import { BillingError } from "@/lib/billing/domain";
 import { mobileEntitlement } from "./entitlement";
 import { mobileConfig } from "./config";
 import { examCatalog, examContent, catalogCodes } from "./catalog";
 import { MONTHLY_PUBLIC_OFFER } from "@/lib/billing/subscription/public-offer";
+
+async function sessionEntitlement(fresh: boolean) {
+  const session = await optionalBillingSession();
+  const userId = session?.user?.id ?? null;
+  const app = session?.mobileSession === true && (userId !== APP_REVIEW_USER_ID || !!session.reviewVersion);
+  const entitlement = await mobileEntitlement(userId, fresh, app ? "app" : "web");
+  return { entitlement, requiresAppLogin: !!userId && !app };
+}
+
 export async function status(request: Request) {
   try {
     if (request.method === "POST") sameOrigin(request);
-    const session = await optionalBillingSession();
-    const entitlement = await mobileEntitlement(session?.user?.id ?? null, request.method === "POST", session?.mobileSession ? "app" : "web");
+    const { entitlement, requiresAppLogin } = await sessionEntitlement(request.method === "POST");
     const c = mobileConfig();
-    return json({ entitlement, requiresAppLogin: !!session?.user?.id && !session.mobileSession, configuration: { sdkKey: c.enabled ? c.sdkKey : "", productId: c.productId, offeringId: c.offeringId,
+    return json({ entitlement, requiresAppLogin, configuration: { sdkKey: c.enabled ? c.sdkKey : "", productId: c.productId, offeringId: c.offeringId,
       entitlement: c.entitlement, expectedPriceYen: MONTHLY_PUBLIC_OFFER.priceYen, leasePublicKey: c.leasePublicKey } });
   } catch (error) { return statusFailure(error); }
 }
@@ -37,8 +46,7 @@ export async function catalog() {
 }
 export async function download(request: Request) {
   try {
-    const session = await optionalBillingSession();
-    const entitlement = await mobileEntitlement(session?.user?.id ?? null, false, session?.mobileSession ? "app" : "web");
+    const { entitlement } = await sessionEntitlement(false);
     if (!entitlement.entitled || !entitlement.lease) throw new BillingError("premium_required", 403);
     const url = new URL(request.url), exam = url.searchParams.get("exam") ?? "", offset = Number(url.searchParams.get("offset") ?? "0");
     if (!Number.isSafeInteger(offset) || offset < 0) throw new BillingError("invalid_offset", 400);

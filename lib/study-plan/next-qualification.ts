@@ -1,28 +1,86 @@
-import { japanDate } from "@/lib/home/featured-exams";
+import { HOME_EXAM_CALENDAR, japanDate } from "@/lib/home/featured-exams";
+import type { ExamCode } from "@/lib/questions/types";
 import { dateCountdown, registrationTiming, sessionCountdownDates } from "./countdown";
+import { calendarRoundLabels, qualificationProgression, relatedQualificationFields } from "./next-qualifications.data";
+import type { OfficialExamSchedule } from "./official-exam-schedules";
 import { dayNumber } from "./pace";
-import { isRedundantScheduleEstimate, qualificationIdsForExam, type ExamScheduleSession } from "./schedule";
-
-const progression: Record<string, readonly string[]> = {
-  ip: ["fe"], fe: ["ap"], ap: ["sc", "nw", "db"], fp3: ["fp2"], fp2: ["fp1"],
-  denko2: ["denko1"], denken3: ["denken2"], denken2: ["denken1"], kankoji2: ["kankoji1"],
-  civil2: ["civil1"], zoen2: ["zoen1"], denki2: ["denki1"], tsushin2: ["tsushin1"], kenki2: ["kenki1"],
-  "sekou-kenchiku2": ["sekou-1kenchiku"], takken: ["kanri", "chintai"],
-};
-
-const relatedFields = [
-  ["ip", "sg", "fe", "ap", "sc", "nw", "db", "st", "sa", "pm", "sm", "es", "au"],
-  ["takken", "kanri", "chintai", "mankan"],
-  ["fp3", "fp2", "fp1"],
-  ["denko2", "denko1", "denken3", "denken2", "denken1"],
-  ["kankoji2", "kankoji1", "civil2", "civil1", "zoen2", "zoen1"],
-] as const;
+import { examRoundLabel, isRedundantScheduleEstimate, qualificationIdsForExam, type ExamScheduleSession } from "./schedule";
 
 export function nextQualificationKeys(exam: string) {
-  const priority = Object.hasOwn(progression, exam) ? progression[exam] : [];
-  const field = relatedFields.find(group => group.some(key => key === exam)) ?? [];
+  const priority: readonly ExamCode[] = Object.hasOwn(qualificationProgression, exam)
+    ? qualificationProgression[exam as keyof typeof qualificationProgression] : [];
+  const field = relatedQualificationFields.find(group => group.some(key => key === exam)) ?? [];
   return { priority: priority.filter(key => qualificationIdsForExam(key).length > 0),
     nearby: field.filter(key => key !== exam && !priority.includes(key) && qualificationIdsForExam(key).length > 0) };
+}
+
+interface ExamRound {
+  start: string;
+  end: string;
+  label: string;
+  hasFinalPhase: boolean;
+}
+
+function sameRound(a: ExamRound, b: ExamRound) {
+  if (a.label && b.label) {
+    const labelsMatch = a.label === b.label || a.label.startsWith(b.label + "/") || b.label.startsWith(a.label + "/");
+    return labelsMatch && a.start.slice(0, 4) === b.start.slice(0, 4);
+  }
+  return a.start <= b.end && b.start <= a.end;
+}
+
+function officialSessionRound(session: ExamScheduleSession): ExamRound[] {
+  if (session.scheduleStatus !== "official" || session.unannounced || !session.sourceUrl ||
+    session.datePrecision === "month" || session.datePrecision === "unknown") return [];
+  const dates = [session.examDate, session.examDateEnd, ...session.examPhaseWindows.flatMap(window => [window.start, window.end])]
+    .filter((date): date is string => date !== null).sort();
+  const start = dates[0];
+  const end = dates.at(-1);
+  return start && end ? [{ start, end, label: examRoundLabel(session.label), hasFinalPhase: true }] : [];
+}
+
+export function hasCompletedExam(exam: string, today: string, configured: OfficialExamSchedule | undefined,
+  sessions: readonly ExamScheduleSession[]): boolean {
+  const calendar = HOME_EXAM_CALENDAR.find(row => row.key === exam);
+  if (configured?.regional || calendar?.scheduleMode === "ondemand") return false;
+
+  const phases = [...(configured?.exams ?? [])].sort((a, b) =>
+    (a.end ?? a.start).localeCompare(b.end ?? b.start));
+  const finalPhase = phases.at(-1);
+  const finalPhaseLabel = phases.length > 1 ? finalPhase?.label : undefined;
+  const rounds: ExamRound[] = [];
+  let pendingStart: string | undefined;
+  for (const date of [...(calendar?.dates ?? [])].sort((a, b) => a.date.localeCompare(b.date))) {
+    pendingStart ??= date.date;
+    const label = examRoundLabel(calendarRoundLabels[exam]?.[date.date] ?? date.note ?? "");
+    const hasFinalPhase = !finalPhaseLabel || date.note === finalPhaseLabel;
+    if (hasFinalPhase) {
+      rounds.push({ start: pendingStart, end: date.endDate ?? date.date, label, hasFinalPhase });
+      pendingStart = undefined;
+    }
+  }
+  if (pendingStart) rounds.push({ start: pendingStart, end: pendingStart, label: "", hasFinalPhase: false });
+
+  if (configured && finalPhase) {
+    const round: ExamRound = {
+      start: phases.map(phase => phase.start).sort()[0],
+      end: finalPhase.end ?? finalPhase.start,
+      label: examRoundLabel(configured.name),
+      hasFinalPhase: true,
+    };
+    const matches = rounds.filter(candidate => sameRound(candidate, round));
+    // Local calendars can list earlier phases of the same configured sitting.
+    rounds.splice(0, rounds.length, ...rounds.filter(candidate => !matches.includes(candidate)));
+    rounds.push({ ...round, start: [round.start, ...matches.map(candidate => candidate.start)].sort()[0] });
+  }
+
+  const official = sessions.flatMap(officialSessionRound);
+  const latest = [
+    ...rounds.filter(round => !official.some(session => sameRound(round, session))),
+    ...official,
+  ].filter(round => round.start <= today).sort((a, b) => b.start.localeCompare(a.start) ||
+    b.end.localeCompare(a.end))[0];
+  return Boolean(latest?.hasFinalPhase && latest.end < today);
 }
 
 export function tsuginoQualificationHref(qualificationId: string | null, campaign: "next" | "exam_schedule") {
