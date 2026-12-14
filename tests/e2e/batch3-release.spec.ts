@@ -26,8 +26,11 @@ test("batch3: new qualification hubs and retained GSC entry URLs work at mobile 
 test("batch3: surveyor afternoon uses manual assessment, original figures and official examples", async ({page}) => {
   await page.goto("/sokuryoshi/2026-annual");
   const afternoon = page.getByRole("region", { name: "午後（記述・作図の自己確認）", exact: true });
-  await afternoon.locator('a[href="/q/sokuryoshi/2026-annual/pm/q1"]').click();
-  await expect(page).toHaveURL("/q/sokuryoshi/2026-annual/pm/q1");
+  const questionPath = "/q/sokuryoshi/2026-annual/pm/q1";
+  const solveLink = afternoon.getByRole("link", { name: "必須〔No. 1〕を解く", exact: true });
+  await expect(solveLink).toHaveAttribute("href", questionPath);
+  await solveLink.click();
+  await expect(page).toHaveURL(questionPath);
   const practice = page.getByRole("region", {name: "記述の独自解答例"});
   await expect(practice.getByText(/自動採点を行いません/)).toBeVisible();
   await expect(practice.locator("img")).toHaveCount(2);

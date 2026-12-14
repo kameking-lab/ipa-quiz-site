@@ -2,12 +2,13 @@
 
 import { LS_KEYS } from "@/lib/storage/keys";
 import { readOwnership, readSyncAccount } from "@/lib/sync/ownership";
+import { snapshotBatches } from "@/lib/sync/limits";
 import type { StudyPlanSyncEntry } from "@/lib/sync/types";
 import { getPaceSyncEntries, mergePaceSyncEntries } from "./pace-storage";
 import { getWeaknessWeekEntries, mergeWeaknessWeekEntries } from "@/lib/me/weakness-week";
 
 /** Auto-sync only this feature's data. Does not opt older history/bookmarks into cloud sync. */
-export async function syncPacePlans(readAccount = readSyncAccount): Promise<"ok" | "local-only" | "retry"> {
+export async function syncPacePlans(readAccount = readSyncAccount): Promise<"ok" | "local-only" | "retry" | "limitReached"> {
   try {
     const account = await readAccount();
     if (!account) return "local-only";
@@ -22,13 +23,15 @@ export async function syncPacePlans(readAccount = readSyncAccount): Promise<"ok"
       }
       localStorage.setItem(LS_KEYS.paceSyncOwner, account.id);
     }
-    const stillOwned = async () => localStorage.getItem(LS_KEYS.paceSyncOwner) === account.id && readOwnership(account.id) !== "different" &&
-      (await readSyncAccount())?.id === account.id;
-    async function exchange(entries: StudyPlanSyncEntry[]): Promise<StudyPlanSyncEntry[]> {
+    const ownsPlans = () => localStorage.getItem(LS_KEYS.paceSyncOwner) === account.id && readOwnership(account.id) !== "different";
+    const stillOwned = async () => ownsPlans() && (await readSyncAccount())?.id === account.id && ownsPlans();
+    async function exchange(entries: StudyPlanSyncEntry[]): Promise<StudyPlanSyncEntry[] | "limitReached"> {
       const response = await fetch("/api/account/study-plan-sync", { method: "POST", credentials: "same-origin",
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entries, expectedUserId: account!.id, includePace: true }) });
+      if (response.status === 413) return "limitReached";
       if (!response.ok) throw new Error("sync_unavailable");
       const body: unknown = await response.json();
+      if (body && typeof body === "object" && "limitReached" in body && body.limitReached) return "limitReached";
       if (!body || typeof body !== "object" || !("entries" in body) || !Array.isArray(body.entries)) throw new Error("invalid_sync");
       return body.entries.filter((entry: unknown): entry is StudyPlanSyncEntry => !!entry && typeof entry === "object" &&
         "id" in entry && typeof entry.id === "string" && "updatedAt" in entry && typeof entry.updatedAt === "number" && "payload" in entry);
@@ -36,18 +39,23 @@ export async function syncPacePlans(readAccount = readSyncAccount): Promise<"ok"
     // Read before upload: union immutable actions before the existing LWW endpoint writes a row.
     const remote = await exchange([]);
     if (!(await stillOwned())) return "local-only";
+    if (remote === "limitReached") return remote;
     mergePaceSyncEntries(remote);
     const remoteWeeks = mergeWeaknessWeekEntries(account.id, remote);
     const entries = [...getPaceSyncEntries(), ...getWeaknessWeekEntries(account.id).filter(week => !remoteWeeks.has(week.id))];
-    // The existing API accepts 50 entries/request; tombstones also stay syncable.
-    for (let offset = 0; offset < entries.length; offset += 50) {
+    let limited = false;
+    if (entries.length) for (const batch of snapshotBatches("plans", entries)) {
       if (!(await stillOwned())) return "local-only";
-      const result = await exchange(entries.slice(offset, offset + 50));
+      const latest = await exchange(batch);
       if (!(await stillOwned())) return "local-only";
-      mergePaceSyncEntries(result);
-      mergeWeaknessWeekEntries(account.id, result);
+      if (latest === "limitReached") {
+        limited = true;
+        continue;
+      }
+      mergePaceSyncEntries(latest);
+      mergeWeaknessWeekEntries(account.id, latest);
     }
-    return "ok";
+    return limited ? "limitReached" : "ok";
   } catch { return "retry"; }
 }
 /** No toast, consent checkbox, or additional button. Offline writes stay local. */

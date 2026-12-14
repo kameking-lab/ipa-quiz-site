@@ -15,6 +15,12 @@ function beacon(body: unknown, headers: Record<string, string> = {}) {
 beforeEach(() => record.mockClear());
 
 describe("POST /api/funnel (anonymous beacon)", () => {
+  it("accepts the known sign-in variant and rejects arbitrary version labels", async () => {
+    const event = "purchase_signin_started";
+    expect((await POST(beacon({ event, paywall_version: "trial_first_v1" }))).status).toBe(204);
+    expect(record.mock.calls[0].slice(-2)).toEqual([undefined, "trial_first_v1"]);
+    expect((await POST(beacon({ event, paywall_version: "other" }))).status).toBe(400);
+  });
   it("returns an observable storage failure instead of a success acknowledgement", async () => {
     record.mockResolvedValueOnce(false);
     expect((await POST(beacon({ event: "free_limit_reached" }))).status).toBe(503);
@@ -22,7 +28,7 @@ describe("POST /api/funnel (anonymous beacon)", () => {
   it("counts a free limit by the first-touch source and qualification from the cookie", async () => {
     const touch = { utm_source: "tsugino_shikaku", utm_content: "sc.hero" };
     await POST(beacon({ event: "free_limit_reached" }, { cookie: `funnel_first_touch=${encodeURIComponent(JSON.stringify(touch))}` }));
-    expect(record).toHaveBeenCalledWith("free_limit_reached", expect.any(String), expect.any(Number), touch);
+    expect(record).toHaveBeenCalledWith("free_limit_reached", expect.any(String), expect.any(Number), touch, undefined, undefined);
   });
   it("counts a client step keyed by the practice cookie and awaits the write before answering", async () => {
     let finished = false;
@@ -30,7 +36,7 @@ describe("POST /api/funnel (anonymous beacon)", () => {
     const response = await POST(beacon({ event: "free_limit_reached" }, { cookie: "practice_guest=1b4e28ba-2fa1-11d2-883f-0016d3cca427.1762500000." + "a".repeat(64) }));
     expect(response.status).toBe(204);
     expect(finished).toBe(true);
-    expect(record).toHaveBeenCalledWith("free_limit_reached", "guest:1b4e28ba-2fa1-11d2-883f-0016d3cca427", expect.any(Number));
+    expect(record).toHaveBeenCalledWith("free_limit_reached", "guest:1b4e28ba-2fa1-11d2-883f-0016d3cca427", expect.any(Number), null, undefined, undefined);
   });
   it("falls back to network address + browser when there is no practice cookie", async () => {
     await POST(beacon({ event: "paywall_plan_click" }));

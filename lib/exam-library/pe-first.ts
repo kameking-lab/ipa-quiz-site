@@ -11,7 +11,7 @@ import lq3dManifest from "@/reports/LQ3D-20261104/adoption-manifest.json";
 import { PE_FIRST_CATALOG } from "./pe-first-catalog";
 import type { ExamQuestion } from "@/lib/exam-library-model";
 
-const cache = new Map<string, readonly ExamQuestion[] | null>();
+const cache = new Map<string, readonly ExamQuestion[]>();
 
 function restoreInformationQuestionGrading(question: ExamQuestion): ExamQuestion {
   const grading = informationGradingIndex.find(entry => entry.id === question.id);
@@ -50,11 +50,15 @@ function restoreInformationQuestionGrading(question: ExamQuestion): ExamQuestion
 }
 
 function clarifyAppliedScienceQuestion(question: ExamQuestion): ExamQuestion {
-  if (question.number !== 12 || !question.choiceExplanation) return question;
+  if (question.number !== 12 || !question.presentation || !question.choiceExplanation) return question;
   const note = "冊子の「芳香族炭化水素」は酸素を含むフェノールには当てはまらず、ここでは芳香族化合物を指します。";
   const summary = question.choiceExplanation.summary + " " + note;
   return {
     ...question,
+    presentation: {
+      ...question.presentation,
+      prompt: question.presentation.prompt + "\n\n（注）冊子の「芳香族炭化水素」は「芳香族化合物」と読み替えてください。",
+    },
     explanation: summary,
     choiceExplanation: { ...question.choiceExplanation, summary },
   };
@@ -63,7 +67,8 @@ function clarifyAppliedScienceQuestion(question: ExamQuestion): ExamQuestion {
 /** Only hash-bound, already reviewed manuscripts in the finite catalog may load. */
 export function loadPeFirstPaper(id: string): readonly ExamQuestion[] | null {
   if (!PE_FIRST_CATALOG.some(entry => entry.id === id)) return null;
-  if (cache.has(id)) return cache.get(id) ?? null;
+  const cached = cache.get(id);
+  if (cached) return cached;
   let questions: readonly ExamQuestion[] | null = null;
   try {
     // Git may check out text with CRLF on Windows; pins use the authored LF form.
@@ -76,6 +81,6 @@ export function loadPeFirstPaper(id: string): readonly ExamQuestion[] | null {
       if (id === "pe-first-applied-science-2025") questions = manuscript.map(clarifyAppliedScienceQuestion);
     }
   } catch { /* An absent or changed packet must not become a different exam. */ }
-  cache.set(id, questions);
+  if (questions) cache.set(id, questions);
   return questions;
 }

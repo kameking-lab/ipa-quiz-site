@@ -1,4 +1,8 @@
 import type { Question } from "@/lib/questions/types";
+import { EXAM_CONFIGS } from "@/lib/exam-config";
+import { canonicalExamCode } from "@/lib/questions/exam-aliases";
+import { practiceCategoryLabel } from "@/lib/questions/practice-session";
+import type { CopilotSource } from "./source";
 import {
   COPILOT_SYSTEM_PROMPT,
   buildQuestionContext,
@@ -15,6 +19,7 @@ export interface PromptAssemblyInput {
   isCorrect?: boolean;
   quickAction?: QuickActionId;
   learnerProfile?: LearnerProfile;
+  source?: Pick<CopilotSource, "getCategories">;
   responseLength?: ResponseLength;
   ragDirective: string | null;
   ragContextBlock: string;
@@ -23,6 +28,35 @@ export interface PromptAssemblyInput {
 export interface PromptAssemblyOutput {
   system: string;
   userMessages: { role: "user" | "assistant"; content: string }[];
+}
+
+function registeredCategories(
+  question: Question,
+  requested: string[],
+  source: PromptAssemblyInput["source"],
+): string[] {
+  if (!requested.length) return [];
+  const exam = canonicalExamCode(question.exam);
+  const config = EXAM_CONFIGS[exam];
+  const sessions = [...config.sessions, ...(config.cbtSessions ?? [])];
+  const categories = [
+    ...sessions.flatMap(session => session.categories),
+    question.category,
+    ...(source?.getCategories?.(exam) ?? []),
+  ];
+  const key = (name: string) => name.normalize("NFKC").trim();
+  const labels = new Map<string, string>();
+  for (const category of categories) {
+    const label = practiceCategoryLabel(category, exam);
+    labels.set(key(category), label);
+    labels.set(key(label), label);
+  }
+  const matched = new Set<string>();
+  for (const name of requested) {
+    const label = labels.get(key(name));
+    if (label) matched.add(label);
+  }
+  return [...matched];
 }
 
 /**
@@ -51,7 +85,10 @@ export function assembleCopilotPrompt(input: PromptAssemblyInput): PromptAssembl
   const questionContext = buildQuestionContext(question, selectedChoice, isCorrect);
 
   const profileContext = learnerProfile
-    ? buildLearnerProfileContext(learnerProfile satisfies LearnerProfile)
+    ? buildLearnerProfileContext({
+        ...learnerProfile,
+        weakCategories: registeredCategories(question, learnerProfile.weakCategories, input.source),
+      })
     : null;
 
   const responseLengthDirective = responseLength

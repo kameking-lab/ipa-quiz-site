@@ -1,3 +1,11 @@
+# These imports and tests include existing CRLF files. Keep their bytes intact
+# and check trailing spaces and indentation before either LF or CRLF.
+__tests__/**/*.ts whitespace=trailing-space,space-before-tab,cr-at-eol
+__tests__/**/*.tsx whitespace=trailing-space,space-before-tab,cr-at-eol
+data/questions/**/*.ts whitespace=trailing-space,space-before-tab,cr-at-eol
+data/questions/**/*.json whitespace=trailing-space,space-before-tab,cr-at-eol
+data/qualification-staging/**/*.json whitespace=trailing-space,space-before-tab,cr-at-eol
+
 # Raw model streams are hashed byte-for-byte by strict receipts; never convert line endings.
 docs/evidence/denken3/raw/** -text -diff
 docs/evidence/denken3/input/** -text -diff

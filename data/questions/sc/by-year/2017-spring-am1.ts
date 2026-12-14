@@ -731,7 +731,7 @@ export const SC_QUESTIONS_2017_SPRING_AM1: Question[] = [
       "エ": "変動費率が変わらないとき、固定費が小さくなると損益分岐点は高くなる。"
     },
     "answer": "ウ",
-    "explanation": "損益分岐点とは、売上高と総費用が等しく、利益がゼロとなる点です。そのため、損益分岐点での売上高は、固定費と変動費の合計額に一致します。",
+    "explanation": "利益は売上高から固定費と変動費を引いた額です。損益分岐点では利益がゼロなので、売上高は固定費と変動費の和に等しくなります。変動費を「売上高×変動費率」と置いて整理すると、損益分岐点売上高＝固定費÷（1－変動費率）です。固定費が同じなら、変動費率が下がるほど分母が大きくなり、必要な売上高は下がります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2017h-1_1/2017h-1h_sc_am1_qs.pdf",
     "license": "IPA-public"

@@ -1,5 +1,6 @@
 import { billingFailure, billingWebhookRuntime, json } from "@/lib/billing/runtime";
 import { BillingError } from "@/lib/billing/domain";
+import { readNotificationBytes } from "@/lib/billing/readNotificationBytes";
 import { eventDigest, verifyStripeEvent } from "@/lib/billing/signature";
 import { StripeCheckoutProvider } from "@/lib/billing/stripe";
 import { billingWebhookConfig } from "@/lib/billing/config";
@@ -9,8 +10,8 @@ import { readConversionChannel, recordConversion } from "@/lib/billing/conversio
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   try {
-    if (Number(request.headers.get("content-length") ?? "0") > 262144) throw new BillingError("event_too_large", 413);
-    const raw = new Uint8Array(await request.arrayBuffer());
+    const raw = await readNotificationBytes(request);
+    if (raw === null) throw new BillingError("event_too_large", 413);
     const monthly = monthlySelected();
     const mode = monthly ? monthlyConfig().mode : billingWebhookConfig().mode;
     if (mode !== "stripe-test" && mode !== "stripe-live") throw new BillingError("stripe_disabled", 503);

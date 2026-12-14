@@ -25,18 +25,19 @@ describe("ExplanationCard learning continuity", () => {
     expect(within(source).getAllByRole("link")).toHaveLength(1);
     expect(within(source).getByRole("link", { name: "IPA公式の過去問一覧" })).toHaveAttribute("href", question.sourcePdfUrl);
   });
-  it("keeps the answer source in collapsed details before the next action", () => {
+  it("places the next action before the supplementary source links", () => {
     render(<ExplanationCard {...props} question={{ ...question, sourceAnswerUrl: "https://example.com/answer.pdf" }} />);
     const answer = document.querySelector('[href="https://example.com/answer.pdf"]');
     expect(answer).toHaveTextContent("公式正答PDF");
     expect(answer?.closest("details")?.open).toBe(false);
     const source = screen.getByRole("link", { name: "IPA公式の過去問一覧" });
     const next = screen.getByRole("button", { name: "次の問題へ" });
-    expect(source.compareDocumentPosition(next)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(next.compareDocumentPosition(source)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
   it("shows each dental key in a multiple-selection response as its printed label", () => {
     render(<ExplanationCard {...props} question={{ ...question, exam: "shika-ishi", answer: ["イ", "ウ"] }} selected="イ・ウ" isCorrect={false} />);
-    expect(screen.getByText(/正解: b・c \/ あなた: b・c/)).toBeInTheDocument();
+    expect(screen.getByText(/^正解: b・c/)).toBeInTheDocument();
+    expect(screen.getByText("あなた: b・c")).toBeInTheDocument();
   });
   it.each([
     ["tohan", "ウ", "(3)"],
@@ -45,23 +46,35 @@ describe("ExplanationCard learning continuity", () => {
     ["st", "イ", "イ"],
   ] as const)("shows the printed answer once with the substantive explanation for %s", (exam, answer, label) => {
     const explanation = `結論: 正解は${answer}です。プロモーションに対応するのはコミュニケーションです。`;
-    render(<ExplanationCard {...props} selected="" question={{ ...question, exam, answer, explanation }} />);
+    render(<ExplanationCard {...props} selected="" question={{ ...question, exam, answer, explanation, choiceExplanations: undefined }} />);
     expect(screen.getByText(`正解: ${label}`, { exact: true })).toBeInTheDocument();
-    expect(screen.getByText("プロモーションに対応するのはコミュニケーションです。")).toBeInTheDocument();
+    expect(screen.getByText("プロモーションに対応するのはコミュニケーションです。")).toBeVisible();
     expect(screen.queryByText(/結論: 正解は/)).not.toBeInTheDocument();
   });
   it("shows a substantive explanation even when it starts with the correct answer", () => {
     render(<ExplanationCard {...props} />);
-    expect(screen.getByText("プロモーションに対応するのはコミュニケーションです。")).toBeInTheDocument();
+    expect(screen.getByText("プロモーションに対応するのはコミュニケーションです。")).toBeVisible();
     expect(screen.queryByText(/解説は準備中/)).not.toBeInTheDocument();
   });
-  it("shows the selected wrong choice reason before the all-choice list", () => {
-    render(<ExplanationCard {...props} isCorrect={false} selected="ア" />);
-    const selectedReason = screen.getByRole("region", { name: "あなたが選んだ誤答の理由" });
-    expect(selectedReason).toHaveTextContent("選択した誤答に固有の理由");
-    expect(screen.getAllByText(question.choiceExplanations!.ア!)).toHaveLength(1);
-    expect(screen.getByText(question.choiceExplanations!.イ!)).toBeInTheDocument();
-    expect(selectedReason.compareDocumentPosition(screen.getByRole("region", { name: "不正解の解説" }).querySelector('[aria-label="選択肢ごとの解説"]')!))
+  it("shows the reason, all four choices in order, and the remaining explanation", () => {
+    render(<ExplanationCard {...props} isCorrect={false} selected="ウ" question={{
+      ...question, explanation: question.explanation + "この対応は試験で問われます。\n\nさらに詳しい説明です。",
+      explanationSections: [{ label: "用語", text: "補足の説明です。" }],
+    }} />);
+    const result = screen.getByRole("region", { name: "不正解の解説" });
+    const choices = within(result).getByRole("region", { name: "選択肢ごとの解説" });
+    expect(Array.from(choices.querySelectorAll("dt"), term => term.textContent)).toEqual(["ア", "イ", "ウ", "エ"]);
+    expect(choices.querySelector('[data-selected-choice="true"]')).toHaveTextContent("あなたが選んだ誤答の理由");
+    expect(within(choices).getByRole("heading", { name: "あなたが選んだ「ウ」が違う理由" })).toBeVisible();
+    const reason = screen.getByText("正解: イ — イは問題が問う概念に対応し、公式正答とも一致します。");
+    expect(reason.compareDocumentPosition(choices)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    const body = screen.getByText("プロモーションに対応するのはコミュニケーションです。この対応は試験で問われます。");
+    expect(choices.compareDocumentPosition(body))
+      .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(screen.getByText("さらに詳しい説明です。")).toBeVisible();
+    expect(body.closest("details")).toBeNull();
+    const supplement = screen.getByText("補足の説明です。");
+    expect(supplement.compareDocumentPosition(screen.getByRole("button", { name: "次の問題へ" })))
       .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 });

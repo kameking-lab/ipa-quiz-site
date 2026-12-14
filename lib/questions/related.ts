@@ -1,3 +1,4 @@
+import { getQuestionCanonicalRepresentative, isQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
 import { AP_TOPIC_GROUPS, AP_GROUP_EXAMS } from "./category-pool";
 import { isPracticeReadyQuestion } from "./filter";
 import type { ExamCode, Question } from "./types";
@@ -209,7 +210,10 @@ export function getCrossExamRelatedQuestions(
   allQuestions: Question[],
   limit: number,
 ): CrossExamRelated {
-  return selectCrossExamRelatedQuestions(current, allQuestions, limit, isLinkableTarget);
+  const canonicalId = getQuestionCanonicalRepresentative(allQuestions, current).id;
+  return selectCrossExamRelatedQuestions(current, allQuestions, limit, candidate =>
+    candidate.id !== canonicalId && isLinkableTarget(candidate) &&
+    isQuestionCanonicalRepresentative(allQuestions, candidate));
 }
 
 /** The generated question-page index has already applied the linkability check. */

@@ -47,6 +47,7 @@ describe("ordering answers", () => {
     expect(createHistoryStore().getAllEntries()).toMatchObject([{ id: question.id, selected: "ウ→ア→イ", correct: true }]);
     expect(readLastQuestion()).toMatchObject({ qNumber: 89 });
     expect(screen.getByText(/正答は 3→1→2/)).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "採点結果" })).toHaveTextContent("正解: 3→1→2 / あなた: 3→1→2");
     fireEvent.submit(screen.getByRole("form", { name: "順序を並べる" }));
     expect(createHistoryStore().getAllEntries()).toHaveLength(1);
   });

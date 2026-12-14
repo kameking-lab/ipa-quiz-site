@@ -1,8 +1,9 @@
+import { readNotificationBytes } from "../readNotificationBytes";
 import { notificationRow, type AppStoreNotificationRow } from "./notification";
 import type { AppStoreNotificationStore } from "./store";
 import { AppStoreVerificationError, type AppStoreNotificationVerifier } from "./verify";
 
-export const MAX_NOTIFICATION_BYTES = 256 * 1024;
+export { MAX_NOTIFICATION_BYTES } from "../readNotificationBytes";
 
 export interface AppStoreHandlerDeps {
   verifier: Pick<AppStoreNotificationVerifier, "verify">;
@@ -20,18 +21,18 @@ function reply(body: unknown, status: number) {
 /**
  * App Store Server Notifications V2 receiver.
  * 400: not a verified Apple notification for one of our apps (nothing stored).
+ * 413: notification exceeds the byte limit.
  * 200: stored, or already stored (Apple retries reuse notificationUUID).
  * 503: storage unavailable, so Apple retries later.
  */
 export function appStoreNotificationHandler(deps: AppStoreHandlerDeps) {
   return async function POST(request: Request): Promise<Response> {
-    if (Number(request.headers.get("content-length") ?? "0") > MAX_NOTIFICATION_BYTES) return reply({ error: "too_large" }, 413);
     let row: AppStoreNotificationRow;
     try {
-      const raw = await request.text();
-      if (raw.length > MAX_NOTIFICATION_BYTES) return reply({ error: "too_large" }, 413);
+      const raw = await readNotificationBytes(request);
+      if (raw === null) return reply({ error: "too_large" }, 413);
       let body: unknown;
-      try { body = JSON.parse(raw); } catch { throw new AppStoreVerificationError("json"); }
+      try { body = JSON.parse(new TextDecoder().decode(raw)); } catch { throw new AppStoreVerificationError("json"); }
       const signedPayload = body && typeof body === "object" ? (body as { signedPayload?: unknown }).signedPayload : undefined;
       if (typeof signedPayload !== "string" || !signedPayload) throw new AppStoreVerificationError("missing_payload");
       row = notificationRow(await deps.verifier.verify(signedPayload));

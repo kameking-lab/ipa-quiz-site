@@ -4,7 +4,7 @@ import type { StreamCompletion } from "@/lib/ai/provider";
 
 afterEach(() => vi.unstubAllGlobals());
 
-it("streams visible text, passes 3.8-safe config and reports billable thinking tokens", async () => {
+it.each([undefined, "application/json"])("streams visible text with responseMimeType=%s and reports billable thinking tokens", async responseMimeType => {
   const events = [
     { candidates: [{ content: { parts: [{ text: "考慮中", thought: true }, { text: "回答" }] } }] },
     { candidates: [{ finishReason: "STOP" }], usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 4, thoughtsTokenCount: 20, totalTokenCount: 124 } },
@@ -13,7 +13,10 @@ it("streams visible text, passes 3.8-safe config and reports billable thinking t
   const bytes = new TextEncoder().encode(payload);
   const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
     const body = JSON.parse(String(init.body));
-    expect(body.generationConfig).toEqual({ maxOutputTokens: 800, thinkingConfig: { thinkingLevel: "low" } });
+    expect(body.generationConfig).toStrictEqual({
+      maxOutputTokens: 800, thinkingConfig: { thinkingLevel: "low" },
+      ...(responseMimeType ? { responseMimeType } : {}),
+    });
     expect(body.contents).toEqual([{ role: "user", parts: [{ text: "質問" }] }]);
     expect(init.signal).toBe(signal);
     return new Response(new ReadableStream({
@@ -32,7 +35,7 @@ it("streams visible text, passes 3.8-safe config and reports billable thinking t
   const chunks: string[] = [];
   for await (const chunk of createCopilotGeminiProvider("test-key").streamChat({
     system: "説明してください", messages: [{ role: "user", content: "質問" }],
-    model: "gemini-3.8-flash", maxTokens: 800, signal,
+    model: "gemini-3.8-flash", maxTokens: 800, signal, responseMimeType,
     onComplete: (value) => { completion = value; },
   })) chunks.push(chunk);
   expect(chunks).toEqual(["回答"]);
