@@ -2,7 +2,9 @@ import { billingIdentity } from "@/lib/billing/runtime";
 import { monthlyConfig } from "@/lib/billing/subscription/config";
 import { MONTHLY_PUBLIC_OFFER } from "@/lib/billing/subscription/public-offer";
 import { monthlyRuntime } from "@/lib/billing/subscription/runtime";
-import { MonthlyConditions, MonthlyPlanLink, MonthlyPrice } from "@/components/billing/MonthlyOffer";
+import { BookOpen, CircleCheck } from "lucide-react";
+import { billingAction, billingCard, billingSurface, billingTitle } from "@/components/billing/billingStyles";
+import { MonthlyConditions, MonthlyHero, MonthlyPlanLink, MonthlyPrice } from "@/components/billing/MonthlyOffer";
 import { ManageSubscriptionButton } from "./ManageSubscriptionButton";
 import { BillingPageBeacon } from "./BillingPageBeacon";
 import { MonthlyMascot } from "./MonthlyMascot";
@@ -52,32 +54,34 @@ export function MonthlyPlanView({ canManage, hasContract, showTrial, management,
 }) {
   return <>
     <BillingPageBeacon />
-    <section aria-labelledby="monthly-price" className="p3-page p3-billing study-column space-y-4 pb-8">
-      <div className="space-y-3">
-        <div className="p3-landscape p3-hero p3-billing-hero">
-          <div className="p3-price-sign">
-            <h1 id="monthly-price" className="text-lg font-bold">月額プラン</h1>
-            <MonthlyPrice />
-            {!hasContract && !checkingMembership && showTrial && MONTHLY_PUBLIC_OFFER.trialDays > 0 &&
-              <p className="text-sm font-semibold [.native-app_&]:hidden">自動更新は初回{MONTHLY_PUBLIC_OFFER.trialDays}日間無料</p>}
-          </div>
-          <MonthlyMascot />
-        </div>
-        <p className="p3-billing-offer p3-listed text-sm leading-relaxed">
-          <span>無料は過去問1日{MONTHLY_PUBLIC_OFFER.freeDaily}問。</span>
-          <span>月額なら過去問を回数無制限で解けて、全分野の弱点から今週の復習を始められ、広告も出なくなります。</span>
-          {aiAccessClaimsEnabled() && <span>{AI_QUOTA_COPY}</span>}
+    <section aria-labelledby="monthly-price" className={`p3-page p3-billing study-column space-y-4 pt-4 pb-8 sm:pt-8 ${billingSurface}`}>
+      <div className={billingCard}>
+        <MonthlyHero mascot={<MonthlyMascot />}>
+          <h1 id="monthly-price" className={billingTitle}>月額プラン</h1>
+          <MonthlyPrice />
+          {!hasContract && !checkingMembership && showTrial && MONTHLY_PUBLIC_OFFER.trialDays > 0 &&
+            <p className="text-[13px] font-semibold sm:text-base [.native-app_&]:hidden">自動更新は初回{MONTHLY_PUBLIC_OFFER.trialDays}日間無料</p>}
+        </MonthlyHero>
+        <p className="space-y-3 p-5 text-base leading-[1.7] sm:px-7">
+          <span className="flex items-center gap-3 text-muted-foreground">
+            <BookOpen aria-hidden="true" className="size-5 shrink-0" />
+            無料は過去問1日{MONTHLY_PUBLIC_OFFER.freeDaily}問。
+          </span>
+          <span className="flex gap-3 text-pretty">
+            <CircleCheck aria-hidden="true" className="mt-1 size-5 shrink-0 text-[#1F6B4F] dark:text-[#9BD1AD]" />
+            月額なら過去問を回数無制限で解けて、全分野の弱点から今週の復習を始められ、広告も出なくなります。
+          </span>
+          {aiAccessClaimsEnabled() && <span className="block pl-8 text-muted-foreground">{AI_QUOTA_COPY}</span>}
         </p>
       </div>
       {management ? <SubscriptionEnding key={management.orderId} initial={management} today={today} />
-        : hasContract ? <p role="status" className="text-sm">契約済みです（支払確認中を含む）。</p>
-        : checkingMembership ? <p role="status" className="text-sm">{MEMBERSHIP_CHECK_PENDING_MESSAGE}</p>
-        : salesOpen ? <MonthlyPlanLink returnTo={returnTo ?? ""} />
-        : <p role="status" className="rounded-lg bg-muted px-4 py-3 text-sm">現在、新規申込を受け付けていません。</p>}
-      {canManage && (management ? <ManageSubscriptionButton label="契約・お支払い" /> : <ManageSubscriptionButton />)}
-      <div className="p3-listed px-4 py-3">
-        <MonthlyConditions contract={hasContract} />
-      </div>
+        : hasContract ? <p role="status" className={billingCard + " p-4 text-center"}>契約済みです（支払確認中を含む）。</p>
+        : checkingMembership ? <p role="status" className={billingCard + " p-4 text-center"}>{MEMBERSHIP_CHECK_PENDING_MESSAGE}</p>
+        : salesOpen ? <MonthlyPlanLink featured returnTo={returnTo ?? ""} />
+        : <p role="status" className={billingCard + " p-4 text-center"}>現在、新規申込を受け付けていません。</p>}
+      {canManage && <ManageSubscriptionButton label={management ? "契約・お支払い" : undefined}
+        className={billingAction + " underline underline-offset-4"} />}
+      <MonthlyConditions contract={hasContract} />
     </section>
   </>;
 }

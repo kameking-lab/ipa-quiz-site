@@ -1,6 +1,7 @@
 "use client";
 
-import { DailyLimitActions, DailyLimitConditions, MonthlyPlanLink, MonthlyPrice } from "@/components/billing/MonthlyOffer";
+import { DailyLimitActions, DailyLimitConditions, MonthlyHero, MonthlyPlanLink, MonthlyPrice } from "@/components/billing/MonthlyOffer";
+import { billingCard, billingSurface, billingTitle } from "@/components/billing/billingStyles";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { QuestionSkeleton } from "./QuestionSkeleton";
 import { saveQuizReturn } from "@/lib/billing/quiz-return";
@@ -73,8 +74,8 @@ function LimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, onUnlo
       planDate: exam ? readCheckoutExamPlan(firstExamDate, exam)?.examDate : null,
     };
   });
-  const [officialDate, setOfficialDate] = useState<string | null>(null);
-  const [examSignupsOpen, setExamSignupsOpen] = useState(false);
+  const [officialDate, setOfficialDate] = useState<string | null>();
+  const [examSignupsOpen, setExamSignupsOpen] = useState<boolean | null>(null);
   const { now, name, answers, todayAnswers, native, examFullMonth, firstExamDate, planDate } = snapshot;
   const [catalog, setCatalog] = useState<Set<string> | null>(null);
   useEffect(() => {
@@ -143,35 +144,34 @@ function LimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, onUnlo
     try { saveQuizReturn(window.sessionStorage, resumeHref); } catch { /* The link itself carries the return path. */ }
   };
   return <section data-native-banner-exclude aria-labelledby="practice-limit-title"
-    className="p3-page p3-limit study-column space-y-4 pb-8 sm:pt-4 dark:[&_.p3-hero]:text-white!
-      [&_.p3-listed]:p-4 sm:[&_.p3-listed]:p-5 [&_.p3-listed_p]:text-base [&_.p3-listed_p]:text-balance">
-    <div className="p3-landscape p3-hero min-h-[6.75rem]! grid-cols-[minmax(0,1fr)_4.75rem]! items-start! gap-2! overflow-hidden px-3! py-2! sm:grid-cols-[minmax(0,1fr)_5.5rem]! sm:px-4!">
-      <div className="space-y-1 py-1">
-        {name && <p className="text-sm font-semibold">{name}</p>}
-        <h2 id="practice-limit-title" className="text-lg leading-snug font-bold sm:text-xl">
+    className={`p3-page p3-limit study-column space-y-4 pt-4 pb-8 sm:pt-8 ${billingSurface}`}>
+    <div className={billingCard}>
+      <MonthlyHero mascot={<P3Mascot exam={name && exam ? exam : ""} />}>
+        {name && <p className="text-[13px] font-semibold text-white/85">{name}</p>}
+        <h2 id="practice-limit-title" className={billingTitle}>
           今日の無料{free}問はここまで
         </h2>
-        {scored.length > 0 && <p className="text-sm tabular-nums">
+        {scored.length > 0 && <p className="text-[13px] font-semibold sm:text-base">
           {scored.length}問中{correct}問正解 · 正答率{Math.round(100 * correct / scored.length)}%
         </p>}
+      </MonthlyHero>
+      <div className="space-y-3 px-4 pt-4 pb-2 sm:px-7 sm:pt-5">
+        {name && <div className="flex min-h-5 flex-wrap items-center justify-between gap-x-2 text-[13px] font-semibold text-muted-foreground max-[360px]:min-h-[2lh]">
+          <span>{progress}</span>
+          {date && <time dateTime={date}>{planDate ? "受験日" : "公式試験日"} {examDateLabel(date)}</time>}
+        </div>}
+        <div className="space-y-1">
+          <MonthlyPrice compact />
+          <p className="text-lg font-bold">何問でも解けて、広告なし。</p>
+          <p className="text-base leading-relaxed text-pretty text-muted-foreground">解説を読んで、わからない選択肢はAIに質問できます。</p>
+        </div>
+        <DailyLimitActions free={free}>
+          <MonthlyPlanLink returnTo={resumeHref} onClick={start} label="月額プランで続きを解く" fromLimit keepClickInApp featured />
+        </DailyLimitActions>
       </div>
-      <P3Mascot exam={name && exam ? exam : ""} />
     </div>
-    <div className="p3-listed space-y-2 px-4 py-3">
-      {name && <div className="flex min-h-5 flex-wrap justify-between gap-x-2 text-sm font-semibold">
-        <span>{progress}</span>
-        {date && <time dateTime={date}>{planDate ? "受験日" : "公式試験日"} {examDateLabel(date)}</time>}
-      </div>}
-      <MonthlyPrice compact />
-      <div className="space-y-1 text-sm leading-5">
-        <p className="font-semibold">何問でも解けて、広告なし。</p>
-        <p>解説を読んで、わからない選択肢はAIに質問できます。</p>
-      </div>
-    </div>
-    <DailyLimitActions free={free}>
-      <MonthlyPlanLink returnTo={resumeHref} onClick={start} label="月額プランで続きを解く" fromLimit keepClickInApp />
-    </DailyLimitActions>
-    <DailyLimitConditions native={native} examFullMonth={examFullMonth && examSignupsOpen} examDate={date} quotedAt={now} />
+    <DailyLimitConditions native={native} examFullMonth={examFullMonth} signupsOpen={examSignupsOpen}
+      examDate={exam ? date : null} quotedAt={now} />
     {free === 10 && <FreePracticeReminder />}
     <FeedbackUnlock onUnlocked={onUnlocked ?? (() => window.location.reload())} />
   </section>;
