@@ -95,7 +95,10 @@ describe("医療3区分の過年度追加（全年度の全問収録ではない
     expect(question.choiceFactTruth?.イ).toBe(true);
     const markup = renderToStaticMarkup(<ExplanationCard question={question} selected="イ" isCorrect={false} onNext={() => {}} />);
     const doc = new DOMParser().parseFromString(markup, "text/html");
-    const selectedReason = doc.querySelector('[aria-label="あなたが選んだ誤答の理由"]')?.textContent ?? "";
+    const selected = doc.querySelector('[aria-label="選択肢ごとの解説"] [data-selected-choice="true"]');
+    expect(selected?.querySelector("dt")?.textContent).toBe("2");
+    const selectedReason = selected?.querySelector("dd")?.textContent ?? "";
+    expect(selectedReason).toContain("あなたが選んだ誤答の理由");
     expect(selectedReason).toContain("公式採点");
     expect(selectedReason).toContain("過多月経が副作用として記載");
     expect(selectedReason).toContain("否定する意味ではなく");

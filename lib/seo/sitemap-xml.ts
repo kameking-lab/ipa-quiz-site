@@ -8,14 +8,14 @@ import { getFp1ExtensionQuestions } from "@/lib/fp1/published-extension";
 import { publicBlogDates } from "@/lib/blog/editorial";
 import { getAllBlogSummaries } from "@/data/blog";
 import { SITE_BASE_URL } from "./config";
-import { mergedTopic } from "./topic-destinations";
+import { hasExamTopicPage } from "./topic-destinations";
 import {
   getAvailableExams,
   getQuestionsByExamStrict,
   groupByCategory,
   groupByYearSeason,
 } from "./exam-meta";
-import { priorityQuestionSitemapEntries, questionSitemapChunks } from "./question-sitemap-chunks";
+import { priorityQuestionSitemapEntries, questionSitemapChunks, questionSitemapFiles } from "./question-sitemap-chunks";
 import { SITEMAP_CHUNK_SIZE } from "./sitemap-pagination";
 import { isPrioritySitemapEntry } from "./sitemap-priority";
 import { getAllTopics } from "./topics";
@@ -34,6 +34,10 @@ import { getQualificationHubEntries } from "@/lib/exam-qualification-hub-data";
 import { getPublishedQualificationGroups } from "@/lib/qualifications/published-groups";
 import { QUALIFICATION_GROUPS, qualificationGroupPath } from "@/lib/qualifications/groups";
 import { EXAM_CODE_ALIASES } from "@/lib/questions/exam-aliases";
+import { kishoPracticalSitemapPaths } from "./kisho-practical";
+import { isExamPublished } from "@/lib/qualifications/catalog";
+import { DENKO2_CANONICAL_SKILL_PROBLEMS } from "@/lib/denko2/skills";
+import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 
 // Hub blog article slugs from PR #241 — receive elevated priority 0.8
 const HUB_BLOG_SLUGS = new Set([
@@ -191,7 +195,7 @@ function getExamHubRoutes(): UrlEntry[] {
       });
     }
     for (const c of groupByCategory(questions)) {
-      if (mergedTopic(exam, c.category)) continue;
+      if (!hasExamTopicPage(exam, c.category)) continue;
       entries.push({
         url: `${SITE_BASE_URL}/${exam}/topic/${encodeURIComponent(c.category)}`,
 
@@ -369,8 +373,22 @@ export function renderExamsSitemapXml(): string {
   const nativeSubjects = [...new Set(NATIVE_QUESTIONS.map(q => nativeSubjectPath(q.year, q.subject)))];
   const denken1Subjects = [...new Set(DENKEN1_NATIVE_QUESTIONS.map(q => denken1NativeSubjectPath(q.year, q.subject)))];
   const denken3Subjects = [...new Set(DENKEN3_NATIVE_QUESTIONS.map(q => denken3NativeSubjectPath(q.sitting, q.subject)))];
-  const nativeRoutes = [...chushoSitemapPaths(), ...nativeSubjects, ...nativeQuestionPaths(), ...secondarySitemapPaths(), ...denken1Subjects, ...denken1NativeQuestionPaths(), ...denken3Subjects, ...denken3NativeQuestionPaths()]
-    .map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly" as const, priority: 0.6 }));
+  const skillPaths = isExamPublished("denko2") ? [
+    "/denko2/skill",
+    ...(strictContentGateEnabled() ? [] : DENKO2_CANONICAL_SKILL_PROBLEMS.map(problem => `/denko2/skill/${problem.id}`)),
+  ] : [];
+  const nativeRoutes = [
+    ...chushoSitemapPaths(),
+    ...nativeSubjects,
+    ...nativeQuestionPaths(),
+    ...secondarySitemapPaths(),
+    ...denken1Subjects,
+    ...denken1NativeQuestionPaths(),
+    ...denken3Subjects,
+    ...denken3NativeQuestionPaths(),
+    ...kishoPracticalSitemapPaths(),
+    ...skillPaths,
+  ].map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly" as const, priority: 0.6 }));
   return renderUrlSet([...getExamHubRoutes().filter(entry => !entry.inPrioritySitemap), ...sentakuSitemapPaths().map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly", priority: 0.6 })), ...nativeRoutes]);
 }
 
@@ -391,8 +409,8 @@ export function renderBooksSitemapXml(): string {
 }
 
 export function renderQuestionsSitemapChunkXml(id: string): string {
-  const chunk = questionSitemapChunks().find(chunk => chunk.id === id);
-  return renderUrlSet((chunk?.entries ?? []).map(({ path, date }) => ({
+  const entries = questionSitemapFiles().get(id)?.entries() ?? [];
+  return renderUrlSet(entries.map(({ path, date }) => ({
     url: `${SITE_BASE_URL}${path}`, lastModified: date, changeFrequency: "yearly", priority: 0.5,
   })));
 }

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { TrackedDisclosure } from "@/components/analytics/TrackedDisclosure";
 import type { ExamEntryCode } from "@/lib/seo/exam-entry";
 
 export const CBT_SOURCE = "https://www.ipa.go.jp/shiken/2026/ap_koudo_sc-cbt.html";
@@ -40,14 +42,16 @@ function SourceNote() {
   );
 }
 
-export function ExamCbtSummary({ exam }: { exam: ExamEntryCode }) {
+export function ExamCbtSummary({ exam, children }: { exam: ExamEntryCode; children?: ReactNode }) {
   const content = guide(exam);
   if (!content) return null;
   return (
-    <div className="mt-3">
+    <TrackedDisclosure className="mt-3" properties={{ exam, category: "exam_cbt_schedule", layout_variant: "collapsed_v1" }}>
+      <summary className="study-focus min-h-11 cursor-pointer py-3 text-sm font-semibold">試験日程とCBT移行について</summary>
+      {children}
       <p className="text-sm leading-relaxed text-muted-foreground">{content.summary}</p>
       <SourceNote />
-    </div>
+    </TrackedDisclosure>
   );
 }
 

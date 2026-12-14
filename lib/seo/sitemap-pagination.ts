@@ -1,6 +1,9 @@
+import { matchingDenken3OriginalPath } from "@/lib/denken3/native";
 import { ALL_QUESTIONS } from "@/data/questions";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
-import { isQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
+import { sharedPaperRepresentative } from "@/lib/seo/question-canonical";
+import redirects from "./question-redirects.generated.json";
+import { questionPagePath } from "./question-url";
 
 export const SITEMAP_CHUNK_SIZE = 2000;
 
@@ -10,13 +13,13 @@ export function getIndexableQuestions() {
   return ALL_QUESTIONS.filter(isPracticeReadyQuestion);
 }
 
-/**
- * Sitemap URLs are canonical destinations only. Morning-I alias pages remain
- * playable and keep their exam-specific UI, but exact source duplicates point
- * at one representative and therefore must not be advertised independently.
- */
 export function getSitemapQuestions() {
+  // The corpus build already resolves repeats for middleware. Shared booklet
+  // aliases stay playable without a redirect, so check their representative too.
+  const repeatPaths = new Set(Object.keys(redirects));
   return getIndexableQuestions().filter((q) =>
-    isQuestionCanonicalRepresentative(ALL_QUESTIONS, q),
+    sharedPaperRepresentative(ALL_QUESTIONS, q).id === q.id &&
+    !repeatPaths.has(questionPagePath(q)) &&
+    !matchingDenken3OriginalPath(q),
   );
 }

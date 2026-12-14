@@ -3,6 +3,7 @@ name: E2E
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 
@@ -204,14 +205,44 @@ jobs:
                 return
               }
             }
+            // A private baseline artifact may have expired.
+            if (context.payload.repository?.private === true) {
+              core.setOutput('rebuild', 'true')
+              return
+            }
             core.setFailed(`No unexpired browser build for baseline ${sha}`)
       - uses: actions/download-artifact@v4
+        if: steps.baseline.outputs.id != ''
         with:
           artifact-ids: ${{ steps.baseline.outputs.id }}
           run-id: ${{ steps.baseline.outputs.run }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/quiz-before
           merge-multiple: true
+      # Reuse the checkout in place. Only the packaged builds survive the clean checkouts.
+      - uses: actions/checkout@v4
+        if: &rebuild-baseline steps.baseline.outputs.rebuild == 'true'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Build the missing timing baseline
+        if: *rebuild-baseline
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          pnpm install --frozen-lockfile --prefer-offline
+          pnpm build
+          bash .github/scripts/browser-build.sh pack "$RUNNER_TEMP/quiz-before" "$BASE_SHA"
+      - uses: actions/checkout@v4
+        if: *rebuild-baseline
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Restore dependencies for the PR measurement
+        if: *rebuild-baseline
+        run: pnpm install --frozen-lockfile --prefer-offline
       - name: Measure first enabled answer on the same runner
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

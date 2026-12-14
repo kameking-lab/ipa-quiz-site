@@ -9,7 +9,9 @@
 // 未ログイン → 401 / DB 未設定 → 503
 
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { isTimestamp } from "@/lib/sync/history-protocol";
+import { readSyncRequest, syncError } from "@/lib/sync/request-server";
+import { saveSnapshot, snapshotChanges } from "@/lib/sync/quota-server";
 import { prisma } from "@/lib/db/prisma";
 import type { CustomTagSyncEntry } from "@/lib/sync/types";
 
@@ -18,58 +20,41 @@ export const runtime = "nodejs";
 function isEntry(x: unknown): x is CustomTagSyncEntry {
   if (!x || typeof x !== "object") return false;
   const e = x as Record<string, unknown>;
-  return typeof e.name === "string" && typeof e.updatedAt === "number";
+  return typeof e.name === "string" && !!e.name && isTimestamp(e.updatedAt);
 }
 
 export async function POST(req: Request) {
-  if (!process.env.DATABASE_URL) {
-    return NextResponse.json({ error: "db_not_configured" }, { status: 503 });
-  }
-  const session = await auth();
-  if (!session?.user?.id) {
-    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  }
-  const userId = session.user.id;
+  const request = await readSyncRequest(req, "tags");
+  if (request instanceof Response) return request;
+  const { userId, entries: incoming } = request;
+  if (!incoming.every(isEntry)) return syncError("invalid_entry", 400);
 
-  const body = (await req.json().catch(() => null)) as { entries?: unknown; expectedUserId?: unknown } | null;
-  if (!body || typeof body.expectedUserId !== "string" || !body.expectedUserId) {
-    return NextResponse.json({ error: "expected_user_required" }, { status: 400 });
-  }
-  if (body.expectedUserId !== userId) {
-    return NextResponse.json({ error: "account_changed" }, { status: 409 });
-  }
-  const incoming: CustomTagSyncEntry[] = Array.isArray(body.entries)
-    ? body.entries.filter(isEntry).slice(0, 200)
-    : [];
-
-  let merged = 0;
-  if (incoming.length > 0) {
-    const existing = await prisma.customTag.findMany({
+  if (incoming.some(e => e.name.length > 40)) return syncError("entry_too_large", 413);
+  const merged = incoming.length && await saveSnapshot(userId, async tx => {
+    const existing = await tx.customTag.findMany({
       where: { userId },
-      select: { name: true, updatedAt: true },
+      select: { name: true, updatedAt: true, color: true, sortOrder: true },
     });
-    const existingMap = new Map(
-      existing.map((r: { name: string; updatedAt: Date }) => [r.name, r.updatedAt.getTime()]),
-    );
-
-    for (const e of incoming) {
-      const name = e.name.slice(0, 40);
-      if (!name) continue;
-      const prevUpdated = existingMap.get(name);
-      if (prevUpdated !== undefined && e.updatedAt <= prevUpdated) continue;
-      const data = {
-        color: String(e.color ?? "zinc").slice(0, 16),
-        sortOrder: Number.isFinite(e.sortOrder) ? Number(e.sortOrder) : 0,
-        updatedAt: new Date(e.updatedAt),
-      };
-      await prisma.customTag.upsert({
-        where: { userId_name: { userId, name } },
-        create: { userId, name, ...data, version: 1 },
-        update: { ...data, version: { increment: 1 } },
+    const rows = incoming.map(e => ({
+      name: e.name,
+      color: String(e.color ?? "zinc").slice(0, 16),
+      sortOrder: Number.isFinite(e.sortOrder) ? Number(e.sortOrder) : 0,
+      updatedAt: new Date(e.updatedAt),
+    }));
+    const { accepted, merged, limitReached } = snapshotChanges("tags", existing, rows,
+      r => r.name, r => [r.name, r.color]);
+    const fresh = accepted.filter(change => !change.prev).map(({ row }) => ({ ...row, userId, version: 1 }));
+    if (fresh.length) await tx.customTag.createMany({ data: fresh });
+    for (const { row, prev } of accepted) {
+      if (!prev) continue;
+      await tx.customTag.update({
+        where: { userId_name: { userId, name: row.name } },
+        data: { ...row, version: { increment: 1 } },
       });
-      merged += 1;
     }
-  }
+    return { merged, limitReached };
+  });
+  if (merged instanceof Response) return merged;
 
   const all = await prisma.customTag.findMany({
     where: { userId },

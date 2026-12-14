@@ -5,18 +5,19 @@ import { requestsNewQuestion, ORIGINAL_QUESTION_ONLY_MESSAGE } from "@/lib/copil
 import { z } from "zod";
 import { getProvider } from "@/lib/ai/provider";
 import type { LLMProvider } from "@/lib/ai/provider";
-import type { QuickActionId, LearnerProfile, ResponseLength } from "@/lib/ai/prompts";
+import type { QuickActionId, ResponseLength } from "@/lib/ai/prompts";
 import { checkAiNormalUse, checkFreeAiServiceUse } from "@/lib/ai/normal-use-server";
 import { copilotRateLimitResponse } from "@/lib/copilot/rate-limit-response";
 import type { Question } from "@/lib/questions/types";
 import { isCompleteSelectionCorrect, requiredSelectionCount } from "@/lib/questions/answers";
 import { ragEnabled } from "@/lib/copilot/rag";
 import { runCopilotRAGPipeline } from "@/lib/copilot/rag-pipeline";
+import { relatedQuestionAccess } from "@/lib/copilot/question-access";
 import { getCopilotSource, type CopilotSource } from "@/lib/copilot/source";
 import { captureException } from "@/lib/monitoring/sentry";
 import { assembleCopilotPrompt } from "@/lib/copilot/prompt-assembly";
 import { createCopilotResponseStream } from "@/lib/copilot/streaming";
-import { createCopilotGeminiProvider } from "@/lib/copilot/gemini-flash38";
+import { originalComparisonChoice, WHY_WRONG_MESSAGE } from "@/lib/copilot/why-wrong";
 import { checkMonthlyCostCap, recordAiCost, estimateTokens, textBudget } from "@/lib/ai/cost-guard";
 import { tierForModel } from "@/lib/ai/cost-tracker";
 import { COPILOT_MODEL } from "@/lib/copilot/model";
@@ -37,6 +38,7 @@ const BodySchema = z.object({
     )
     .min(1).max(20),
   selectedChoice: z.string().max(40).optional(),
+  comparisonChoices: z.array(z.string().min(1).max(4000)).length(4).optional(),
   isCorrect: z.boolean().optional(),
   quickAction: z.string().optional(),
   learnerProfile: z
@@ -100,9 +102,21 @@ async function handlePost(req: Request, track: (context: AiUsageContext) => void
       { status: 400, headers: { "Cache-Control": "no-store" } },
     );
   }
+  const comparison = payload.comparisonChoices !== undefined;
+  if (payload.comparisonChoices) {
+    const original = originalComparisonChoice(question, payload.comparisonChoices, payload.selectedChoice);
+    if (!original || original === question.answer || payload.quickAction !== "why-wrong" || payload.responseLength !== "short") {
+      return NextResponse.json({ error: "invalid_comparison" }, { status: 400 });
+    }
+    payload.selectedChoice = original;
+    payload.learnerProfile = undefined;
+    payload.messages = [{ role: "user", content: WHY_WRONG_MESSAGE }];
+  }
+  // A stale comparison must not consume a new day's practice allowance.
+  let grant: Response | null = null;
   if (requiresPracticeContentGrant(req, true)) {
     const { contentGrant } = await import("@/lib/billing/content-grant");
-    const grant = await contentGrant(req, question.id, { app: true });
+    grant = await contentGrant(req, question.id, { app: true });
     if (!grant.ok) return grant;
   }
   const selectedKeys = payload.selectedChoice?.split("・") ?? [];
@@ -130,12 +144,17 @@ async function handlePost(req: Request, track: (context: AiUsageContext) => void
   const ragStartedAt = performance.now();
   const rag = await runCopilotRAGPipeline({
     question,
-    messages: payload.messages,
+    // Search for this problem, not the generic wording of the button.
+    messages: comparison ? [{ role: "user", content: question.question }] : payload.messages,
     quickAction,
     // The assembler below includes this same question's complete context before RAG.
     questionContextIncluded: true,
+    loadQuestionAccess: () => relatedQuestionAccess(req, grant),
     source,
   });
+  if (comparison && (!rag.hasGrounding || rag.ragResult.passages[0]?.doc.id !== `q:${question.id}`)) {
+    return NextResponse.json({ error: "insufficient_grounding" }, { status: 422 });
+  }
   const promptStartedAt = performance.now();
 
   const { system, userMessages } = assembleCopilotPrompt({
@@ -144,7 +163,8 @@ async function handlePost(req: Request, track: (context: AiUsageContext) => void
     selectedChoice,
     isCorrect,
     quickAction,
-    learnerProfile: payload.learnerProfile as LearnerProfile | undefined,
+    learnerProfile: payload.learnerProfile,
+    source,
     responseLength: payload.responseLength as ResponseLength | undefined,
     ragDirective: rag.ragDirective,
     ragContextBlock: rag.ragContextBlock,
@@ -153,9 +173,7 @@ async function handlePost(req: Request, track: (context: AiUsageContext) => void
   const promptMs = performance.now() - promptStartedAt;
   let provider: LLMProvider;
   try {
-    provider = process.env.GEMINI_API_KEY
-      ? createCopilotGeminiProvider(process.env.GEMINI_API_KEY)
-      : await getProvider("mock");
+    provider = await getProvider("copilot");
   } catch {
     return NextResponse.json(
       {
@@ -222,6 +240,7 @@ async function handlePost(req: Request, track: (context: AiUsageContext) => void
   ].map(([name, duration]) => `${name};dur=${Number(duration).toFixed(1)}`).join(", ");
   usage.streaming = true;
   const stream = createCopilotResponseStream({
+    comparison,
     requireCompleteAnswer: !usage.legacy,
     bufferAnswer: usage.access.kind === "free" && !!usage.settle,
     provider,

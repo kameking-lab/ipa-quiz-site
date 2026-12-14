@@ -102,9 +102,9 @@ export const AP_2016_AUTUMN_PM_QUESTIONS: Question[] = [
     ],
     "difficulty": 4,
     "question": "魔方陣",
-    "answer": "設問１  ア N 3\n 設問２(1) イ  houjin[y][N＋1]\n       ウ  houjin[N＋1][x]\n       エ  x ← (N＋1)／2\n       オ  N2 未満\n       カ yb－1\n       キ  xb\n         (2) ①  houjin[1][N＋1]\n       ②  houjin[N＋1][1]\n  設問３  ク  N\n       ケ  1",
-    "modelAnswer": "```text\n設問１  ア N 3\n 設問２(1) イ  houjin[y][N＋1]\n       ウ  houjin[N＋1][x]\n       エ  x ← (N＋1)／2\n       オ  N2 未満\n       カ yb－1\n       キ  xb\n         (2) ①  houjin[1][N＋1]\n       ②  houjin[N＋1][1]\n  設問３  ク  N\n       ケ  1\n```",
-    "explanation": "最初の1を最下段の中央に置くので、列番号は(N＋1)÷2です。次の配置先は右下を基本としますが、既に数がある場合は元の列の一つ上に移ります。配列に追加したN＋1行・N＋1列は、下・右・右下の角のどこで枠を越えたかを示す番兵です。右を越えた場合は列を1、下を越えた場合は行を1に折り返します。最初に1を置いた後は、現在の値がN²未満である間だけ次の値を配置します。",
+    "answer": "設問１  ア N³\n 設問２(1) イ  houjin[y][N＋1]\n       ウ  houjin[N＋1][x]\n       エ  x ← (N＋1)／2\n       オ  N² 未満\n       カ yb－1\n       キ  xb\n         (2) ①  houjin[1][N＋1]\n       ②  houjin[N＋1][1]\n  設問３  ク  N\n       ケ  1",
+    "modelAnswer": "```text\n設問１  ア N³\n 設問２(1) イ  houjin[y][N＋1]\n       ウ  houjin[N＋1][x]\n       エ  x ← (N＋1)／2\n       オ  N² 未満\n       カ yb－1\n       キ  xb\n         (2) ①  houjin[1][N＋1]\n       ②  houjin[N＋1][1]\n  設問３  ク  N\n       ケ  1\n```",
+    "explanation": "1からN²までの総和をN行で等分すると、1行の和はN²(N²＋1)÷(2N)＝(N³＋N)÷2です。最初の1を最下段の中央に置くので、列番号は(N＋1)÷2です。次の配置先は右下を基本としますが、既に数がある場合は元の列の一つ上に移ります。配列に追加したN＋1行・N＋1列は、下・右・右下の角のどこで枠を越えたかを示す番兵です。右を越えた場合は列を1、下を越えた場合は行を1に折り返します。最初に1を置いた後は、現在の値がN²未満である間だけ次の値を配置します。",
     "hasImage": true,
     "imageUrls": [
       "/questions/ipa-official/ap/2016-autumn-pm/p12.webp",

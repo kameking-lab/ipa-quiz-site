@@ -50,7 +50,7 @@ export function ExamProgressBar({ exam, totalQuestions }: Props) {
   const accuracyPct = Math.round(progress.accuracy * 100);
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+    <div className="rounded-2xl bg-card p-5 shadow-paper">
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
           <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
@@ -65,14 +65,14 @@ export function ExamProgressBar({ exam, totalQuestions }: Props) {
         </div>
         <div className="text-right">
           <p className="text-[11px] uppercase tracking-wider text-muted-foreground">正答率</p>
-          <p className="text-2xl font-bold tabular-nums text-sky-700 dark:text-sky-300">
+          <p className="text-2xl font-bold tabular-nums text-primary">
             {accuracyPct}%
           </p>
         </div>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-muted">
         <div
-          className="h-full bg-gradient-to-r from-sky-500 to-violet-500"
+          className="h-full rounded-full bg-primary"
           style={{ width: `${pct}%` }}
         />
       </div>

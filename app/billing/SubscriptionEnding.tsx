@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { billingDateTime, examDateLabel } from "@/lib/billing/exam-end";
+import { billingCard, billingField, billingPrimary, billingRadio, billingSecondary } from "@/components/billing/billingStyles";
 import type { SubscriptionManagement } from "@/lib/billing/subscription/domain";
 
 const periodLabel = (value: string) => new Intl.DateTimeFormat("ja-JP", {
@@ -13,8 +14,10 @@ export function subscriptionEndingLabel(ending: Pick<SubscriptionManagement, "ex
   if (ending.examEndPending) return "自動終了の設定を確認しています。";
   if (ending.examEndsAt && ending.examDate) return `${billingDateTime(ending.examEndsAt)}に自動終了（受験日 ${examDateLabel(ending.examDate)}）`;
   if (ending.examDate) return `${examDateLabel(ending.examDate)}で終了`;
-  return "毎月更新・いつでも解約可";
+  return "毎月自動更新・いつでも解約可";
 }
+
+const option = "flex min-h-12 cursor-pointer items-center gap-3 rounded-[14px] px-3 has-checked:bg-[#E8F3EC] has-checked:font-bold dark:has-checked:bg-[#293F34]";
 
 export function SubscriptionEnding({ initial, today }: { initial: SubscriptionManagement; today: string }) {
   const [ending, setEnding] = useState<SubscriptionManagement | null>(initial);
@@ -51,38 +54,38 @@ export function SubscriptionEnding({ initial, today }: { initial: SubscriptionMa
     }
   }
 
-  return <section aria-label="契約の更新設定" className="space-y-3 rounded-xl border border-border px-4 py-3 text-sm">
-    <p role="status" className="font-semibold">{ending ? subscriptionEndingLabel(ending) : "契約は終了しました"}</p>
-    {ending?.nextRenewal && <p>次回更新日 {billingDateTime(ending.nextRenewal.at)} · 月額{ending.nextRenewal.monthlyAmount.toLocaleString("ja-JP")}円（税込）</p>}
+  return <section aria-label="契約の更新設定" className={billingCard + " space-y-3 p-4 sm:p-6"}>
+    <p role="status" className="text-lg font-bold">{ending ? subscriptionEndingLabel(ending) : "契約は終了しました"}</p>
+    {ending?.nextRenewal && <p className="text-sm leading-relaxed text-pretty text-muted-foreground">次回更新日 <time dateTime={ending.nextRenewal.at}>{billingDateTime(ending.nextRenewal.at)}（日本時間）</time> · 月額{ending.nextRenewal.monthlyAmount.toLocaleString("ja-JP")}円（税込）</p>}
     {ending?.examEndsAt && Date.parse(ending.examEndsAt) <= Date.parse(ending.periodEnd) && <p>次回の更新分の請求はありません。</p>}
-    {ending && !ending.cancelAtPeriodEnd && (editing ? <form className="space-y-3 border-t border-border pt-3" onSubmit={save}>
+    {ending && !ending.cancelAtPeriodEnd && (editing ? <form className="space-y-3 border-t border-[rgba(60,40,20,.08)] pt-3 dark:border-white/15" onSubmit={save}>
       <fieldset className="space-y-1" disabled={busy}>
         <legend className="sr-only">契約の更新</legend>
-        <label className="flex min-h-10 items-center gap-2">
-          <input type="radio" name="ending" checked={kind === "exam"} onChange={() => setKind("exam")} />試験日で自動終了
+        <label className={option}>
+          <input type="radio" className={billingRadio} name="ending" checked={kind === "exam"} onChange={() => setKind("exam")} />試験日で自動終了
         </label>
-        {kind === "exam" && <label className="block space-y-1 pl-5">
+        {kind === "exam" && <label className="block space-y-1 px-3 py-2 text-[13px]">
           <span className="block">受験日</span>
           <input type="date" min={today} required value={date} onChange={event => setDate(event.target.value)}
-            className="min-h-11 max-w-full rounded-md border border-border bg-background px-2" />
+            className={billingField} />
         </label>}
-        <label className="flex min-h-10 items-center gap-2">
-          <input type="radio" name="ending" checked={kind === "renew"} onChange={() => setKind("renew")} />毎月更新
+        <label className={option}>
+          <input type="radio" className={billingRadio} name="ending" checked={kind === "renew"} onChange={() => setKind("renew")} />毎月自動更新
         </label>
-        <label className="flex min-h-10 items-center gap-2">
-          <input type="radio" name="ending" checked={kind === "cancel"} onChange={() => setKind("cancel")} />{periodLabel(ending.periodEnd)}で解約
+        <label className={option}>
+          <input type="radio" className={billingRadio} name="ending" checked={kind === "cancel"} onChange={() => setKind("cancel")} />{periodLabel(ending.periodEnd)}で解約
         </label>
       </fieldset>
       {error && <p role="alert" className="text-destructive">{error}</p>}
-      <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" disabled={busy} className="min-h-11 rounded-lg bg-primary px-4 font-semibold text-primary-foreground disabled:opacity-50">
+      <div className="grid grid-cols-[2fr_1fr] items-center gap-3">
+        <button type="submit" disabled={busy} className={billingPrimary}>
           {busy ? "保存中…" : kind === "cancel" ? "解約を予約" : "保存"}
         </button>
-        <button type="button" disabled={busy} onClick={() => { setEditing(false); setError(""); }} className="min-h-11 px-2 underline">閉じる</button>
+        <button type="button" disabled={busy} onClick={() => { setEditing(false); setError(""); }} className="study-focus min-h-12 rounded-[14px] underline underline-offset-4">閉じる</button>
       </div>
-    </form> : <button type="button" className="min-h-11 underline underline-offset-4"
+    </form> : <button type="button" className={billingSecondary}
       onClick={() => { setKind(ending.examDate ? "exam" : "renew"); setDate(ending.examDate ?? ""); setEditing(true); }}>
-      更新設定を変更
+      更新設定を変更・解約
     </button>)}
   </section>;
 }
