@@ -800,6 +800,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   { session: "senmon-b", urlSlug: "senmon-b", expectedQuestions: 46, label: "専門試験（労働基準監督Ｂ）", categories: ["労働統計・労使関係", "労働安全衛生", "数学", "物理", "情報", "化学"] },
   { session: "special-a", urlSlug: "special-a", expectedQuestions: 48, label: "労働基準監督A 専門試験（多肢選択式）", categories: ["労働法", "労働安全衛生", "労災保険", "労働経済", "憲法", "行政法", "民法", "刑法", "経済学", "経済事情", "社会保障", "社会学"] },
       { session: "special-b", urlSlug: "special-b", expectedQuestions: 46, label: "労働基準監督B 専門試験（多肢選択式）", categories: ["労働安全衛生", "基礎数学", "物理", "化学"] },
+      { session: "senmon-a-kijutsu", urlSlug: "senmon-a-kijutsu", expectedQuestions: 2, label: "専門A（記述式）", categories: ["専門A（記述式）"] },
+      { session: "senmon-b-kijutsu", urlSlug: "senmon-b-kijutsu", expectedQuestions: 6, label: "専門B（記述式）", categories: ["専門B（記述式）"] },
     ], "seasons": ["annual"], "yearRange": {"start": 2023, "end": 2026}},
   chizai1: {"code": "chizai1", "nameFull": "知的財産管理技能検定1級（特許専門業務・実技）", "urlSlug": "chizai1", "level": "advanced", "sessions": [{"session": "practical", "urlSlug": "practical", "expectedQuestions": 5, "label": "特許専門業務・実技", "categories": ["知財経営", "国内特許出願", "外国特許出願・ＰＣＴ", "特許権の行使"]},
   { session: "gakka", urlSlug: "gakka", expectedQuestions: 45, label: "学科・特許専門業務", categories: ["知的財産管理技能検定1級 学科・特許専門業務"] },], "seasons": ["march",
@@ -825,6 +827,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
       { session: "senmon-noson", urlSlug: "senmon-noson", expectedQuestions: 40, label: "専門試験（農業農村工学区分）", categories: ["数学", "構造力学", "材料力学", "水理学", "土壌物理", "土質力学", "測量", "農業水利", "農業排水", "水文学", "農村整備", "農村政策", "農村環境", "農業水利施設", "施工管理"] },
       { session: "senmon", urlSlug: "senmon", expectedQuestions: 80, label: "専門試験（行政区分）", categories: ["政治学", "行政学", "憲法", "行政法", "民法（総則・物権）", "民法（債権・親族・相続）", "ミクロ経済学", "マクロ経済学", "財政学・経済事情", "経営学", "国際関係", "社会学", "心理学", "教育学", "英語（基礎）", "英語（一般）"] },
       { session: "senmon-ringaku", urlSlug: "senmon-ringaku", expectedQuestions: 40, label: "専門試験（林学区分）", categories: ["森林資源", "森林環境", "森林政策", "林業経済", "造林", "森林経理", "森林計測", "森林土壌", "森林保護", "樹木生理", "林木育種", "森林生態", "林業作業", "林道工学", "木材加工", "木材科学", "治山", "森林水文"] },
+      { session: "gyosei-ronbun", urlSlug: "gyosei-ronbun", expectedQuestions: 1, label: "一般論文試験", categories: ["一般論文試験"] },
     ], "seasons": ["annual"], "yearRange": { start: 2024, end: 2026 }},
   "kokka-sogo-in": {"code": "kokka-sogo-in", "nameFull": "国家公務員採用総合職試験（院卒者試験）", "urlSlug": "kokka-sogo-in", "level": "specialist", "sessions": [{"session": "kiso", "urlSlug": "kiso", "expectedQuestions": 30, "label": "基礎能力試験", "categories": ["判断推理", "数的推理", "資料解釈"]}], "seasons": ["annual"], "yearRange": {"start": 2026, "end": 2026}},
   "toukei1": {"code": "toukei1", "nameFull": "統計検定1級", "urlSlug": "toukei1", "level": "specialist", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 5, "label": "統計数理（記述式）", "categories": ["推定・モデル選択", "十分統計量・漸近分布", "回帰分析・相関係数", "仮説検定・検出力", "確率分布・最尤推定"]}, {"session": "practical", "urlSlug": "practical", "expectedQuestions": 15, "label": "統計応用（記述式）", "categories": ["標本調査・層化抽出", "多変量正規分布・コレスキー分解", "因子分析・因子回転", "重回帰・残差回帰", "無作為化回答法・最尤推定", "ポアソン分布・ハードルモデル", "打切り回帰・トービットモデル", "ARCHモデル・条件付き分散", "品質管理・工程能力指数", "マルコフ連鎖・尤度比検定", "最小二乗・バイアスと分散", "順位和検定・検出力", "ポアソン・ガンマ共役モデル", "生存時間分析・競合リスク", "多重検定・FWER"]}], "seasons": ["annual"], "yearRange": {"start": 2025, "end": 2025}},
@@ -1742,7 +1745,9 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
             categories: ["土木一般（必須）", "土木一般（選択）", "専門土木（選択）", "法規（選択）", "施工管理（必須）"],
 
-        }],
+        },
+      { session: "jitsugi", urlSlug: "jitsugi", expectedQuestions: 7, label: "第二次検定（土木・公表7問）", categories: ["第二次検定（土木）"] },
+    ],
 
     seasons: ["late", "early", "october"],
 
@@ -2696,6 +2701,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "houki", urlSlug: "houki", expectedQuestions: 20, label: "法規", categories: ["法規"] },
 
       { session: "eigo-hikki", urlSlug: "eigo-hikki", expectedQuestions: 24, label: "英語（筆記）", categories: ["英語"] },
+      { session: "eigo-kaiwa", urlSlug: "eigo-kaiwa", expectedQuestions: 7, label: "英語（英会話）", categories: ["英語"] },
     ],
 
     seasons: ["march", "september"], yearRange: { start: 2022, end: 2026 },
@@ -2739,7 +2745,8 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "tiri", urlSlug: "tiri", expectedQuestions: 35, label: "地理", categories: ["地理"] },
 
 
-      { session: "eigo", urlSlug: "eigo", expectedQuestions: 19, label: "英語", categories: ["英語"] },
+      { session: "eigo", urlSlug: "eigo", expectedQuestions: 24, label: "英語（筆記）", categories: ["英語"] },
+      { session: "eikaiwa", urlSlug: "eikaiwa", expectedQuestions: 7, label: "英語（英会話）", categories: ["英語"] },
     ],
 
     seasons: ["march", "september"], yearRange: { start: 2022, end: 2026 },
@@ -3806,7 +3813,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 },
   "yobi-tanto": {
 
-    code: "yobi-tanto", nameFull: "司法試験予備試験（短答式・法律基本科目）", urlSlug: "yobi-tanto", level: "specialist",
+    code: "yobi-tanto", nameFull: "司法試験予備試験（短答式）", urlSlug: "yobi-tanto", level: "specialist",
 
     sessions: [
 
@@ -3823,7 +3830,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "criminal-law", urlSlug: "criminal-law", expectedQuestions: 13, label: "刑法", categories: ["刑法"] },
 
         { session: "criminal-procedure", urlSlug: "criminal-procedure", expectedQuestions: 13, label: "刑事訴訟法", categories: ["刑事訴訟法"] },
-  { session: "ippan", urlSlug: "ippan", expectedQuestions: 43, label: "一般教養科目", categories: ["一般教養科目"] },
+  { session: "ippan", urlSlug: "ippan", expectedQuestions: 44, label: "一般教養科目", categories: ["一般教養科目"] },
 
     ], seasons: ["annual"], yearRange: { start: 2022, end: 2026 },
 
@@ -4496,6 +4503,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
       { session: "senmon-gijutsu", urlSlug: "senmon-gijutsu", expectedQuestions: 100, label: "専門試験（技術区分）", categories: ["数学", "物理", "情報", "電気回路", "電子工学", "電気機器", "電力", "電気通信", "機械材料", "機械工作", "生産管理", "機械力学", "材料力学", "機械設計", "流体力学", "熱力学", "電磁気", "構造力学", "水理学", "土質力学", "測量", "コンクリート", "耐震工学", "基礎工学", "施工管理", "道路工学", "河川工学", "都市計画", "建築構造", "建築材料", "建築施工", "建築環境", "建築設備", "建築計画", "建築法規"] },
       { session: "senmon-noson", urlSlug: "senmon-noson", expectedQuestions: 40, label: "専門試験（農業土木区分）", categories: ["構造力学", "材料力学", "水理学", "土質力学", "農地保全", "農地整備", "農村整備", "農村環境", "基礎工学", "コンクリート", "施工管理", "農業水利", "農業排水", "測量", "情報", "土壌肥料", "作物学", "農業気象", "農業政策"] },
       { session: "senmon-ringaku", urlSlug: "senmon-ringaku", expectedQuestions: 40, label: "専門試験（林業区分）", categories: ["森林政策", "森林計測", "林業経営", "森林生態", "治山", "森林土木", "林業機械", "素材生産", "造林", "森林土壌", "森林保護", "測量", "木材利用", "特用林産"] },
+      { session: "sakubun", urlSlug: "sakubun", expectedQuestions: 1, label: "作文試験", categories: ["作文試験"] },
     ], seasons: ["annual"], yearRange: { start: 2023, end: 2025 },
 },
   "kyoin-gifu": {
@@ -4743,6 +4751,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         { session: "gakka-sugaku", urlSlug: "gakka-sugaku", expectedQuestions: 13, label: "管制課程 学科試験（数学）", categories: ["数学"] },
         { session: "gakka-eigo", urlSlug: "gakka-eigo", expectedQuestions: 13, label: "管制課程 学科試験（英語）", categories: ["発音・アクセント", "語彙・熟語", "文法", "長文読解", "会話文"] },
         { session: "gakka-butsuri", urlSlug: "gakka-butsuri", expectedQuestions: 13, label: "海洋科学課程 学科試験（物理）", categories: ["物理"] },
+      { session: "sakubun-special", urlSlug: "sakubun-special", expectedQuestions: 1, label: "作文（特別）", categories: ["作文（特別）"] },
     ], seasons: ["annual"], yearRange: { start: 2023, end: 2026 },
 },
   "keimukan": {
@@ -4762,6 +4771,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     code: "zaimu-senmonkan", nameFull: "財務専門官採用試験", urlSlug: "zaimu-senmonkan", level: "advanced",
     sessions: [
         { session: "senmon", urlSlug: "senmon", expectedQuestions: 76, label: "専門試験（多肢選択式）", categories: ["憲法", "行政法", "経済学", "社会学"] },
+      { session: "kijutsu", urlSlug: "kijutsu", expectedQuestions: 5, label: "専門試験（記述式）", categories: ["専門試験（記述式）"] },
     ], seasons: ["annual"], yearRange: { start: 2024, end: 2026 },
 },
   "chori-ehime": {

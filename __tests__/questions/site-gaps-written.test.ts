@@ -28,3 +28,20 @@ it("connects 23 written questions with explicitly unofficial educational example
     expect(loadAdditionalPapers(q.exam)?.some(registered => registered.id === q.id), q.id).toBe(true);
   }
 });
+
+it("answers each subquestion in the financial specialist examples and explanations", () => {
+  const paper = JSON.parse(readFileSync(join(process.cwd(), "data/questions/zaimu-senmonkan/additional-papers.json"), "utf8")) as Question[];
+  for (const [n, terms] of [
+    [2, ["①消滅時効", "②長く続いた", "③援用", "④時効の利益", "⑤さかのぼる", "明渡しを拒める", "明渡しを拒めない"]],
+    [4, ["資源配分", "所得再分配", "経済安定化", "公平", "中立", "簡素", "超過累進", "逆進性"]],
+    [5, ["正当な理由", "経過措置", "遡及適用", "後入先出法", "先入先出法", "誤謬", "修正再表示"]],
+  ] as const) {
+    const record = sources.find(s => s.id === `zaimu-senmonkan-2026-annual-kijutsu-q0${n}`)!;
+    const q = paper.find(q => q.id === record.id)!;
+    expect(q.modelAnswer?.split("\n\n").slice(1).join("\n\n")).toHaveLength(record.referenceCharacters);
+    for (const term of terms) {
+      expect(q.modelAnswer, q.id).toContain(term);
+      expect(q.explanation, q.id).toContain(term);
+    }
+  }
+});

@@ -96,7 +96,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
   {"slug": "kogai-15", "examCode": "kogai-15", "shortName": "公害防止管理者 ダイオキシン類特論", "fullName": "公害防止管理者等国家試験 ダイオキシン類特論", "domain": "safety", "administrator": "一般社団法人産業環境管理協会", "officialQuestionsUrl": "https://www.jemai.or.jp/polconman/examination/past.html", "officialReuseTermsUrl": "https://www.jemai.or.jp/polconman/examination/past.html", "status": "live", "reuseSummary": "公害防止管理者等国家試験の2026年度「ダイオキシン類特論」全25問を収録。公式問題・正答、原図・数式、全125肢の独自解説で科目別に学べます。", "attributionTemplate": "出典：一般社団法人産業環境管理協会。解説は過去問AIの独自作成。", "remainingWork": []},
   {"slug": "dekyo-charge-1", "examCode": "dekyo-charge-1", "shortName": "工事担任者 第一級アナログ通信", "fullName": "電気通信設備工事担任者試験 第一級アナログ通信", "domain": "electrical", "administrator": "一般財団法人日本データ通信協会", "officialQuestionsUrl": "https://www.dekyo.or.jp/shiken/charge/exam", "officialReuseTermsUrl": "https://www.dekyo.or.jp/shiken/charge/exam", "status": "live", "reuseSummary": "2026年度第1回・2025年度第1回と第2回の全3科目、45大問216解答欄を公式問題・正答と独自解説で収録。", "attributionTemplate": "出典：一般財団法人日本データ通信協会「工事担任者試験 第一級アナログ通信」。解説は過去問AIの独自作成。", "remainingWork": []},
   {"slug": "cfp-3", "examCode": "cfp-3", "shortName": "CFP® ライフプランニング・リタイアメントプランニング", "fullName": "CFP® ライフプランニング・リタイアメントプランニング", "domain": "finance", "administrator": "NPO法人日本FP協会", "officialQuestionsUrl": "https://www.jafp.or.jp/aim/cfp/cfp_exam/mohan.shtml", "officialReuseTermsUrl": "https://www.jafp.or.jp/aim/cfp/cfp_exam/mohan.shtml", "status": "live", "reuseSummary": "2026年度第1・2回の問題1〜5を各5問、計10問と全40肢の独自解説で部分収録。", "attributionTemplate": "出典：NPO法人日本FP協会。解説は過去問AIの独自作成。", "remainingWork": ["2026年度第1・2回の問題6〜50、計90問の補充"]},
-  {"slug": "dekyo-charge-2", "examCode": "dekyo-charge-2", "shortName": "工事担任者 第二級アナログ通信", "fullName": "工事担任者 第二級アナログ通信", "domain": "electrical", "administrator": "一般財団法人日本データ通信協会", "officialQuestionsUrl": "https://www.dekyo.or.jp/shiken/charge/exam", "officialReuseTermsUrl": "https://www.dekyo.or.jp/shiken/charge/exam", "status": "live", "reuseSummary": "2026年度第1回・2025年度第1・2回の基礎・技術及び理論・法規186問を収録。公式正答と全肢の独自解説付き。", "attributionTemplate": "出典：一般財団法人日本データ通信協会。解説は過去問AIの独自作成。", "remainingWork": []},
+  {"slug": "dekyo-charge-2", "examCode": "dekyo-charge-2", "shortName": "工事担任者 第二級アナログ通信", "fullName": "工事担任者 第二級アナログ通信", "domain": "electrical", "administrator": "一般財団法人日本データ通信協会", "officialQuestionsUrl": "https://www.dekyo.or.jp/shiken/charge/exam", "officialReuseTermsUrl": "https://www.dekyo.or.jp/shiken/charge/exam", "status": "live", "reuseSummary": "2025・2026年度の各第1・2回から基礎・技術及び理論・法規246問を収録。公式正答と全肢の独自解説付き。", "attributionTemplate": "出典：一般財団法人日本データ通信協会。解説は過去問AIの独自作成。", "remainingWork": []},
   {"slug": "kogai-16", "examCode": "kogai-16", "shortName": "公害防止管理者・大気・水質概論", "fullName": "公害防止管理者・大気・水質概論", "domain": "safety", "administrator": "一般社団法人産業環境管理協会", "officialQuestionsUrl": "https://www.jemai.or.jp/polconman/examination/past.html", "officialReuseTermsUrl": "https://www.jemai.or.jp/polconman/examination/past.html", "status": "live", "reuseSummary": "2026年度の大気・水質概論全10問と全50肢の独自解説を収録。", "attributionTemplate": "出典：一般社団法人産業環境管理協会。解説は過去問AIの独自作成。", "remainingWork": []},
   {"slug": "building-cleaning2", "examCode": "building-cleaning2", "shortName": "ビルクリーニング技能検定2級（学科）", "fullName": "ビルクリーニング技能検定2級（学科）", "domain": "safety", "administrator": "公益社団法人全国ビルメンテナンス協会", "officialQuestionsUrl": "https://www.j-bma.or.jp/qualification-training/building-cleaning", "officialReuseTermsUrl": "https://www.j-bma.or.jp/qualification-training/building-cleaning", "status": "live", "reuseSummary": "2024・2025年度の学科100問（各年度A群25題・B群25題）を公式正答・全300肢の独自解説付きで収録。", "attributionTemplate": "出典：公益社団法人全国ビルメンテナンス協会。解説は過去問AIの独自作成。", "remainingWork": []},
   {"slug": "kogai-taiki-yugai", "examCode": "kogai-taiki-yugai", "shortName": "公害防止管理者 大気有害物質特論", "fullName": "公害防止管理者 大気有害物質特論", "domain": "safety", "administrator": "一般社団法人産業環境管理協会", "officialQuestionsUrl": "https://www.jemai.or.jp/polconman/examination/past.html", "officialReuseTermsUrl": "https://www.jemai.or.jp/polconman/examination/past.html", "status": "live", "reuseSummary": "2026年度の大気有害物質特論・全10問を公式正答・全50肢の独自解説付きで収録。", "attributionTemplate": "出典：一般社団法人産業環境管理協会。解説は過去問AIの独自作成。", "remainingWork": []},
@@ -881,7 +881,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年3月・9月の無線工学の基礎・無線工学A・無線工学B各25問と法規各20問、計190原問を収録。公式正答・全肢の独自解説・原問題画像で無料、回数制限なく演習できます。B問題40原問は各5枠を個別に採点します。2026年9月期の英語筆記24解答も演習できます。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年3月・9月の無線工学の基礎・無線工学A・無線工学B各25問と法規各20問、計190原問を収録。公式正答・全肢の独自解説・原問題画像で無料、回数制限なく演習できます。B問題40原問は各5枠を個別に採点します。2026年9月期の英語筆記24解答・英会話7問も演習できます。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第二級海上無線通信士試験 ○年○月 ○科目 A/B問○（問題・正答）。解説と原図の切出しは過去問AIが作成・加工。",
 
@@ -915,11 +915,11 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年3月・9月の公表済み日本語筆記2回を収録。各回の無線工学の基礎・無線工学A・無線工学B・法規各25問、地理40問、計280原問を保存し、このうち270原問を無料で回数制限なく演習できます。A問題160原問・B問題40原問は原問番号と原問題画像を保持し、B問題は各5枠を個別採点します。地理80原問のうち70原問は選択式で演習できます。英語の筆記・通信術（実技）は未収録です。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年3月・9月の公表済み日本語筆記2回を収録。各回の無線工学の基礎・無線工学A・無線工学B・法規各25問、地理40問、計280原問を保存し、このうち270原問を無料で回数制限なく演習できます。A問題160原問・B問題40原問は原問番号と原問題画像を保持し、B問題は各5枠を個別採点します。地理80原問のうち70原問は選択式で演習できます。2026年9月期の英語筆記24解答・英会話7問も演習できます。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第一級総合無線通信士試験 ○年○月 無線工学の基礎・無線工学A・無線工学B・法規・地理 A/B問○（問題・正答）。原問題画像の切出しと解説は過去問AIが作成・加工。",
 
-    remainingWork: ["英語の筆記・通信術（実技）は未収録", "現行法令との差を学習時に確認"],
+    remainingWork: ["通信術（実技）は未収録", "現行法令との差を学習時に確認"],
 
 },
   {
@@ -3246,7 +3246,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 },
   {
 
-    slug: "yobi-tanto", examCode: "yobi-tanto", shortName: "予備試験（短答）", fullName: "司法試験予備試験 短答式（法律基本科目）",
+    slug: "yobi-tanto", examCode: "yobi-tanto", shortName: "予備試験（短答）", fullName: "司法試験予備試験 短答式",
 
     domain: "legal", administrator: "法務省",
 
@@ -3256,11 +3256,11 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "令和8・7年の短答式・法律基本科目（憲法・行政法・民法・商法・民事訴訟法・刑法・刑事訴訟法）各95問・137解答欄を公式問題・公式正解どおりに収録。全記述・全選択肢に条文・判例を示した独自解説。一般教養科目は未収録。",
+    reuseSummary: "令和8・7年の短答式・法律基本科目（憲法・行政法・民法・商法・民事訴訟法・刑法・刑事訴訟法）各95問・137解答欄を公式問題・公式正解どおりに収録。全記述・全選択肢に条文・判例を示した独自解説。令和8年の一般教養科目27問も演習できます。",
 
     attributionTemplate: "出典：法務省 令和○年司法試験予備試験 短答式試験問題（科目）第○問・同正解及び配点。解説は過去問AIが独自作成。",
 
-    remainingWork: ["一般教養科目（各年44問中20問選択）の収録可否"],
+    remainingWork: [],
 
 },
   {

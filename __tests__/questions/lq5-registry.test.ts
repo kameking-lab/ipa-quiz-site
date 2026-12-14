@@ -28,8 +28,14 @@ describe("LQ5 accepted packets in the public registries", () => {
     for (const q of questions) expect(shuffleChoices(q)).toBe(q);
   });
   it.each([["kikenbutsu-otsu1", OT1], ["kikenbutsu-otsu2", OT2], ["kikenbutsu-otsu6", OT6]] as const)("%s keeps excerpt identity, five official keys and all accepted reasons", async (exam, expected) => {
-    const qs = (await getQuestionsForExam(exam)).filter(q => q.year === 2026 && q.publicationVersion === "2026-06");
-    expect(qs).toEqual(expected);
+    const edition = (await getQuestionsForExam(exam)).filter(q => q.year === 2026 && q.publicationVersion === "2026-06");
+    expect(edition).toEqual(expected);
+    expect(edition.map(q => q.qNumber)).toEqual(Array.from({ length: 35 }, (_, i) => i + 1));
+    expect(edition.filter(q => q.needsReview).map(q => q.qNumber)).toEqual(Array.from({ length: 25 }, (_, i) => i + 1));
+    expect(filterQuestions(edition, { mode: "random", exam }).map(q => q.qNumber).sort((a,b) => a-b))
+      .toEqual(Array.from({ length: 10 }, (_, i) => i + 26));
+    // The accepted LQ5 manuscript covers the class-specific section only.
+    const qs = edition.slice(25);
     expect(qs.map(q => q.qNumber)).toEqual(Array.from({length:10}, (_,i) => i+26));
     expect(filterQuestions(qs, {mode:"random", exam})).toHaveLength(10);
     const accepted = JSON.parse(readFileSync(resolve("data/questions",exam,"accepted-source.json"),"utf8"));

@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
+import { choiceDisplayLabel, questionNumberLabel } from "@/lib/questions/display";
+import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 import { EXAM_CONFIGS } from "@/lib/exam-config";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { indexArchiveEvidence, type ArchivePaperEvidence } from "@/scripts/lib/question-archive-evidence";
@@ -19,6 +21,21 @@ it("completes 24 written and seven conversation questions while preserving the o
   const paper = general.filter(q => q.year === 2026 && q.season === "september");
   expect(paper.filter(q => q.session === "eigo")).toHaveLength(24);
   expect(paper.filter(q => q.session === "eikaiwa")).toHaveLength(7);
+  const written = paper.filter(q => q.session === "eigo").sort((a, b) => a.qNumber - b.qNumber);
+  expect(written.map(questionNumberLabel)).toEqual([
+    ...Array.from({ length: 9 }, (_, i) => `A-${i + 1}`),
+    ...[1, 2, 3].flatMap(n => Array.from("アイウエオ", letter => `B-${n} ${letter}`)),
+  ]);
+  for (const q of written.slice(0, 5)) {
+    expect(q.question).toContain("soot 煤（すす）");
+    expect(q.question).toContain("residual 残渣（ざんさ）油");
+    expect(q.question).not.toContain("すす ざんさ");
+  }
+  const ruled = written[15];
+  expect(ruled.answer).toBe("キ");
+  expect(choiceDisplayLabel(ruled, "キ")).toBe("7");
+  expect(ruled.choices?.キ).toBe("ruled");
+  expect(displayQuestionExplanation(ruled, ruled.explanation)).toContain("公表正答は7（ruled）です");
   const originals = JSON.parse(readFileSync(join(process.cwd(), "data/questions/general1/two-sittings.json"), "utf8")) as Question[];
   expect(retained).toHaveLength(140);
   for (const record of retained) {
