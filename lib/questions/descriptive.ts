@@ -42,7 +42,8 @@ function hasComparableAnswer(q: Question): boolean {
 }
 
 /** These papers are compared with a model answer without recording a score. */
-export function isSelfReviewedDescriptiveQuestion(q: Question | null | undefined): q is Question & { type: "descriptive" } {
+export function isSelfReviewedDescriptiveQuestion(q: Question | null | undefined): q is Question & { type: "descriptive" | "essay" } {
+  if (q?.type === "essay") return q.modelAnswerAuthority === "independent" && !!q.modelAnswer?.trim();
   return q?.type === "descriptive" && (
     (q.modelAnswerAuthority === "official" && examsWithOfficialPracticeExamples.has(q.exam)) ||
     q.exam === "sokuryoshi" || q.exam === "khk-kagaku" || q.exam === "iji-shuzen" || q.exam === "khk-kikai-kou" || q.exam === "gyosei" || q.exam === "chosashi" || q.exam === "khk-reito-1" || examCodesWithModelAnswers.has(q.exam) ||

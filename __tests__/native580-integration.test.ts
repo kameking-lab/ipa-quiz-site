@@ -19,7 +19,7 @@ import { getQuestionsForExam,getRegisteredExamCodes } from '@/lib/questions/get-
 import { isPracticeReadyQuestion,shuffleChoices } from '@/lib/questions/filter';
 import { gradeNativeB } from '@/lib/questions/native-b';
 import { questionPagePath,findQuestionByRoute } from '@/lib/seo/question-url';
-import { getQuestionsByExamStrict,groupByYearSeason } from '@/lib/seo/exam-meta';
+import { examMetaDescription,getQuestionsByExamStrict,groupByYearSeason } from '@/lib/seo/exam-meta';
 import { choiceDisplayLabel,usesNumberedChoices } from '@/lib/questions/display';
 import { getHomeDirectory } from '@/lib/home/home-directory';
 import { ALL_EXAM_CODES } from '@/lib/exam-config';
@@ -27,21 +27,22 @@ import { getQualificationByExamCode } from '@/lib/qualifications/catalog';
 import { GET as nextGET } from '@/app/api/questions/next/route';
 import { GET as searchGET } from '@/app/api/search/questions/route';
 import { POST as duePOST } from '@/app/api/review/due/route';
-const holds=new Set(['radio21-amateur1-2026-05-kogaku-q19','radio21-riku-tech2-2026-01-kogaku-b-q25','radio21-amateur2-2026-05-kogaku-q17']);
+const heldB5 = 'radio21-riku-tech2-2026-01-kogaku-b-q25';
+const reviewedA17 = 'radio21-amateur2-2026-05-kogaku-q17';
 const am = AMATEUR1_QUESTIONS.filter(q => q.year === 2026 && (q.season === 'may' || q.season === 'august'));
 const all=[...avi,...am,...sea,...riku,...am2,...radar];
 const cases = [
   { exam: 'riku-tech2', qs: riku, stored: 190, ready: 189, restored: 190, periodCounts: [94, 95] },
-  { exam: 'amateur2', qs: am2, stored: 110, ready: 109, restored: 264, periodCounts: [54, 55] },
+  { exam: 'amateur2', qs: am2, stored: 110, ready: 110, restored: 264, periodCounts: [55, 55] },
   { exam: 'maritime-radar', qs: radar, stored: 48, ready: 48, restored: 0, periodCounts: [24, 24] },
 ] as const;
-describe('581-ready combined candidate integration',()=>{
- it('retains 596 originals/593 ready, three exact HOLDs and 1012 raw versus 1005 ready grading cells',()=>{expect(all).toHaveLength(596);expect(new Set(all.map(q=>q.id)).size).toBe(596);const ready=all.filter(isPracticeReadyQuestion);expect(ready).toHaveLength(593);expect(new Set(all.filter(q=>!isPracticeReadyQuestion(q)).map(q=>q.id))).toEqual(holds);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));expect(all.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1012);expect(ready.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1005);});
+describe('595-ready combined candidate integration',()=>{
+ it('retains 596 originals/595 ready, one exact HOLD and 1012 raw versus 1007 ready grading cells',()=>{expect(all).toHaveLength(596);expect(new Set(all.map(q=>q.id)).size).toBe(596);const ready=all.filter(isPracticeReadyQuestion);expect(ready).toHaveLength(595);expect(all.filter(q=>!isPracticeReadyQuestion(q)).map(q=>q.id)).toEqual([heldB5]);expect(new Set(getRegisteredExamCodes())).toEqual(new Set(ALL_QUIZ_EXAM_CODES));expect(all.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1012);expect(ready.reduce((n,q)=>n+(q.nativeB?.slots.length??1),0)).toBe(1007);});
  for(const {exam,qs,stored,ready,restored,periodCounts} of cases){
   const reviewedIds = new Set(qs.map(q => q.id));
   it(`${exam}: preserves exact normalized final data and every source asset`,async()=>{
    const publicPool = await getQuestionsForExam(exam);
-   expect(runtimeFingerprint(restoreNichimuSourceUrls(qs.map(q => checkedPreviousExplanation(q))))).toBe(integrationOracle.producers[exam].normalizedRuntimeSha256);
+   expect(runtimeFingerprint(restoreNichimuSourceUrls(qs.map(q => checkedPreviousExplanation(q))))).toBe(exam === 'amateur2' ? integrationOracle.producers.amateur2.reviewedRuntimeSha256 : integrationOracle.producers[exam].normalizedRuntimeSha256);
    expect(qs).toHaveLength(stored);
    expect(publicPool).toHaveLength(stored + restored);
    expect(publicPool.filter(q => reviewedIds.has(q.id))).toEqual(qs);
@@ -50,7 +51,7 @@ describe('581-ready combined candidate integration',()=>{
    expect(qs.every(q => q.exam === exam && q.year === 2026)).toBe(true);
    for(const q of qs){expect(shuffleChoices(q)).toBe(q);expect(usesNumberedChoices(exam)).toBe(true);expect(choiceDisplayLabel(exam,'ア')).toBe('1');for(const url of [...(q.imageUrls??[]),...(q.nativeB?.bankImageUrls??[])])expect(existsSync(path.join(process.cwd(),'public',url.slice(1)))).toBe(true);}
   });
-  it(`${exam}: shows only practice-ready totals and free past-paper scope`, () => {
+  it(`${exam}: shows only practice-ready totals and published past-paper scope`, () => {
    const pool = getQuestionsByExamStrict(exam);
    expect(pool).toHaveLength(ready + restored);
    expect(groupByYearSeason(pool.filter(q => reviewedIds.has(q.id))).map(g => g.count).sort((a, b) => a - b)).toEqual(periodCounts);
@@ -59,8 +60,18 @@ describe('581-ready combined candidate integration',()=>{
    expect(home.periodLabel).toBe(`${groupByYearSeason(pool).length}期分`);
    const catalog = getQualificationByExamCode(exam)!;
    expect(catalog.status).toBe('live');
-   expect(catalog.reuseSummary).toContain('無料');
-   expect(catalog.reuseSummary).toContain('回数制限なく');
+   if (exam === 'amateur2') {
+    expect(catalog.reuseSummary).toContain('2026年5月・8月の公表過去問を収録');
+    expect(catalog.reuseSummary).toContain('B問題は原問単位で5枠を個別採点');
+    expect(catalog.reuseSummary).not.toMatch(/無料|無制限|回数制限/);
+    const description = examMetaDescription(exam, pool.length);
+    expect(description).toContain(`${pool.length}問収録`);
+    expect(description).toContain('2026年5月・8月期');
+    expect(description).not.toMatch(/無料|無制限|回数制限/);
+   } else {
+    expect(catalog.reuseSummary).toContain('無料');
+    expect(catalog.reuseSummary).toContain('回数制限なく');
+   }
   });
   it(`${exam}: retains source numbering and all ready search results without the HOLD`, async () => {
    const readyQs = getQuestionsByExamStrict(exam);
@@ -80,16 +91,18 @@ describe('581-ready combined candidate integration',()=>{
     expect(findQuestionByRoute([...qs], { exam: ex!, yearSeason: ys!, section: section!, qnum: qnum! })?.id).toBe(q.id);
    }
   });
-  it(`${exam}: public unauthenticated next API and due review preserve original IDs and protect HOLD`,async()=>{for(const q of qs){const res=await nextGET(new Request(`http://localhost/api/questions/next?id=${q.id}&shuffle=1`));if(holds.has(q.id)){expect(res.status).toBe(409);const body=await res.json();expect(body.error).toBe('content_under_review');expect(body.question).toBeUndefined();expect(body.choices).toBeUndefined();expect(body.nativeB).toBeUndefined();expect(res.headers.get('Cache-Control')).toBe('no-store');}else{expect(res.status).toBe(200);expect(await res.json()).toEqual(q);}}const res=await duePOST(new Request('http://localhost/api/review/due',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({exam,historyIds:qs.map(q=>q.id),reviewStore:{},today:'2026-10-15'})}));expect(res.status).toBe(200);const data=await res.json();expect(new Set(data.questions.map((q:{id:string})=>q.id))).toEqual(new Set(qs.filter(isPracticeReadyQuestion).map(q=>q.id)));});
+  it(`${exam}: public unauthenticated next API and due review preserve original IDs and protect HOLD`,async()=>{for(const q of qs){const res=await nextGET(new Request(`http://localhost/api/questions/next?id=${q.id}&shuffle=1`));if(q.id===heldB5){expect(res.status).toBe(409);const body=await res.json();expect(body.error).toBe('content_under_review');expect(body.question).toBeUndefined();expect(body.choices).toBeUndefined();expect(body.nativeB).toBeUndefined();expect(res.headers.get('Cache-Control')).toBe('no-store');}else{expect(res.status).toBe(200);expect(await res.json()).toEqual(q);}}const res=await duePOST(new Request('http://localhost/api/review/due',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({exam,historyIds:qs.map(q=>q.id),reviewStore:{},today:'2026-10-15'})}));expect(res.status).toBe(200);const data=await res.json();expect(new Set(data.questions.map((q:{id:string})=>q.id))).toEqual(new Set(qs.filter(isPracticeReadyQuestion).map(q=>q.id)));});
  }
- it('excludes each of the three HOLDs from central load, ID lookup, sitemap, server pools and explicit history pools', async () => {
-  for (const id of holds) {
-   expect(getAllQuestions().some(q => q.id === id)).toBe(false);
-   expect(getQuestionById(id)).toBeUndefined();
-   expect(getIndexableQuestions().some(q => q.id === id)).toBe(false);
-   expect(getSitemapQuestions().some(q => q.id === id)).toBe(false);
-   expect(await getExplicitPoolIds([id, avi[0]!.id].join(','))).toEqual([avi[0]!.id]);
-  }
+ it('includes the reviewed A-17 in ID lookup and the explicit history pool', async () => {
+  expect(getQuestionById(reviewedA17)?.answer).toBe('エ');
+  expect(await getExplicitPoolIds([reviewedA17, avi[0]!.id].join(','))).toEqual([reviewedA17, avi[0]!.id]);
+ });
+ it('excludes the held B-5 from central load, ID lookup, sitemap, server pools and explicit history pools', async () => {
+  expect(getAllQuestions().some(q => q.id === heldB5)).toBe(false);
+  expect(getQuestionById(heldB5)).toBeUndefined();
+  expect(getIndexableQuestions().some(q => q.id === heldB5)).toBe(false);
+  expect(getSitemapQuestions().some(q => q.id === heldB5)).toBe(false);
+  expect(await getExplicitPoolIds([heldB5, avi[0]!.id].join(','))).toEqual([avi[0]!.id]);
   for (const { exam, ready, restored } of cases) {
    const pool = getQuestionsByExamStrict(exam);
    const sitemap = getSitemapQuestions().filter(q => q.exam === exam);

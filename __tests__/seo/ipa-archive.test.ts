@@ -16,6 +16,23 @@ const byPath = new Map(pool.map(q => [questionPagePath(q), q]));
 const byId = new Map(pool.map(q => [q.id, q]));
 
 describe("IPA question archive", () => {
+  it.each([
+    ["db-2025a-am1", 30],
+    ["db-2025a-am2", 25],
+    ["db-2025a-pm1", 3],
+    ["db-2025a-pm2", 2],
+    ["fe-2026cbt-kamoku-a", 20],
+    ["fe-2026cbt-kamoku-b", 6],
+  ] as const)("keeps the published range of %s playable", (prefix, count) => {
+    const questions = pool.filter(q => q.id.startsWith(prefix + "-q"));
+    expect(questions.map(q => q.qNumber).sort((a, b) => a - b))
+      .toEqual(Array.from({ length: count }, (_, i) => i + 1));
+    for (const q of questions) {
+      expect(isPracticeReadyQuestion(q), q.id).toBe(true);
+      expect(ipaArchiveDestination(questionPagePath(q)), q.id).toBeUndefined();
+    }
+  });
+
   it("keeps every playable paper slot and resolves retired questions in one step", () => {
     const failures = [];
     for (const [path, q] of byPath) {
@@ -47,6 +64,21 @@ describe("IPA question archive", () => {
       expect(q.answer, id).toEqual(target.answer);
       expect(isPracticeReadyQuestion(target), targetId).toBe(true);
     }
+  });
+
+  it.each([7, 10])("keeps PM 2018 autumn morning I Q%i playable with an SC canonical", number => {
+    const pmPath = `/q/pm/2018-autumn/am1/q${number}`;
+    const scPath = `/q/sc/2018-autumn/am1/q${number}`;
+    const pm = byPath.get(pmPath)!;
+    const sc = byPath.get(scPath)!;
+
+    expect(isPracticeReadyQuestion(pm)).toBe(true);
+    expect(pm.question).toBe(sc.question);
+    expect(pm.choices).toEqual(sc.choices);
+    expect(pm.imageUrls).toEqual(sc.imageUrls);
+    expect(ipaArchiveDestination(pmPath)).toBeUndefined();
+    expect(questionPagePath(getQuestionCanonicalRepresentative(pool, pm))).toBe(scPath);
+    expect(ipaArchiveDestination(pmPath + "/")).toBe(scPath);
   });
 
   it("publishes each recovered question with its local original figure", () => {

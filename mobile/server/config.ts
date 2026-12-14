@@ -1,12 +1,19 @@
 import "server-only";
+import { appReviewConfig, APP_REVIEW_USER_ID } from "@/lib/auth/app-review-config";
 import { BillingError } from "@/lib/billing/domain";
 export function mobileConfig(env: NodeJS.ProcessEnv = process.env) {
   const production = env.NODE_ENV === "production";
+  const testers = new Set((env.MOBILE_RC_SANDBOX_USER_IDS ?? "").split(",").map(id => id.trim()).filter(Boolean));
   return {
     enabled: env.MOBILE_IAP_ENABLED === "true",
-    // App Review and TestFlight use Apple Sandbox against the production API.
-    // Only an authenticated RevenueCat response may select the store environment.
+    // APP_STORE accepts notifications from both environments. Access is per account.
     environment: production && env.VERCEL_ENV !== "preview" ? "APP_STORE" : "SANDBOX",
+    sandboxAccessUntil(userId: string, now: number) {
+      // Auth.js validates the reserved account's signed review session. Never
+      // let the TestFlight list extend a disabled or expired review login.
+      if (userId === APP_REVIEW_USER_ID) return appReviewConfig(now)?.expiresAt ?? 0;
+      return testers.has(userId) ? Infinity : 0;
+    },
     entitlement: env.MOBILE_RC_ENTITLEMENT ?? "kakomon_pro",
     productId: env.MOBILE_RC_PRODUCT_ID ?? "",
     appId: env.MOBILE_RC_APP_ID ?? "",

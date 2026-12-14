@@ -39,6 +39,8 @@ export interface RerankedCandidate extends RetrievalCandidate {
 
 /** rag.ts の最終出力。route.ts はこれを使ってプロンプトを組み立てる。 */
 export interface RAGResult {
+  /** 検索を省略した場合と、検索して採用できる候補がなかった場合を区別する。 */
+  retrievalEmpty?: boolean;
   /** Model-context candidates (top-N); answer citations are resolved after generation. */
   passages: RerankedCandidate[];
   /** BM25 top-1 score。citation 表示しきい値判定に使う。 */

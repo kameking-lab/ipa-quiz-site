@@ -33,6 +33,28 @@ export const DENKO2_SKILL_PROBLEMS: Denko2SkillProblem[] = [
   ...DENKO2_ARCHIVED_SKILLS as Denko2SkillProblem[],
 ];
 
+function skillPdfPair(problem: Denko2SkillProblem): string {
+  return `${problem.questionPdfSha256}:${problem.answerPdfSha256}`;
+}
+
+const canonicalSkillsByPdfPair = new Map<string, Denko2SkillProblem>();
+for (const problem of DENKO2_SKILL_PROBLEMS) {
+  const pair = skillPdfPair(problem);
+  const representative = canonicalSkillsByPdfPair.get(pair);
+  // The IDs begin with the sitting date. Keep the earliest URL for each pair.
+  if (!representative || problem.id < representative.id) {
+    canonicalSkillsByPdfPair.set(pair, problem);
+  }
+}
+
+export function getCanonicalSkillProblem(problem: Denko2SkillProblem): Denko2SkillProblem {
+  return canonicalSkillsByPdfPair.get(skillPdfPair(problem)) ?? problem;
+}
+
+export const DENKO2_CANONICAL_SKILL_PROBLEMS = DENKO2_SKILL_PROBLEMS.filter(
+  problem => getCanonicalSkillProblem(problem).id === problem.id,
+);
+
 export function getSkillProblem(id: string): Denko2SkillProblem | undefined {
   return DENKO2_SKILL_PROBLEMS.find((item) => item.id === id);
 }

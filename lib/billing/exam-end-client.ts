@@ -3,7 +3,7 @@
 import { listPacePlans } from "@/lib/study-plan/pace-storage";
 import { dayNumber } from "@/lib/study-plan/pace";
 import { listPlans } from "@/lib/study-plan/storage";
-import type { ExamSchedule } from "@/lib/study-plan/schedule";
+import type { ExamSchedule, ExamScheduleSession } from "@/lib/study-plan/schedule";
 import { datedPlan, publishedExamSessions, type ExamDatePlan } from "./exam-end";
 
 export function readExamDatePlans(pacePlans = listPacePlans()): ExamDatePlan[] {
@@ -24,15 +24,21 @@ export function readCheckoutExamPlan(today: string, examHint?: string | null, re
   return datedPlan(plans, today, recent);
 }
 
-export async function fetchPublishedExamDates(exam: string, today: string, signal: AbortSignal) {
+export async function fetchExamSessions(exam: string, signal: AbortSignal): Promise<ExamScheduleSession[]> {
   try {
     const response = await fetch(`/api/exam-schedule/${encodeURIComponent(exam)}`, {
       signal: AbortSignal.any([signal, AbortSignal.timeout(5_000)]),
     });
     if (response.ok) {
       const schedule = await response.json() as ExamSchedule;
-      return publishedExamSessions(schedule.sessions, today, exam);
+      return Array.isArray(schedule.sessions)
+        ? schedule.sessions.filter(session => session && typeof session.label === "string")
+        : [];
     }
   } catch { /* The date can still be entered manually if the public schedule is unavailable. */ }
   return [];
+}
+
+export async function fetchPublishedExamDates(exam: string, today: string, signal: AbortSignal) {
+  return publishedExamSessions(await fetchExamSessions(exam, signal), today, exam);
 }

@@ -2,6 +2,8 @@ import { tokenize, uniqueTokens } from "./tokenize";
 import type { CorpusDoc, RetrievalCandidate } from "./types";
 import { matchAliasGlossaryTerms } from "./aliases";
 
+export type QuestionFilter = (docId: string, exam: CorpusDoc["meta"]["exam"]) => boolean;
+
 const BM25_K1 = 1.2;
 const BM25_B = 0.75;
 
@@ -23,6 +25,8 @@ export interface SearchIndex {
   docLen: Uint32Array;
   avgDocLen: number;
   getDoc(docIdx: number): CorpusDoc;
+  /** 圧縮した文書を開く前に対象外の問題を飛ばす。旧索引では文書から照合する。 */
+  questionRefs?: ReadonlyArray<readonly [string, CorpusDoc["meta"]["exam"]] | null>;
   glossaryDocIndices: readonly number[];
   getPostings(termId: number): { docs: Uint32Array; tfs: Uint32Array };
 }
@@ -179,6 +183,7 @@ export function retrieve(
   index: SearchIndex,
   query: string,
   k: number,
+  canUseQuestion?: QuestionFilter,
 ): RetrievalCandidate[] {
   const qTokens = uniqueTokens(query);
   if (qTokens.length === 0) return [];
@@ -188,7 +193,17 @@ export function retrieve(
     arr.push({ docIdx, score });
   }
   arr.sort((a, b) => b.score - a.score);
-  const top = arr.slice(0, k).map(({ docIdx, score }) => ({ doc: index.getDoc(docIdx), score }));
+  // 用語集の加点、リランク、topScore のいずれにも対象外の問題を使わない。
+  const top: RetrievalCandidate[] = [];
+  for (const { docIdx, score } of arr) {
+    if (top.length >= k) break;
+    const ref = index.questionRefs?.[docIdx];
+    if (ref && canUseQuestion && !canUseQuestion(...ref)) continue;
+    const doc = index.getDoc(docIdx);
+    if (ref && (ref[0] !== doc.id || ref[1] !== doc.meta.exam)) continue;
+    if (!ref && doc.kind === "question" && canUseQuestion && !canUseQuestion(doc.id, doc.meta.exam)) continue;
+    top.push({ doc, score });
+  }
 
   // 用語集タイトル一致のドキュメントは BM25 top-k から漏れがちなので、
   // クエリトークンが title (用語名) と一致するものを「保険」として候補に足す。

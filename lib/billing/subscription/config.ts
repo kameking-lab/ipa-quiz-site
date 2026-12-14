@@ -6,7 +6,7 @@ import type { MonthlyConfig, Realm } from "./domain";
 export const monthlySelected = (env: Readonly<Record<string, string | undefined>> = process.env) => env.BILLING_PRODUCT === "subscription";
 export const examFullMonthEnabled = (env: Readonly<Record<string, string | undefined>> = process.env) => env.BILLING_EXAM_FULL_MONTH !== "false";
 /** Dormant by default. Product selection is separate from sales and webhook operation. */
-export function monthlyConfig(env: Readonly<Record<string, string | undefined>> = process.env): MonthlyConfig {
+export function monthlyConfig(env: Readonly<Record<string, string | undefined>> = process.env, now = Date.now()): MonthlyConfig {
   const mode = env.BILLING_WEBHOOK_MODE;
   if (!monthlySelected(env) || mode !== "stripe-test" && mode !== "stripe-live") throw new BillingError("subscription_unconfigured", 503);
   if (env.VERCEL !== undefined || env.VERCEL_ENV !== undefined) {
@@ -42,7 +42,7 @@ export function monthlyConfig(env: Readonly<Record<string, string | undefined>> 
     && env.BILLING_MODE === mode && env.BILLING_SUBSCRIPTION_ENABLED === "true"
     && /^price_\w+$/.test(priceId) && /^bpc_\w+$/.test(portalConfigurationId)
     && sellerReady && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(seller.support)
-    && Number.isFinite(starts) && Number.isFinite(notice) && notice <= starts && starts <= Date.now()
+    && Number.isFinite(starts) && Number.isFinite(notice) && notice <= starts && starts <= now
     && env.BILLING_LEGAL_REVIEWED === "true" && (!live || env.BILLING_LIVE_ACTIVATION === "approved"
       && env.BILLING_SUBSCRIPTION_TERMS_APPROVED === "true" && env.BILLING_COPY_UPDATED === "true"
       && !!env.BILLING_PRICE_YEN && !!env.BILLING_FREE_DAILY && !!env.BILLING_SUBSCRIPTION_TERMS_VERSION

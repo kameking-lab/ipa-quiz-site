@@ -87,7 +87,7 @@ export function MePetRoom({ exam, minutes, todayCount, goal, passedExams, streak
     catch { setMessage("保存を確認できませんでした。もう一度お試しください。"); }
     finally { setBusy(false); }
   };
-  return <section aria-label="チワワの部屋" data-pet-stage={stage} data-pet-mood="relaxed" className="overflow-hidden rounded-2xl border border-border bg-card">
+  return <section aria-label="チワワの部屋" data-pet-stage={stage} data-pet-mood="relaxed" className="overflow-hidden rounded-2xl bg-card shadow-paper">
     <div className="p3-landscape p3-hero p3-me-hero">
       <dl className="col-start-1 row-start-1 self-center">
         <dt className="text-sm font-semibold">連続日数</dt>

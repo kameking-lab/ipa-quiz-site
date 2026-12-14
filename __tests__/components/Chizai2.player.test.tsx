@@ -42,8 +42,15 @@ describe("知財2級の通常プレイヤーと履歴", () => {
       fireEvent.click(screen.getAllByRole("radio")[keys.indexOf(key)]);
     }
     const result = screen.getByRole("region", {name:correct ? "正解の解説" : "不正解の解説"});
-    expect(result).toHaveTextContent(q.explanation);
-    for (const reason of Object.values(q.choiceExplanations ?? {})) expect(result).toHaveTextContent(reason!);
+    // The opening reason and the remaining explanation render in separate blocks.
+    const [opening, ...rest] = q.explanation.split(/(?<=。)/u);
+    expect(result).toHaveTextContent(opening);
+    const body = rest.join("").trim();
+    if (body) expect(result).toHaveTextContent(body);
+    if (q.choiceExplanations) {
+      const choices = within(result).getByRole("region", { name: "選択肢ごとの解説" });
+      for (const reason of Object.values(q.choiceExplanations)) expect(choices).toHaveTextContent(reason!);
+    }
     expect(createHistoryStore().getAllEntries()).toMatchObject([{id:q.id,correct}]);
     expect(createHistoryStore().getAllEntries()).toHaveLength(1);
     expect(readLastQuestion()).toMatchObject({exam:"chizai2",season:q.season,session:q.session,qNumber:q.qNumber});

@@ -1,3 +1,4 @@
+import { ExamQuestionLinks } from "@/components/seo/ExamQuestionLinks";
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
 import { ExamListeningLink } from "@/components/youtube/ExamListeningLink";
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
@@ -151,6 +152,7 @@ export default function Denken2Page() {
           ))}
         </ul>
       </section>
+      <ExamQuestionLinks exam="denken2" />
       <ExamYearArchiveLinks exam="denken2" />
       <p className="mt-7 text-sm leading-relaxed text-muted-foreground">
         問題・正答の出典：一般財団法人 電気技術者試験センター「第二種電気主任技術者試験」。
