@@ -18,11 +18,14 @@ import {
   isScorableQuestion,
   isHealthConsultantSubject,
   type ExamCatalogEntry,
+  type ExamQuestion,
 } from "@/lib/exam-library-model";
 import { listAvailableExamIds, loadExamPaper } from "@/lib/exam-library-papers";
 import { examLibraryHref } from "@/lib/exam-library-navigation";
 import { SITE_BASE_URL as SITE_URL } from "@/lib/seo/config";
 import { libraryQuestionSharePath, questionShareImage, shareLink } from "@/lib/sharing/links";
+import { VideoExplanations } from "@/components/youtube/VideoExplanations";
+import { listLibraryPaperListeningVideos } from "@/lib/youtube/catalog";
 
 interface ExamPageProps {
   params: Promise<{ id: string }>;
@@ -46,6 +49,29 @@ function resolveExam(id: string) {
 
 function examTitle(entry: ExamCatalogEntry): string {
   return `${entry.subject} ${entry.label}`;
+}
+
+function questionForPlayer(question: ExamQuestion): ExamQuestion {
+  const choice = question.choiceExplanation;
+  // 参照専用（IDで判定するものを含む）は旧解説を直接表示する。採点可能な択一だけを対象にする。
+  if (!question.explanation || !choice || !isScorableQuestion(question)) return question;
+
+  // 専用ローダーの原紙には出典配列がない形式もある。パネルで表示できるものだけに絞る。
+  if (
+    question.choiceCount !== 5 || choice.correctChoice !== question.correctChoice ||
+    !choice.sourceHash || (question.presentation && choice.sourceHash !== question.presentation.sourceHash) ||
+    typeof choice.summary !== "string" || !choice.summary.trim() ||
+    !Array.isArray(choice.sources) || (!choice.sources.length && !choice.provisionalReview) ||
+    !choice.sources.every(source => source?.title && source.url) ||
+    !Array.isArray(choice.choices) || choice.choices.length !== question.choiceCount ||
+    !choice.choices.every((item, index) =>
+      item?.number === index + 1 && typeof item.reason === "string" && item.reason.trim() &&
+      item.verdict === (item.number === question.correctChoice ? "correct" : "incorrect"))
+  ) return question;
+
+  const copy = { ...question };
+  delete copy.explanation;
+  return copy;
 }
 
 function examDescription(entry: ExamCatalogEntry, questionCount: number, scoredCount: number): string {
@@ -86,16 +112,21 @@ export async function generateMetadata({ params, searchParams }: ExamPageProps):
 }
 
 export default async function ExamPage({ params, searchParams }: ExamPageProps) {
+  const [{ id }, query] = await Promise.all([params, searchParams]);
   if (strictContentGateEnabled()) {
-    const [gatedParams,query]=await Promise.all([params,searchParams]);
-    return <ContentPage path={`/e-learning/exams/${gatedParams.id}`} initialId={typeof query?.question==="string"?query.question:undefined} initialView={query?.view==="summary"?"summary":"question"}/>;
+    return (
+      <ContentPage
+        path={examPath(id)}
+        initialId={typeof query?.question === "string" ? query.question : undefined}
+        initialView={query?.view === "summary" ? "summary" : "question"}
+      />
+    );
   }
 
-  const { id } = await params;
   const resolved = resolveExam(id);
   if (!resolved) notFound();
   const { entry, questions } = resolved;
-  const query = await searchParams;
+  const videos = listLibraryPaperListeningVideos(id);
   const requestedQuestion = query?.question;
   const initialQuestionId = typeof requestedQuestion === "string" && questions.some((question) => question.id === requestedQuestion) ? requestedQuestion : undefined;
   const group = findExamGroup(entry.group);
@@ -166,9 +197,10 @@ export default async function ExamPage({ params, searchParams }: ExamPageProps) 
         pdfUrl={examSourcePdfUrl(entry)}
         sourceMode={entry.sourceMode}
         indexUrl={entry.indexUrl}
-        questions={questions}
+        questions={questions.map(questionForPlayer)}
       />
 
+      {videos.length > 0 && <div className="mt-6"><VideoExplanations videos={videos} /></div>}
       <ExamSourceNotes entry={entry} className="mt-10" />
     </div>
   );

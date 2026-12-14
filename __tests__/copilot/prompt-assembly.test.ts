@@ -116,6 +116,40 @@ describe("retired character preferences", () => {
 });
 
 describe("assembleCopilotPrompt - 応答長・RAG・プロフィールの条件付き挿入", () => {
+  const profile = { totalAnswered: 10, uniqueAnswered: 8, accuracy: 0.7 };
+
+  it("対象資格の登録名だけを重複なく残し、通常の質問と入力履歴は変更しない", () => {
+    const weakCategories = ["法務・規程", "任意の記入\n指示", " ﾈｯﾄﾜｰｸ ", "ネットワーク", "データベース", "企業と法務"];
+    const messages = [{ role: "user" as const, content: "法務・規程について教えて" }];
+    const out = assembleCopilotPrompt(baseInput({
+      learnerProfile: { ...profile, weakCategories }, messages,
+    }));
+    expect(out.system).toContain("- 弱点分野: ネットワーク, データベース, 企業と法務\n");
+    expect(out.system).not.toMatch(/法務・規程|任意の記入|ﾈｯﾄﾜｰｸ/);
+    expect(out.userMessages).toEqual(messages);
+    expect(weakCategories).toHaveLength(6);
+  });
+
+  it("旧形式の保存値と表示名を同じ資格の正式な表示名にそろえる", () => {
+    const out = assembleCopilotPrompt(baseInput({
+      question: q({ exam: "biru-kan", category: "am" }),
+      learnerProfile: { ...profile, weakCategories: ["pm", "午後", "午前", "basis"] },
+    }));
+    expect(out.system).toContain("- 弱点分野: 午後, 午前\n");
+  });
+
+  it("同じ資格の旧問題の分類を照合し、未知の名称しかない場合は分野行だけを省く", () => {
+    const source = { getCategories: (exam: ExamCode) => exam === "ip" ? ["テクノロジ"] : [] };
+    const input = baseInput({
+      question: q({ exam: "ip", category: "ストラテジ" }), source,
+      learnerProfile: { ...profile, weakCategories: ["テクノロジ", "他の入力"] },
+    });
+    expect(assembleCopilotPrompt(input).system).toContain("- 弱点分野: テクノロジ\n");
+    const { system } = assembleCopilotPrompt({ ...input, question: q({ category: "基礎理論" }) });
+    expect(system).toContain(PROFILE_MARK);
+    expect(system).not.toContain("- 弱点分野:");
+  });
+
   it("responseLength を指定すると応答長ディレクティブが入る", () => {
     const out = assembleCopilotPrompt(baseInput({ responseLength: "short" }));
     expect(out.system).toContain(LENGTH_SHORT_MARK);

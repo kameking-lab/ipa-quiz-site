@@ -60,6 +60,17 @@ describe("purchase funnel counter (KV, per JST day, distinct visitors)", () => {
     expect(commands[4]).toEqual(["SADD", "funnel:v1:2026-11-08:sources", "tsugino_shikaku:sc.hero"]);
     expect(JSON.stringify(commands)).not.toContain("private");
   });
+  it("counts versioned sign-ins in the existing total and daily variant set", async () => {
+    const batches: string[][][] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_url: string, init?: RequestInit) => {
+      const commands: string[][] = JSON.parse(String(init?.body));
+      batches.push(commands);
+      return Response.json(commands.map(() => ({ result: 1 })));
+    }));
+    await recordFunnel("purchase_signin_started", "guest:one", NOW, undefined, undefined, "trial_first_v1");
+    const [total, variant] = batches[0].filter(([cmd]) => cmd === "SADD");
+    expect(variant).toEqual(["SADD", total[1] + ":version:trial_first_v1", total[2]]);
+  });
   it("stores order attribution idempotently under a digest and reads it back", async () => {
     const touch = { utm_source: "tsugino", utm_content: "sc" };
     const fetcher = vi.fn(async () => Response.json([{ result: JSON.stringify(touch) }])); vi.stubGlobal("fetch", fetcher);

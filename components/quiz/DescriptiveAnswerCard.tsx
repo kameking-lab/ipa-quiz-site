@@ -1,6 +1,7 @@
 "use client";
 
 import { questionFormatCopy } from "@/lib/questions/format-copy";
+import { posthogCapture } from "@/lib/posthog";
 import { useState } from "react";
 import type { Question } from "@/lib/questions/types";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,7 @@ export function DescriptiveAnswerCard({
   onNext,
   nextLabel = "次の問題へ",
 }: Props) {
+  const independentEssay = question.type === "essay" && question.modelAnswerAuthority === "independent";
   const isKhk = question.exam === "khk-kagaku";
   const [checked, setChecked] = useState<number[]>([]);
   const rubric = question.selfAssessment ?? [];
@@ -44,15 +46,23 @@ export function DescriptiveAnswerCard({
   return (
     <section aria-label={hasOfficialAnswer ? "記述式の公式正解例" : "記述の独自解答例"} className="space-y-4 rounded-2xl border border-border bg-card p-5">
       <p className="text-sm font-semibold">
-        {isKhk ? "公式問題に基づく独自解答例・自己採点" : khk ? "公式解答例と照合した独自解説" : official ? "行政書士試験研究センターの公式正解例" : showOfficialExplanation ? "公式解答と独自解説" : officialExample ? "公式解答例" : ministry ? "公式問題に基づく独自解答例（法務省の公式解答ではありません）" : "公式問題に基づく独自解答例"}
+        {independentEssay ? "過去問AIが独自に作成した学習用参考例" : isKhk ? "公式問題に基づく独自解答例・自己採点" : khk ? "公式解答例と照合した独自解説" : official ? "行政書士試験研究センターの公式正解例" : showOfficialExplanation ? "公式解答と独自解説" : officialExample ? "公式解答例" : ministry ? "公式問題に基づく独自解答例（法務省の公式解答ではありません）" : "公式問題に基づく独自解答例"}
       </p>
       <p className="text-sm text-muted-foreground">
-        {official ? "答案を公式正解例と照らして自己確認してください。" : officialExample ? "答案を公式解答と照らして確認してください。" : "記述・作図は答案用紙に解き、解答例の計算過程・申請内容・図面と照らして確認してください。"}
+        {independentEssay ? "自分の答案を書いてから、参考例と論点や根拠を照らし合わせてください。" : official ? "答案を公式正解例と照らして自己確認してください。" : officialExample ? "答案を公式解答と照らして確認してください。" : "記述・作図は答案用紙に解き、解答例の計算過程・申請内容・図面と照らして確認してください。"}
         この画面では記述答案の自動採点を行いません。
         {isKhk && "自己採点の観点・配点は独自作成で、公式の採点基準や合否判定ではありません。"}
       </p>
       <details open={defaultOpen} onToggle={(event) => onReveal?.(event.currentTarget.open)}>
-        <summary className="min-h-11 cursor-pointer py-3 font-semibold">{isKhk ? "独自解答例と自己採点基準を確認する" : official ? "公式正解例を確認する" : showOfficialExplanation ? "公式解答と解説を確認する" : officialExample ? "公式解答例を確認する" : "独自解答例と作図例を確認する"}</summary>
+        <summary
+          className="min-h-11 cursor-pointer py-3 font-semibold"
+          onClick={independentEssay ? (event) => {
+            const details = event.currentTarget.closest("details");
+            if (details && !details.open) posthogCapture("written_example_opened", { exam: question.exam, questionId: question.id });
+          } : undefined}
+        >
+          {independentEssay ? "学習用参考例を確認する" : isKhk ? "独自解答例と自己採点基準を確認する" : official ? "公式正解例を確認する" : showOfficialExplanation ? "公式解答と解説を確認する" : officialExample ? "公式解答例を確認する" : "独自解答例と作図例を確認する"}
+        </summary>
         {officialExample
           ? <p className="my-2 whitespace-pre-wrap break-words text-sm leading-relaxed">{modelAnswer}</p>
           : <Markdown>{modelAnswer}</Markdown>}

@@ -32,13 +32,13 @@ export function BrowseQualifications({ domains, challengeExamCodes, initialQuery
   const picks = upcomingExamPicks(domains.flatMap(d => [...d.featured, ...d.compact].map(i => i.key)), [], new Date());
   const search = <StudySearchField aria-label="資格名・略称で検索" aria-controls="qualification-matches" value={query} onChange={e => setQuery(e.target.value)} placeholder="資格名・略称で検索" />;
   const directory = <section id="home-directory-title" className="mt-4 scroll-mt-20">
-    <h2 className="mb-2 text-base font-bold">分野から探す</h2>
+    <h2 className="mb-2 text-lg font-bold">分野から探す</h2>
     <QualificationDirectory domains={groupedDomains} challengeHref={challengeExamCodes ? qualificationHref : undefined} tiles={illustrated} />
   </section>;
   return <>
     {illustrated ? <div className="p3-search-hero p3-landscape">
       <div className="p3-search-title">
-        <h1 className="text-[34px] leading-tight font-bold">さがす</h1>
+        <h1 className="study-title">さがす</h1>
         <P3Mascot exam="" />
       </div>
       {search}
@@ -59,7 +59,7 @@ export function BrowseQualifications({ domains, challengeExamCodes, initialQuery
     </> : <>
       {illustrated && directory}
       <section className="mt-4">
-        <h2 className="text-base font-bold">試験が近い資格</h2>
+        <h2 className="text-lg font-bold">試験が近い資格</h2>
         <ul className={illustrated ? "p3-exam-picks mt-2" : "mt-2 divide-y divide-hairline"}>
           {picks.map(({ key, next }) => {
             const item = items.find(item => item.key === key);

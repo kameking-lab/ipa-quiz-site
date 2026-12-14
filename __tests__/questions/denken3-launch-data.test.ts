@@ -97,18 +97,17 @@ describe("Denken 3 fixed launch data", () => {
     }
   });
 
-  it("publishes one official-answer-only unit without draft reasons or internal markers", () => {
-    const summary = questions.filter((q) => q.explanationCoverage === "official-summary");
-    expect(summary.map((q) => q.id)).toEqual([
-      "denken3-2025-lower-power-q01",
-    ]);
-    for (const q of summary) {
-      expect(q.choiceExplanations).toBeUndefined();
-      expect("needsReview" in q).toBe(false);
-      expect(q.explanation).toContain("公式正答");
-      expect(JSON.stringify(q)).not.toMatch(/\b(?:HOLD|FIX|TODO)\b|未確認|要確認|確認待ち|準備中|仮置き/u);
-    }
-    expect(questions.filter((q) => q.explanationCoverage === "full")).toHaveLength(319);
+  it("explains the five hydroelectric choices for 2025 lower power question 1", () => {
+    const q = questions.find(item => item.id === "denken3-2025-lower-power-q01")!;
+    expect(q.answer).toBe("ウ");
+    expect(q.explanationCoverage).toBe("full");
+    expect(Object.keys(q.choiceExplanations ?? {})).toEqual([...kana]);
+    expect(q.choiceExplanations?.ウ).toContain("導水区間の地形");
+    expect(q.choiceExplanations?.オ).toContain("季節的な流量調整");
+    expect(q.officialReferenceUrls).toContain("https://www.mlit.go.jp/common/000160797.pdf#page=10");
+    expect("needsReview" in q).toBe(false);
+    expect(JSON.stringify(q)).not.toMatch(/\b(?:HOLD|FIX|TODO)\b|未確認|要確認|確認待ち|準備中|仮置き/u);
+    expect(questions.filter(item => item.explanationCoverage === "full")).toHaveLength(320);
   });
 
   it("explains all five choices for 2025 lower law question 4 without implying a universal 100 V earth voltage", () => {

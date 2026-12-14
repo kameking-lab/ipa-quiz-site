@@ -26,6 +26,7 @@ export const JKEN_SYSTEM_QUESTIONS: Question[] = JKEN_SYSTEM_PAPERS.flatMap(pape
       qNumber: ordinal, type: "multiple-choice", category: paper.subject,
       topicTags: [paper.subject, `大問${original.number}`], difficulty: 2,
       question: `${paper.label} ${paper.subject} 大問${original.number} 解答欄(${slot.number})\n\n以下の原文を読み，解答欄(${slot.number})に答えてください。\n\n${formattedText}${transcript}`,
+      ...("questionNotice" in original ? { questionNotice: original.questionNotice } : {}),
       choices: bank.choices,
       answer: slot.answer as ChoiceKey,
       officialAnswerNumber: slot.answer,

@@ -21,7 +21,16 @@ describe("Ahaki original-image literal delta", () => {
     expect(Object.keys(proof.old608ObjectHashes)).toHaveLength(608);
     for (const [id, expected] of Object.entries(proof.old608ObjectHashes)) {
       expect(byId.has(id), id).toBe(true);
-      expect(hash(checkedPreviousExplanation(byId.get(id)!)), id).toBe(expected);
+      const previous = checkedPreviousExplanation(byId.get(id)!);
+      if (id === "ahaki-anma-2026-annual-pm-q139" || id === "ahaki-anma-2026-annual-pm-q140") {
+        // The original snapshot includes the booklet's line wraps inside these two words.
+        expect(previous.question, id).toContain("弱い痛み");
+        expect(previous.question, id).toContain("長時間の座業");
+        const question = previous.question.replace("痛み", "痛\nみ").replace("長時間", "長時\n間");
+        expect(hash({ ...previous, question }), id).toBe(expected);
+      } else {
+        expect(hash(previous), id).toBe(expected);
+      }
     }
     expect(proof.newRows).toHaveLength(67);
     for (const row of proof.newRows) {

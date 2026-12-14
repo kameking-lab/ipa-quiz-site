@@ -20,9 +20,11 @@ export function qualifiesForReview({
   score?: { answered: number; correct: number }; at?: number;
   paid: boolean; streak: number; passed: boolean; goalCount: number;
 }): StudyReviewReason | null {
-  if (ageDays < 1 || daily.answered === 0 || daily.correct * 5 < daily.answered * 3) return null;
+  if (ageDays < 0 || daily.answered === 0 || daily.correct * 5 < daily.answered * 3) return null;
   if (score && (score.answered === 0 || score.correct * 5 < score.answered * 3)) return null;
   const passedDailyTen = daily.tenthAt !== undefined && daily.firstTenCorrect >= 6;
+  // On the first day only the first ten answered with 6+ correct asks for a rating.
+  if (ageDays < 1 && !passedDailyTen) return null;
   if (!score) return passedDailyTen && daily.tenthAt === at ? "daily_ten" : null;
   if (passedDailyTen) return "daily_ten";
   if (paid && ageDays >= 2) return "paid_completion";

@@ -1,6 +1,7 @@
 import type { Question } from "@/lib/questions/types";
 import { KISHO_PRIVATE_QUESTIONS } from "@/lib/kisho-private";
 import { KishoCandidateSchema } from "./schema";
+import { applyKishoAcademicExplanation } from "./academic-explanations";
 import publicAssets from "./public-assets.json";
 
 /** Candidate namespace until the release owner wires the public exam registry. */
@@ -19,7 +20,7 @@ import { KISHO_CURRENT_SOURCE_URLS } from "@/lib/kisho-source-urls";
 // Current official download locators. Historical manuscript acceptance is kept
 // separate from latest-edition equality; see the source checks in the receipt.
 export const KISHO_CANDIDATES: readonly KishoQuestion[] = KISHO_PRIVATE_QUESTIONS.map(({ raw, source }) => KishoCandidateSchema.parse({
-  ...raw,
+  ...applyKishoAcademicExplanation(raw),
   sourcePdfUrl: KISHO_CURRENT_SOURCE_URLS[source.round],
   sourceAnswerUrl: KISHO_CURRENT_SOURCE_URLS[source.round],
 }));

@@ -5,7 +5,7 @@
 // 開発中・テスト中は、従来どおりデータ本体から組み立てる。どちらでも結果は同じ
 // （scripts/build-copilot-index.ts が書き出し時に全件一致を確かめる）。
 
-import type { Question } from "@/lib/questions/types";
+import type { ExamCode, Question } from "@/lib/questions/types";
 import type { SearchIndex } from "./retriever";
 import { openPrebuiltCopilotSource } from "./source-prebuilt";
 
@@ -13,6 +13,8 @@ export interface CopilotSource {
   readonly kind: "prebuilt" | "runtime";
   /** 問題を ID で引く（公開中の全問題。検索対象外の問題も含む）。 */
   getQuestion(id: string): Question | undefined;
+  /** 現行の試験設定にない旧形式の分類も、同じ資格の公開問題から照合する。 */
+  getCategories?(exam: ExamCode): string[];
   /** 検索索引（文書つき）。初回は読み込みのぶん重い。 */
   index(): SearchIndex | Promise<SearchIndex>;
 }

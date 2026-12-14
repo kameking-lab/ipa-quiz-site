@@ -1,5 +1,6 @@
 import "server-only";
 import { createHmac } from "node:crypto";
+import type { PRACTICE_PAYWALL_VERSION } from "./paywall";
 import { jstDay } from "./domain";
 import { FUNNEL_EVENTS, LIMIT_COHORTS, LIMIT_COHORT_EVENTS, isLimitCohortEvent, type FunnelEvent, type LimitCohort } from "./funnel-events";
 import { attributionQualification, normalizeAttribution, type FunnelAttribution } from "./attribution";
@@ -43,7 +44,7 @@ async function pipeline(store: { url: string; token: string }, commands: string[
  * so an un-awaited write can be lost. Counting never breaks the user's action,
  * so failures resolve to false.
  */
-export async function recordFunnel(event: FunnelEvent, visitor: string, now = Date.now(), attribution?: FunnelAttribution | null, cohort?: LimitCohort): Promise<boolean> {
+export async function recordFunnel(event: FunnelEvent, visitor: string, now = Date.now(), attribution?: FunnelAttribution | null, cohort?: LimitCohort, version?: typeof PRACTICE_PAYWALL_VERSION): Promise<boolean> {
   if (!FUNNEL_EVENTS.includes(event) || !visitor) return false;
   const store = kv();
   if (!store) return false;
@@ -62,6 +63,7 @@ export async function recordFunnel(event: FunnelEvent, visitor: string, now = Da
     };
     const member = funnelVisitor(visitor, day);
     add(key, member);
+    if (version) add(`${key}:version:${version}`, member);
     if (cohort && isLimitCohortEvent(event)) add(`${key}:limit:${cohort}`, member);
     const touch = normalizeAttribution(attribution);
     if (touch) {

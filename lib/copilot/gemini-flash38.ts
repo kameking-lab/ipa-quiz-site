@@ -35,6 +35,7 @@ export function createCopilotGeminiProvider(apiKey: string): LLMProvider {
           })),
           generationConfig: {
             maxOutputTokens: params.maxTokens ?? 1200,
+            ...(params.responseMimeType && { responseMimeType: params.responseMimeType }),
             thinkingConfig: { thinkingLevel: "low" },
           },
         }),

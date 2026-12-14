@@ -174,24 +174,32 @@ test("weak list has four unique rows and a score is recorded before next", async
   expect(grants).toEqual([catalog[0].id, catalog[1].id]);
 });
 
-test("the 10th answer is normal and only the next blocked question presents equal actions", async ({ page }) => {
+test("the 10th answer is normal and only the next blocked question presents the monthly plan and an equally sized free exit", async ({ page }) => {
   await boot(page, plans(undefined, "2026-11-18"));
+  await page.route("**/api/auth/session", route => route.fulfill({ json: null }));
   await enableGate(page);
   const grants = await mockQuiz(page, 9);
   await page.goto("/quiz/today?plan=mz3");
   await page.getByRole("radio", { name: /正しい選択肢/ }).click();
   await expect(page.getByText("今日の無料10問はここまで")).toHaveCount(0);
   await page.getByRole("button", { name: "次の問題へ" }).click();
-  const apply = page.getByRole("link", { name: "月額プランで続きを解く" });
+  const apply = page.getByRole("link", { name: "7日間無料で始める（自動更新）" });
   const stop = page.getByRole("link", { name: "明日また無料で10問" });
   await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
   await expect(apply).toHaveAttribute("href", /returnTo=/);
   expect(grants).toEqual([catalog[0].id]);
-  const [a, b] = await Promise.all([apply.boundingBox(), stop.boundingBox()]);
-  expect([a?.width, a?.height]).toEqual([b?.width, b?.height]);
-  expect(await apply.evaluate(el => getComputedStyle(el).fontSize)).toBe(await stop.evaluate(el => getComputedStyle(el).fontSize));
+  const monthly = page.getByRole("link", { name: "月額プランで続きを解く", exact: true });
+  const dimensions = await Promise.all([monthly, apply, stop].map(link => link.evaluate(el => {
+    const { width, height } = el.getBoundingClientRect();
+    return { width, height, fontSize: getComputedStyle(el).fontSize };
+  })));
+  expect(dimensions[0].height).toBeGreaterThanOrEqual(48);
+  expect(dimensions[0]).toEqual(dimensions[2]);
+  expect(dimensions[1]).toEqual(dimensions[2]);
   await shot(page, "12-daily-limit");
-  await apply.focus();
+  await monthly.focus();
+  await page.keyboard.press("Tab");
+  await expect(apply).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(stop).toBeFocused();
   await page.keyboard.press("Enter");

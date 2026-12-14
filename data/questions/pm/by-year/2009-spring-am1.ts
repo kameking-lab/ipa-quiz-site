@@ -23,7 +23,7 @@ export const PM_QUESTIONS_2009_SPRING_AM1: Question[] = [
       "エ": "「n×a」が1より大きい。"
     },
     "answer": "ア",
-    "explanation": "(1+a)^n の二項展開は 1 + na + {n(n-1)/2}a^2 + ... となります。これを1+naと近似するためには、a^2以降の項が十分に小さい必要があります。この条件は「a」が1に比べて非常に小さい場合に成立します。",
+    "explanation": "原本の式は (1＋a)ⁿ、選択肢アの条件は |a| が1に比べて非常に小さいことです。nを固定して二項展開すると、最初の2項は1＋naで、次の項は n(n−1)a²/2 です。|a| を十分小さくすると、a²以上を含む項の寄与が小さくなるため、1＋naで近似できます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2009h-9_1/2009h-9h_pm_am1_qs.pdf",
     "license": "IPA-public"

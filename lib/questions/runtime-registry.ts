@@ -1,6 +1,7 @@
 import "server-only";
-import { EXAM_CODE_ALIASES } from "./exam-aliases";
-import { getQuestionCorpus } from "./corpus-files";
+// Webpack can retain data/questions as the resolution context after replacement.
+import { EXAM_CODE_ALIASES } from "@/lib/questions/exam-aliases";
+import { getQuestionCorpus } from "@/lib/questions/corpus-files";
 import type { ExamCode, Question } from "./types";
 
 // next build aliases the source registry here; development, scripts and tests

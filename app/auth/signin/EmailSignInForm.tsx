@@ -6,9 +6,12 @@ import { signIn, signOut } from "next-auth/react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics/events";
+import { sendFunnelEvent } from "@/lib/billing/funnel-client";
+import { PRACTICE_PAYWALL_VERSION } from "@/lib/billing/paywall";
+import { trackPaywall } from "@/lib/analytics/paywall-client";
 import { FloatingField } from "@/components/ui/FloatingField";
 
-export function EmailSignInForm({ callbackUrl, clearSession = false }: { callbackUrl?: string; clearSession?: boolean }) {
+export function EmailSignInForm({ callbackUrl, clearSession = false, fromCurrentOffer = false }: { callbackUrl?: string; clearSession?: boolean; fromCurrentOffer?: boolean }) {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -28,7 +31,11 @@ export function EmailSignInForm({ callbackUrl, clearSession = false }: { callbac
     setLoading(true);
     try {
       if (clearSession) await signOut({ redirect: false });
-      trackEvent({ name: "signin_started", provider: "email", source: callbackUrl });
+      if (fromCurrentOffer) {
+        sendFunnelEvent("purchase_signin_started", undefined, PRACTICE_PAYWALL_VERSION);
+        trackPaywall("signin");
+      }
+      trackEvent({ name: "signin_started", provider: "email", source: fromCurrentOffer ? "daily_limit" : callbackUrl });
       const res = await signIn("nodemailer", {
         email,
         callbackUrl: callbackUrl || "/",

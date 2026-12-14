@@ -1,46 +1,12 @@
-/* The illustrated study screens share one palette, including portaled controls. */
+/* Share the global theme with portaled controls. Keep the illustrated search field's outline. */
 body:has(.p3-page) {
-  --background: #fff6e5;
-  --foreground: #23392e;
-  --card: #fffcf4;
-  --card-foreground: #23392e;
-  --popover: #fffcf4;
-  --popover-foreground: #23392e;
-  --primary: #2e6b4f;
-  --primary-hover: #23563f;
-  --primary-foreground: #fffdf5;
-  --primary-soft: #e1edda;
-  --primary-soft-foreground: #23563f;
-  --muted: #f1ead8;
-  --muted-foreground: #4c6054;
-  --hairline: #e4dbc5;
-  --border: #d9d4bc;
-  --input: #b7baa4;
-  --ring: #2e6b4f;
   --p3-font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
   --font-display: "Noto Serif JP Display", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   font-family: var(--p3-font);
 }
 
-.dark body:has(.p3-page) {
-  --background: #17241e;
-  --foreground: #edf2e7;
-  --card: #202e27;
-  --card-foreground: #edf2e7;
-  --popover: #25342c;
-  --popover-foreground: #edf2e7;
-  --primary: #9bd1ad;
-  --primary-hover: #b8e4c4;
-  --primary-foreground: #143327;
-  --primary-soft: #2c4838;
-  --primary-soft-foreground: #cbebd4;
-  --muted: #28362c;
-  --muted-foreground: #bed0c3;
-  --hairline: #405145;
-  --border: #46584b;
-  --input: #63766a;
-  --ring: #9bd1ad;
-}
+.p3-page label:has(> input[type="search"]) { --input: #b7baa4; }
+.dark .p3-page label:has(> input[type="search"]) { --input: #63766a; }
 
 .p3-page { color: var(--foreground); }
 /* Tailwind's inline font utilities otherwise restore the site-wide Geist stack. */
@@ -53,10 +19,7 @@ body:has(.p3-page) .mobile-bottom-nav {
   border-color: var(--hairline);
 }
 
-body:has(.p3-search) .site-header {
-  background: var(--p3-sky);
-  border-color: transparent;
-}
+.p3-search { padding-top: 16px; }
 
 body:has(.p3-home) { --p3-home-width: 64rem; }
 
@@ -78,7 +41,7 @@ html.native-app body:has(.p3-home) { --p3-top-sky: #bfe3f2; }
 html.native-app.dark body:has(.p3-home) { --p3-top-sky: #244756; }
 html.native-app[data-home-scene="morning"] body:has(.p3-home) { --p3-top-sky: #d0e5ee; }
 html.native-app[data-home-scene="evening"] body:has(.p3-home) { --p3-top-sky: #f3b3ac; }
-html.native-app[data-home-scene="night"] body:has(.p3-home) { --p3-top-sky: #202f55; }
+html.native-app[data-home-scene="night"] body:has(.p3-home) { --p3-top-sky: #1D2B4A; }
 html.native-app.dark[data-home-scene="morning"] body:has(.p3-home) { --p3-top-sky: #293e54; }
 html.native-app.dark[data-home-scene="evening"] body:has(.p3-home) { --p3-top-sky: #40334e; }
 html.native-app.dark[data-home-scene="night"] body:has(.p3-home) { --p3-top-sky: #18233c; }
@@ -94,10 +57,23 @@ html.native-app body:has(.p3-home) :is(.native-tools-placeholder, .native-tools-
 
 body:has(.p3-home) .site-header a:focus-visible { outline-color: var(--p3-ink); }
 
-body:has(.p3-page) .mobile-bottom-nav a { font-size: .75rem; }
+.mobile-bottom-nav { box-shadow: var(--bar-shadow); }
+.mobile-bottom-nav a[aria-current="page"] svg {
+  background: var(--primary-soft);
+  box-sizing: content-box;
+  padding: 3px 17px;
+  border-radius: 999px;
+}
+.p3-page nav[aria-label="パンくずリスト"] { font-size: 13px; }
+.p3-page nav[aria-label="パンくずリスト"] a {
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+.p3-page nav[aria-label="パンくずリスト"] a:hover { color: var(--primary); text-decoration: underline; }
+.p3-page nav[aria-label="パンくずリスト"] li[aria-hidden] { color: var(--muted-foreground); }
 /* Shared controls and the footer also appear on the illustrated screens. */
 body:has(.p3-page) :is(.text-\[9px\], .text-\[10px\], .text-\[11px\]) { font-size: .75rem; }
-body:has(.p3-page) .mobile-bottom-nav a[aria-current="page"] { background: var(--primary-soft); }
+
 
 .p3-hero {
   display: grid;
@@ -133,14 +109,14 @@ body:has(.p3-page) .mobile-bottom-nav a[aria-current="page"] { background: var(-
 
 .p3-listed {
   overflow: clip;
-  border: 1px solid var(--hairline);
-  border-radius: 14px;
+  border-radius: 20px;
   background: var(--card);
+  box-shadow: var(--paper-shadow);
 }
 
 .p3-page .study-primary {
   border-radius: 14px;
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--primary) 23%, transparent);
+  box-shadow: var(--paper-shadow);
 }
 
 @media print {
@@ -149,47 +125,36 @@ body:has(.p3-page) .mobile-bottom-nav a[aria-current="page"] { background: var(-
 }
 
 .p3-pace-track { max-height: 122px; overflow: visible; }
-.p3-trail-edge { stroke: var(--p3-path-border); }
-.p3-trail-road { stroke: var(--p3-path); }
-.p3-trail-tick { stroke: var(--primary); opacity: .55; }
+.p3-trail-edge { stroke: var(--p3-path-border); filter: drop-shadow(0 2px 2px #15243933); }
+.p3-trail-road { stroke: color-mix(in srgb, var(--p3-path) 66%, var(--card)); }
+.p3-trail-tick { stroke: var(--primary); opacity: .4; stroke-linecap: round; }
+.p3-trail-progress { stroke: var(--primary); }
 .p3-trail-flag { fill: var(--p3-accent); stroke: var(--p3-ink); }
 
 .p3-search-hero {
-  margin-inline: -16px;
-  padding: 4px 16px 16px;
-  --p3-sun-top: 10px;
-  --p3-sun-right: 46%;
-  --p3-sun-size: 28px;
+  padding: 12px 16px 16px;
 }
 .p3-search-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .p3-search-title .p3-mascot { width: 88px; height: 58px; }
-.p3-search-tiles, .p3-exam-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-items: start; }
+.p3-search-tiles, .p3-exam-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .p3-search-tiles > details, .p3-exam-picks > li {
-  --p3-tile: #58848c;
   min-width: 0;
-  border: 1px solid var(--hairline);
-  border-inline-start: 3px solid var(--p3-tile);
-  border-radius: 11px;
-  background: color-mix(in srgb, var(--p3-tile) 10%, var(--card));
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--paper-shadow);
 }
-.p3-search-tiles [data-domain="it"] { --p3-tile: #5288b9; }
-.p3-search-tiles [data-domain="money"],
-.p3-search-tiles [data-domain="construction"],
-.p3-search-tiles [data-domain="region"] { --p3-tile: #58916d; }
-.p3-search-tiles [data-domain="real-estate"],
-.p3-search-tiles [data-domain="electrical"],
-.p3-exam-picks > li:first-child { --p3-tile: #d29143; }
-.p3-search-tiles [data-domain="legal"],
-.p3-search-tiles [data-domain="automotive"] { --p3-tile: #9474b9; }
-.p3-search-tiles [data-domain="welfare"],
-.p3-exam-picks > li:nth-child(3n) { --p3-tile: #c97685; }
-.p3-search-tiles [data-domain="region"] { background: var(--primary-soft); }
+.p3-search-tiles > details[open] { background: var(--primary-soft); }
+.p3-search-tiles > details > summary svg { color: var(--primary); }
+@media (prefers-reduced-motion: no-preference) {
+  .p3-search-tiles > details, .p3-exam-picks > li { transition: scale 150ms ease-out; }
+  .p3-search-tiles > details:has(> summary:active), .p3-exam-picks > li:active { scale: .98; }
+}
 .p3-search-tiles > details > summary {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-content: center;
-  min-height: 59px;
-  padding: 7px 8px;
+  min-height: 68px;
+  padding: 10px 12px;
   gap: 2px 6px;
   overflow-wrap: anywhere;
   font-size: .8125rem;
@@ -200,30 +165,54 @@ body:has(.p3-page) .mobile-bottom-nav a[aria-current="page"] { background: var(-
 .p3-search-tiles [data-domain="region"] > summary > :last-child { grid-column: auto; }
 .p3-search-tiles > details[open] { grid-column: 1 / -1; }
 .p3-search-tiles > details > a { margin-inline: 10px; }
-.p3-exam-picks a { flex-direction: column; align-items: start; justify-content: center; gap: 4px; padding: 6px 9px; min-height: 61px; font-size: .8125rem; line-height: 1.4; }
+.p3-exam-picks a { flex-direction: column; align-items: start; justify-content: center; gap: 4px; padding: 10px 12px; min-height: 68px; font-size: .8125rem; line-height: 1.4; }
+.p3-exam-picks a > :first-child { font-size: 14px; font-weight: 600; }
 .p3-exam-picks a > :last-child { width: 100%; justify-content: space-between; }
+.p3-exam-picks a > :last-child:not(:has(time)) { justify-content: flex-end; }
+.p3-search-tiles > details > summary > :nth-child(2) { font-size: 14px; font-weight: 600; }
+.p3-search-tiles > details[open] > ul { margin-inline: 12px; }
 @media (min-width: 640px) {
-  .p3-search-hero { margin-inline: -24px; padding-inline: 24px; }
+  .p3-search-hero { padding-inline: 24px; }
   .p3-search-tiles, .p3-exam-picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .p3-exam-hero, .p3-year-hero {
-  margin-inline: -16px;
   padding-inline: 16px;
 }
-.p3-exam-hero {
-  padding-top: 14px;
-  padding-bottom: 16px;
-  --p3-sun-top: 46px;
-  --p3-sun-right: 16px;
+.p3-exam-hero, .p3-year-hero, .p3-me-hero, .p3-search-hero {
+  background:
+    radial-gradient(circle at 87% 65%, #ffffff15 0 56px, transparent 57px),
+    radial-gradient(circle at 87% 65%, #ffffff0b 0 82px, transparent 83px),
+    var(--hero-navy);
+  color: white;
+  border-radius: 20px;
+  margin-inline: 0;
 }
-.p3-exam-hero .p3-mascot {
-  max-height: 102px;
+:is(.p3-exam-hero, .p3-year-hero, .p3-me-hero, .p3-search-hero)::before,
+:is(.p3-exam-hero, .p3-year-hero, .p3-me-hero)::after { content: none; }
+.p3-exam-hero {
+  padding-block: 20px;
+  grid-template-columns: minmax(0, 1fr) clamp(72px, 22vw, 112px);
+}
+.p3-search-hero label { margin-top: 8px; }
+.p3-search-hero label:focus-within,
+.p3-me-hero button:focus-visible { outline-color: white; }
+.p3-me-hero dl > dd:first-of-type { color: #F2A33A; }
+.p3-me-hero :is([aria-label="合格証"], .bg-card) { color: var(--foreground); }
+.p3-me-hero > span.text-primary { color: white; }
+/* Use the full top line for the exam name. The mascot sits beside the
+   subtitle and the two-line edition summary on phone-sized screens. */
+@media (max-width: 639px) {
+  .p3-exam-hero h1 > :first-child { margin-right: calc(-1 * clamp(72px, 22vw, 112px) - 10px); }
+  .p3-exam-hero .p3-mascot { max-height: 76px; }
+}
+@media (min-width: 640px) {
+  .p3-exam-hero .p3-mascot { max-height: 102px; }
 }
 .p3-year-hero { min-height: 128px; }
 .p3-year-mascot { max-height: 104px; }
 @media (min-width: 640px) {
-  .p3-exam-hero, .p3-year-hero { margin-inline: -24px; padding-inline: 24px; }
+  .p3-exam-hero, .p3-year-hero { padding-inline: 24px; }
 }
 
 .p3-me-hero { min-height: 144px; padding-inline: 18px; }
@@ -231,11 +220,11 @@ body:has(.p3-page) .mobile-bottom-nav a[aria-current="page"] { background: var(-
   padding-inline: 7px;
   border: 1px solid var(--hairline);
   font-size: .8125rem;
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--primary-soft);
   color: var(--primary-soft-foreground);
 }
-.p3-calendar { background: color-mix(in srgb, var(--p3-field) 42%, var(--card)); }
+
 .p3-billing-hero { min-height: 188px; margin-inline: -16px; padding: 16px; }
 main:has(> .p3-billing) { padding: 0; }
 .p3-price-sign {
@@ -254,40 +243,100 @@ main:has(> .p3-billing) { padding: 0; }
   .p3-billing-hero { margin-inline: -24px; padding-inline: 24px; }
 }
 
-.p3-question-hero, .p3-quiz-hero { min-height: 112px; }
-.p3-question-hero .p3-mascot, .p3-quiz-hero .p3-mascot { max-height: 97px; }
+.p3-compact-hero {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr) 54px;
+  gap: 6px;
+  min-height: 0;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: var(--hero-navy);
+  color: white;
+}
+.p3-compact-hero::after { content: none; }
+.p3-compact-hero .p3-mascot { max-height: 54px; align-self: center; }
+.p3-compact-hero span.rounded-full {
+  max-width: 100%;
+  padding-inline: 8px;
+  background: rgb(255 255 255 / .13);
+  color: white;
+  overflow-wrap: anywhere;
+}
+.p3-question-hero .study-title { display: inline-block; vertical-align: middle; }
 .p3-question:has([data-question-revealed]) .p3-question-hero .p3-mascot,
 .p3-question:has(.p3-limit) .p3-question-hero .p3-mascot,
 .p3-quiz[data-revealed] .p3-quiz-hero .p3-mascot,
 .p3-quiz:has([data-pet-compact="true"]:not([inert] *)) .p3-quiz-hero .p3-mascot {
   visibility: hidden;
 }
-.p3-page .p3-choice:is([data-state="idle"], [data-state="selected"]) {
+/* Printed figures keep their white background in both themes. */
+:is(.p3-question, .p3-quiz) figure.bg-white:has(> img) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(6rem, auto) auto;
   align-items: center;
-  min-height: 50px;
-  padding: 8px 10px;
-  border-width: 1px;
 }
-.p3-page .p3-choice[data-state="idle"] .p3-choice-number {
-  border: 1px solid var(--input);
-  background: var(--card);
-  color: var(--primary);
+:is(.p3-question, .p3-quiz) figure.bg-white figcaption a {
+  color: #1F6B4F;
+  outline-color: currentColor;
 }
-.p3-question-result {
-  --p3-sun-size: 22px;
-  background:
-    radial-gradient(ellipse 91% 85% at 91% 146%, var(--p3-hill) 99%, transparent 100%),
-    radial-gradient(ellipse 100% 68% at 16% 123%, var(--p3-hill-far) 99%, transparent 100%),
-    color-mix(in srgb, var(--p3-sky) 52%, var(--card));
+/* Give wide tables the full card width so the label and check never hide a column. */
+@media (max-width: 639px) {
+  .p3-choice:has(table) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .p3-choice:has(table) .p3-choice-number { justify-self: start; }
+  .p3-choice > div:has(table) { grid-column: 1 / -1; grid-row: 2; }
+  .p3-choice div:has(> table) { margin-block: 0; }
+  :is(.p3-choice, .p3-question-result) :is(th, td) {
+    padding: 6px 2px;
+    font-size: 13px;
+    text-align: center;
+    overflow-wrap: normal;
+  }
 }
-.p3-question-result[data-outcome="incorrect"] {
-  background:
-    radial-gradient(ellipse 91% 85% at 91% 146%, var(--p3-hill) 99%, transparent 100%),
-    color-mix(in srgb, var(--p3-sky) 44%, var(--danger-soft));
-}
+.p3-question-result { background: var(--success-soft); }
+.p3-question-result[data-outcome="incorrect"] { background: var(--danger-soft); }
 .p3-question-result [data-pet-compact="true"] { margin: 8px 0 0; }
+.p3-followup a[href="/privacy#2"] { display: inline-flex; align-items: center; min-height: 44px; }
+/* Keep the focused composer and the final footer link above the fixed controls. */
+:is(.p3-question, .p3-quiz) .p3-followup :is(textarea, button[type="submit"]) {
+  scroll-margin-block: 6rem calc(5rem + var(--safe-bottom));
+}
+#main-content:has(.p3-quiz nav[aria-label="問題の移動"]) + .site-footer {
+  padding-bottom: calc(5rem + var(--safe-bottom));
+}
+
+/* Reserve space in the action bar for the existing disclosure. When opened,
+   the summary returns to the panel so the control stays beside the input. */
+@media screen and (max-width: 719px) {
+  .p3-question:has([data-question-revealed] .p3-followup:not([open])) nav[aria-label="問題ナビ"],
+  .p3-quiz[data-revealed]:has(.p3-followup:not([open])) nav[aria-label="問題の移動"] {
+    padding-right: 72px;
+  }
+  .p3-question [data-question-revealed] .p3-followup:not([open]) > summary,
+  .p3-quiz[data-revealed]:has(nav[aria-label="問題の移動"]) .p3-followup:not([open]) > summary {
+    position: fixed;
+    z-index: 31;
+    right: 10px;
+    bottom: calc(4px + var(--safe-bottom));
+    width: 56px;
+    height: 56px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+    font-size: 12px;
+    gap: 0;
+  }
+  .p3-quiz[data-revealed] .p3-followup:not([open]) > summary {
+    bottom: calc(max(12px, var(--safe-bottom)) - 4px);
+  }
+}
 .p3-quiz-progress {
-  background: repeating-linear-gradient(90deg, var(--p3-path) 0 17px, var(--p3-path-border) 17px 19px);
+  background: var(--progress-track);
 }
 .p3-explanation [data-correct-choice] { background: var(--success-soft); }
 .p3-limit .p3-hero { margin-top: 10px; border-radius: 18px; }

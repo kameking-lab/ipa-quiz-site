@@ -5,6 +5,7 @@ import y2024 from "@/data/qualification-staging/caremanager/2024.json";
 
 import y2025 from "@/data/qualification-staging/caremanager/2025.json";
 
+import notes2026 from "./2026-explanation-notes.json";
 import y2026 from "@/data/qualification-staging/caremanager/2026.json";
 
 import y2023 from "./2023-annual.json";
@@ -28,6 +29,8 @@ interface Item {
   officialReferenceUrls?: string[];
   lastUpdated?: string;
 }
+
+const explanationNotes: Readonly<Record<string, string>> = notes2026;
 
 const NOTICE = (date: string) => `\n※出題時点（${date}）の法令・基準に基づく解説です。その後の改正等で結論が変わる場合があります。`;
 
@@ -55,7 +58,7 @@ function toQuestion(item: Item): Question {
     choices: byKey(item.choices),
     answer,
     requiredSelections: answer.length,
-    explanation: `${item.summary}${item.lawSensitive ? NOTICE(item.lawAsOf) : ""}`,
+    explanation: `${item.summary}${explanationNotes[item.id] ?? ""}${item.lawSensitive ? NOTICE(item.lawAsOf) : ""}`,
     choiceExplanations: byKey(item.choiceExplanations),
     explanationCoverage: "full",
     hasImage: false,

@@ -18,6 +18,8 @@ beforeEach(() => {
     findMany: mock.findMany, count: mock.count, createMany: mock.createMany, updateMany: mock.updateMany,
   } }));
   mock.count.mockResolvedValue(1);
+  vi.stubEnv("KV_REST_API_URL", undefined);
+  vi.stubEnv("KV_REST_API_TOKEN", undefined);
   vi.stubEnv("DATABASE_URL", "postgresql://unit-test.invalid/mock-only");
   vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("No external requests in history tests")));
 });

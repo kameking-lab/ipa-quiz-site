@@ -1,5 +1,8 @@
 import {beforeEach,afterEach,expect,it,vi} from "vitest";
 import {LS_KEYS} from "@/lib/storage/keys";
+import {deriveSavedReviewPool} from "@/lib/questions/session-pool";
+import {recordLearningAction} from "@/lib/study-plan/pace-storage";
+import {nurseNumericQuestion} from "@/__tests__/fixtures/nurse-numeric-question";
 const m=vi.hoisted(()=>({preferences:new Map<string,string>()}));
 vi.mock("@capacitor/preferences",()=>({Preferences:{
   get:async({key}:{key:string})=>({value:m.preferences.get(key)??null}),
@@ -14,6 +17,40 @@ const history=(value:string)=>localStorage.setItem(LS_KEYS.history,value);
 function origin(url:string){vi.stubGlobal("location",{origin:url});}
 beforeEach(()=>{m.preferences.clear();localStorage.clear();origin(WEB);});
 afterEach(()=>vi.unstubAllGlobals());
+it("isolates activity-only review candidates across origins, accounts and guest mode",async()=>{
+  const [a,b]=[nurseNumericQuestion,{...nurseNumericQuestion,id:"other-question"}];
+  const pool=[a,b];
+  const answer=(questionId:string,correct:boolean)=>recordLearningAction({
+    id:questionId,exam:a.exam,kind:"answer",at:Date.now(),questionId,correct,activeMs:6000,
+  });
+  await restoreStudy("u1");
+  answer(a.id,true);
+  await persistStudy("u1");
+  localStorage.clear();origin(LOCAL);await restoreStudy("u1");
+  expect(deriveSavedReviewPool(pool,true)).toEqual([a]);
+  await restoreStudy("u2");
+  expect(deriveSavedReviewPool(pool,true)).toEqual([]);
+  expect(localStorage.getItem(LS_KEYS.learningPoints)).toBeNull();
+  answer(b.id,false);
+  expect(deriveSavedReviewPool(pool)).toEqual([b]);
+  await restoreStudy(null);
+  expect(deriveSavedReviewPool(pool)).toEqual([]);
+  expect(deriveSavedReviewPool(pool,true)).toEqual([]);
+  await restoreStudy("u1");
+  expect(deriveSavedReviewPool(pool,true)).toEqual([a]);
+  expect(deriveSavedReviewPool(pool)).toEqual([]);
+  await restoreStudy("u2");
+  expect(deriveSavedReviewPool(pool,true)).toEqual([]);
+  expect(deriveSavedReviewPool(pool)).toEqual([b]);
+});
+it("keeps the same owner's local activity when restoring a pre-activity snapshot",async()=>{
+  localStorage.setItem(ownerKey,JSON.stringify({owner:"u1"}));
+  localStorage.setItem(LS_KEYS.learningActivity,"existing activity");
+  m.preferences.set("kakomon:portable-study:v2:user:u1",JSON.stringify({owner:"u1",source:LOCAL,data:{[LS_KEYS.history]:"legacy"},at:1}));
+  await restoreStudy("u1");
+  expect(localStorage.getItem(LS_KEYS.history)).toBe("legacy");
+  expect(localStorage.getItem(LS_KEYS.learningActivity)).toBe("existing activity");
+});
 it("moves history, bookmarks, essay drafts and study plans across origins without purchase flags or API keys",async()=>{
   await restoreStudy("u1");history("web-history");localStorage.setItem(LS_KEYS.bookmarks,"bookmarks");
   localStorage.setItem("ipa-quiz:essay-draft:essay-1","draft");localStorage.setItem("ipa-quiz:essay-history:v1","grades");

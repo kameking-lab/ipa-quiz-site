@@ -31,6 +31,7 @@ function q(
     topicTags: [],
     difficulty: 3,
     question: "問題文",
+    choices: { ア: "正解", イ: "誤り" },
     answer: "ア",
     explanation: "解説",
     hasImage: false,
