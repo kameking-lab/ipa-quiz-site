@@ -14,8 +14,17 @@ import { SITE_BASE_URL } from "@/lib/seo/config";
 
 describe("topic consolidation", () => {
   it("keeps the edge redirect list in sync with the entire published corpus", () => {
-    expect(buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion))).toEqual(groups);
+    expect(buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion), groups)).toEqual(groups);
     expect(Object.keys(groups).filter(path => topicRedirectForPath(path))).toEqual([]);
+  });
+
+  it("keeps published topic redirects when newly tagged questions change their membership", () => {
+    const q = { ...ALL_QUESTIONS[0], exam: "sm" as const, category: "システム戦略",
+      topicTags: ["バランススコアカード", "KPI"] };
+    const published = { "/ap/2023-autumn": ["topics/バランススコアカード"] };
+
+    expect(buildTopicRedirects([q], published)).toMatchObject(published);
+    expect(buildTopicRedirects([q], {})).not.toHaveProperty(["/ap/2023-autumn"]);
   });
 
   it("sends double-encoded and trailing-slash variants directly to the retained topic", () => {

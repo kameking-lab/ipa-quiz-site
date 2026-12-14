@@ -10,6 +10,19 @@ import missingFigures from "../data/questions/missing-figure-ids.json";
 const omittedIds = [...missingFigures, "st-2009a-am2-q23"];
 const ipaCodes = new Set<string>(IPA_TOP_CODES);
 
+// Prefer published 301 destinations when a booklet slot has several playable transcriptions.
+const publishedBookletTargets = new Set([
+  "db-2012a-am1-q15",
+  "au-2016a-am1-q7",
+  "db-2023a-am1-q6",
+  "db-2023a-am1-q13",
+]);
+
+function bookletTargetPriority(q: Question) {
+  if (publishedBookletTargets.has(q.id)) return 2;
+  return q.exam === "sc" ? 1 : 0;
+}
+
 function ranges(numbers: number[]) {
   const result: string[] = [];
   const sorted = [...new Set(numbers)].sort((a, b) => a - b);
@@ -39,7 +52,11 @@ export function buildIpaArchiveIndex(questions: Question[]) {
   const sourceKey = (q: Question) => [q.sourcePdfUrl, q.year, q.season, q.session, q.qNumber].join("|");
   for (const q of ipa.filter(isPracticeReadyQuestion)) {
     const key = sourceKey(q);
-    if (!samePaper.has(key) || q.exam === "sc") samePaper.set(key, q);
+    const current = samePaper.get(key);
+    if (!current || (bookletTargetPriority(q) - bookletTargetPriority(current) ||
+        current.id.localeCompare(q.id, "en")) > 0) {
+      samePaper.set(key, q);
+    }
   }
   const byId = new Map(ipa.map(q => [q.id, q]));
   const duplicatesById: Record<string, string> = duplicates;

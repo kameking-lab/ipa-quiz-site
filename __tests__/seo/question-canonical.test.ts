@@ -117,6 +117,18 @@ describe("morning-I canonical representative", () => {
     expect(getQuestionCanonicalRepresentative(pool, sc)).toBe(sc);
   });
 
+  it("shares the SC canonical for both transcriptions of the 2018 autumn page-fault heading", () => {
+    const slot = { yearSeason: "2018-autumn", section: "am1", qnum: "q6" };
+    const sm = findQuestionByRoute(ALL_QUESTIONS, { ...slot, exam: "sm" })!;
+    const sc = findQuestionByRoute(ALL_QUESTIONS, { ...slot, exam: "sc" })!;
+    expect(sc.question).toContain("\n[ページフォールト発生時の処理時間〕\n");
+    expect(sc.question.replace("[ページフォールト発生時の処理時間〕", "〔ページフォールト発生時の処理時間〕"))
+      .toBe(sm.question);
+    expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, sm))).toBe(
+      "/q/sc/2018-autumn/am1/q6",
+    );
+  });
+
   it("chooses a playable representative deterministically, independent of pool order", () => {
     const unavailableSc = q({ explanation: "正解はアです。" });
     const pm = q({ id: "pm-2024a-am1-q1", exam: "pm" });

@@ -75,6 +75,25 @@ describe("repeated printed questions", () => {
     }
   });
 
+  it("keeps both redirects to 2012 when SM shares the 2019 autumn morning-I booklet", () => {
+    const target = "/q/sc/2012-autumn/am1/q1";
+    const sm = findQuestionByRoute(ALL_QUESTIONS, paramsFor("/q/sm/2019-autumn/am1/q1"))!;
+    const redirects = questionRedirects(ALL_QUESTIONS);
+    expect(redirects["/q/ap/2012-autumn/am/q1"]).toBe(target);
+    expect(redirects["/q/sc/2019-autumn/am1/q1"]).toBe(target);
+    expect(redirects[target]).toBeUndefined();
+    expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, sm))).toBe(target);
+  });
+
+  it("uses the SC booklet representative for the AP 2019 autumn repeat", () => {
+    const target = "/q/sc/2019-autumn/am1/q30";
+    expect(questionRedirects(ALL_QUESTIONS)["/q/ap/2019-autumn/am/q78"]).toBe(target);
+    for (const exam of ["db", "pm", "sm"]) {
+      const question = findQuestionByRoute(ALL_QUESTIONS, paramsFor(`/q/${exam}/2019-autumn/am1/q30`))!;
+      expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, question)), exam).toBe(target);
+    }
+  });
+
   it("sends every repeat to a listed canonical in one 301, including query parameters", () => {
     const redirects = questionRedirects(ALL_QUESTIONS);
     expect(redirects).toEqual(snapshot);

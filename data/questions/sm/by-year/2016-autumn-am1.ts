@@ -11,7 +11,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 1,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["探索アルゴリズム"],
     "difficulty": 3,
     "question": "0≦x≦1の範囲で単調に増加する連続関数f(x)がf(0)＜0≦f(1)を満たすときに、区間内でf(x)＝0であるxの値を近似的に求めるアルゴリズムにおいて、(2)は何回実行されるか。\n\n【アルゴリズム】\n\n1. x₀←0、x₁←1とする。\n2. x←(x₀＋x₁)÷2とする。\n3. x₁−x＜0.001ならばxの値を近似値として終了する。\n4. f(x)≧0ならばx₁←xとして、そうでなければx₀←xとする。\n5. (2)に戻る。",
     "choices": {
@@ -45,7 +45,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 2,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["状態遷移表"],
     "difficulty": 3,
     "question": "表は、入力記号の集合が{0, 1}、状態集合が{a, b, c, d}である有限オートマトンの状態遷移表である。長さ3以上の任意のビット列を左（上位ビット）から順に読み込んで最後が110で終わっているものを受理するには、どの状態を受理状態とすればよいか。\n\n| 現在の状態 | 入力0 | 入力1 |\n|---|---|---|\n| a | a | b |\n| b | c | d |\n| c | a | b |\n| d | c | d |",
     "choices": {
@@ -78,7 +78,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 3,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["ヒープとヒープソート"],
     "difficulty": 3,
     "question": "ヒープソートの説明として、適切なものはどれか。",
     "choices": {
@@ -111,7 +111,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 4,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["メモリインタリーブ"],
     "difficulty": 3,
     "question": "メモリインタリーブの目的として、適切なものはどれか。",
     "choices": {
@@ -144,7 +144,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 5,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["稼働率", "MTBF", "MTTR"],
     "difficulty": 3,
     "question": "あるシステムにおいて,MTBF と MTTR がともに1.5倍になったとき,アベイラビリティ(稼働率)は何倍になるか。",
     "choices": {
@@ -178,7 +178,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 6,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["マークアンドスイープ方式のガーベジコレクション"],
     "difficulty": 3,
     "question": "プログラム実行時の主記憶管理に関する記述として、適切なものはどれか。",
     "choices": {
@@ -188,10 +188,10 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
       "エ": "プログラムの実行中に必要になった時点でモジュールをロードすることを、動的再配置という。"
     },
     "answer": "イ",
-    "explanation": "ガーベジコレクションとは、プログラムによって動的に確保されたメモリ領域のうち、もはや使用されなくなった（どこからも参照されていない）領域を自動的に検出し、解放して再利用可能にする仕組みである。これにより、メモリリークを防ぎ、プログラマの負担を軽減する。",
+    "explanation": "ガーベジコレクションは、不要と判定したヒープ領域を自動的に回収し、再利用できるようにする仕組みです。到達可能性に基づく方式では、実行中の関数のローカル変数やグローバル変数などを起点に参照をたどります。オブジェクト同士が参照し合っていても、どの起点からも到達できなければ回収できます。一方、使い終わったオブジェクトへの参照をグローバル変数などに残すと、到達できるため回収されず、メモリリークが生じることがあります。",
     "choiceExplanations": {
       "ア": "誤りです。空き領域を集約するのはコンパクションであり、要求量に応じて区画を作る可変区画方式とは違います。",
-      "イ": "正しいです。参照されなくなったオブジェクトなどが使う領域を自動回収し、再利用可能にするのがガーベジコレクションです。",
+      "イ": "正しいです。ガーベジコレクションは、不要と判定したヒープ領域を解放して再利用できるようにします。例えば到達可能性に基づく方式では、互いに参照し合うオブジェクトでも、実行中のプログラムが起点から参照をたどって到達できなければ回収対象になります。",
       "ウ": "誤りです。格納位置の変更は動的再配置に関する説明で、必要なモジュールを結び付ける動的リンキングではありません。",
       "エ": "誤りです。必要になったモジュールの読込みは動的ローディングであり、主記憶上の位置を変える動的再配置ではありません。"
     },
@@ -211,7 +211,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 7,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["論理回路"],
     "difficulty": 3,
     "question": "次の条件を満足する論理回路はどれか。\n〔条件〕\n階段の上下にあるスイッチ A又はBで、一つの照明を点灯・消灯する。すなわち,一方のスイッチの状態にかかわらず、他方のスイッチで照明を点灯・消灯できる。\n\n論理回路への入力はスイッチAとスイッチB、出力は照明です。",
     "choices": {
@@ -244,7 +244,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 8,
     "type": "multiple-choice",
     "category": "ネットワーク",
-    "topicTags": [],
+    "topicTags": ["SMIL", "XML"],
     "difficulty": 3,
     "question": "動画や音声などのマルチメディアコンテンツのレイアウトや再生のタイミングをXML フォーマットで記述するための W3C 勧告はどれか。",
     "choices": {
@@ -277,7 +277,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 9,
     "type": "multiple-choice",
     "category": "データベース",
-    "topicTags": [],
+    "topicTags": ["インデックスの選択"],
     "difficulty": 3,
     "question": "B+木インデックスが定義されている候補キーを利用して,1件のデータを検索するとき、データ総件数Xに対するB+木インデックスを格納するノードへのアクセス回数のオーダを表す式はどれか。",
     "choices": {
@@ -310,7 +310,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 10,
     "type": "multiple-choice",
     "category": "データベース",
-    "topicTags": [],
+    "topicTags": ["ロールフォワード", "ロールバック"],
     "difficulty": 3,
     "question": "DBMSをシステム障害発生後に再立上げするとき、ロールフォワードすべきトランザクションとロールバックすべきトランザクションの組合せとして、適切なものはどれか。ここで、トランザクションの中で実行される処理内容は次のとおりとする。",
     "choices": {
@@ -346,7 +346,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 11,
     "type": "multiple-choice",
     "category": "ネットワーク",
-    "topicTags": [],
+    "topicTags": ["ARP", "TCP/IP"],
     "difficulty": 3,
     "question": "TCP/IP ネットワークにおける ARP の説明として,適切なものはどれか。",
     "choices": {
@@ -379,7 +379,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 12,
     "type": "multiple-choice",
     "category": "ネットワーク",
-    "topicTags": [],
+    "topicTags": ["IPv6", "IPsec"],
     "difficulty": 3,
     "question": "IPv6 において、拡張ヘッダを利用することによって実現できるセキュリティ機能はどれか。",
     "choices": {
@@ -412,7 +412,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 13,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["チャレンジレスポンス"],
     "difficulty": 3,
     "question": "チャレンジレスポンス認証方式の特徴はどれか。",
     "choices": {
@@ -445,7 +445,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 14,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["生体認証"],
     "difficulty": 3,
     "question": "アクセス制御に用いる認証デバイスの特徴に関する記述のうち、適切なものはどれか。",
     "choices": {
@@ -478,7 +478,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 15,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["公開鍵暗号", "共通鍵暗号"],
     "difficulty": 3,
     "question": "OpenPGPやS/MIME において用いられるハイブリッド暗号方式の特徴はどれか。",
     "choices": {
@@ -511,7 +511,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 16,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["UML"],
     "difficulty": 3,
     "question": "UMLのユースケース図の説明はどれか。",
     "choices": {
@@ -544,7 +544,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 17,
     "type": "multiple-choice",
     "category": "企業と法務",
-    "topicTags": [],
+    "topicTags": ["知的財産契約"],
     "difficulty": 3,
     "question": "自社開発したソフトウェアの他社への使用許諾に関する説明として、適切なものはどれか。",
     "choices": {
@@ -577,7 +577,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 18,
     "type": "multiple-choice",
     "category": "プロジェクトマネジメント",
-    "topicTags": [],
+    "topicTags": ["統合変更管理と構成管理"],
     "difficulty": 3,
     "question": "PMBOK の統合変更管理プロセスにおいて,プロジェクトのプロダクト,サービス,所産,構成要素などに対する変更と実施状況を記録・報告したり,要求事項への適合性を検証する活動を支援したりする活動はどれか。",
     "choices": {
@@ -610,7 +610,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 19,
     "type": "multiple-choice",
     "category": "プロジェクトマネジメント",
-    "topicTags": [],
+    "topicTags": ["クリティカルパス"],
     "difficulty": 3,
     "question": "あるプロジェクトの作業が図のとおり計画されているとき、最短日数で終了するためには、作業 Hはプロジェクトの開始から遅くとも何日後に開始しなければならないか。",
     "choices": {
@@ -647,7 +647,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 20,
     "type": "multiple-choice",
     "category": "プロジェクトマネジメント",
-    "topicTags": [],
+    "topicTags": ["工数計算"],
     "difficulty": 3,
     "question": "過去のプロジェクトの開発実績から構築した作業配分モデルがある。システム要件定義からシステム内部設計までをモデルどおりに進めて 228 日で完了し、プログラム開発を開始した。現在,200 本のプログラムのうち 100本のプログラム開発を完了し、残りの 100 本は未着手の状況である。プログラム開発以降もモデルどおりに進捗すると仮定するとき、プロジェクトの完了まで、あと何日掛かるか。ここで,各プログラムの開発に掛かる工数及び期間は、全てのプログラムで同一であるものとする。",
     "choices": {
@@ -684,7 +684,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 21,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["バックアップ"],
     "difficulty": 3,
     "question": "次の処理条件で磁気ディスクに保存されているファイルを磁気テープにバックアップするとき、バックアップの運用に必要な磁気テープは最少で何本か。\n〔処理条件〕\n(1) 毎月初日(1日)にフルバックアップを取る。フルバックアップは1本の磁気テープに1回分を記録する。\n(2) フルバックアップを取った翌日から次のフルバックアップまでは、毎日,差分バックアップを取る。差分バックアップは、差分バックアップ用としてフルバックアップとは別の磁気テープに追記録し、1本に1か月分を記録する。\n(3) 常に6か月前の同一日までのデータについて、指定日の状態にファイルを復元できるようにする。ただし、6か月前の月に同一日が存在しない場合は,当該月の末日までのデータについて,指定日の状態にファイルを復元できるようにする(例:本日が10月31日の場合は,4月30日までのデータについて、指定日の状態にファイルを復元できるようにする)。",
     "choices": {
@@ -718,7 +718,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 22,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["内部統制におけるITへの対応"],
     "difficulty": 3,
     "question": "金融庁の“財務報告に係る内部統制の評価及び監査に関する実施基準”における“ITへの対応”に関する記述のうち、適切なものはどれか。",
     "choices": {
@@ -751,7 +751,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 23,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["バランススコアカード", "KPI"],
     "difficulty": 3,
     "question": "IT ベンダにおけるソリューションビジネスの推進で用いるバランススコアカードの、学習と成長の KPI の目標例はどれか。ここで、ソリューションとは“顧客の経営課題の達成に向けて、情報技術と専門家によるプロフェッショナルサービスを通して支援すること”とする。",
     "choices": {
@@ -784,7 +784,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 24,
     "type": "multiple-choice",
     "category": "システム戦略",
-    "topicTags": [],
+    "topicTags": ["データ分析"],
     "difficulty": 3,
     "question": "BI(Business Intelligence)の活用事例として、適切なものはどれか。",
     "choices": {
@@ -817,7 +817,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 25,
     "type": "multiple-choice",
     "category": "企業と法務",
-    "topicTags": [],
+    "topicTags": ["契約方式", "準委任と請負"],
     "difficulty": 3,
     "question": "“情報システム・モデル取引・契約書”によれば、要件定義工程を実施する際に、ユーザ企業がベンダと締結する契約の形態について適切なものはどれか。",
     "choices": {
@@ -850,7 +850,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 26,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["ベンチマーク"],
     "difficulty": 3,
     "question": "ベンチマーキングを説明したものはどれか。",
     "choices": {
@@ -883,7 +883,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 27,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["製品市場マトリクス"],
     "difficulty": 3,
     "question": "アンゾフが提唱する成長マトリクスを説明したものはどれか。",
     "choices": {
@@ -916,7 +916,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 28,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["生産管理", "資材調達"],
     "difficulty": 3,
     "question": "ある期間の生産計画において、図の部品表で表される製品Aの需要量が10個であるとき、部品Dの正味所要量は何個か。ここで、ユニットBの在庫残が5個,部品Dの在庫残が25個あり,他の在庫残,仕掛残,注文残,引当残などはないものとする。",
     "choices": {
@@ -953,7 +953,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 29,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["信頼性"],
     "difficulty": 3,
     "question": "故障率曲線において、図中のAの期間に実施すべきことはどれか。",
     "choices": {
@@ -989,7 +989,7 @@ export const SM_QUESTIONS_2016_AUTUMN_AM1: Question[] = [
     "qNumber": 30,
     "type": "multiple-choice",
     "category": "企業と法務",
-    "topicTags": [],
+    "topicTags": ["産業財産権"],
     "difficulty": 3,
     "question": "日本において、産業財産権と総称される四つの権利はどれか。",
     "choices": {

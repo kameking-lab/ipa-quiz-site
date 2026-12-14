@@ -11,7 +11,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 1,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["論理演算"],
     "difficulty": 3,
     "question": "任意のオペランドに対するブール演算Aの結果とブール演算Bの結果が互いに否定の関係にあるとき、AはBの(又は、BはAの) 相補演算であるという。排他的論理和の相補演算はどれか。",
     "choices": {
@@ -44,7 +44,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 2,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["待ち行列"],
     "difficulty": 3,
     "question": "コンピュータによる伝票処理システムがある。このシステムは、伝票データをためる待ち行列をもち, M/M/1 の待ち行列モデルが適用できるものとする。平均待ち時間が T秒以上となるのは、システムの利用率が少なくとも何%以上となったときか。ここで、伝票データをためる待ち行列の特徴は次のとおりである。\n・伝票データは、ポアソン分布に従って到着する。\n・伝票データをためる数に制限はない。\n・1件の伝票データの処理時間は、平均T秒の指数分布に従う。",
     "choices": {
@@ -78,7 +78,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 3,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["正規分布"],
     "difficulty": 3,
     "question": "受験者 1,000人の4教科のテスト結果は表のとおりであり、いずれの教科の得点分布も正規分布に従っていたとする。90点以上の得点者が最も多かったと推定できる教科はどれか。",
     "choices": {
@@ -115,7 +115,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 4,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["配列"],
     "difficulty": 3,
     "question": "2次元配列 A[i,j] (i,jはいずれも0~99の値をとる)のi>jである要素 A[i,j] は全部で幾つか。",
     "choices": {
@@ -149,7 +149,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 5,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["メモリの誤り訂正"],
     "difficulty": 3,
     "question": "メモリの誤り制御方式で、2ビットの誤り検出機能と,1ビットの誤り訂正機能をもたせるのに用いられるものはどれか。",
     "choices": {
@@ -182,7 +182,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 6,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["仮想記憶", "ページング"],
     "difficulty": 3,
     "question": "ページング方式の仮想記憶において,あるプログラムを実行したとき、1回のページフォールトの平均処理時間は30ミリ秒であった。ページフォールト発生時の処理時間が次の条件であったとすると、ページアウトを伴わないページインだけの処理の割合は幾らか。\n〔ページフォールト発生時の処理時間〕\n(1) ページアウトを伴わない場合,ページインの処理時間は20ミリ秒である。\n(2) ページアウトを伴う場合、置換えページの選択,ページアウト,ページインの合計処理時間は60ミリ秒である。",
     "choices": {
@@ -216,7 +216,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 7,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["論理回路"],
     "difficulty": 3,
     "question": "1桁の2進数A,Bを加算し、Xに桁上がり、Yに桁上げなしの和(和の1桁目)が得られる論理回路はどれか。",
     "choices": {
@@ -252,7 +252,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 8,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["VR・AR"],
     "difficulty": 3,
     "question": "バーチャルリアリティにおけるモデリングに関する記述のうち、レンダリングの説明はどれか。",
     "choices": {
@@ -285,7 +285,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 9,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["ハッシュ関数", "剰余"],
     "difficulty": 3,
     "question": "自然数を除数とした剰余を返すハッシュ関数がある。値がそれぞれ 571, 1168, 1566 である三つのレコードのキー値を入力値としてこのハッシュ関数を施したところ、全てのハッシュ値が衝突した。このとき使用した除数は幾つか。",
     "choices": {
@@ -319,7 +319,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 10,
     "type": "multiple-choice",
     "category": "データベース",
-    "topicTags": [],
+    "topicTags": ["排他制御"],
     "difficulty": 3,
     "question": "データベースシステムにおいて、二つのプログラムが同一データへのアクセス要求を行うとき、後続プログラムのアクセス要求に対する並行実行の可否の組合せのうち、適切なものはどれか。ここで、表中の○は二つのプログラムが並行して実行されることを表し、×は先行プログラムの実行終了まで後続プログラムは待たされることを表す。",
     "choices": {
@@ -352,7 +352,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 11,
     "type": "multiple-choice",
     "category": "ネットワーク",
-    "topicTags": [],
+    "topicTags": ["LAN", "ネットワーク機器"],
     "difficulty": 3,
     "question": "CSMA/CD方式のLANで使用されるスイッチングハブ(レイヤ2スイッチ)は、フレームの蓄積機能,速度変換機能や交換機能をもっている。このようなスイッチングハブと同等の機能をもち、同じプロトコル階層で動作する装置はどれか。",
     "choices": {
@@ -385,7 +385,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 12,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["TLS", "クライアント証明書"],
     "difficulty": 3,
     "question": "インターネットに接続された利用者のPCから、DMZ 上の公開 Web サイトにアクセスし、利用者の個人情報を入力すると、その個人情報が内部ネットワークのデータベース(DB) サーバに蓄積されるシステムがある。このシステムにおいて,利用者個人のディジタル証明書を用いた TLS 通信を行うことによって期待できるセキュリティ上の効果はどれか。",
     "choices": {
@@ -418,7 +418,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 13,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["XSS"],
     "difficulty": 3,
     "question": "クロスサイトスクリプティング対策に該当するものはどれか。",
     "choices": {
@@ -451,7 +451,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 14,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["総当たり攻撃"],
     "difficulty": 3,
     "question": "ブルートフォース攻撃に該当するものはどれか。",
     "choices": {
@@ -484,7 +484,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 15,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["ファジング"],
     "difficulty": 3,
     "question": "脆弱性検査手法の一つであるファジングはどれか。",
     "choices": {
@@ -517,7 +517,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 16,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["フールプルーフ"],
     "difficulty": 3,
     "question": "安全性と信頼性について、次の方針でプログラム設計を行う場合,その方針を表す用語はどれか。\n〔方針〕\n不特定多数の人が使用するプログラムには、自分だけが使用するプログラムに比べて、より多く、データチェックの機能を組み込む。プログラムが処理できるデータの前提条件を文書に書いておくだけでなく、プログラムについても前提条件を満たしていないデータが入力されたときは、エラーメッセージを表示して再入力を促すようなものとする。",
     "choices": {
@@ -550,7 +550,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 17,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["アジャイル開発"],
     "difficulty": 3,
     "question": "アジャイル開発で“イテレーション”を行う目的のうち、適切なものはどれか。",
     "choices": {
@@ -583,7 +583,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 18,
     "type": "multiple-choice",
     "category": "プロジェクトマネジメント",
-    "topicTags": [],
+    "topicTags": ["進捗管理"],
     "difficulty": 3,
     "question": "システム開発の進捗管理などに用いられるトレンドチャートの説明はどれか。",
     "choices": {
@@ -616,7 +616,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 19,
     "type": "multiple-choice",
     "category": "プロジェクトマネジメント",
-    "topicTags": [],
+    "topicTags": ["ファンクションポイント法"],
     "difficulty": 3,
     "question": "ソフトウェアの機能量に着目して開発規模を見積もるファンクションポイント法で、調整前 FPを求めるために必要となる情報はどれか。",
     "choices": {
@@ -649,7 +649,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 20,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["ITIL"],
     "difficulty": 3,
     "question": "図は、ITIL 2011 edition のサービスライフサイクルの各段階の説明と流れである。a~dの段階名の適切な組合せはどれか。",
     "choices": {
@@ -685,7 +685,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 21,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["監査サンプリング"],
     "difficulty": 3,
     "question": "システム監査における、サンプリング(試査)に関する用語の説明のうち、適切なものはどれか。",
     "choices": {
@@ -718,7 +718,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 22,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["システム監査", "監査証跡"],
     "difficulty": 3,
     "question": "情報システムの可監査性を説明したものはどれか。",
     "choices": {
@@ -751,7 +751,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 23,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["UML"],
     "difficulty": 3,
     "question": "業務プロセスを可視化する手法として UML を採用した場合の活用シーンはどれか。",
     "choices": {
@@ -784,7 +784,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 24,
     "type": "multiple-choice",
     "category": "システム戦略",
-    "topicTags": [],
+    "topicTags": ["バランススコアカード", "KPI"],
     "difficulty": 3,
     "question": "IT 投資に対する評価指標の設定に際し、バランススコアカードの手法を用いて KPI を設定する場合に、内部ビジネスプロセスの視点に立ったKPIの例はどれか。",
     "choices": {
@@ -817,7 +817,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 25,
     "type": "multiple-choice",
     "category": "システム戦略",
-    "topicTags": [],
+    "topicTags": ["IT投資評価", "人工知能"],
     "difficulty": 3,
     "question": "ある企業が、AIなどの情報技術を利用した自動応答システムを導入して、コールセンタにおける顧客対応を無人化しようとしている。この企業が、システム化構想の立案プロセスで行うべきことはどれか。",
     "choices": {
@@ -850,7 +850,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 26,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["クラスタリング"],
     "difficulty": 3,
     "question": "観測データを類似性によって集団や群に分類し、その特徴となる要因を分析する手法はどれか。",
     "choices": {
@@ -883,7 +883,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 27,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["IoT"],
     "difficulty": 3,
     "question": "IoT がもたらす効果を“監視”,“制御”,“最適化”,“自律化”の4段階に分類すると、IoT によって工場の機械の監視や制御などを行っているシステムにおいて,“自律化”の段階に達している例はどれか。",
     "choices": {
@@ -916,7 +916,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 28,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["生産管理", "資材調達"],
     "difficulty": 3,
     "question": "ある期間の生産計画において、表の部品表で表される製品Aの需要量が10個であるとき、部品Dの正味所要量は何個か。ここで、ユニットBの在庫残が5個,部品Dの在庫残が25個あり、他の在庫残,仕掛残,注文残,引当残などはないものとする。",
     "choices": {
@@ -953,7 +953,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 29,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["損益分岐点"],
     "difficulty": 3,
     "question": "売上高が7,000万円のとき,200万円の損失、売上高が9,000万円のとき,600万円の利益と予想された。売上高が 8,000万円のときの変動費は何万円か。ここで、売上高が変わっても変動費率は変わらないものとする。",
     "choices": {
@@ -987,7 +987,7 @@ export const SM_QUESTIONS_2018_AUTUMN_AM1: Question[] = [
     "qNumber": 30,
     "type": "multiple-choice",
     "category": "企業と法務",
-    "topicTags": [],
+    "topicTags": ["下請代金の支払期日"],
     "difficulty": 3,
     "question": "ユーザから請け負うソフトウェア開発を下請業者に委託する場合、下請代金支払遅延等防止法で禁止されている行為はどれか。",
     "choices": {

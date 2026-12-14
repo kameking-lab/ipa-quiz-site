@@ -15,7 +15,8 @@ const CHOICE_KEYS = ["ア", "イ", "ウ", "エ", "オ", "カ", "キ", "ク", "�
 function sourceQuestionFingerprint(q: Question): string {
   return JSON.stringify({
     type: q.type,
-    question: q.question,
+    // The 2018 autumn morning-I heading has two transcriptions.
+    question: q.question.replace("\n[ページフォールト発生時の処理時間〕\n", "\n〔ページフォールト発生時の処理時間〕\n"),
     choices: [...CHOICE_KEYS.map((key) => q.choices?.[key] ?? null), ...(q.choices?.タ !== undefined ? [q.choices.タ] : [])],
     answer: q.answer,
     hasImage: q.hasImage,

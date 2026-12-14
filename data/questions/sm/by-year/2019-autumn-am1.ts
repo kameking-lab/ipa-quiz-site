@@ -11,7 +11,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 1,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["ド・モルガンの法則"],
     "difficulty": 3,
     "question": "全体集合S内に異なる部分集合AとBがあるとき、(¬A)∩(¬B)に等しいものはどれか。ここで、A∪BはAとBの和集合、A∩BはAとBの積集合、¬AはSにおけるAの補集合、A−BはAからBを除いた差集合を表す。",
     "choices": {
@@ -44,7 +44,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 2,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["待ち行列", "トラフィック理論"],
     "difficulty": 3,
     "question": "通信回線を使用したデータ伝送システムに M/M/1の待ち行列モデルを適用すると、平均回線待ち時間,平均伝送時間,回線利用率の関係は、次の式で表すことができる。\n平均回線待ち時間 = 平均伝送時間 × 回線利用率 / (1-回線利用率)\n回線利用率が0から徐々に増加していく場合,平均回線待ち時間が平均伝送時間よりも最初に長くなるのは、回線利用率が幾つを超えたときか。",
     "choices": {
@@ -78,7 +78,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 3,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["機械学習", "クラスタリング"],
     "difficulty": 3,
     "question": "AI の機械学習における教師なし学習で用いられる手法として、最も適切なものはどれか。",
     "choices": {
@@ -111,7 +111,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 4,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["データ構造"],
     "difficulty": 3,
     "question": "先頭ポインタと末尾ポインタをもち、多くのデータがポインタでつながった単方向の線形リストの処理のうち、先頭ポインタ,末尾ポインタ又は各データのポインタをたどる回数が最も多いものはどれか。ここで、単方向のリストは先頭ポインタからつながっているものとし、追加するデータはポインタをたどらなくても参照できるものとする。",
     "choices": {
@@ -144,7 +144,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 5,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["キャッシュメモリ"],
     "difficulty": 3,
     "question": "容量がa Mバイトでアクセス時間がxナノ秒の命令キャッシュと、容量がb Mバイトでアクセス時間がy ナノ秒の主記憶をもつシステムにおいて、CPUからみた、主記憶と命令キャッシュとを合わせた平均アクセス時間を表す式はどれか。ここで、読み込みたい命令コードがキャッシュに存在しない確率をrとし、キャッシュ管理に関するオーバヘッドは無視できるものとする。",
     "choices": {
@@ -178,7 +178,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 6,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["ストレージ"],
     "difficulty": 3,
     "question": "ジョブ群と実行の条件が次のとおりであるとき、一時ファイルを作成する磁気ディスクに必要な容量は最低何Mバイトか。\n\n〔ジョブ群〕\n\n```text\n      B ──→ D\n    ↗   ↘     ↘\n  A       E ──→ F\n    ↘   ↗\n      C\n```\n\n〔実行の条件〕\n(1) ジョブの実行多重度を2とする。\n(2) 各ジョブの処理時間は同一であり、他のジョブの影響は受けない。\n(3) 各ジョブは開始時に50Mバイトの一時ファイルを新たに作成する。\n(4) X→Yの関係があれば、ジョブXの開始時に作成した一時ファイルは、直後のジョブYで参照し、ジョブYの終了時にその一時ファイルを削除する。直後のジョブが複数個ある場合には、最初に生起されるジョブだけが先行ジョブの一時ファイルを参照する。\n(5) Xから上向きにY、下向きにZへ矢印が出ている関係は、ジョブXの終了時に、ジョブY、ZのようにジョブXと矢印で結ばれる全てのジョブが、上から記述された順に優先して生起されることを示す。\n(6) XとYの矢印がZに合流する関係は、先行するジョブX、Y両方が終了したときにジョブZが生起されることを示す。\n(7) ジョブの生起とは実行待ち行列への追加を意味し、各ジョブは待ち行列の順に実行される。\n(8) OSのオーバヘッドは考慮しない。",
     "choices": {
@@ -212,7 +212,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 7,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["キャパシティ管理"],
     "difficulty": 3,
     "question": "キャパシティプランニングの目的の一つに関する記述のうち、最も適切なものはどれか。",
     "choices": {
@@ -245,7 +245,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 8,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["組込み機器"],
     "difficulty": 3,
     "question": "エネルギーハーベスティングの適用例として、適切なものはどれか。",
     "choices": {
@@ -278,7 +278,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 9,
     "type": "multiple-choice",
     "category": "データベース",
-    "topicTags": [],
+    "topicTags": ["バックアップ", "ロールフォワード"],
     "difficulty": 3,
     "question": "データベースに媒体障害が発生したときのデータベースの回復法はどれか。",
     "choices": {
@@ -311,7 +311,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 10,
     "type": "multiple-choice",
     "category": "ネットワーク",
-    "topicTags": [],
+    "topicTags": ["CSMA/CD"],
     "difficulty": 3,
     "question": "イーサネットで使用されるメディアアクセス制御方式である CSMA/CD に関する記述として、適切なものはどれか。",
     "choices": {
@@ -344,7 +344,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 11,
     "type": "multiple-choice",
     "category": "ネットワーク",
-    "topicTags": [],
+    "topicTags": ["プロキシ"],
     "difficulty": 3,
     "question": "TCP/IP ネットワークのフォワードプロキシに関する説明のうち、最も適切なものはどれか。",
     "choices": {
@@ -377,7 +377,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 12,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["NAPT", "ファイアウォール"],
     "difficulty": 3,
     "question": "インターネットとの接続において、ファイアウォールの NAPT 機能によるセキュリティ上の効果はどれか。",
     "choices": {
@@ -410,7 +410,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 13,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["チャレンジレスポンス"],
     "difficulty": 3,
     "question": "チャレンジレスポンス認証方式に該当するものはどれか。",
     "choices": {
@@ -443,7 +443,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 14,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["ファジング"],
     "difficulty": 3,
     "question": "ファジングに該当するものはどれか。",
     "choices": {
@@ -476,7 +476,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 15,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["生体認証の精度"],
     "difficulty": 3,
     "question": "虹彩認証に関する記述のうち、最も適切なものはどれか。",
     "choices": {
@@ -509,7 +509,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 16,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["レビュー技法"],
     "difficulty": 3,
     "question": "作業成果物の作成者以外の参加者がモデレータとしてレビューを主導する役割を受け持つこと、並びに公式な記録及び分析を行うことが特徴のレビュー技法はどれか。",
     "choices": {
@@ -542,7 +542,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 17,
     "type": "multiple-choice",
     "category": "企業と法務",
-    "topicTags": [],
+    "topicTags": ["知的財産契約"],
     "difficulty": 3,
     "question": "自社開発したソフトウェアの他社への使用許諾に関する説明として、適切なものはどれか。",
     "choices": {
@@ -575,7 +575,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 18,
     "type": "multiple-choice",
     "category": "プロジェクトマネジメント",
-    "topicTags": [],
+    "topicTags": ["PMOの役割"],
     "difficulty": 3,
     "question": "PMBOK ガイド第6版によれば、プロジェクト・マネジャー、プログラム・マネジャー、ポートフォリオ・マネジャー、プロジェクトマネジメント・オフィス(PMO)は、それぞれ他と異なる役割を担っている。それぞれに対応した役割の説明のうち, PMOのものはどれか。",
     "choices": {
@@ -608,7 +608,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 19,
     "type": "multiple-choice",
     "category": "プロジェクトマネジメント",
-    "topicTags": [],
+    "topicTags": ["クリティカルパス"],
     "difficulty": 3,
     "question": "アローダイアグラムで表される作業A〜Hを見直したところ、作業Dだけが短縮可能であり、その所要日数は6日に短縮できることが分かった。作業全体の所要日数は何日短縮できるか。",
     "choices": {
@@ -645,7 +645,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 20,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["インシデント管理"],
     "difficulty": 3,
     "question": "IT サービスマネジメントの活動のうち、インシデント及びサービス要求管理として行うものはどれか。",
     "choices": {
@@ -678,7 +678,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 21,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["クラウドサービス", "バックアップ"],
     "difficulty": 3,
     "question": "クラウドサービスの導入検討プロセスに対するシステム監査において、クラウドサービス上に保存されている情報の消失の予防に関するチェックポイントとして、最も適切なものはどれか。",
     "choices": {
@@ -711,7 +711,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 22,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["システム監査", "監査手続"],
     "difficulty": 3,
     "question": "システム監査基準(平成30年)における監査手続の実施に際して利用する技法に関する記述のうち、適切なものはどれか。",
     "choices": {
@@ -744,7 +744,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 23,
     "type": "multiple-choice",
     "category": "システム戦略",
-    "topicTags": [],
+    "topicTags": ["BCP"],
     "difficulty": 3,
     "question": "BCPの説明はどれか。",
     "choices": {
@@ -777,7 +777,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 24,
     "type": "multiple-choice",
     "category": "システム戦略",
-    "topicTags": [],
+    "topicTags": ["意思決定"],
     "difficulty": 3,
     "question": "定性的な評価項目を定量化するために評価点を与える方法がある。表に示す 4段階評価を用いた場合、重み及び4段階評価の結果から評価されたシステム全体の目標達成度は、評価項目が全て目標どおりだった場合の評価点に対し,何%となるか。\n\n| 評価項目 | 重み | 評価結果 |\n|---|---:|---|\n| 省力化効果 | 5 | 目標どおり |\n| 期間の短縮 | 8 | 変わらず |\n| 情報の統合化 | 12 | 部分改善 |\n\n4段階評価点：3＝目標どおり、2＝ほぼ目標どおり、1＝部分改善、0＝変わらず。",
     "choices": {
@@ -811,7 +811,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 25,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["半導体", "外部委託"],
     "difficulty": 3,
     "question": "半導体メーカが行っているファウンドリサービスの説明として、適切なものはどれか。",
     "choices": {
@@ -844,7 +844,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 26,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["PPM"],
     "difficulty": 3,
     "question": "プロダクトポートフォリオマネジメント(PPM) における“花形”を説明したものはどれか。",
     "choices": {
@@ -877,7 +877,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 27,
     "type": "multiple-choice",
     "category": "システム戦略",
-    "topicTags": [],
+    "topicTags": ["CRM"],
     "difficulty": 3,
     "question": "CRMを説明したものはどれか。",
     "choices": {
@@ -910,7 +910,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 28,
     "type": "multiple-choice",
     "category": "システム戦略",
-    "topicTags": [],
+    "topicTags": ["RPA"],
     "difficulty": 3,
     "question": "RPA (Robotic Process Automation)の説明はどれか。",
     "choices": {
@@ -943,7 +943,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 29,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["損益分岐点"],
     "difficulty": 3,
     "question": "損益分岐点分析でA社とB社を比較した記述のうち、適切なものはどれか。\n\n単位：万円\n| 項目 | A社 | B社 |\n|---|---:|---:|\n| 売上高 | 2,000 | 2,000 |\n| 変動費 | 800 | 1,400 |\n| 固定費 | 900 | 300 |\n| 営業利益 | 300 | 300 |",
     "choices": {
@@ -977,7 +977,7 @@ export const SM_QUESTIONS_2019_AUTUMN_AM1: Question[] = [
     "qNumber": 30,
     "type": "multiple-choice",
     "category": "企業と法務",
-    "topicTags": [],
+    "topicTags": ["プログラムの著作物"],
     "difficulty": 3,
     "question": "プログラムの著作物について、著作権法上,適法である行為はどれか。",
     "choices": {

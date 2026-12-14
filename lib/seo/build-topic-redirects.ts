@@ -6,6 +6,14 @@ import { isSubjectName, topicTagToSlug } from "./topic-names";
 import { examTopicIntroduction } from "./exam-topic-intros";
 
 type Groups = Map<string, Question[]>;
+type TopicRedirectGroups = Record<string, readonly string[]>;
+
+function topicSourcePath(key: string) {
+  const separator = key.indexOf("/");
+  const scope = key.slice(0, separator);
+  const slug = encodeURIComponent(key.slice(separator + 1));
+  return scope === "topics" ? `/topics/${slug}` : `/${scope}/topic/${slug}`;
+}
 
 function add(groups: Groups, key: string, question: Question) {
   const group = groups.get(key);
@@ -32,7 +40,7 @@ function hasSubjectEvidence(pool: Question[], name: string) {
 
 // Build offline. Only the compact list of source names per final destination
 // is used by middleware; no question text or registry enters its bundle.
-export function buildTopicRedirects(questions: Question[]) {
+export function buildTopicRedirects(questions: Question[], published: TopicRedirectGroups) {
   const tags: Groups = new Map();
   const categories: Groups = new Map();
   const exams: Groups = new Map();
@@ -99,8 +107,20 @@ export function buildTopicRedirects(questions: Question[]) {
     decisions.set(key, parent);
   }
 
+  // Keep published 301s and keep their destinations directly reachable.
+  const publishedDestinations = new Set(Object.keys(published));
+  const publishedByPath = new Map<string, string>();
+  for (const [destination, sources] of Object.entries(published)) {
+    for (const source of sources) {
+      publishedByPath.set(topicSourcePath(source), destination);
+      decisions.set(source, destination);
+    }
+  }
+
   const byDestination: Record<string, string[]> = {};
-  for (const [key, destination] of [...decisions].sort(([a], [b]) => a < b ? -1 : 1)) {
+  for (const [key, candidate] of [...decisions].sort(([a], [b]) => a < b ? -1 : 1)) {
+    if (publishedDestinations.has(topicSourcePath(key))) continue;
+    const destination = publishedByPath.get(candidate) ?? candidate;
     (byDestination[destination] ??= []).push(key);
   }
   return byDestination;

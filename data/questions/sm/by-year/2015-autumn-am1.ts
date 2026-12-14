@@ -11,7 +11,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 1,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["ド・モルガンの法則"],
     "difficulty": 3,
     "question": "集合A、B、Cに対して、A∪B∪Cの補集合が空集合であるとき、包含関係として適切なものはどれか。ここで、∪は和集合、∩は積集合、¬Xは集合Xの補集合を表す。また、X⊆YはXがYの部分集合であることを表す。",
     "choices": {
@@ -44,7 +44,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 2,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["偶数パリティ"],
     "difficulty": 3,
     "question": "次の表のように16ビットのデータを4×4の正方形状に並べ、行と列にパリティビットを付加することによって何ビットまでの誤りを訂正できるか。表の右端列と最下行がパリティビットを表す。\n\n| データ1列目 | データ2列目 | データ3列目 | データ4列目 | 行のパリティビット |\n|---|---|---|---|---|\n| 1 | 0 | 0 | 0 | 1 |\n| 0 | 1 | 1 | 0 | 0 |\n| 0 | 0 | 1 | 0 | 1 |\n| 1 | 1 | 0 | 1 | 1 |\n| 0 | 0 | 0 | 1 |  |",
     "choices": {
@@ -77,7 +77,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 3,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["ハッシュ関数", "衝突"],
     "difficulty": 3,
     "question": "キーが小文字のアルファベット1文字(a, b, ..., zのいずれか)であるデータを、大きさが 10 のハッシュ表に格納する。ハッシュ関数として、アルファベットのASCII コードを10進表記法で表したときの1の位の数を用いることにする。衝突が起こるキーの組合せはどれか。ASCII コードでは、昇順に連続した 2進数が、アルファベット順にコードとして割り当てられている。",
     "choices": {
@@ -111,7 +111,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 4,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["並列処理"],
     "difficulty": 3,
     "question": "複数のデータに対して 1 個の命令で同一の操作を同時並列に行う方式で、マルチメディアデータなどを扱う CPUに採用されているものはどれか。",
     "choices": {
@@ -144,7 +144,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 5,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["HAクラスタの切替え"],
     "difficulty": 3,
     "question": "クラスタリングシステムで、ノード障害が発生したときに信頼性を向上させる機能のうち、適切なものはどれか。",
     "choices": {
@@ -177,7 +177,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 6,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["仮想記憶", "ページング"],
     "difficulty": 3,
     "question": "デマンドページング方式による仮想記憶の利点はどれか。",
     "choices": {
@@ -210,7 +210,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 7,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["分周"],
     "difficulty": 3,
     "question": "ワンチップマイコンにおける内部クロック発生器のブロック図を示す。15MHzの発振器と,内部のPLL1, PLL2及び分周器の組合せでCPUに 240 MHz, シリアル通信(SIO)に 115 kHz のクロック信号を供給する場合の分周器の値は幾らか。ここで、シリアル通信のクロック精度は±5%以内に収まればよいものとする。",
     "choices": {
@@ -247,7 +247,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 8,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["コード体系"],
     "difficulty": 3,
     "question": "コードの値からデータの対象物が連想できるものはどれか。",
     "choices": {
@@ -280,7 +280,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 9,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["マルチメディア"],
     "difficulty": 3,
     "question": "ディジタルハイビジョン対応のビデオカメラやワンセグの映像圧縮符号化方式として採用されているものはどれか。",
     "choices": {
@@ -313,7 +313,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 10,
     "type": "multiple-choice",
     "category": "データベース",
-    "topicTags": [],
+    "topicTags": ["ロールフォワード"],
     "difficulty": 3,
     "question": "チェックポイントを取得する DBMS において、図のような時間経過でシステム障害が発生した。前進復帰(ロールフォワード)によって障害回復できるトランザクションだけを全て挙げたものはどれか。",
     "choices": {
@@ -349,7 +349,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 11,
     "type": "multiple-choice",
     "category": "ネットワーク",
-    "topicTags": [],
+    "topicTags": ["通信時間"],
     "difficulty": 3,
     "question": "図のようなネットワーク構成のシステムにおいて、同じメッセージ長のデータをホストコンピュータとの間で送受信した場合のターンアラウンドタイムは、端末 Aでは100ミリ秒,端末Bでは820ミリ秒であった。上り、下りのメッセージ長は同じ長さで、ホストコンピュータでの処理時間は端末 A,端末 B のどちらから利用しても同じとするとき、端末 A からホストコンピュータへの片道の伝送時間は何ミリ秒か。ここで、ターンアラウンドタイムは、端末がデータを回線に送信し始めてから応答データを受信し終わるまでの時間とし,伝送時間は回線速度だけに依存するものとする。",
     "choices": {
@@ -386,7 +386,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 12,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["公開鍵暗号", "RSA"],
     "difficulty": 3,
     "question": "公開鍵暗号方式の暗号アルゴリズムはどれか。",
     "choices": {
@@ -419,7 +419,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 13,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["ゼロデイ攻撃"],
     "difficulty": 3,
     "question": "ゼロデイ攻撃の特徴はどれか。",
     "choices": {
@@ -452,7 +452,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 14,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["総当たり攻撃"],
     "difficulty": 3,
     "question": "ブルートフォース攻撃に該当するものはどれか。",
     "choices": {
@@ -485,7 +485,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 15,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["ペネトレーションテスト"],
     "difficulty": 3,
     "question": "ペネトレーションテストの目的はどれか。",
     "choices": {
@@ -518,7 +518,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 16,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["DFD"],
     "difficulty": 3,
     "question": "DFDにおけるデータストアの性質として、適切なものはどれか。",
     "choices": {
@@ -551,7 +551,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 17,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["共通フレーム"],
     "difficulty": 3,
     "question": "共通フレームをプロジェクトに適用する場合の考え方のうち、適切なものはどれか。",
     "choices": {
@@ -584,7 +584,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 18,
     "type": "multiple-choice",
     "category": "プロジェクトマネジメント",
-    "topicTags": [],
+    "topicTags": ["EVM"],
     "difficulty": 3,
     "question": "プロジェクト管理においてパフォーマンス測定に使用する EVM の管理対象の組みはどれか。",
     "choices": {
@@ -617,7 +617,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 19,
     "type": "multiple-choice",
     "category": "プロジェクトマネジメント",
-    "topicTags": [],
+    "topicTags": ["クリティカルパス上のクラッシング"],
     "difficulty": 3,
     "question": "図に示すとおりに作業を実施する予定であったが、作業Aで1日の遅れが生じた。各作業の費用増加率を表の値とするとき、当初の予定日数で終了するために掛かる増加費用を最も少なくするには、どの作業を短縮すべきか。ここで、費用増加率とは、作業を1日短縮するために要する増加費用のことである。",
     "choices": {
@@ -657,7 +657,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 20,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["問題管理"],
     "difficulty": 3,
     "question": "IT サービスマネジメントにおける問題管理プロセスにおいて実施することはどれか。",
     "choices": {
@@ -690,7 +690,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 21,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["システム監査の予備調査"],
     "difficulty": 3,
     "question": "システム監査人が、予備調査において実施する作業として、“システム監査基準”に照らして適切なものはどれか。",
     "choices": {
@@ -723,7 +723,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 22,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["監査手続", "販売管理システムの監査"],
     "difficulty": 3,
     "question": "販売管理システムにおいて、起票された受注伝票が漏れなく,重複することなく入力されていることを確かめる監査手続のうち、適切なものはどれか。",
     "choices": {
@@ -756,7 +756,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 23,
     "type": "multiple-choice",
     "category": "システム戦略",
-    "topicTags": [],
+    "topicTags": ["システム管理基準", "情報システム戦略"],
     "difficulty": 3,
     "question": "“システム管理基準”によれば、情報戦略における情報システム全体の最適化目標を設定する際の留意事項はどれか。",
     "choices": {
@@ -789,7 +789,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 24,
     "type": "multiple-choice",
     "category": "システム戦略",
-    "topicTags": [],
+    "topicTags": ["RFIとRFP"],
     "difficulty": 3,
     "question": "情報システムの調達の際に作成される RFI の説明はどれか。",
     "choices": {
@@ -822,7 +822,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 25,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["CSR"],
     "difficulty": 3,
     "question": "環境省の環境表示ガイドラインによれば、環境表示の説明はどれか。",
     "choices": {
@@ -855,7 +855,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 26,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["垂直統合"],
     "difficulty": 3,
     "question": "多角化戦略のうち, M&Aによる垂直統合に該当するものはどれか。",
     "choices": {
@@ -888,7 +888,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 27,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["意思決定"],
     "difficulty": 3,
     "question": "現在の動向から未来を予測したり、システム分析に使用したりする手法であり,専門的知識や経験を有する複数の人にアンケート調査を行い、その結果を互いに参照した上で調査を繰り返して、集団としての意見を収束させる手法はどれか。",
     "choices": {
@@ -921,7 +921,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 28,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["生産管理", "在庫管理"],
     "difficulty": 3,
     "question": "かんばん方式の運用方法はどれか。",
     "choices": {
@@ -954,7 +954,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 29,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["マクシミン戦略"],
     "difficulty": 3,
     "question": "経営会議で来期の景気動向を議論したところ、景気は悪化する、横ばいである、好転するという三つの意見に完全に分かれてしまった。来期の投資計画について、積極的投資、継続的投資、消極的投資のいずれかに決定しなければならない。表の予想利益については意見が一致した。意思決定に関する記述のうち、適切なものはどれか。\n\n予想利益（万円）\n\n| 投資計画 ＼ 景気動向 | 悪化 | 横ばい | 好転 |\n|---|---:|---:|---:|\n| 積極的投資 | 50 | 150 | 500 |\n| 継続的投資 | 100 | 200 | 300 |\n| 消極的投資 | 400 | 250 | 200 |",
     "choices": {
@@ -988,7 +988,7 @@ export const SM_QUESTIONS_2015_AUTUMN_AM1: Question[] = [
     "qNumber": 30,
     "type": "multiple-choice",
     "category": "企業と法務",
-    "topicTags": [],
+    "topicTags": ["サイバーセキュリティ"],
     "difficulty": 3,
     "question": "サイバーセキュリティ基本法において、サイバーセキュリティの対象として規定されている情報の説明はどれか。",
     "choices": {

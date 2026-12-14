@@ -11,7 +11,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 1,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["相関係数"],
     "difficulty": 3,
     "question": "相関係数に関する記述のうち、適切なものはどれか。",
     "choices": {
@@ -44,7 +44,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 2,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["可変長符号"],
     "difficulty": 3,
     "question": "四つのアルファベット a～dから成るテキストがあり、各アルファベットは2ビットの固定長 2 進符号で符号化されている。このテキストにおける各アルファベットの出現確率を調べたところ、表のとおりであった。各アルファベットの符号を表のような可変長 2 進符号に変換する場合,符号化されたテキストの、変換前に対する変換後のビット列の長さの比は、およそ幾つか。\n\nアルファベット | a  | b  | c   | d\n--------------|----|----|-----|----\n出現確率(%)   | 40 | 30 | 20  | 10\n可変長2進符号 | 0  | 10 | 110 | 111",
     "choices": {
@@ -78,7 +78,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 3,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["再帰"],
     "difficulty": 3,
     "question": "fact (n)は、非負の整数nに対してnの階乗を返す。fact (n) の再帰的な定義はどれか。",
     "choices": {
@@ -111,7 +111,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 4,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["キャッシュメモリ"],
     "difficulty": 3,
     "question": "容量がa Mバイトでアクセス時間がxナノ秒の命令キャッシュと、容量がb Mバイトでアクセス時間がy ナノ秒の主記憶をもつシステムにおいて, CPUからみた、主記憶と命令キャッシュとを合わせた平均アクセス時間を表す式はどれか。ここで、読み込みたい命令コードがキャッシュに存在しない確率をrとし、キャッシュ管理に関するオーバヘッドは無視できるものとする。",
     "choices": {
@@ -145,7 +145,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 5,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["MTTR"],
     "difficulty": 3,
     "question": "MTBFを長くするよりも、MTTRを短くするのに役立つものはどれか。",
     "choices": {
@@ -178,7 +178,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 6,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["リアルタイムOS", "CPUスケジューリング"],
     "difficulty": 3,
     "question": "リアルタイム OS において,実行中のタスクがプリエンプションによって遷移する状態はどれか。",
     "choices": {
@@ -211,7 +211,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 7,
     "type": "multiple-choice",
     "category": "基礎理論",
-    "topicTags": [],
+    "topicTags": ["論理回路"],
     "difficulty": 3,
     "question": "入力G＝0のときはX＝A、Y＝Bを出力し、G＝1のときはX＝¬A、Y＝¬Bを出力する回路はどれか。ここで、¬は否定を表す。",
     "choices": {
@@ -247,7 +247,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 8,
     "type": "multiple-choice",
     "category": "企業と法務",
-    "topicTags": [],
+    "topicTags": ["アクセシビリティ"],
     "difficulty": 3,
     "question": "アクセシビリティ設計に関する規格である JIS X 8341-1:2010(高齢者・障害者等配慮設計指針-情報通信における機器、ソフトウェア及びサービス-第1部:共通指針)を適用する目的のうち、適切なものはどれか。",
     "choices": {
@@ -280,7 +280,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 9,
     "type": "multiple-choice",
     "category": "データベース",
-    "topicTags": [],
+    "topicTags": ["関係代数", "SQL"],
     "difficulty": 3,
     "question": "関係 R(ID, A, B, C) のA, Cへの射影の結果と SQL 文で求めた結果が同じになるように、aに入れるべき字句はどれか。ここで、関係Rを表Tで実現し、表Tに各行を格納したものを次に示す。\n\n表T\n\nID | A  | B  | C\n---|----|----|----\n001| a1 | b1 | c1\n002| a1 | b1 | c2\n003| a1 | b2 | c1\n004| a2 | b1 | c2\n005| a2 | b2 | c2\n\n〔SQL文〕\n\n`SELECT 〔a〕 A, C FROM T`",
     "choices": {
@@ -313,7 +313,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 10,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["データマイニング"],
     "difficulty": 3,
     "question": "データマイニングの説明として、最も適切なものはどれか。",
     "choices": {
@@ -346,7 +346,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 11,
     "type": "multiple-choice",
     "category": "ネットワーク",
-    "topicTags": [],
+    "topicTags": ["CSMA/CD"],
     "difficulty": 3,
     "question": "CSMA/CD方式に関する記述のうち、適切なものはどれか。",
     "choices": {
@@ -379,7 +379,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 12,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["マルウェア"],
     "difficulty": 3,
     "question": "ドライブバイダウンロード攻撃の説明はどれか。",
     "choices": {
@@ -412,7 +412,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 13,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["公開鍵暗号", "共通鍵暗号"],
     "difficulty": 3,
     "question": "暗号方式に関する記述のうち、適切なものはどれか。",
     "choices": {
@@ -445,7 +445,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 14,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["インシデント対応", "標的型攻撃"],
     "difficulty": 3,
     "question": "サイバーレスキュー隊(J-CRAT)の役割はどれか。",
     "choices": {
@@ -478,7 +478,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 15,
     "type": "multiple-choice",
     "category": "セキュリティ",
-    "topicTags": [],
+    "topicTags": ["WAF"],
     "difficulty": 3,
     "question": "WAFの説明はどれか。",
     "choices": {
@@ -511,7 +511,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 16,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["モジュール強度", "カプセル化"],
     "difficulty": 3,
     "question": "モジュール設計に関する記述のうち、モジュール強度(結束性)が最も強いものはどれか。",
     "choices": {
@@ -544,7 +544,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 17,
     "type": "multiple-choice",
     "category": "開発技術",
-    "topicTags": [],
+    "topicTags": ["CMMI"],
     "difficulty": 3,
     "question": "CMMIの説明はどれか。",
     "choices": {
@@ -577,7 +577,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 18,
     "type": "multiple-choice",
     "category": "プロジェクトマネジメント",
-    "topicTags": [],
+    "topicTags": ["EVM"],
     "difficulty": 3,
     "question": "プロジェクト管理においてパフォーマンス測定に使用する EVM の管理対象の組みはどれか。",
     "choices": {
@@ -610,7 +610,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 19,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["ソフトウェア品質"],
     "difficulty": 3,
     "question": "品質の定量的評価の指標のうち、ソフトウェアの保守性の評価指標になるものはどれか。",
     "choices": {
@@ -643,7 +643,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 20,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["サービス可用性", "稼働率"],
     "difficulty": 3,
     "question": "サービス提供時間帯が毎日6～20時のシステムにおいて,ある月の停止時間,修復時間及びシステムメンテナンス時間は次のとおりであった。この月の可用性は何%か。ここで、1か月の稼働日数は30日,可用性(%)は小数第2位を四捨五入するものとする。\n\n〔停止時間,修復時間及びシステムメンテナンス時間〕\n・システム障害によるサービス提供時間内の停止時間:7時間\n・システム障害に対処するサービス提供時間外の修復時間:3時間\n・サービス提供時間外のシステムメンテナンス時間:8時間",
     "choices": {
@@ -677,7 +677,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 21,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["フォローアップ", "システム監査"],
     "difficulty": 3,
     "question": "システム監査の改善指導(フォローアップ)において,被監査部門による改善が計画よりも遅れていることが判明したとき,システム監査人が採るべき行動はどれか。",
     "choices": {
@@ -710,7 +710,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 22,
     "type": "multiple-choice",
     "category": "サービスマネジメント",
-    "topicTags": [],
+    "topicTags": ["在庫管理", "監査手続"],
     "difficulty": 3,
     "question": "在庫管理システムを対象とするシステム監査において,当該システムに記録された在庫データの網羅性のチェックポイントとして、適切なものはどれか。",
     "choices": {
@@ -743,7 +743,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 23,
     "type": "multiple-choice",
     "category": "システム戦略",
-    "topicTags": [],
+    "topicTags": ["エンタープライズアーキテクチャ"],
     "difficulty": 3,
     "question": "エンタープライズアーキテクチャにおいて、業務と情報システムの理想を表すモデルはどれか。",
     "choices": {
@@ -776,7 +776,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 24,
     "type": "multiple-choice",
     "category": "企業と法務",
-    "topicTags": [],
+    "topicTags": ["多段階契約"],
     "difficulty": 3,
     "question": "“情報システム・モデル取引・契約書”によれば、情報システムの開発において,多段階契約の考え方を採用する目的はどれか。ここで、多段階契約とは、工程ごとに個別契約を締結することである。",
     "choices": {
@@ -809,7 +809,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 25,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["半導体", "外部委託"],
     "difficulty": 3,
     "question": "半導体ファブレス企業の説明として、適切なものはどれか。",
     "choices": {
@@ -842,7 +842,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 26,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["CRM"],
     "difficulty": 3,
     "question": "CRMを説明したものはどれか。",
     "choices": {
@@ -875,7 +875,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 27,
     "type": "multiple-choice",
     "category": "企業と法務",
-    "topicTags": [],
+    "topicTags": ["政府調達協定"],
     "difficulty": 3,
     "question": "ISO, IEC, ITU などの国際標準に適合した製品を製造及び販売する利点として、適切なものはどれか。",
     "choices": {
@@ -908,7 +908,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 28,
     "type": "multiple-choice",
     "category": "コンピュータシステム",
-    "topicTags": [],
+    "topicTags": ["エッジコンピューティング", "IoT"],
     "difficulty": 3,
     "question": "IoT の技術として注目されている、エッジコンピューティングの説明として,適切なものはどれか。",
     "choices": {
@@ -941,7 +941,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 29,
     "type": "multiple-choice",
     "category": "経営戦略",
-    "topicTags": [],
+    "topicTags": ["意思決定"],
     "difficulty": 3,
     "question": "予測手法の一つであるデルファイ法の説明はどれか。",
     "choices": {
@@ -951,7 +951,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
       "エ": "複数の専門家へのアンケートの繰返しによる回答の収束によって将来を予測する。"
     },
     "answer": "エ",
-    "explanation": "デルファイ法は、複数の専門家から匿名で意見を収集し、そのフィードバックを繰り返すことで意見の収束を図り、将来を予測する手法です。専門家間の直接的な議論を避け、相互の影響を排除しつつ、客観的かつ合意形成された予測を得ることを目的とします。各専門家は他者の意見に影響されずに自身の判断を修正し、最終的な予測の精度を高めます。",
+    "explanation": "デルファイ法では、複数の専門家に同じ質問を繰り返し、前回の回答分布などの集計結果を返します。専門家は他の参加者の回答傾向を参考に自分の見通しを再評価し、必要に応じて回答を変えます。誰の回答かを伏せることで、肩書による権威や同調圧力の影響を抑えながら、回答の収束を図って将来を予測します。",
     "choiceExplanations": {
       "ア": "誤りです。将来に先行して変化する指標を使う予測の説明で、複数の専門家への反復的な調査ではありません。",
       "イ": "誤りです。変数間の関係を方程式として解くモデルによる予測であり、専門家の意見を集約する手法ではありません。",
@@ -974,7 +974,7 @@ export const SM_QUESTIONS_2017_AUTUMN_AM1: Question[] = [
     "qNumber": 30,
     "type": "multiple-choice",
     "category": "企業と法務",
-    "topicTags": [],
+    "topicTags": ["著作権"],
     "difficulty": 3,
     "question": "企業が請負で受託して開発したか、又は派遣契約によって派遣された社員が開発したプログラムの著作権の帰属に関し契約に定めがないとき、著作権の原始的な帰属はどのようになるか。",
     "choices": {

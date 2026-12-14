@@ -125,10 +125,12 @@ async function main() {
   const archive = buildIpaArchiveIndex(ALL_QUESTIONS);
   const lines = Object.entries(archive).map(([paper, rules]) => `  ${JSON.stringify(paper)}: ${JSON.stringify(rules)}`);
   writeFileSync(join(root, "lib/seo/ipa-archive-index.json"), "{\n" + lines.join(",\n") + "\n}\n");
-  const groups = buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion));
+  const topicRedirectsPath = join(root, "lib/seo/topic-redirects.generated.json");
+  const publishedTopicRedirects = JSON.parse(readFileSync(topicRedirectsPath, "utf8"));
+  const groups = buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion), publishedTopicRedirects);
   // One destination per line keeps the checked-in development snapshot reviewable.
   const rows = Object.entries(groups).map(([path, names]) => `  ${JSON.stringify(path)}: ${JSON.stringify(names)}`);
-  writeFileSync(join(root, "lib/seo/topic-redirects.generated.json"), `{\n${rows.join(",\n")}\n}\n`);
+  writeFileSync(topicRedirectsPath, `{\n${rows.join(",\n")}\n}\n`);
   writeContentDates();
   console.log(`[question-corpus] Verified ${ALL_QUESTIONS.length} questions, ${staticPools.size} static / ${lazyPools.size} lazy exams, ${written.size} files, ${(bytes / 1024 / 1024).toFixed(1)} MiB.`);
 }

@@ -94,6 +94,10 @@ describe("IPA question archive", () => {
   });
 
   it.each([
+    ...["db", "es", "pm", "sc"].map(exam => [
+      `/q/${exam}/2016-autumn/am1/q7`,
+      "/q/au/2016-autumn/am1/q7",
+    ]),
     ["/q/au/2022-autumn/am1/q18", "/q/sc/2022-autumn/am1/q18"],
     ["/Q/AU/2022/FALL/午前Ⅰ/問018/", "/q/sc/2022-autumn/am1/q18"],
     ["/ap/q/2025-spring-am/q1", "/q/ap/2025-spring/am/q1"],
