@@ -1,0 +1,1043 @@
+[
+  {
+    "id": "es-2015h-am1-q1",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "待ち行列"
+    ],
+    "difficulty": 3,
+    "question": "ATM(現金自動預払機)が1台ずつ設置してある二つの支店を統合し、統合後の支店にはATMを1台設置する。統合後のATMの平均待ち時間を求める式はどれか。ここで、待ち時間は M/M/1 の待ち行列モデルに従い、平均待ち時間にはサービス時間を含まず、ATMを1台に統合しても十分に処理できるものとする。\n[条件]\n(1) 統合後の平均サービス時間:Ts\n(2) 統合前のATMの利用率: 両支店ともρ\n(3) 統合後の利用者数: 統合前の両支店の利用者数の合計",
+    "choices": {
+      "ア": "ρ/(1-ρ) × Ts",
+      "イ": "ρ/(1-2ρ) × Ts",
+      "ウ": "2ρ/(1-ρ) × Ts",
+      "エ": "2ρ/(1-2ρ) × Ts"
+    },
+    "answer": "エ",
+    "explanation": "平均待ち時間は、利用率をuとすると Ts×u÷(1−u) です。2支店の利用者が1台に集まるため、処理時間を同じとすると利用率は2ρになり、式のuを分子・分母とも2ρに置き換えます。",
+    "choiceExplanations": {
+      "ア": "ρをそのまま使っており、二つの支店の利用者を一つのＡＴＭで受け付ける増加分が反映されていません。",
+      "イ": "分母だけを統合後の値にしていますが、分子にも統合後の利用率２ρを使う必要があります。",
+      "ウ": "分子は２ρでも分母が元の１－ρのままであり、混雑による待ち時間の増加を正しく表せません。",
+      "エ": "Ｍ／Ｍ／１の平均待ち時間Ｔｓ×利用率／（１－利用率）に２ρを代入した式です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q2",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "抜取検査"
+    ],
+    "difficulty": 3,
+    "question": "製品100個を1ロットとして生産する。一つのロットからサンプルを3個抽出して検査し,3個とも良品であればロット全体を合格とする。100個中に10個の不良品を含むロットが合格と判定される確率は幾らか。",
+    "choices": {
+      "ア": "7/10",
+      "イ": "178/245",
+      "ウ": "729/1000",
+      "エ": "89/110"
+    },
+    "answer": "イ",
+    "explanation": "良品は90個です。最初の1個が良品なら、残る99個中89個が良品です。同様に3個目は98個中88個なので、全て良品となる確率は (90/100)×(89/99)×(88/98)＝178/245 です。",
+    "choiceExplanations": {
+      "ア": "７／１０は３個が全て良品となる条件付き確率の積ではなく、抽出ごとの残数を反映していません。",
+      "イ": "９０／１００×８９／９９×８８／９８＝１７８／２４５で、３個とも良品となる確率です。",
+      "ウ": "０．９の３乗は取り出した品を戻すときの計算で、戻さず３個抽出する条件と異なります。",
+      "エ": "89/110＝(90/100)×(89/99)は、最初の2個がともに良品となる確率です。3個とも良品となる確率を求めるには、残り98個のうち88個が良品であることから、さらに88/98を掛けます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q3",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "ハッシュ表"
+    ],
+    "difficulty": 3,
+    "question": "自然数をキーとするデータを、ハッシュ表を用いて管理する。キーxのハッシュ関数h(x)を\nh(x) = x mod n\nとすると、キーaとbが衝突する条件はどれか。ここで、nはハッシュ表の大きさであり,x mod nはxをnで割った余りを表す。",
+    "choices": {
+      "ア": "a+bがnの倍数",
+      "イ": "a-bがnの倍数",
+      "ウ": "nがa+bの倍数",
+      "エ": "nがa-bの倍数"
+    },
+    "answer": "イ",
+    "explanation": "余りが同じrなら、a＝pn＋r、b＝qn＋rと書けます。差は(p−q)nです。反対に、a−bがnの倍数であれば、nで割った余りは同じです。",
+    "choiceExplanations": {
+      "ア": "n＝10で3と7を足すと10ですが、それぞれの余りは3と7です。和がnの倍数でも、同じ格納先とは限りません。",
+      "イ": "aとbの余りが同じrなら、a＝kn＋r、b＝ln＋rと書けます。引くとrが消え、a−b＝(k−l)nになります。",
+      "ウ": "例えばn＝12、a＝1、b＝2では、12は和の3の倍数です。しかし余りは1と2で、格納される場所が違います。",
+      "エ": "n＝10でa＝23、b＝3なら、余りは同じ3です。nは差20の倍数ではなく、差20の方がnの倍数です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q4",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "CPUの高速化"
+    ],
+    "difficulty": 3,
+    "question": "スーパスカラの説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "処理すべきベクトルの長さがベクトルレジスタよりも長い場合、ベクトルレジスタ長の組に分割して処理を繰り返す方式である。",
+      "イ": "パイプラインを更に細分化することによって、高速化を図る方式である。",
+      "ウ": "複数のパイプラインを用い、同時に複数の命令を実行可能にすることによって,高速化を図る方式である。",
+      "エ": "命令語を長く取り、一つの命令で複数の機能ユニットを同時に制御することによって、高速化を図る方式である。"
+    },
+    "answer": "ウ",
+    "explanation": "複数の命令を同じクロックで処理に送り出せるよう、命令を実行するパイプラインを複数備えます。依存関係のない命令を並行して処理することで、単位時間当たりに完了できる命令数を増やします。",
+    "choiceExplanations": {
+      "ア": "ベクトルをレジスタの長さに分けて処理するストリップマイニングの説明で、複数命令の同時実行とは違います。",
+      "イ": "パイプラインを細かい段階に分けるスーパパイプラインの説明で、並列の実行系統を増やす方式ではありません。",
+      "ウ": "複数のパイプラインに独立な命令を振り分けることで、１周期に複数命令を実行できるようにします。",
+      "エ": "長い命令語に複数の操作をまとめるＶＬＩＷの説明で、命令を動的に並列発行する方式とは異なります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q5",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "サーバの拡張"
+    ],
+    "difficulty": 3,
+    "question": "物理サーバのスケールアウトに関する記述はどれか。",
+    "choices": {
+      "ア": "サーバに接続されたストレージのディスクを増設して冗長化することによって、サーバ当たりの信頼性を向上させること",
+      "イ": "サーバのCPUを高性能なものに交換することによって,サーバ当たりの処理能力を向上させること",
+      "ウ": "サーバの台数を増やして負荷分散することによって、サーバ群としての処理能力を向上させること",
+      "エ": "サーバのメモリを増設することによって、単位時間当たりの処理能力を向上させること"
+    },
+    "answer": "ウ",
+    "explanation": "スケールアウトでは、例えば1台で受けていたリクエストを複数台に振り分け、サーバ群として同時に処理できる量を増やします。個々のCPUやメモリを強化する手法はスケールアップです。",
+    "choiceExplanations": {
+      "ア": "ディスクの増設と冗長化はストレージの容量や信頼性を高める対策で、サーバ台数の拡張ではありません。",
+      "イ": "１台のＣＰＵを高性能なものに交換するのはスケールアップで、台数を増やす方法とは違います。",
+      "ウ": "サーバを追加して複数台に負荷を分散すれば、サーバ群全体としてより多くの処理を受け持てます。",
+      "エ": "１台のメモリ増設はスケールアップに当たり、サーバを横に追加して能力を高める方法ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q6",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "CPUスケジューリング"
+    ],
+    "difficulty": 3,
+    "question": "プロセスのスケジューリングに関する記述のうち、ラウンドロビン方式の説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "各プロセスに優先度が付けられていて、後に到着してもプロセスの優先度が実行中のプロセスよりも高ければ、実行中のものを中断し、到着プロセスを実行する。",
+      "イ": "各プロセスに優先度が付けられていて、イベントの発生を契機に、その時点で最高優先度のプロセスを実行する。",
+      "ウ": "各プロセスの処理時間に比例して、プロセスのタイムクォンタムを変更する。",
+      "エ": "各プロセスを待ち行列の順にタイムクォンタムずつ実行し、終了しないときは待ち行列の最後につなぐ。"
+    },
+    "answer": "エ",
+    "explanation": "実行可能なプロセスに、待ち行列の先頭から一定時間ずつCPUを割り当てます。時間枠を使い切っても実行が終わらず、引き続き実行可能なら、待ち行列の末尾で次の順番を待ちます。",
+    "choiceExplanations": {
+      "ア": "到着した高優先度のプロセスに切り替えるのは、優先度に基づくプリエンプティブな方式です。",
+      "イ": "イベント時に最優先のものを選ぶ優先度順方式であり、待ち行列を一定時間ずつ巡回する方式ではありません。",
+      "ウ": "処理時間に比例した可変の時間枠を使う説明で、基本的なラウンドロビンの固定時間枠とは異なります。",
+      "エ": "時間枠を使い切っても終了しないプロセスを末尾へ回すことで、全体に順番でＣＰＵを割り当てます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q7",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "論理回路",
+      "多数決回路",
+      "真理値表"
+    ],
+    "difficulty": 2,
+    "question": "真理値表に示す3入力多数決回路はどれか。\n\n| 入力A | 入力B | 入力C | 出力Y |\n|---|---|---|---|\n| 0 | 0 | 0 | 0 |\n| 0 | 0 | 1 | 0 |\n| 0 | 1 | 0 | 0 |\n| 0 | 1 | 1 | 1 |\n| 1 | 0 | 0 | 0 |\n| 1 | 0 | 1 | 1 |\n| 1 | 1 | 0 | 1 |\n| 1 | 1 | 1 | 1 |",
+    "choices": {
+      "ア": "各入力の組のANDを取り，三つの出力をORでまとめる。",
+      "イ": "各入力の組のXORを取り，三つの出力をORでまとめる。",
+      "ウ": "各入力の組のORを取り，三つの出力をANDでまとめて反転する。",
+      "エ": "各入力の組のXORを取り，三つの出力をANDでまとめて反転する。"
+    },
+    "answer": "ア",
+    "explanation": "真理値表では、A・B・Cのうち二つ以上が1のときにYが1になります。(A AND B)、(B AND C)、(C AND A)のどれかが1なら、1になっている入力が少なくとも二つあります。三つのANDの結果をORでまとめれば表の全8行を満たします。",
+    "choiceExplanations": {
+      "ア": "例えばA＝0、B＝1、C＝1では、BとCのANDが1になるのでORの出力は1です。1の入力が一つ以下なら三つのANDはすべて0になります。",
+      "イ": "XORは二つの入力が異なると1になります。A＝0、B＝0、C＝1でもXORが1になる組があるため、表のY＝0と一致しません。",
+      "ウ": "A・B・Cがすべて0のとき、三つのORはすべて0です。それらのANDを反転すると1になり、表のY＝0と一致しません。",
+      "エ": "三つの2値入力から作る組のうち少なくとも一組は同じ値なので、その組のXORは0になります。三つのXORのANDを反転すると常に1になり、表のY＝0を再現できません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "choiceImageUrls": {
+      "ア": "/questions/ipa-20261119/sc-2015h-am1-q7-1.png",
+      "イ": "/questions/ipa-20261119/sc-2015h-am1-q7-2.png",
+      "ウ": "/questions/ipa-20261119/sc-2015h-am1-q7-3.png",
+      "エ": "/questions/ipa-20261119/sc-2015h-am1-q7-4.png"
+    },
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q8",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "画像と現実空間"
+    ],
+    "difficulty": 3,
+    "question": "拡張現実(AR: Augmented Reality)の例として、最も適切なものはどれか。",
+    "choices": {
+      "ア": "SF映画で都市空間を乗り物が走り回るアニメーションを、3次元空間上に設定した経路に沿って視点を動かして得られる視覚情報を基に作成する。",
+      "イ": "アバタの操作によって、インターネット上で現実世界を模した空間を動きまわったり、会話したりする。",
+      "ウ": "実際には存在しない衣料品を仮想的に試着したり、過去の建築物を3次元CGで実際の画像上に再現したりする。",
+      "エ": "臨場感を高めるために大画面を用いて、振動装置が備わった乗り物に見立てた機器に人間が搭乗し、インタラクティブ性が高いアトラクションを体感できる。"
+    },
+    "answer": "ウ",
+    "explanation": "仮想試着では、現実の利用者の姿に仮想の衣服を重ねます。建物の復元例でも現実の画像にCGを重ねており、元の現実空間にデジタル表現を加えるというARの特徴が現れています。",
+    "choiceExplanations": {
+      "ア": "仮想空間内の視点で映像を生成するＣＧの説明であり、現実の画像への情報の重畳ではありません。",
+      "イ": "アバタで仮想空間を動くサービスの説明で、現実の視界に情報を加えるＡＲとは異なります。",
+      "ウ": "実写に仮想の衣服や建築物を重ねれば、現実にはない情報を現実世界と合わせて確認できます。",
+      "エ": "大画面や振動で仮想体験の臨場感を高める方式で、現実画像に仮想情報を重ねるという条件がありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q9",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "トランザクション"
+    ],
+    "difficulty": 3,
+    "question": "DBMS に実装すべき原子性 (atomicity)を説明したものはどれか。",
+    "choices": {
+      "ア": "同一データベースに対する同一処理は、何度実行しても結果は同じである。",
+      "イ": "トランザクション完了後にハードウェア障害が発生しても、更新されたデータベースの内容は保証される。",
+      "ウ": "トランザクション内の処理は、全てが実行されるか、全てが取り消されるかのいずれかである。",
+      "エ": "一つのトランザクションの処理結果は、他のトランザクション処理の影響を受けない。"
+    },
+    "answer": "ウ",
+    "explanation": "口座間の振替で、引落しだけが確定すると合計残高が変わります。原子性があるため、入金まで含めて確定するか、失敗時に引落しも取り消して開始前の状態に戻すかのいずれかになります。",
+    "choiceExplanations": {
+      "ア": "同じ操作を繰り返しても結果が変わらない性質は冪等性で、処理の不可分性を表す原子性とは異なります。",
+      "イ": "完了して確定した更新が障害後も保持されるのは永続性で、実行途中を確定させない原子性とは違います。",
+      "ウ": "一連の処理が全て成功した場合だけ確定し、失敗時は全体を取り消して中途半端な更新を残しません。",
+      "エ": "他トランザクションの途中状態から干渉を受けない性質は独立性で、全処理の実行か取消しかとは別です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q10",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [
+      "イーサネット"
+    ],
+    "difficulty": 3,
+    "question": "CSMA/CD方式に関する記述のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "衝突発生時の再送動作によって、衝突の頻度が増すとスループットが下がる。",
+      "イ": "送信要求が発生したステーションは、共通伝送路の搬送波を検出してからデータを送信するので、データ送出後の衝突は発生しない。",
+      "ウ": "ハブによって複数のステーションが分岐接続されている構成では、衝突の検出ができないので、この方式は使用できない。",
+      "エ": "フレームとしては任意長のビットが直列に送出されるので、フレーム長がオクテットの整数倍である必要はない。"
+    },
+    "answer": "ア",
+    "explanation": "送信開始前に伝送路が空いていても、伝搬遅延によって複数端末がほぼ同時に送信できます。衝突を検出すると送信を中断し、時間を置いて再送するため、衝突が増えるほど有効なデータを送る時間の割合が下がります。",
+    "choiceExplanations": {
+      "ア": "衝突が増えると再送や待機に時間を使うため、有効なデータを転送できる割合が下がります。",
+      "イ": "送信前の搬送波確認だけでは伝搬遅延中の同時送信を排除できず、送信開始後にも衝突は起こります。",
+      "ウ": "リピータハブで共有する構成でも衝突を検出でき、そのような共有伝送路で使われる方式です。",
+      "エ": "イーサネットのフレームはオクテット単位で構成され、任意のビット数でよいという説明は誤りです。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q11",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [
+      "伝送品質"
+    ],
+    "difficulty": 3,
+    "question": "伝送速度 64k ビット/秒の回線を使ってデータを連続送信したとき、平均して 100 秒に1回の1ビット誤りが発生した。この回線のビット誤り率は幾らか。",
+    "choices": {
+      "ア": "1.95×10^-8",
+      "イ": "1.56×10^-7",
+      "ウ": "1.95×10^-5",
+      "エ": "1.56×10^-4"
+    },
+    "answer": "イ",
+    "explanation": "100秒に送るビット数は64,000×100＝6,400,000です。このうち平均1ビットが誤るので、ビット誤り率は1÷6,400,000＝約1.56×10⁻⁷です。",
+    "choiceExplanations": {
+      "ア": "100秒に送るビット数は64,000×100＝6,400,000です。誤り1ビットをこの値で割ると1.56×10^-7であり、1.95×10^-8ではありません。",
+      "イ": "伝送速度64kビット/秒の回線で100秒間に送信される総ビット数は、64,000ビット/秒 × 100秒 = 6,400,000ビットです。この間に1ビットの誤りが発生したため、ビット誤り率は1ビット ÷ 6,400,000ビット = 1 / (6.4 × 10^6) = 1.5625 × 10^-7 となります。",
+      "ウ": "ビット誤り率は誤りビット数÷総送信ビット数です。100秒間に640万ビットで誤りが1なので、1/6,400,000＝約1.56×10^-7になります。",
+      "エ": "伝送速度のkは1,000倍なので毎秒64,000ビットです。100秒の640万ビットを分母にする必要があり、1.56×10^-4では総ビット数が1,000分の1になります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q12",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "組合せの数"
+    ],
+    "difficulty": 3,
+    "question": "パスワードに使用できる文字の種類の数を M、パスワードの文字数をn とするとき,設定できるパスワードの理論的な総数を求める数式はどれか。",
+    "choices": {
+      "ア": "M^n",
+      "イ": "M!/(M-n)!",
+      "ウ": "M!/(n!(M-n)!)",
+      "エ": "(M+n-1)!/(n!(M-1)!)"
+    },
+    "answer": "ア",
+    "explanation": "同じ文字を複数回使え、並び順が違えば別のパスワードです。各位置で独立にM通りを選べるので、n個の位置の選び方を掛け合わせるとMⁿ通りになります。",
+    "choiceExplanations": {
+      "ア": "各位置には独立にＭ通りがあり、それをｎ回掛けたＭのｎ乗が全パスワード数になります。",
+      "イ": "異なる文字を重複なしで順に選ぶ順列の数で、同じ文字を繰り返せるパスワードの条件に合いません。",
+      "ウ": "重複なく選ぶ組合せの数で、文字の順序を区別せず、繰返しも認めない点が設問と異なります。",
+      "エ": "重複組合せの数で、文字の使用回数は数えても並び順を区別しないため、パスワードの総数になりません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q13",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "リスク管理"
+    ],
+    "difficulty": 3,
+    "question": "JIS Q 31000:2010 (リスクマネジメント－原則及び指針)における、残留リスクの定義はどれか。",
+    "choices": {
+      "ア": "監査手続を実施しても監査人が重要な不備を発見できないリスク",
+      "イ": "業務の性質や本来有する特性から生じるリスク",
+      "ウ": "利益を生む可能性に内在する損失発生の可能性として存在するリスク",
+      "エ": "リスク対応後に残るリスク"
+    },
+    "answer": "エ",
+    "explanation": "例えばアクセス制御を強化して無権限アクセスの可能性を減らしても、設定ミスなどによる事故の可能性は残ります。このように、リスクへの対策を実施した後に残る分が残留リスクです。",
+    "choiceExplanations": {
+      "ア": "監査を実施しても重要な不備を見つけられないのは発見リスクの説明です。残留リスクは監査人の発見能力ではなく、対応を実施した後にも残っているリスクです。",
+      "イ": "業務の性質などに元々含まれるリスクは固有リスクの説明です。残留リスクは対策を行う前の性質ではなく、リスク対応を終えた後の状態で評価します。",
+      "ウ": "利益の機会に伴う損失の可能性という一般的なリスクの説明です。対応した後に残るという時間的な条件がなく、残留リスクの定義になっていません。",
+      "エ": "JIS Q 31000:2010における残留リスクとは、リスク対応策（リスクを低減、共有、回避など）を講じた後も、依然として残存するリスクのことを指します。リスクを完全に排除することは困難であるため、リスク対応後に残るリスクを認識し、受容可能かどうかを判断する必要があります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q14",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "クラウドの責任分担"
+    ],
+    "difficulty": 3,
+    "question": "NIST の定義によるクラウドサービスモデルのうち、クラウド利用企業の責任者がセキュリティ対策に関して表中の項番1と2の責務を負うが、項番3~5の責務を負わないものはどれか。\n\n| 項番 | 責務 |\n| --- | --- |\n| 1 | アプリケーションに対して、データのアクセス制御と暗号化の設定を行う。 |\n| 2 | アプリケーションに対して、セキュアプログラミングと脆弱性診断を行う。 |\n| 3 | DBMS に対して、修正プログラム適用と権限設定を行う。 |\n| 4 | OS に対して、修正プログラム適用と権限設定を行う。 |\n| 5 | ハードウェアに対して、アクセス制御と物理セキュリティ確保を行う。 |",
+    "choices": {
+      "ア": "HaaS",
+      "イ": "IaaS",
+      "ウ": "PaaS",
+      "エ": "SaaS"
+    },
+    "answer": "ウ",
+    "explanation": "項番1と2は利用企業が作るアプリケーションの対策です。DBMS、OS、ハードウェアを提供側が管理し、利用側がアプリケーションを管理する分担はPaaSに該当します。",
+    "choiceExplanations": {
+      "ア": "HaaSは機器を借りるサービスを指す呼び名で、NISTの三つの基本モデルには挙がりません。機器を借りるだけではアプリの土台まで提供されません。",
+      "イ": "IaaSでは仮想サーバなどを借りられますが、利用企業がその上のOSや管理ソフトを設定・更新します。項番3と4も担当に入ります。",
+      "ウ": "PaaSでは提供者がOSやアプリを動かす土台を管理します。利用企業は自分で作るアプリのアクセス制御や安全性を担当します。",
+      "エ": "SaaSでは完成したアプリを使います。利用企業にもデータや設定を守る役割はありますが、アプリ本体のプログラミングは通常担当しません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q15",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "Webアプリケーションの防御"
+    ],
+    "difficulty": 3,
+    "question": "ディレクトリトラバーサル攻撃はどれか。",
+    "choices": {
+      "ア": "OS の操作コマンドを利用するアプリケーションに対して、攻撃者が、OS のディレクトリ作成コマンドを渡して実行する。",
+      "イ": "SQL 文のリテラル部分の生成処理に問題があるアプリケーションに対して、攻撃者が、任意のSQL文を渡して実行する。",
+      "ウ": "シングルサインオンを提供するディレクトリサービスに対して、攻撃者が、不正に入手した認証情報を用いてログインし、複数のアプリケーションを不正使用する。",
+      "エ": "入力文字列からアクセスするファイル名を組み立てるアプリケーションに対して、攻撃者が、上位のディレクトリを意味する文字列を入力して、非公開のファイルにアクセスする。"
+    },
+    "answer": "エ",
+    "explanation": "ファイル参照を許可した範囲に制限できていないと、公開対象外のファイルにアクセスされるおそれがあります。ディレクトリトラバーサルで問題になるのは、このファイルパスの境界での検査です。",
+    "choiceExplanations": {
+      "ア": "OSコマンドインジェクションです。入力がディレクトリの作成命令として処理され、コマンドの実行権限が問題になります。",
+      "イ": "SQLインジェクションです。入力がデータベースへの命令として扱われるため、守るべき境界はSQL文の命令とデータの間にあります。",
+      "ウ": "不正に入手した認証情報によるなりすましです。ディレクトリサービスは認証や利用者情報を管理するもので、ここでファイルへのアクセス先は変わりません。",
+      "エ": "入力から作られたファイルパスが公開範囲を越えます。アクセス先が本来許可されたディレクトリに収まることを確認する対策が、この種類の攻撃に対応します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q16",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "ソフトウェア品質"
+    ],
+    "difficulty": 3,
+    "question": "JIS X 25010:2013 で規定されたシステム及びソフトウェア製品の品質副特性の説明のうち、信頼性に分類されるものはどれか。",
+    "choices": {
+      "ア": "製品又はシステムが、それらを運用操作しやすく、制御しやすくする属性をもっている度合い",
+      "イ": "製品若しくはシステムの一つ以上の部分への意図した変更が製品若しくはシステムに与える影響を総合評価すること、欠陥若しくは故障の原因を診断すること,又は修正しなければならない部分を識別することが可能であることについての有効性及び効率性の度合い",
+      "ウ": "中断時又は故障時に、製品又はシステムが直接的に影響を受けたデータを回復し、システムを希望する状態に復元することができる度合い",
+      "エ": "二つ以上のシステム、製品又は構成要素が情報を交換し、既に交換された情報を使用することができる度合い"
+    },
+    "answer": "ウ",
+    "explanation": "故障からの回復時に、影響を受けたデータを復元し、システムを希望する状態に戻せる度合いを回復性と呼びます。出題時のJIS X 25010では、この回復性が信頼性の副特性に位置付けられています。",
+    "choiceExplanations": {
+      "ア": "操作したり制御したりしやすい度合いは、使用性のうちの運用操作性です。故障の後にデータや動作を戻す能力とは別です。",
+      "イ": "変更の影響や故障の原因を効率よく調べられる度合いは、保守性のうちの解析性です。調査そのものと復旧の能力は区別します。",
+      "ウ": "故障などで使えなくても、影響を受けたデータを復元して希望の状態へ戻せる度合いは回復性であり、信頼性の一部です。",
+      "エ": "別のシステムと情報をやり取りし、受け取った情報を使える度合いは、互換性のうちの相互運用性として整理されます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q17",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "開発プラクティス"
+    ],
+    "difficulty": 3,
+    "question": "エクストリームプログラミング (XP)のプラクティスとして、適切なものはどれか。",
+    "choices": {
+      "ア": "1週間の労働時間は、チームで相談して自由に決める。",
+      "イ": "ソースコードの再利用は、作成者だけが行う。",
+      "ウ": "単体テストを終えたプログラムは、すぐに結合して、結合テストを行う。",
+      "エ": "プログラミングは1人で行う。"
+    },
+    "answer": "ウ",
+    "explanation": "XPの継続的インテグレーションでは、動作を単体テストで確認した変更をこまめに結合し、組み合わせた状態でもテストします。結合で初めて起こる不具合を、小さな変更の段階で発見できます。",
+    "choiceExplanations": {
+      "ア": "単に労働時間を自由に決めるのではなく、疲弊を避けて持続可能なペースを維持する考え方です。",
+      "イ": "コードを作成者だけの所有にするのではなく、チームで共同所有し改善できるようにします。",
+      "ウ": "単体テストを通した変更を早く統合し、結合時の問題を小さいうちに検出する継続的統合の実践です。",
+      "エ": "一人でのプログラミングを原則とせず、二人で確認しながら進めるペアプログラミングを用います。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q18",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "工程計画"
+    ],
+    "difficulty": 3,
+    "question": "PERT図で表されるプロジェクトにおいて、プロジェクト全体の所要日数を 1 日短縮できる施策はどれか。",
+    "choices": {
+      "ア": "作業BとFを1日ずつ短縮する。",
+      "イ": "作業Bを1日短縮する。",
+      "ウ": "作業Iを1日短縮する。",
+      "エ": "作業Jを1日短縮する。"
+    },
+    "answer": "エ",
+    "explanation": "図で所要日数を決める最長経路はA→C→G→Jの16日です。Jを1日短くするとこの経路は15日になります。Iを通る経路は最長でも14日なので、全体の所要日数も15日になります。",
+    "choiceExplanations": {
+      "ア": "BとFを縮めると14日の二つの経路は短くなりますが、最長のA→C→G→Jにはどちらも含まれず、16日が残ります。",
+      "イ": "Bは14日掛かるA→B→E→Iにあります。そこだけ13日にしても、Jで終わる16日の経路は変わらず、全体も変わりません。",
+      "ウ": "Iは上側の二つの経路に共通ですが、どちらも14日です。16日掛かる下側の経路には入らないので、全体は短くなりません。",
+      "エ": "Jを縮めると最長のA→C→G→Jが16日から15日になります。ほかは最長でも14日なので、全体を15日にできます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2015h-am1-q18.png"
+    ],
+    "imageAltTexts": [
+      "作業AからJのつながりと所要日数を示すPERT図"
+    ],
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q19",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "プロジェクトのリスク"
+    ],
+    "difficulty": 3,
+    "question": "プロジェクトマネジメントにおけるリスクの対応例のうち、PMBOK のリスク対応戦略の一つである転嫁に該当するものはどれか。",
+    "choices": {
+      "ア": "あるサブプロジェクトの損失を、他のサブプロジェクトの利益と相殺する。",
+      "イ": "個人情報の漏えいが起こらないように、システムテストで使用する本番データの個人情報部分はマスキングする。",
+      "ウ": "損害の発生に備えて、損害賠償保険を掛ける。",
+      "エ": "取引先の業績が悪化して、信用に不安があるので、新規取引を止める。"
+    },
+    "answer": "ウ",
+    "explanation": "損害が発生したときの金銭負担の一部を、保険料と引き換えに保険会社に引き受けてもらいます。発生確率自体を下げる対策とは異なり、発生した場合の負担先を変えるので転嫁です。",
+    "choiceExplanations": {
+      "ア": "別案件の利益との相殺は企業内で損失を負担する処理で、第三者へリスク負担を移す対応ではありません。負のリスクの転嫁は、保険や契約によって損失の負担を第三者へ移す対応戦略です。",
+      "イ": "システムテストで使う本番データの個人情報部分をマスキングし、漏えいを防ぐ対応です。保険などで損失の負担を第三者へ移す転嫁には該当しません。",
+      "ウ": "損害賠償保険を利用すれば、事故時の金銭的な損失負担を保険会社へ移すことができます。負のリスクの転嫁は、保険や契約によって損失の負担を第三者へ移す対応戦略です。",
+      "エ": "新規取引をやめるのはリスクを生む活動を行わない回避であり、損失負担を他者に移す転嫁ではありません。負のリスクの転嫁は、保険や契約によって損失の負担を第三者へ移す対応戦略です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q20",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "サービス品質"
+    ],
+    "difficulty": 3,
+    "question": "ITIL の可用性管理プロセスにおいて、ITサービスの可用性と信頼性の管理に関わるKPIとして用いるものはどれか。",
+    "choices": {
+      "ア": "サービスの中断回数",
+      "イ": "災害を想定した復旧テストの回数",
+      "ウ": "処理能力不足に起因するインシデントの数",
+      "エ": "目標を達成できなかったSLAの項目数"
+    },
+    "answer": "ア",
+    "explanation": "サービスの中断回数を記録すれば、利用できない状態がどの程度の頻度で起きるかを追えます。中断時間も併せて測ると、提供時間のうち利用可能だった割合も評価できます。",
+    "choiceExplanations": {
+      "ア": "ITILの可用性管理プロセスは、ITサービスが必要なときに利用可能であること（可用性）と、中断なく機能し続けること（信頼性）を確保することを目指します。サービスの中断回数は、これらの目標がどの程度達成されているかを直接的に示す重要な指標であり、KPIとして適切です。",
+      "イ": "災害を想定した復旧テストはITサービス継続性管理などに関わる指標です。通常のサービスの可用性や信頼性は、実際の中断回数や時間などで直接評価します。",
+      "ウ": "処理能力の不足はキャパシティ管理に関わる指標です。可用性・信頼性の管理では、サービスがどの程度中断せず稼働したかを示す中断回数などを用います。",
+      "エ": "SLAの項目には性能や支援など様々な内容が含まれ、未達数だけでは可用性に限定できません。サービスの中断回数は可用性と信頼性をより直接表します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q21",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "入力統制"
+    ],
+    "difficulty": 3,
+    "question": "インプットコントロールの監査で、エディットバリデーションチェックが正しく機能しているかどうかの検証方法として、適切なものはどれか。",
+    "choices": {
+      "ア": "許可された担当者以外はログインできないことを試行する。",
+      "イ": "実際に例外データや異常データの入力を行う。",
+      "ウ": "入力原票の承認印を確認する。",
+      "エ": "入力対象データの件数とプルーフリスト上の合計件数を照合する。"
+    },
+    "answer": "イ",
+    "explanation": "桁数が規定外のデータや、許容範囲を超えた値をテスト入力します。設定したエラーが出るかを観察すれば、入力内容を検査するプログラムが期待どおり働くか確認できます。",
+    "choiceExplanations": {
+      "ア": "ログインできる人の制限はアクセスコントロールの検証で、入力データの妥当性チェックとは違います。",
+      "イ": "不正な形式や範囲外の値を実際に入力し、拒否やエラー表示が仕様どおりに働くかを確かめます。",
+      "ウ": "原票の承認印は入力の承認手続の証跡であり、プログラムによる値のチェックの動作は確認できません。",
+      "エ": "件数の照合は入力の完全性の確認で、個々の値や形式の妥当性を判定する機能の検証ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q22",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "バックアップ監査"
+    ],
+    "difficulty": 3,
+    "question": "業務データのバックアップが自動取得されている場合、日次バックアップデータが継続的に取得されているかどうかをシステム監査人が検証する手続として、適切なものはどれか。",
+    "choices": {
+      "ア": "バックアップジョブの再実施",
+      "イ": "バックアップジョブの設定内容及びジョブの実行結果ログの閲覧",
+      "ウ": "バックアップデータからのリカバリテストの実施",
+      "エ": "バックアップ媒体やバックアップ装置の観察"
+    },
+    "answer": "イ",
+    "explanation": "ジョブの設定で日次の実行が予定されていることを確認し、複数日分の実行結果ログで各回の完了を確認します。設定は計画を、ログは実際の取得状況を示します。",
+    "choiceExplanations": {
+      "ア": "今ジョブを再実行できても、過去の日次処理が毎日成功したことを確かめる証拠にはなりません。",
+      "イ": "日次の起動設定と各日の実行結果ログを確認すれば、予定と実績の両面から継続取得を検証できます。",
+      "ウ": "復元できるかのテストはバックアップの利用可能性を確かめますが、日次取得の継続性を直接示しません。",
+      "エ": "媒体や装置の現物があっても、毎日のジョブが実行され正常終了した証拠にはなりません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q23",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "投資評価"
+    ],
+    "difficulty": 3,
+    "question": "情報戦略の投資効果を評価するとき、利益額を分子に、投資額を分母にして算出するものはどれか。",
+    "choices": {
+      "ア": "EVA",
+      "イ": "IRR",
+      "ウ": "NPV",
+      "エ": "ROI"
+    },
+    "answer": "エ",
+    "explanation": "投資した金額を基準に、どれだけの利益を生んだかを示す比率がROIです。例えば200万円を投じて30万円の利益なら、30÷200＝15％です。",
+    "choiceExplanations": {
+      "ア": "ＥＶＡは資本コストを考慮する経済的付加価値の指標で、利益を投資額で割る比率とは異なります。",
+      "イ": "ＩＲＲは投資の正味現在価値を０にする割引率であり、利益額と投資額の単純な比率ではありません。",
+      "ウ": "ＮＰＶは将来のキャッシュフローを現在価値に換算した正味額で、利益を投資で割った比率ではありません。",
+      "エ": "ＲＯＩは投資額に対する利益の割合であり、設問の利益額を分子、投資額を分母とする算式に一致します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q24",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "企業の情報化"
+    ],
+    "difficulty": 3,
+    "question": "エンタープライズアーキテクチャ (EA)を説明したものはどれか。",
+    "choices": {
+      "ア": "オブジェクト指向設計を支援する様々な手法を統一して標準化したものであり、クラス図などのモデル図によってシステムの分析や設計を行うための技法である。",
+      "イ": "概念データモデルを、エンティティ,リレーションシップで表現することによって、データ構造やデータ項目間の関係を明らかにするための技法である。",
+      "ウ": "各業務と情報システムを、ビジネス、データ、アプリケーション、テクノロジの四つの体系で分析し、全体最適化の観点から見直すための技法である。",
+      "エ": "企業のビジネスプロセスを、データフロー,プロセス、ファイル、データ源/データ吸収の四つの基本要素で抽象化して表現するための技法である。"
+    },
+    "answer": "ウ",
+    "explanation": "EAでは、業務、データ、アプリケーション、技術基盤をそれぞれ整理し、相互の関係を把握します。複数部門のシステムの重複を見直すなど、企業全体を対象に最適化を進める方法です。",
+    "choiceExplanations": {
+      "ア": "クラス図などでオブジェクト指向の分析や設計を行うＵＭＬの説明で、企業全体の体系の整理ではありません。",
+      "イ": "エンティティと関連でデータ構造を表すＥＲモデルの説明で、業務や技術を含む全体最適化の枠組みではありません。",
+      "ウ": "業務、データ、アプリケーション、技術の各体系の関係を整理し、部分最適を避けて全体を見直します。",
+      "エ": "データフロー、処理、データストア、外部実体で表すＤＦＤの説明で、ＥＡの四つの体系とは違います。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q25",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "IT投資"
+    ],
+    "difficulty": 3,
+    "question": "IT 投資ポートフォリオの目的はどれか。",
+    "choices": {
+      "ア": "IT 投資を事業別,システム別、ベンダ別,品目別などに分類して、経年推移や構成比率の変化などを分析し、投資額削減の施策を検討する。",
+      "イ": "個別のIT投資案件について、情報戦略との適合性,投資額や投資効果の妥当性,投資リスクの明確性などの観点から投資判断を行う。",
+      "ウ": "個別プロジェクトの計画、実施、完了に応じて、IT 投資の事前評価,中間評価,事後評価を一貫して行い、戦略目標に対する達成度を評価する。",
+      "エ": "投資リスクや投資価値の類似性で分類したカテゴリごとのIT投資について、企業レベルで最適な資源配分を行う。"
+    },
+    "answer": "エ",
+    "explanation": "効果とリスクで複数の投資案件を分類し、どの分類に人員や資金をどの程度振り向けるかを企業全体で決めます。個別案件の採否や進捗とは異なる、投資全体の配分の判断です。",
+    "choiceExplanations": {
+      "ア": "投資額の推移や費目の分析だけでは、価値とリスクに基づく企業全体の資源配分の最適化になりません。",
+      "イ": "個別案件の採否を決める事前評価の説明で、複数カテゴリへの配分を全社で調整する目的とは異なります。",
+      "ウ": "案件の段階ごとに評価するライフサイクル管理の説明で、投資群全体の構成を最適化する説明ではありません。",
+      "エ": "投資を価値やリスクで分類し、各カテゴリの構成を検討して全社として望ましい配分を行います。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q26",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 26,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "市場と競争"
+    ],
+    "difficulty": 3,
+    "question": "コモディティ化の説明はどれか。",
+    "choices": {
+      "ア": "革新的な発明に基づいて、従来は市場に存在しなかった製品を開発し、市場に投入すること",
+      "イ": "技術革新によって、後発製品が先発製品の市場を衰退させること",
+      "ウ": "技術の成熟などによって、他社製品との差別化が価格以外の点で困難になること",
+      "エ": "市場での価格競争を避けるために、他社製品とは異なる機能をもった製品を開発し、販売すること"
+    },
+    "answer": "ウ",
+    "explanation": "技術が成熟して各社の製品が似た機能や品質を備えると、利用者には製品間の差が見えにくくなります。その結果、価格が主な比較軸となる現象をコモディティ化と呼びます。",
+    "choiceExplanations": {
+      "ア": "従来にない革新的な製品の市場投入はイノベーションであり、製品間の差が薄れる現象ではありません。",
+      "イ": "後発技術が先発技術を代替する現象の説明で、同種製品の差別化が難しくなることとは別です。",
+      "ウ": "技術が成熟して他社も同水準の製品を作れるようになると、価格以外で差を付けにくくなります。",
+      "エ": "独自機能による差別化の戦略であり、価格以外の違いが乏しくなるコモディティ化への対抗策に相当します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q27",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 27,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "技術革新"
+    ],
+    "difficulty": 3,
+    "question": "プロセスイノベーションに関する記述として、適切なものはどれか。",
+    "choices": {
+      "ア": "競争を経て広く採用され、結果として事実上の標準となる。",
+      "イ": "製品の品質を向上する革新的な製造工程を開発する。",
+      "ウ": "独創的かつ高い技術を基に革新的な新製品を開発する。",
+      "エ": "半導体の製造プロセスをもっている企業に製造を委託する。"
+    },
+    "answer": "イ",
+    "explanation": "製造工程に新しい手法を導入して製品の品質を高める例では、革新の対象は作り方です。工程の刷新によるこの改善がプロセスイノベーションに当たります。",
+    "choiceExplanations": {
+      "ア": "競争の結果として定着する事実上の標準、デファクトスタンダードの説明で、工程の革新ではありません。",
+      "イ": "製造工程を革新して品質を高めることは、生産プロセスの変更によって価値を生む例です。",
+      "ウ": "新しい製品を生み出すのはプロダクトイノベーションで、製造工程の革新とは区別します。",
+      "エ": "製造能力を持つ他社への外部委託であり、委託するだけでは製造方法の革新が起きたとはいえません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q28",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 28,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [
+      "企業間データ交換"
+    ],
+    "difficulty": 3,
+    "question": "EDI を実施するための情報表現規約で規定されるべきものはどれか。",
+    "choices": {
+      "ア": "企業間の取引の契約内容",
+      "イ": "システムの運用時間",
+      "ウ": "伝送制御手順",
+      "エ": "メッセージの形式"
+    },
+    "answer": "エ",
+    "explanation": "受注情報を交換する両社が、例えば品目番号や数量の項目と順序を共通に決めておけば、同じ意味で読み取れます。情報表現規約がそろえるのは、こうした交換メッセージの形式です。",
+    "choiceExplanations": {
+      "ア": "取引条件などの契約内容は取引の基本的な合意に関するもので、データの表現形式そのものではありません。",
+      "イ": "運用時間はシステムの運用に関する取り決めで、メッセージの構造を定める情報表現とは違います。",
+      "ウ": "伝送制御手順は通信のやり取りに関する規約であり、メッセージ内のデータの表し方とは層が違います。",
+      "エ": "項目の並び、長さ、符号などのメッセージ形式を統一すれば、相手企業が同じ意味でデータを解釈できます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q29",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 29,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "品質管理"
+    ],
+    "difficulty": 3,
+    "question": "横軸にロットの不良率、縦軸にロットの合格率をとり、抜取検査でのロットの品質とその合格率との関係を表したものはどれか。",
+    "choices": {
+      "ア": "OC曲線",
+      "イ": "バスタブ曲線",
+      "ウ": "ポアソン分布",
+      "エ": "ワイブル分布"
+    },
+    "answer": "ア",
+    "explanation": "同じ抜取方法でも、ロットの不良率が高いほど不良品が見つかりやすく、合格しにくくなります。不良率と合格確率のこの関係を検査方式ごとに描くのがOC曲線です。",
+    "choiceExplanations": {
+      "ア": "ＯＣ曲線はロットの不良率と合格確率を対応させ、検査方式の選別能力を示す曲線です。",
+      "イ": "バスタブ曲線は製品の使用時間に伴う故障率の変化であり、ロット不良率と合格率の関係ではありません。",
+      "ウ": "ポアソン分布は一定区間の事象の発生回数を表す分布で、設問の検査特性を表す曲線の名称ではありません。",
+      "エ": "ワイブル分布は寿命や故障時間などの分析に用いる分布で、ロット不良率を横軸にする検査特性の名称ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am1-q30",
+    "exam": "es",
+    "session": "am1",
+    "year": 2015,
+    "season": "spring",
+    "qNumber": 30,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "ソフトウェアの権利"
+    ],
+    "difficulty": 3,
+    "question": "A社は顧客管理システムの開発を、情報システム子会社である B社に委託し、B社は要件定義を行った上で、設計・プログラミング・テストまでを、協力会社である C社に委託した。C社ではD社員にその作業を担当させた。このとき、開発したプログラムの著作権はどこに帰属するか。ここで、関係者の間には、著作権の帰属に関する特段の取決めはないものとする。",
+    "choices": {
+      "ア": "A社",
+      "イ": "B社",
+      "ウ": "C社",
+      "エ": "D社員"
+    },
+    "answer": "ウ",
+    "explanation": "プログラムはC社の発意に基づき、D社員が職務上作成しています。著作権法第15条第2項の職務著作に当たり、特段の取決めがないという設問の条件ではC社が著作者になります。",
+    "choiceExplanations": {
+      "ア": "Ａ社は最初の発注者ですが、開発費用の支払や委託だけでプログラムの著作権を取得するわけではありません。",
+      "イ": "Ｂ社は要件定義と再委託を行っていますが、Ｃ社が作成するプログラムの権利を自動取得するわけではありません。",
+      "ウ": "Ｃ社の業務として社員がプログラムを作るため、職務著作の前提では著作権はＣ社に帰属します。",
+      "エ": "実際に作業した社員でも、会社の職務として作成するプログラムは職務著作の扱いとなり、個人帰属とはなりません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  }
+]

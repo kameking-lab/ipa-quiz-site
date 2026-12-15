@@ -1,0 +1,211 @@
+[
+  {
+    "id": "au-2013h-am1-q3",
+    "exam": "au",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "並列処理",
+      "同期"
+    ],
+    "difficulty": 3,
+    "question": "流れ図に示す処理の動作の記述として，適切なものはどれか。ここで，二重線は並列処理の同期を表す。",
+    "choices": {
+      "ア": "ABC又はACBを実行してデッドロックになる。",
+      "イ": "AB又はACを実行してデッドロックになる。",
+      "ウ": "Aの後にBC又はCB，BC又はCB，…と繰り返して実行する。",
+      "エ": "Aの後にBの無限ループ又はCの無限ループになる。"
+    },
+    "answer": "ウ",
+    "explanation": "Aの後でBとCの両方に分岐します。下の二重線では，早く終わった側がもう一方の終了を待ちます。両方がそろうとそれぞれの処理の直前に戻るため，BとCは一組ずつ繰り返されます。",
+    "choiceExplanations": {
+      "ア": "下側の同期点にBとCの両方が到着すれば処理を再開できるため，1回目で停止しません。",
+      "イ": "上側の二重線からBとCの両方が開始されるため，B又はCの片方だけが実行される流れではありません。",
+      "ウ": "Aの後は各回でBとCの両方を実行する構造です。実行順にかかわらず両方の完了を待ってから次の回へ進みます。",
+      "エ": "BとCにはそれぞれ戻り矢印がありますが，下側の二重線で同期するため，片方だけが次の回へ進み続けることはありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2013h-am1-q3.png"
+    ],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成25年度春期 高度試験共通 午前I 問3」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "au-2013h-am1-q7",
+    "exam": "au",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "値呼出し",
+      "参照呼出し"
+    ],
+    "difficulty": 3,
+    "question": "メインプログラムを実行した後，メインプログラムの変数X，Yの値は幾つになるか。ここで，仮引数Xは値呼出し（call by value），仮引数Yは参照呼出し（call by reference）であるとする。\n\nメインプログラム\n\n```text\nX=2;\nY=2;\nadd(X,Y);\n```\n\n手続 add(X,Y)\n\n```text\nX=X+Y;\nY=X+Y;\nreturn;\n```",
+    "choices": {
+      "ア": "X＝2，Y＝4",
+      "イ": "X＝2，Y＝6",
+      "ウ": "X＝4，Y＝2",
+      "エ": "X＝4，Y＝6"
+    },
+    "answer": "イ",
+    "explanation": "手続の1行目で仮引数Xは2＋2＝4になります。値呼出しなので，この変更はメインのXに及びません。次の行では更新後の仮引数Xを使ってYに4＋2＝6を代入します。Yは参照呼出しなので，メインのYも6になります。",
+    "choiceExplanations": {
+      "ア": "Yへの代入では変更後の仮引数X＝4を使います。手続を呼んだときのX＝2をそのまま加える計算にはなりません。",
+      "イ": "値呼出しのXは呼出し元の2のままです。参照呼出しのYは2行目の代入を反映して6になります。",
+      "ウ": "Xの4は手続内の値です。一方，Yの代入は呼出し元にも反映されるため，Yは2のままにはなりません。",
+      "エ": "Y＝6は正しい計算結果です。X＝4は仮引数だけの更新なので，メインのXは2です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成25年度春期 高度試験共通 午前I 問7」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "au-2013h-am1-q16",
+    "exam": "au",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "ソフトウェア開発",
+    "topicTags": [
+      "UML",
+      "クラス図",
+      "多重度"
+    ],
+    "difficulty": 3,
+    "question": "図は「顧客が商品を注文する」を表現したUMLのクラス図である。「顧客が複数の商品をまとめて注文する」を表現したクラス図はどれか。ここで，「注文明細」は一つの注文に含まれる1種類の商品に対応し，「注文」は複数の「注文明細」を束ねた一つの注文に対応する。\n\n顧客(1) ─ (0..*)注文(0..*) ─ (1)商品\n\n「─」は関連，「◆」はコンポジションの全体側を示す。多重度の1は必ず1，0..*は0以上，1..*は1以上を表す。",
+    "choices": {
+      "ア": "顧客(1) ─ (0..*)注文　／　注文(1) ◆─ (1..*)注文明細　／　注文明細(0..*) ─ (1)商品",
+      "イ": "顧客(1) ─ (0..*)注文　／　注文(1..*) ─◆ (1)注文明細　／　注文明細(0..*) ─ (1)商品",
+      "ウ": "顧客(1) ─ (0..*)注文明細　／　注文(1) ◆─ (1..*)注文明細　／　注文(0..*) ─ (1)商品",
+      "エ": "顧客(1) ─ (0..*)注文明細　／　注文(1..*) ─◆ (1)注文明細　／　注文(0..*) ─ (1)商品"
+    },
+    "answer": "ア",
+    "explanation": "1人の顧客は0件以上の注文を行い，各注文は1人の顧客に属します。注文が全体で，その中に1件以上の注文明細が入ります。商品は注文明細1件につき1種類なので，商品への関連は注文明細に結び付きます。",
+    "choiceExplanations": {
+      "ア": "ひし形が注文側にあり，1件の注文に1件以上の明細が対応します。顧客と商品への関連もそれぞれ注文と明細に付いています。",
+      "イ": "ひし形が注文明細側にあるため，明細が全体として扱われます。多重度も明細1件に注文が1件以上対応する表現です。",
+      "ウ": "商品への関連が注文に付いており，注文1件に1種類の商品しか対応できません。顧客も注文ではなく明細に対応しています。",
+      "エ": "明細側のひし形は全体と部分を逆にしています。また，商品への関連が注文についているため，明細ごとに商品を対応させられません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=9",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成25年度春期 高度試験共通 午前I 問16」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "au-2013h-am1-q23",
+    "exam": "au",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "KPI",
+      "業務改善"
+    ],
+    "difficulty": 3,
+    "question": "物流業務において，10％の物流コストの削減の目標を立てて，図のような業務プロセスの改善活動を実施している。図中のcに相当する活動はどれか。",
+    "choices": {
+      "ア": "CSF（Critical Success Factor）の抽出",
+      "イ": "KGI（Key Goal Indicator）の設定",
+      "ウ": "KPI（Key Performance Indicator）の設定",
+      "エ": "MBO（Management by Objectives）の導入"
+    },
+    "answer": "ウ",
+    "explanation": "図のcでは「在庫日数7日以内」「誤出荷率3％以内」と，改善の進み具合を数値で追える指標を決めています。最終目標に至る業務の成果を測る指標がKPIです。",
+    "choiceExplanations": {
+      "ア": "CSFは目標達成に欠かせない要因です。図の「在庫の削減」「誤出荷の削減」が該当し，それを測る数値を決めるcは次の段階です。",
+      "イ": "KGIは最終目標の達成を測る指標です。この図なら「10％の物流コストの削減」に対応し，在庫日数や誤出荷率とは役割が異なります。",
+      "ウ": "在庫日数と誤出荷率に基準値を置くことで，コスト削減につながる業務の改善状況を定量的に確認できます。",
+      "エ": "MBOは目標による管理の仕組みです。cで行うのは人や組織の目標管理の導入ではなく，改善活動を測る指標の設定です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2013h-am1-q23.png"
+    ],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成25年度春期 高度試験共通 午前I 問23」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "au-2013h-am1-q29",
+    "exam": "au",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 29,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "意思決定",
+      "マクシミン原理"
+    ],
+    "difficulty": 3,
+    "question": "経営会議で来期の景気動向を議論したところ，景気は悪化する，横ばいである，好転するという三つの意見に完全に分かれてしまった。来期の投資計画について，積極的投資，継続的投資，消極的投資のいずれかに決定しなければならない。表の予想利益については意見が一致した。意思決定に関する記述のうち，適切なものはどれか。\n\n予想利益（万円）\n\n| 投資計画 ＼ 景気動向 | 悪化 | 横ばい | 好転 |\n|---|---:|---:|---:|\n| 積極的投資 | 50 | 150 | 500 |\n| 継続的投資 | 100 | 200 | 300 |\n| 消極的投資 | 400 | 250 | 200 |",
+    "choices": {
+      "ア": "混合戦略に基づく最適意思決定は，積極的投資と消極的投資である。",
+      "イ": "純粋戦略に基づく最適意思決定は，積極的投資である。",
+      "ウ": "マクシマックス原理に基づく最適意思決定は，継続的投資である。",
+      "エ": "マクシミン原理に基づく最適意思決定は，消極的投資である。"
+    },
+    "answer": "エ",
+    "explanation": "公式の解答はエです。各投資計画の最小利益は順に50万円，100万円，200万円なので，一つの計画についてマクシミン原理を適用すると消極的投資になります。",
+    "choiceExplanations": {
+      "ア": "最悪時の期待利益を最大化する混合戦略を許すと，積極的投資を12.5％，消極的投資を87.5％とする配分で最小期待利益は237.5万円になります。この解釈については要確認です。",
+      "イ": "純粋戦略は一つの計画を選ぶことを指します。どの計画が最適かは利益を比較する基準によって異なります。",
+      "ウ": "各計画の最大利益は順に500万円，300万円，400万円です。マクシマックスの基準では最大の500万円を持つ積極的投資になります。",
+      "エ": "各計画の最小利益のうち最大は消極的投資の200万円です。これが公式解答のマクシミン原理に当たります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "publicAllowed": false,
+    "needsReview": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=15",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成25年度春期 高度試験共通 午前I 問29」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  }
+]

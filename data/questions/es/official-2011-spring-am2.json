@@ -1,0 +1,979 @@
+[
+  {
+    "id": "es-2011h-am2-q1",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "プロセッサ",
+    "topicTags": [
+      "タイマクロックの分周"
+    ],
+    "difficulty": 4,
+    "question": "16ビットのダウンカウントのカウンタを用い，そのカウンタの値が0になると割込みを発生するハードウェアタイマがある。カウンタに初期値として10進数の150をセットしてタイマをスタートすると，最初の割込みが発生するまでの時間は何マイクロ秒か。ここで，タイマクロックは16MHzを32分周したものとする。",
+    "choices": {
+      "ア": "0.3",
+      "イ": "2",
+      "ウ": "150",
+      "エ": "300"
+    },
+    "answer": "エ",
+    "explanation": "分周後は 16 MHz ÷ 32 = 500 kHz で、1 カウントに 2 μs 掛かる。初期値 150 から 0 までの 150 カウントで初回割込みが発生するので、150 × 2 = 300 μs となる。",
+    "choiceExplanations": {
+      "ア": "約 0.3 μs は分周係数を逆向きに使って周期を約 0.002 μs とした場合に近い。分周はクロックを遅くする。",
+      "イ": "2 μs は1カウントの周期であり、初期値 150 からは 150 周期を要する。",
+      "ウ": "150 はカウント数であり、時間に換算するには周期 2 μs を掛ける。",
+      "エ": "500 kHz の周期 2 μs が 150 回続くため、300 μs になる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問1",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2011h-am2-q2",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "プロセッサ",
+    "topicTags": [
+      "キャッシュのミスペナルティ"
+    ],
+    "difficulty": 3,
+    "question": "セットアソシアティブ方式のキャッシュメモリを含めたメモリシステムの平均メモリアクセス時間を短縮するために行う対策のうち，ライト時のミスペナルティを増加させるものはどれか。",
+    "choices": {
+      "ア": "ウェイ数を増加させる。",
+      "イ": "エントリ数を増やす。",
+      "ウ": "仮想アドレス変換時間をなくす。",
+      "エ": "ブロックサイズを大きくする。"
+    },
+    "answer": "エ",
+    "explanation": "ミスペナルティは、ミスした1回に対して下位メモリとの転送などで余分に掛かる時間である。ブロックが大きいと取り込むデータ量が増え、置換え時に更新済みブロックを書き戻す量も増え得る。",
+    "choiceExplanations": {
+      "ア": "ウェイを増やすと同じセットに複数のブロックを保持でき、競合ミスを抑えやすい。補充ブロックの大きさは変わらない。",
+      "イ": "エントリ増加は保持容量を増やし、容量不足によるミスを減らし得る。ミス1回の転送量は増えない。",
+      "ウ": "アドレス変換を省けば参照時の処理時間を減らせる。ブロックの補充や書戻しを増やす操作ではない。",
+      "エ": "下位メモリとの転送単位が大きくなり、ライトミス時の補充や置換えによる追加時間が延びる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問2",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q3",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "プロセッサ",
+    "topicTags": [
+      "バス調停"
+    ],
+    "difficulty": 3,
+    "question": "バスプロトコルに関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "バスアービタがバスの調停を行い，調停の結果，使用権を取得した装置がバスを使用する。",
+      "イ": "バススレーブがアドレスを出力して，転送相手の装置及びその装置内の転送対象を指定する。",
+      "ウ": "バススレーブは，バスを使用したデータ転送が終了すると，各信号線の駆動を停止する。",
+      "エ": "バスマスタが，バスを時分割で使用するように調停を行うことによって，複数の装置がバスを使用できる。"
+    },
+    "answer": "ア",
+    "explanation": "複数の装置が共有バスを要求したときはバスアービタが競合を解決する。使用権を得た装置がバスマスタとして転送を開始する。",
+    "choiceExplanations": {
+      "ア": "バスアービタが要求を調停し、許可を受けた装置がバスを駆動する。",
+      "イ": "相手のアドレスを出すのは転送を開始したマスタである。スレーブは選択されたアドレスに応答する。",
+      "ウ": "スレーブが解放するのは自分が駆動した応答用の信号線であり、マスタが駆動する信号線はマスタが制御する。",
+      "エ": "共用バスの使用権を割り当てる役割はバスアービタにある。バスマスタは得た使用権を使って転送を行う。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問3",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q4",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "多重割込み"
+    ],
+    "difficulty": 3,
+    "question": "多重にハードウェア割込みが発生する組込みシステムにおける ISR（Interrupt Service Routine）の処理の説明のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "ISR 処理時間が長い順に高い割込み優先度を与えると、システム全体のリアルタイム応答性が向上する。",
+      "イ": "ISR 処理中に、ほかの割込み要求を抑止する場合は、セマフォを用いる。",
+      "ウ": "最大割込み処理時間は、すべての ISR 処理時間の合計であり、最も優先度の高い割込みが発生してから、その ISR 処理の完了までの時間に相当する。",
+      "エ": "低い優先度の割込みによる ISR 処理中に割込み禁止を行うと、その間に発生した高い優先度の割込みに対する ISR 応答時間は長くなる。"
+    },
+    "answer": "エ",
+    "explanation": "割込みを禁止している区間は、優先度が高い割込みも処理を開始できない。割込みがその区間で到着すると、解除されるまでの待ち時間が応答時間に加わる。",
+    "choiceExplanations": {
+      "ア": "優先度は処理の緊急性や期限に基づいて決める。長い処理を高優先度にすると、短く緊急な処理が待たされる場合がある。",
+      "イ": "ISRへの割込みを抑止するのはプロセッサなどの割込みマスクである。セマフォは共有資源の競合を調整する。",
+      "ウ": "最高優先度の割込みが他の全 ISR の完了を待つわけではない。応答時間には割込み禁止区間や先行処理の条件が効く。",
+      "エ": "低優先度の ISR が割込みを禁止していれば、高優先度の ISR も解除を待つため応答は遅くなる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問4",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q5",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "画面メモリ"
+    ],
+    "difficulty": 4,
+    "question": "1画素当たり 24 ビットのカラー情報をビデオメモリに記憶する場合、横 1,024 画素、縦 768 画素の画面表示に必要なメモリ量は、約何 M バイトか。ここで、1 M バイトは 10^6 バイトとする。",
+    "choices": {
+      "ア": "0.8",
+      "イ": "2.4",
+      "ウ": "6.3",
+      "エ": "18.9"
+    },
+    "answer": "イ",
+    "explanation": "24 ビットは 3 バイトである。必要な容量は 1,024 × 768 × 3 = 2,359,296 バイトで、10⁶ バイトを 1 M バイトとすると約 2.4 M バイトになる。",
+    "choiceExplanations": {
+      "ア": "約 0.8 M バイトは 1 画素を 1 バイトとして計算した値であり、24 ビットの色を格納できない。",
+      "イ": "画素数 786,432 に 3 バイトを掛け、10⁶ で割ると約 2.4 になる。",
+      "ウ": "24 ビットをバイトに換算すると 3 バイトなので、6.3 M バイトには達しない。",
+      "エ": "18.9 はおおよその M ビット数である。M バイトにするには 8 で割る。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問5",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2011h-am2-q6",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "信頼度"
+    ],
+    "difficulty": 4,
+    "question": "故障発生率が 1.0×10^-6 回／秒である機器 10,000 台が稼働している。330 時間経過後に、故障していない機器の平均台数に最も近いものはどれか。ここで、故障発生率は経過時間によらず一定で、故障した機器は修理しない。また、必要であれば、故障発生率を λ 回／秒、稼働時間を t 秒とする次の指数関数のグラフから値を読み取って、計算に使用してよい。",
+    "choices": {
+      "ア": "3,000",
+      "イ": "5,000",
+      "ウ": "7,000",
+      "エ": "9,000"
+    },
+    "answer": "ア",
+    "explanation": "330 時間は 1,188,000 秒で、λt は 1.188 になる。生存率 exp(−1.188) は約 0.305 なので、10,000 台のうち故障していない機器の平均は約 3,050 台である。",
+    "choiceExplanations": {
+      "ア": "生存率は約 30.5% なので、3,000 台が最も近い。",
+      "イ": "5,000 台に対応する生存率は 50% で、λt = 1.188 に対する約 30.5% より高い。",
+      "ウ": "7,000 台は 70% が残る計算になる。約 70% はこの条件では故障した側の割合に近い。",
+      "エ": "9,000 台は 90% が残る状態で、故障率と 330 時間から得られる生存率を大きく超える。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問6",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa/es/2011-spring-am2/q06.webp"
+    ],
+    "imageAltTexts": [
+      "指数関数 F(t) = exp(−λt)。横軸 λt は 0 から 3.5、縦軸 F(t) は 0 から 1.0。"
+    ],
+    "isCalculation": true
+  },
+  {
+    "id": "es-2011h-am2-q7",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "リアルタイムOS"
+    ],
+    "difficulty": 3,
+    "question": "リアルタイムOSにおけるコンテキストの使用方法に関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "アプリケーションタスクを，アプリケーションタスク共有のコンテキストで実行させる。",
+      "イ": "アプリケーションタスクを，カーネルのコンテキストで実行させる。",
+      "ウ": "カーネルを，アプリケーションタスクのコンテキストで実行させる。",
+      "エ": "割込み処理を，割込み処理ごとのコンテキストで実行させる。"
+    },
+    "answer": "エ",
+    "explanation": "割込み処理には、割り込まれた処理のレジスタなどを壊さず、終了後に元の実行を再開できる実行状態が要る。割込み処理ごとのコンテキストを使うことで、各処理の状態を独立に管理できる。",
+    "choiceExplanations": {
+      "ア": "タスクは中断位置やレジスタ値を個別に保存するので、同じコンテキストを共有すると再開時の状態を区別できない。",
+      "イ": "アプリケーションタスクは独自のコンテキストで動く。カーネルの実行状態を全アプリケーションで共用しない。",
+      "ウ": "カーネルの処理に必要な実行状態とアプリケーションタスクの状態は区別して扱う。",
+      "エ": "各割込み処理の状態を分けることで、ネストした割込みが終了したときも途中の処理を復元できる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問7",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q8",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "タスク状態"
+    ],
+    "difficulty": 3,
+    "question": "タスクが発行するシステムコールと発行後の状態遷移先との組合せとして，起こり得るものはどれか。\n\n各選択肢は「発行するシステムコール／状態遷移先」の順に示す。",
+    "choices": {
+      "ア": "イベントフラグ待ち／実行可能状態",
+      "イ": "セマフォのP操作／実行可能状態",
+      "ウ": "メールボックスへの送信／実行可能状態",
+      "エ": "メモリ返却／待ち状態"
+    },
+    "answer": "ウ",
+    "explanation": "待機中の受信タスクにメッセージを送ると、その受信タスクが実行可能になる。受信側の優先度が高ければ、送信タスクは CPU を譲り、自身も実行可能状態で再スケジュールを待つ。",
+    "choiceExplanations": {
+      "ア": "フラグが未成立なら発行タスクは待ちに入り、成立済みなら処理を続ける。待ち要求自体が他タスクを起こす操作ではない。",
+      "イ": "資源を取得できなければ待ちになり、取得できれば発行タスクは実行を続ける。資源の解放は V 操作で行う。",
+      "ウ": "送信によって高優先度の受信タスクが起床すると、送信タスクはプリエンプトされ実行可能状態になる。",
+      "エ": "メモリ返却は領域を提供する操作で、メモリを取得するために待つ操作ではない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問8",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q9",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "デッドロック"
+    ],
+    "difficulty": 3,
+    "question": "優先度に基づくプリエンプティブスケジューリングのリアルタイムOSを使用した組込みシステムで，入力装置及び出力装置にアクセスする二つのタスクX，Yがある。XはYより優先度が低く，Yが待ち状態となったときにXに処理が戻る。X，Yのアクセスを排他制御するために，入力装置及び出力装置それぞれに資源数1のセマフォを用意し，X，Yを図のように実装したとき，デッドロックが発生するのはXが処理中のどのタイミングでYが起床したときか。ここで，Yは起床するとαから処理を行うこととする。\n\n| タスクX | タスクY |\n| --- | --- |\n| 入出力データの準備 | α → 入出力データの準備 |\n| ↓ A | ↓ |\n| 入力装置用セマフォ取得 | 出力装置用セマフォ取得 |\n| ↓ B | ↓ |\n| 出力装置用セマフォ取得 | 入力装置用セマフォ取得 |\n| ↓ C | ↓ |\n| 入出力処理 | 入出力処理 |\n| ↓ D | ↓ |\n| 出力装置用セマフォ解放 | 入力装置用セマフォ解放 |\n| ↓ | ↓ |\n| 入力装置用セマフォ解放 | 出力装置用セマフォ解放 |",
+    "choices": {
+      "ア": "A",
+      "イ": "B",
+      "ウ": "C",
+      "エ": "D"
+    },
+    "answer": "イ",
+    "explanation": "B の時点で X は入力側だけを取得済みである。そこで Y が出力側を取得して入力側を待ち、X が出力側を取りに行くと互いの解放を待つ循環が成立する。",
+    "choiceExplanations": {
+      "ア": "A では X が入力側を取得する前なので、Y は出力側と入力側の両方を取得できる。",
+      "イ": "X が入力側、Y が出力側を保持し、双方が相手のセマフォを待つ。",
+      "ウ": "C では X が両方を保持している。Y が出力側で待つと X に制御が戻り、X は処理後に解放できる。",
+      "エ": "D では X が出力側の解放を行う段階で、その後も出力側を取り直さず入力側を解放できる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問9",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q10",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "開発成果物の管理"
+    ],
+    "difficulty": 3,
+    "question": "ソフトウェア開発におけるリポジトリの説明はどれか。",
+    "choices": {
+      "ア": "開発を支援するために提供されるソフトウェア部品のデータベースのことである。",
+      "イ": "ソフトウェアの開発及び保守における設計情報やプログラムを一元的に管理するためのデータベースのことである。",
+      "ウ": "ソフトウェアを開発するためのツールやデータモデルを格納するためのデータベースのことである。",
+      "エ": "リバースエンジニアリングを行うためのソースコード解析用ソフトウェアや解析結果を格納するためのデータベースのことである。"
+    },
+    "answer": "イ",
+    "explanation": "開発・保守用のリポジトリは、設計書やソースコードなどの成果物を一元管理する保管先である。変更履歴や成果物間の対応を追う基盤にもなる。",
+    "choiceExplanations": {
+      "ア": "再利用部品だけを提供する部品ライブラリでは、対象システム全体の設計と実装を一元管理できない。",
+      "イ": "設計情報とプログラムをまとめて管理し、開発と保守で同じ成果物を参照できる。",
+      "ウ": "ツールを置くこともあるが、リポジトリの対象は作成・変更する設計やソースなどの成果物全般である。",
+      "エ": "解析用のソフトウェアや結果の保存は用途の一例にすぎず、設計・実装をまとめて管理する役割を表していない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問10",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q11",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "OSS"
+    ],
+    "difficulty": 3,
+    "question": "OSS（Open Source Software）における，ディストリビュータの役割はどれか。",
+    "choices": {
+      "ア": "OSSやアプリケーションソフトを組み合わせて，パッケージにして提供する。",
+      "イ": "OSSを開発し，活動状況をWebで公開する。",
+      "ウ": "OSSを稼働用のコンピュータにインストールし，動作確認を行う。",
+      "エ": "OSSを含むソフトウェアを利用したシステムの提案を行う。"
+    },
+    "answer": "ア",
+    "explanation": "ディストリビュータは、OSS本体に関連ソフトウェアや導入用の仕組みを組み合わせ、利用者が導入できる配布物として提供する。",
+    "choiceExplanations": {
+      "ア": "必要なソフトウェアを選んで組み合わせ、利用可能な一式として配布する。",
+      "イ": "OSSの機能を実装し開発状況を知らせるのは開発者やプロジェクトの役割である。",
+      "ウ": "特定の稼働環境への導入と確認は運用担当や導入担当が行う。配布物の作成とは異なる。",
+      "エ": "特定顧客向けにシステムを提案するのはシステム構築やコンサルティングの役割である。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問11",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q12",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "パワーゲーティングによる低消費電力化"
+    ],
+    "difficulty": 3,
+    "question": "LSIの省電力制御技術であるパワーゲーティングの説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "動作する必要のない回路ブロックに供給しているクロックを停止することによって，消費電力を減らす。",
+      "イ": "動作する必要のない回路ブロックへの電源供給を遮断することによって，リーク電流を減らす。",
+      "ウ": "半導体製造プロセスの微細化によって生じるリーク電流を，プロセス技術の改良によって減らす。",
+      "エ": "複数の電圧の電源供給によって，動作周波数の低い回路ブロックには低い電源電圧を供給することで，動作時電力及びリーク電流を減らす。"
+    },
+    "answer": "イ",
+    "explanation": "停止中の回路でも電源につながっているとリーク電流が流れる。パワーゲーティングは電源スイッチで停止中の回路ブロックを切り離して、この電流を抑える。",
+    "choiceExplanations": {
+      "ア": "クロックゲーティングの説明であり、主にスイッチング時の動的電力が減る。電源はつながったままである。",
+      "イ": "使わないブロックを電源から切り離すので、待機中に流れるリーク電流を減らせる。",
+      "ウ": "素子や製造工程の改善でもリークは減らせるが、回路ブロックの電源を制御する仕組みとは異なる。",
+      "エ": "ブロックに応じて電圧を変える方式では電源供給を続けるため、完全な遮断とは区別される。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問12",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q13",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "SRラッチ"
+    ],
+    "difficulty": 3,
+    "question": "論理回路の入力A，Bに図の信号を与えたときのCの出力波形はどれか。",
+    "choices": {
+      "ア": "図ア",
+      "イ": "図イ",
+      "ウ": "図ウ",
+      "エ": "図エ"
+    },
+    "answer": "イ",
+    "explanation": "上側の NOR の出力が C なので、A が High になると C は Low にリセットされる。A が Low の間に B が High になると C は High にセットされる。A、B がどちらも Low になる区間は直前の C を保持する。",
+    "choiceExplanations": {
+      "ア": "各入力パルスの幅だけ出力が High になっている。両入力が Low の間も値を保持するラッチの動作がない。",
+      "イ": "最初の B パルスでセットし、次の A パルスでリセットする。残りは B のパルスが続く間も High を保持し、最後の A パルスで Low に戻る。",
+      "ウ": "A でセット、B でリセットする動作になっている。C を取り出す上側の NOR に A が入るので、実際は A がリセット入力になる。",
+      "エ": "同じ B 入力が続く区間で出力が交互に変わっている。B はセット入力なので、同じ操作を続けても C は High のままである。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問13",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa/es/2011-spring-am2/q13.webp"
+    ],
+    "imageAltTexts": [
+      "相互に帰還する二つの NOR 素子と、入力 A・B および選択肢ア〜エの波形。"
+    ]
+  },
+  {
+    "id": "es-2011h-am2-q14",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "A/D変換"
+    ],
+    "difficulty": 3,
+    "question": "A/D変換に関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "サンプリング周期が短いほど，高い周波数の信号まで変換できる。",
+      "イ": "ナイキスト周波数を超える入力信号は，ディジタルフィルタで補正することによって正しく変換できる。",
+      "ウ": "入力信号よりもノイズの周波数が高い場合，ハイパスフィルタを用いることによって正しく変換できる。",
+      "エ": "変換時間が短いほど，高い分解能で変換できる。"
+    },
+    "answer": "ア",
+    "explanation": "サンプリング周期が短いほどサンプリング周波数が高い。折返しを避けて表現できる信号の上限はサンプリング周波数の半分なので、より高い周波数まで変換できる。",
+    "choiceExplanations": {
+      "ア": "周期を短くして標本化周波数を上げるとナイキスト周波数も上がる。",
+      "イ": "標本化でいったん折り返した高域成分と元の低域成分を、変換後だけで一般に分離できない。変換前のフィルタが必要である。",
+      "ウ": "高周波ノイズを抑えるのは低域通過フィルタである。ハイパスは高域を通す。",
+      "エ": "分解能を決めるのは量子化ビット数などである。変換時間を短くしても量子化の刻みは細かくならない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問14",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q15",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "DCモータのPWM制御"
+    ],
+    "difficulty": 3,
+    "question": "DCモータにおけるPWM制御方法はどれか。",
+    "choices": {
+      "ア": "パルス周期によって、モータの回転角を制御する。",
+      "イ": "パルス数によって、モータの回転角を制御する。",
+      "ウ": "パルス数によって、モータの回転数を制御する。",
+      "エ": "パルスのデューティ比によって、モータの回転数を制御する。"
+    },
+    "answer": "エ",
+    "explanation": "一定の周期で ON 時間の割合を変えると、モータに加わる平均電圧が変わる。DCモータの速度を調整する PWM 制御で使うのはこのデューティ比である。",
+    "choiceExplanations": {
+      "ア": "周期を変えること自体は ON 時間の割合を変える操作ではなく、回転角も直接指定しない。",
+      "イ": "パルス数で回転角を指令するのはステッピングモータの制御などで見られる。",
+      "ウ": "単なるパルス数では各周期の ON 時間が分からず、DC モータの平均電圧を指定できない。",
+      "エ": "デューティ比を大きくすると平均電圧が上がり、DC モータの回転数を調整できる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問15",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q16",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "スリーステートバッファ"
+    ],
+    "difficulty": 3,
+    "question": "マイコンの出力ポートに接続されたランプ回路を図に示す。ランプが点灯するのはどの場合か。",
+    "choices": {
+      "ア": "信号A：High、信号B：High",
+      "イ": "信号A：High、信号B：Low",
+      "ウ": "信号A：Low、信号B：High",
+      "エ": "信号A：Low、信号B：Low"
+    },
+    "answer": "ア",
+    "explanation": "A がバッファの制御入力、B がデータ入力である。A が High だと B のレベルが出力され、B も High の場合にだけベース電流が流れてトランジスタがオンになり、ランプが点灯する。",
+    "choiceExplanations": {
+      "ア": "A で出力を有効にし、B の High がベースを駆動するため、ランプに電流が流れる。",
+      "イ": "出力は有効になるが、B の Low がそのまま出るのでベース電流は流れない。",
+      "ウ": "A が Low のためバッファは高インピーダンスになる。B が High でもベースは抵抗によって接地側に保たれる。",
+      "エ": "A が Low のためバッファ出力が切り離され、ベースは抵抗で接地側に保たれる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問16",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa/es/2011-spring-am2/q16.webp"
+    ],
+    "imageAltTexts": [
+      "マイコンの出力ポートから、電源、ランプ及びトランジスタに接続する回路。"
+    ]
+  },
+  {
+    "id": "es-2011h-am2-q17",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "メモリアクセス"
+    ],
+    "difficulty": 3,
+    "question": "MPU がもつウェイト機能及びレディ機能の使い方として、適切なものはどれか。",
+    "choices": {
+      "ア": "MPU と DMA コントローラとのバス調停を行う。",
+      "イ": "OS が実行すべきタスクがないときに、MPU をウェイト状態とする。",
+      "ウ": "アクセス速度の遅いメモリに MPU を同期させる。",
+      "エ": "入出力装置の処理完了を MPU に知らせる。"
+    },
+    "answer": "ウ",
+    "explanation": "MPUの標準バスサイクルに低速メモリの応答が間に合わない場合、ウェイト状態を挿入する。メモリの準備完了を示すレディ信号が来てからアクセスを終える。",
+    "choiceExplanations": {
+      "ア": "DMAとMPUのバス使用権はバス要求・許可信号などで調停する。ウェイトとレディは進行中の転送の長さを調整する。",
+      "イ": "OSに実行可能なタスクがないときはアイドル状態などにする。外部メモリのレディ信号を待つ処理とは異なる。",
+      "ウ": "低速メモリが応答できるまでバスサイクルを伸ばし、準備完了後に読み書きを完了する。",
+      "エ": "装置の処理完了通知には割込みや状態レジスタを利用できる。ウェイトは現在のバスアクセス内の待機である。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問17",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q18",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "通信方式",
+    "topicTags": [
+      "ARP"
+    ],
+    "difficulty": 3,
+    "question": "TCP/IP ネットワークで使用される ARP の説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "IP アドレスから MAC アドレスを得るためのプロトコル",
+      "イ": "IP アドレスからホスト名（ドメイン名）を得るためのプロトコル",
+      "ウ": "MAC アドレスから IP アドレスを得るためのプロトコル",
+      "エ": "ホスト名（ドメイン名）から IP アドレスを得るためのプロトコル"
+    },
+    "answer": "ア",
+    "explanation": "同一の IPv4 リンクでフレームを送るには、次の配送先の MAC アドレスが必要になる。ARP は既知の IPv4 アドレスに対応する MAC アドレスを問い合わせる。",
+    "choiceExplanations": {
+      "ア": "既知の IPv4 アドレスから、リンク層で使う相手の MAC アドレスを得る。",
+      "イ": "IP アドレスからホスト名を調べるのは DNS の逆引きである。",
+      "ウ": "MAC アドレスを基に自分の IP アドレスを得るのは RARP の向きである。",
+      "エ": "ホスト名から IP アドレスを調べるのは DNS の正引きである。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問18",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q19",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "情報セキュリティ",
+    "topicTags": [
+      "ICカードの耐タンパ性"
+    ],
+    "difficulty": 3,
+    "question": "IC カードの耐タンパ性を高める対策はどれか。",
+    "choices": {
+      "ア": "IC カードと IC カードリーダとが非接触の状態で利用者を認証して、利用者の利便性を高めるようにする。",
+      "イ": "故障に備えてあらかじめ作成した予備の IC カードを保管し、故障時に直ちに予備カードに交換して利用者が IC カードを使い続けられるようにする。",
+      "ウ": "信号の読出し用プローブの取付けを検出すると IC チップ内の保存情報を消去する回路を設けて、IC チップ内の情報を容易に解析できないようにする。",
+      "エ": "退職者の IC カードは業務システム側で利用を停止して、ほかの利用者が使用できないようにする。"
+    },
+    "answer": "ウ",
+    "explanation": "耐タンパ性は、機器内部の回路や保存情報を物理的に解析・改変されにくくする性質である。プローブの取付けを検出した時点で保存情報を消去すれば、読出しを阻止できる。",
+    "choiceExplanations": {
+      "ア": "非接触化はカードを挿入する手間を減らすが、IC内部の解析を防ぐ対策ではない。",
+      "イ": "予備カードは故障時の利用継続に役立つ。チップ内の情報を解析から守る機構ではない。",
+      "ウ": "直接読出しのための物理的な接触を検知し、対象データを消去して解析に使わせない。",
+      "エ": "退職者のカードの無効化は利用者権限の管理であり、カード自体の物理的な解析耐性を変えない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問19",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q20",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "データフロー図"
+    ],
+    "difficulty": 3,
+    "question": "図は，階層化されたDFDにおける，あるレベルのDFDの一部である。プロセス1を子プロセスに分割して詳細化したDFDのうち，適切なものはどれか。ここで，プロセス1の子プロセスは，プロセス1-1，1-2及び1-3と表す。",
+    "choices": {
+      "ア": "図ア",
+      "イ": "図イ",
+      "ウ": "図ウ",
+      "エ": "図エ"
+    },
+    "answer": "イ",
+    "explanation": "親プロセスを詳細化するときは、親の外部とのデータフローを子プロセス全体で引き継ぐ。図のプロセス1には入力と出力がそれぞれ2本ある。イではこれらを保ち、すべての子プロセスに処理対象の入力と処理結果の出力がある。",
+    "choiceExplanations": {
+      "ア": "外部からの入力が 1−1 への1本しかなく、親に入る2本のうち1本が失われている。",
+      "イ": "1−1 と 1−2 に外から各1本が入り、1−1 と 1−3 から外へ各1本が出る。内部の処理にも入出力がある。",
+      "ウ": "1−2 でデータを受け取った後の出力がなく、外部出力も 1−3 からの1本に減っている。",
+      "エ": "外部入出力の本数は合っているが、1−2 が入力を受けずに 1−3 へデータを出している。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問20",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/images/questions/sa/2019-autumn-am2-q1.png"
+    ],
+    "imageAltTexts": [
+      "上段に親の DFD、下段に子プロセスへの分割案ア〜エ。"
+    ]
+  },
+  {
+    "id": "es-2011h-am2-q21",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "E-R図"
+    ],
+    "difficulty": 3,
+    "question": "次の E-R 図の解釈として，適切なものはどれか。ここで，＊＊は多対多の関連を表し，自己参照は除くものとする。\n\n組織の親子関連（同一の「組織」実体への関連）：親 ＊ ─── ＊ 子",
+    "choices": {
+      "ア": "ある組織の親組織の数が，子組織の数より多い可能性がある。",
+      "イ": "すべての組織は必ず子組織をもつ。",
+      "ウ": "組織は2段階の階層構造である。",
+      "エ": "組織はネットワーク構造になっていない。"
+    },
+    "answer": "ア",
+    "explanation": "親側と子側が多対多の関連なら、組織ごとに複数の親や子を関連付けられる。親と子の個数を等しくする制約は示されていない。",
+    "choiceExplanations": {
+      "ア": "例えば二つの親と一つの子をもつ組織を関連付けられる。親の個数の方が多くても図の関連に反しない。",
+      "イ": "多対多は複数の子を関連付けられることを表し、全組織に必ず子がいる制約は示していない。",
+      "ウ": "同じ「組織」の親子関連は複数段に連結できる。段数の上限は図にない。",
+      "エ": "一つの組織が複数の親をもてるため、単一の木に限らずネットワーク状の関係を表せる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問21",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q22",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "JTAGデバッグ"
+    ],
+    "difficulty": 3,
+    "question": "マイコンの JTAG を利用したデバッガの説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "RAM を疑似的に ROM に見立ててプログラムをロードし，モニタプログラムが MPU に割込みをかけながらプログラムのデバッグを行う。",
+      "イ": "実機のマイコンを取り外し，マイコンのソケット部に当該マイコンをエミュレーションするプロセッサ及びソフトウェアが搭載された ICE を装着して，デバッグを行う。",
+      "ウ": "ターゲット ROM に，デバッグ対象プログラムを制御するプログラムを常駐させておき，PC と通信しながら，デバッグを行う。",
+      "エ": "マイコン自身にデバッグに必要となる機能が内蔵されており，それを外部から制御するための端子がある。この端子を利用してデバッグを行う。"
+    },
+    "answer": "エ",
+    "explanation": "JTAG経由のデバッグでは、ターゲットのマイコンに内蔵されたデバッグ回路を外部端子から操作する。実装したマイコンをそのまま使って停止や実行状態の参照を行える。",
+    "choiceExplanations": {
+      "ア": "RAMでROMを模擬し、モニタを使う方式である。マイコン内のデバッグ回路へJTAGで接続する説明ではない。",
+      "イ": "ソケットに代替のICEを装着する方式では、実機マイコンを載せたまま端子から制御するJTAGとは接続方法が異なる。",
+      "ウ": "ターゲット上のモニタプログラムが制御する方式であり、内蔵デバッグ回路を端子から操作する説明ではない。",
+      "エ": "実機マイコンの内蔵デバッグ機能を外部接続で制御できる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問22",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q23",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "協調設計"
+    ],
+    "difficulty": 3,
+    "question": "組込みシステムにおけるコデザインの説明として適切なものはどれか。",
+    "choices": {
+      "ア": "開発工程を分析，設計，開発，検証の工程に分け，検証から再度分析に戻り，この工程を繰り返すことで仕様を満たしていることを確認していく手法",
+      "イ": "上流工程段階で，ハードウェアとソフトウェアとの機能分担を協調シミュレーションによって十分検証することで，仕様を満たしていることを確認していく手法",
+      "ウ": "ハードウェアとソフトウェアとの開発を独立に並行して行った後，両者を組み合わせて統合テストを行うことで，仕様を満たしていることを確認していく手法",
+      "エ": "要求定義，設計，製作，試験，保守の順序で開発を進め，各工程でそれぞれの成果物を確認し，前工程には戻らないことを前提に各工程を完了させていく手法"
+    },
+    "answer": "イ",
+    "explanation": "コデザインでは、ハードウェアとソフトウェアを同じ設計課題として扱う。上流で協調シミュレーションを行い、両者の機能分担が処理時間や仕様を満たすか確かめる。",
+    "choiceExplanations": {
+      "ア": "工程を反復する開発モデルの説明で、ハードウェアとソフトウェアの機能分担を検証することまでは述べていない。",
+      "イ": "上流段階で機能分担を共同で設計し、協調シミュレーションで分担の妥当性を確認する。",
+      "ウ": "独立して実装してから初めて統合すると、機能分担の問題の発見が後工程になる。",
+      "エ": "工程を順に完了するウォーターフォール型の説明で、機能を両者で協調設計する手法を示していない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問23",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q24",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "テストケース設計"
+    ],
+    "difficulty": 3,
+    "question": "プログラムの誤りの一つに，繰返し処理の判定条件として A ≧ a とすべきところを A > a とコーディングすることがある。このような誤りを見つけ出すために有効なテストケース設計技法はどれか。ここで，A は変数，a は定数とする。",
+    "choices": {
+      "ア": "限界値分析",
+      "イ": "条件網羅",
+      "ウ": "同値分割",
+      "エ": "分岐網羅"
+    },
+    "answer": "ア",
+    "explanation": "A が a と等しいときだけ A ≧ a と A > a の真偽が変わる。a 自体とその前後を試験に含める限界値分析なら、この差を観察できる。",
+    "choiceExplanations": {
+      "ア": "a は大小の区分が切り替わる境界であり、ちょうど a を選ぶと比較演算子の違いが現れる。",
+      "イ": "条件の真偽を両方通しても、a の前後だけでテストが成立し、a 自体を取りこぼし得る。",
+      "ウ": "各同値クラスの代表を選ぶだけでは、代表値が区分の端に置かれるとは限らない。",
+      "エ": "各分岐先を実行しても、境界 a から離れた値で両方を網羅できる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問24",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2011h-am2-q25",
+    "exam": "es",
+    "year": 2011,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "ソフトウェア開発プロセス"
+    ],
+    "difficulty": 3,
+    "question": "CMMI を説明したものはどれか。",
+    "choices": {
+      "ア": "ソフトウェア開発組織及びプロジェクトのプロセスの成熟度を評価するためのモデルである。",
+      "イ": "ソフトウェア開発のプロセスモデルの一種である。",
+      "ウ": "ソフトウェアを中心としたシステム開発及び取引のための共通フレームのことである。",
+      "エ": "プロジェクトの成熟度に応じてソフトウェア開発の手順を定義したモデルである。"
+    },
+    "answer": "ア",
+    "explanation": "CMMIは開発やプロジェクト管理のプロセスをどの程度確立し実践しているかを評価し、成熟度や能力を高める改善の指針を与える。",
+    "choiceExplanations": {
+      "ア": "開発組織やプロジェクトのプロセスがどの程度成熟しているかを評価するモデルである。",
+      "イ": "ウォーターフォールなどのように開発工程の流れを定めるモデルではなく、運用されているプロセスの改善に使う。",
+      "ウ": "開発や取引で使用する作業の共通体系は共通フレームに相当する。CMMIはプロセスの能力・成熟度を扱う。",
+      "エ": "成熟度レベルはプロセス改善の段階を表す。プロジェクトごとの具体的な開発手順を指定するものではない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2011年度春期（特別試験） 午前II 問25",
+    "license": "IPA-public"
+  }
+]

@@ -7,37 +7,65 @@ import { readSettings } from "@/lib/storage/settings";
 import { createActiveClock } from "./activity";
 import { recordLearningAction } from "./pace-storage";
 
+interface QuestionAttempt {
+  questionId: string;
+  attemptId: string;
+  answered: boolean;
+  explanationRead: boolean;
+  answerClock: ReturnType<typeof createActiveClock>;
+  explanationClock: ReturnType<typeof createActiveClock> | null;
+}
+
+function isForeground() {
+  return document.visibilityState === "visible" && document.hasFocus();
+}
+
 /** Invisible instrumentation; mounting/timers alone never award learning points. */
 export function useQuestionActivity(question: { id: string; exam: string; type: Question["type"] } | null | undefined, revealed: boolean, retainAttempts = false) {
-  const session = useRef<{
-    questionId: string; attemptId: string; answered: boolean; explanationRead: boolean;
-    answerClock: ReturnType<typeof createActiveClock>; explanationClock: ReturnType<typeof createActiveClock> | null;
-  } | null>(null);
-  const attempts = useRef(new Map<string, NonNullable<typeof session.current>>());
+  const session = useRef<QuestionAttempt | null>(null);
+  const attempts = useRef(new Map<string, QuestionAttempt>());
   const endRef = useRef<HTMLSpanElement>(null);
   const atEnd = useRef(false);
   const questionId = question?.id;
-  useEffect(() => {
-    if (!questionId) return;
-    const foreground = () => document.visibilityState === "visible" && document.hasFocus();
-    const clock = createActiveClock(() => performance.now(), foreground());
-    const current = (retainAttempts && attempts.current.get(questionId)) || { questionId, attemptId: crypto.randomUUID(), answered: false, explanationRead: false,
-      answerClock: clock, explanationClock: null as ReturnType<typeof createActiveClock> | null };
-    if (retainAttempts) attempts.current.set(questionId, current);
-    current.answerClock.setVisible(foreground());
-    current.explanationClock?.setVisible(foreground());
+  const getAttempt = useCallback((id: string) => {
+    const active = session.current;
+    const current = (active?.questionId === id ? active : undefined)
+      ?? (retainAttempts ? attempts.current.get(id) : undefined)
+      ?? {
+        questionId: id,
+        attemptId: crypto.randomUUID(),
+        answered: false,
+        explanationRead: false,
+        answerClock: createActiveClock(() => performance.now(), false),
+        explanationClock: null,
+      };
+    if (retainAttempts) attempts.current.set(id, current);
     session.current = current;
+    return current;
+  }, [retainAttempts]);
+  useEffect(() => {
+    if (!questionId) {
+      session.current = null;
+      return;
+    }
+    const current = getAttempt(questionId);
     const visibility = () => {
-      current.answerClock.setVisible(foreground());
-      current.explanationClock?.setVisible(foreground());
+      const visible = isForeground();
+      current.answerClock.setVisible(visible);
+      current.explanationClock?.setVisible(visible);
     };
+    visibility();
     document.addEventListener("visibilitychange", visibility);
     window.addEventListener("focus", visibility);
     window.addEventListener("blur", visibility);
-    return () => { document.removeEventListener("visibilitychange", visibility);
-      window.removeEventListener("focus", visibility); window.removeEventListener("blur", visibility);
-      current.answerClock.setVisible(false); current.explanationClock?.setVisible(false); session.current = null; };
-  }, [questionId, retainAttempts]);
+    return () => {
+      document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("focus", visibility);
+      window.removeEventListener("blur", visibility);
+      current.answerClock.setVisible(false);
+      current.explanationClock?.setVisible(false);
+    };
+  }, [questionId, getAttempt]);
   const recordExplanation = useCallback(() => {
     const current = session.current;
     if (!question || !current || current.questionId !== question.id || !current.answered || current.explanationRead ||
@@ -58,13 +86,14 @@ export function useQuestionActivity(question: { id: string; exam: string; type: 
     return () => { observer.disconnect(); window.removeEventListener("scroll", recordExplanation, true); window.removeEventListener("keydown", recordExplanation); };
   }, [questionId, revealed, recordExplanation]);
   const recordAnswer = useCallback((correct: boolean, at = Date.now()) => {
-    const current = session.current;
-    if (!question || !current || current.questionId !== question.id || current.answered ||
-      !readSettings().recordHistory || isReferenceOnlyQuestionId(question.id)) return;
+    if (!question || !readSettings().recordHistory || isReferenceOnlyQuestionId(question.id)) return;
+    // An answer can arrive before the effect starts timing the question.
+    const current = getAttempt(question.id);
+    if (current.answered) return;
     current.answered = true;
-    current.explanationClock = createActiveClock(() => performance.now(), document.visibilityState === "visible" && document.hasFocus());
+    current.explanationClock = createActiveClock(() => performance.now(), isForeground());
     recordLearningAction({ id: `${current.attemptId}:answer`, questionId: question.id, exam: question.exam, at,
       kind: "answer", activeMs: current.answerClock.milliseconds(), questionType: question.type, correct });
-  }, [question]);
+  }, [question, getAttempt]);
   return { recordAnswer, recordExplanation, endRef };
 }

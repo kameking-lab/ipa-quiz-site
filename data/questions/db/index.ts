@@ -21,11 +21,22 @@ import plan7173 from "./official-2018-spring-pm2.json";
 import official2016SpringPm1 from "./official-2016-spring-pm1.json";
 
 
+import official2016SpringAm1 from "./official-2016-spring-am1.json";
 import official2016SpringAm2 from "./official-2016-spring-am2.json";
+import official2017SpringAm1 from "./official-2017-spring-am1.json";
+import official2019SpringAm1 from "./official-2019-spring-am1.json";
 
 
 import official2017SpringPm2 from "./official-2017-spring-pm2.json";
 import official2016SpringPm2 from "./official-2016-spring-pm2.json";
+
+import official2011SpringAm1 from "./official-2011-spring-am1.json";
+import official2012SpringAm1 from "./official-2012-spring-am1.json";
+import official2013SpringAm1 from "./official-2013-spring-am1.json";
+import official2014SpringAm1 from "./official-2014-spring-am1.json";
+import official2015SpringAm2 from "./official-2015-spring-am2.json";
+import official2015SpringPm1 from "./official-2015-spring-pm1.json";
+import official2015SpringPm2 from "./official-2015-spring-pm2.json";
 
 import { applyIpaCorrections } from "../corrections";
 
@@ -68,6 +79,9 @@ import official2018SpringAm2 from "./official-2018-spring-am2.json";
 
 import official2018SpringPm1 from "./official-2018-spring-pm1.json";
 
+import official2011SpringAm2 from "./official-2011-spring-am2.json";
+import official2012SpringAm2 from "./official-2012-spring-am2.json";
+
 const RAW_DB_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...DB_2025_AUTUMN_PM1_QUESTIONS];
 
 
@@ -87,7 +101,10 @@ export const DB_QUESTIONS: Question[] = appendReplenishedQuestions([...QB13_OFFI
   plan7174,
   plan7173,
   official2016SpringPm1,
+  official2016SpringAm1,
   official2016SpringAm2,
+  official2017SpringAm1,
+  official2019SpringAm1,
   official2017SpringPm2,
   official2016SpringPm2,
   official2022AutumnPm1,
@@ -99,4 +116,13 @@ export const DB_QUESTIONS: Question[] = appendReplenishedQuestions([...QB13_OFFI
   official2019SpringPm2,
   official2018SpringAm2,
   official2018SpringPm1,
+  official2011SpringAm2,
+  official2012SpringAm2,
+  official2011SpringAm1,
+  official2012SpringAm1,
+  official2013SpringAm1,
+  official2014SpringAm1,
+  official2015SpringAm2,
+  official2015SpringPm1,
+  official2015SpringPm2,
 ]);

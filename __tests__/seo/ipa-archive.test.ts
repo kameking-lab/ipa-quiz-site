@@ -43,7 +43,9 @@ describe("IPA question archive", () => {
         const target = destination && byPath.get(destination);
         const duplicateId = (duplicates as Record<string, string>)[q.id];
         const duplicate = byId.get(duplicateId);
-        const same = target && (target.sourcePdfUrl === q.sourcePdfUrl && target.qNumber === q.qNumber ||
+        const samePaperSlot = target && target.qNumber === q.qNumber &&
+          target.sourcePdfUrl.split("#", 1)[0] === q.sourcePdfUrl.split("#", 1)[0];
+        const same = target && (samePaperSlot ||
           duplicate && getQuestionCanonicalRepresentative(pool, duplicate).id === target.id);
         if (!target || !isPracticeReadyQuestion(target) || !same ||
             questionPagePath(getQuestionCanonicalRepresentative(pool, target)) !== destination) failures.push(path);
@@ -96,6 +98,13 @@ describe("IPA question archive", () => {
   it.each([
     ["/q/au/2022-autumn/am1/q18", "/q/sc/2022-autumn/am1/q18"],
     ["/Q/AU/2022/FALL/午前Ⅰ/問018/", "/q/sc/2022-autumn/am1/q18"],
+    ["/q/sc/2016-spring/am1/q2", "/q/nw/2016-spring/am1/q2"],
+    ["/q/sa/2017-spring/am1/q16", "/q/nw/2017-spring/am1/q16"],
+    ["/q/sm/2019-spring/am1/q10", "/q/nw/2019-spring/am1/q10"],
+    ["/q/db/2016-autumn/am1/q7", "/q/au/2016-autumn/am1/q7"],
+    ["/q/es/2016-autumn/am1/q7", "/q/au/2016-autumn/am1/q7"],
+    ["/q/pm/2016-autumn/am1/q7", "/q/au/2016-autumn/am1/q7"],
+    ["/q/sc/2016-autumn/am1/q7", "/q/au/2016-autumn/am1/q7"],
     ["/ap/q/2025-spring-am/q1", "/q/ap/2025-spring/am/q1"],
     ["/ap/2025-spring/am/q1", "/q/ap/2025-spring/am/q1"],
     ["/q/ap/2025-spring/am", "/ap/2025-spring"],

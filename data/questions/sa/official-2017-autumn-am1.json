@@ -1,0 +1,959 @@
+[
+  {
+    "id": "sa-2017a-am1-q1",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "相関係数に関する記述のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "全ての標本点が正の傾きをもつ直線上にあるときは、相関係数が+1になる。",
+      "イ": "変量間の関係が線形のときは、相関係数が0になる。",
+      "ウ": "変量間の関係が非線形のときは、相関係数が負になる。",
+      "エ": "無相関のときは、相関係数が-1になる。"
+    },
+    "answer": "ア",
+    "explanation": "相関係数は直線的な関係の強さと向きを−1から＋1で表します。全ての点が正の傾きをもつ直線に完全に並ぶと、完全な正の線形関係なので＋1になります。",
+    "choiceExplanations": {
+      "ア": "完全に正の傾きの直線に並んでいるので、二つの変量が同じ向きに増減し、相関係数は＋1です。",
+      "イ": "線形関係がある場合、傾きの方向や点の並び方によって相関は正にも負にもなります。線形だから0と決まるわけではありません。",
+      "ウ": "非線形の関係があることだけでは相関係数の符号は決まりません。例えば左右対称な放物線では、直線的な相関が0になる場合があります。",
+      "エ": "−1は負の傾きの直線に全ての点が並ぶ場合です。無相関は相関係数が0である状態を指します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q2",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "四つのアルファベット a〜dから成るテキストがあり、各アルファベットは2ビットの固定長 2 進符号で符号化されている。このテキストにおける各アルファベットの出現確率を調べたところ、表のとおりであった。各アルファベットの符号を表のような可変長 2 進符号に変換する場合、符号化されたテキストの、変換前に対する変換後のビット列の長さの比は、およそ幾つか。\n\nアルファベット | a | b | c | d\n---|---|---|---|---\n出現確率(%) | 40 | 30 | 20 | 10\n可変長2進符号 | 0 | 10 | 110 | 111",
+    "choices": {
+      "ア": "0.75",
+      "イ": "0.85",
+      "ウ": "0.90",
+      "エ": "0.95"
+    },
+    "answer": "エ",
+    "explanation": "変換後は、符号長と出現確率を掛けて足すと0.40×1＋0.30×2＋0.20×3＋0.10×3＝1.9ビット／文字になります。変換前は2ビット／文字なので、比は1.9÷2＝0.95です。",
+    "choiceExplanations": {
+      "ア": "0.75なら変換後は平均1.5ビットです。3ビットの符号を使うcとdの頻度も含めると1.9ビットになります。",
+      "イ": "0.85は平均1.7ビットに当たります。a、bに加えてc、dの符号長を全て重み付けすると、この値より大きくなります。",
+      "ウ": "0.90は平均1.8ビットに相当しますが、cとdの寄与は合わせて0.9ビットで、aとbの1.0ビットと合わせて1.9ビットです。",
+      "エ": "表の確率で求めた1.9ビットを固定長の2ビットで割った0.95が、変換後の長さの比になります。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "sa-2017a-am1-q3",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "fact (n)は、非負の整数nに対してnの階乗を返す。fact (n) の再帰的な定義はどれか。",
+    "choices": {
+      "ア": "if n=0 then return 0 else return n× fact (n-1)",
+      "イ": "if n=0 then return 0 else return n× fact (n+1)",
+      "ウ": "if n=0 then return 1 else return n× fact (n-1)",
+      "エ": "if n=0 then return 1 else return n× fact (n+1)"
+    },
+    "answer": "ウ",
+    "explanation": "階乗の停止条件は0!＝1です。正の整数ではn!＝n×(n−1)!と表せるので、引数を一つずつ減らしながら0まで再帰させます。",
+    "choiceExplanations": {
+      "ア": "引数は0へ近づきますが、最後に0を返すので、正の整数の計算結果も全て0になってしまいます。",
+      "イ": "0!の値が誤っているうえ、正の入力でnを増やし続けるため、停止条件の0に到達しません。",
+      "ウ": "0で1を返し、正の場合はnを掛けてn−1を処理するので、階乗の定義をそのまま実現します。",
+      "エ": "0の値は正しいものの、正の入力からn＋1を呼ぶと停止条件に近づきません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q4",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "容量がa Mバイトでアクセス時間がxナノ秒の命令キャッシュと、容量がb Mバイトでアクセス時間がy ナノ秒の主記憶をもつシステムにおいて、CPU からみた、主記憶と命令キャッシュとを合わせた平均アクセス時間を表す式はどれか。ここで、読み込みたい命令コードがキャッシュに存在しない確率をrとし、キャッシュ管理に関するオーバヘッドは無視できるものとする。",
+    "choices": {
+      "ア": "((1-r)・a)/(a+b)・x + (r・b)/(a+b)・y",
+      "イ": "(1-r)・x+r・y",
+      "ウ": "(r・a)/(a+b)・x + ((1-r)・b)/(a+b)・y",
+      "エ": "r・x+(1-r)・y"
+    },
+    "answer": "イ",
+    "explanation": "命令がキャッシュにあればxナノ秒、なければyナノ秒です。ミスの確率rとヒットの確率1−rで加重平均すると、(1−r)・x＋r・yです。",
+    "choiceExplanations": {
+      "ア": "確率が与えられているため、キャッシュと主記憶の容量比をさらに掛ける必要はありません。",
+      "イ": "xをヒットの確率1−r、yをミスの確率rで重み付けしているので、平均アクセス時間になります。",
+      "ウ": "容量比が不要であるだけでなく、キャッシュの時間xにミスの確率rを掛けているので条件が逆です。",
+      "エ": "ミスの確率rをキャッシュの時間xに掛けています。r＝0のときに値がyとなり、常にヒットしてxになるはずの条件に合いません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "sa-2017a-am1-q5",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "MTBFを長くするよりも、MTTRを短くするのに役立つものはどれか。",
+    "choices": {
+      "ア": "エラーログ取得機能",
+      "イ": "記憶装置のビット誤り訂正機能",
+      "ウ": "命令再試行機能",
+      "エ": "予防保守"
+    },
+    "answer": "ア",
+    "explanation": "MTTRは故障してから復旧するまでの平均時間です。エラーログを残すと発生箇所と原因の調査が速くなり、修理や復旧に掛かる時間を短くできます。",
+    "choiceExplanations": {
+      "ア": "記録から故障が起きた箇所や条件を絞り込むため、すでに起きた故障からの復旧を早めます。",
+      "イ": "ビット誤りを訂正して処理を継続できるので、停止を伴う故障の発生間隔を長くする側の対策です。",
+      "ウ": "一時的なエラーを再試行で乗り切れば障害として表面化しにくくなります。復旧作業の短縮が主目的ではありません。",
+      "エ": "故障する前に点検や交換を行う手法で、主に故障の頻度を抑えます。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q6",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "リアルタイム OS において、実行中のタスクがプリエンプションによって遷移する状態はどれか。",
+    "choices": {
+      "ア": "休止状態",
+      "イ": "実行可能状態",
+      "ウ": "終了状態",
+      "エ": "待ち状態"
+    },
+    "answer": "イ",
+    "explanation": "プリエンプションでは、OSが実行中のタスクからCPUを取り上げ、より優先度の高いタスクなどに割り当てます。中断されたタスクは実行に必要な条件を満たしているため、実行可能状態に戻ります。",
+    "choiceExplanations": {
+      "ア": "プリエンプションは処理を中断するだけです。タスクを起動前の休止状態に戻すものではありません。",
+      "イ": "続きから実行でき、CPUの割当てを待つ状態なので実行可能状態です。",
+      "ウ": "処理が完了したのではなく、一時的に実行権を失っただけです。",
+      "エ": "待ち状態は入出力完了などの事象を待っていて、CPUを割り当ててもすぐに実行できない状態です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q7",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "入力G＝0のときはX＝A、Y＝Bを出力し、G＝1のときはX＝¬A、Y＝¬Bを出力する回路はどれか。ここで、¬は否定を表す。",
+    "choices": {
+      "ア": "X＝A AND G、Y＝NOT (B AND G)",
+      "イ": "X＝A OR G、Y＝B OR G",
+      "ウ": "X＝A XOR G、Y＝B XOR G",
+      "エ": "X＝A AND G、Y＝B AND (NOT G)"
+    },
+    "answer": "ウ",
+    "explanation": "XORの一方の入力をGとすると、Gが0ではもう一方をそのまま通し、Gが1では反転します。XとYの両方でXORを使う回路なら、AとBに同じ切替えを適用できます。",
+    "choiceExplanations": {
+      "ア": "G＝0ではX＝0、Y＝1に固定されるため、AとBをそのまま出力できません。",
+      "イ": "G＝1ではORの両出力が1に固定され、入力AやBの否定にはなりません。",
+      "ウ": "G＝0ではX＝A、Y＝Bとなり、G＝1ではX＝¬A、Y＝¬Bとなります。",
+      "エ": "G＝0でXは0となり、G＝1でXはAのままです。いずれの切替え条件も満たしません。"
+    },
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public",
+    "choiceImageUrls": {
+      "ア": "/question-assets/sa/2017-autumn-am1-q07-a.png",
+      "イ": "/question-assets/sa/2017-autumn-am1-q07-i.png",
+      "ウ": "/question-assets/sa/2017-autumn-am1-q07-u.png",
+      "エ": "/question-assets/sa/2017-autumn-am1-q07-e.png"
+    },
+    "figureDimensions": {
+      "/question-assets/sa/2017-autumn-am1-q07-a.png": {
+        "width": 270,
+        "height": 140
+      },
+      "/question-assets/sa/2017-autumn-am1-q07-i.png": {
+        "width": 270,
+        "height": 140
+      },
+      "/question-assets/sa/2017-autumn-am1-q07-u.png": {
+        "width": 270,
+        "height": 140
+      },
+      "/question-assets/sa/2017-autumn-am1-q07-e.png": {
+        "width": 270,
+        "height": 140
+      }
+    }
+  },
+  {
+    "id": "sa-2017a-am1-q8",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "アクセシビリティ設計に関する規格である JIS X 8341-1:2010(高齢者・障害者等配慮設計指針-情報通信における機器、ソフトウェア及びサービス-第1部:共通指針)を適用する目的のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "全ての個人に対して、等しい水準のアクセシビリティを達成できるようにする。",
+      "イ": "多様な人々に対して、利用の状況を理解しながら、多くの個人のアクセシビリティ水準を改善できるようにする。",
+      "ウ": "人間工学に関する規格が要求する水準よりも高いアクセシビリティを、多くの人々に提供できるようにする。",
+      "エ": "平均的能力をもった人々に対して、標準的なアクセシビリティが達成できるようにする。"
+    },
+    "answer": "イ",
+    "explanation": "アクセシビリティ設計では、年齢、障害、能力、使う場所や機器などの違いを考慮します。実際の利用状況を理解して、より多くの人が情報通信機器やサービスを使えるようにすることが目的です。",
+    "choiceExplanations": {
+      "ア": "利用者や環境の違いがあるため、全員が一律に同じ水準を達成するという目標ではありません。",
+      "イ": "多様な人々と利用状況を考慮して、より多くの人の利用しやすさを改善するという点が合っています。",
+      "ウ": "他の人間工学規格より高い水準であること自体を求めるものではありません。",
+      "エ": "平均的能力だけに対象を絞ると、高齢者や障害のある人などが使いにくい状況を見落とします。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q9",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "関係R（ID, A, B, C）のA、Cへの射影の結果とSQL文で求めた結果が同じになるように、aに入れるべき字句はどれか。ここで、関係Rを表Tで実現し、表Tに各行を格納したものを次に示す。\n\nT\n\n| ID | A | B | C |\n|---|---|---|---|\n| 001 | a1 | b1 | c1 |\n| 002 | a1 | b1 | c2 |\n| 003 | a1 | b2 | c1 |\n| 004 | a2 | b1 | c2 |\n| 005 | a2 | b2 | c2 |\n\n〔SQL文〕\n\n```sql\nSELECT [a] A, C FROM T\n```",
+    "choices": {
+      "ア": "ALL",
+      "イ": "DISTINCT",
+      "ウ": "ORDER BY",
+      "エ": "REFERENCES"
+    },
+    "answer": "イ",
+    "explanation": "関係の射影ではA列とC列だけを取り出し、同じ組を一度だけ残します。SQLのSELECTでDISTINCTを指定すると、(a1, c1)や(a2, c2)の重複を取り除けます。",
+    "choiceExplanations": {
+      "ア": "ALLは重複を残します。元の表で列だけを絞ると、同じA、Cの組が複数行残ります。",
+      "イ": "DISTINCTは選択した列の値の組が同じ行をまとめるため、関係の射影と結果を一致させます。",
+      "ウ": "ORDER BYは並べ替えの指定です。重複行を除くことはできません。",
+      "エ": "REFERENCESは外部キーで参照先を定める指定です。SELECTの結果の重複を除くためには使いません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q10",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "データマイニングの説明として、最も適切なものはどれか。",
+    "choices": {
+      "ア": "基幹業務のデータベースとは別に作成され、更新処理をしない集計データの分析を主目的とする。",
+      "イ": "個人別データ、部門別データ、サマリデータなど、分析の目的別に切り出され、カスタマイズされたデータを分析する。",
+      "ウ": "スライシング、ダイシング、ドリルダウンなどのインタラクティブな操作によって多次元分析を行い、意思決定を支援する。",
+      "エ": "ニューラルネットワークや統計解析などの手法を使って、大量に蓄積されているデータから、特徴あるパターンを探し出す。"
+    },
+    "answer": "エ",
+    "explanation": "データマイニングは、蓄積した多数のデータを分析して、未知の規則や典型パターンを見つける方法です。統計解析や機械学習を用いて、目視では見つけにくい関係を抽出します。",
+    "choiceExplanations": {
+      "ア": "基幹データを分析用に集約して保存するデータウェアハウスの説明です。データをどう分析してパターンを発見するかは述べていません。",
+      "イ": "目的別にデータを切り出して用意する方法はデータマートの説明です。",
+      "ウ": "スライシングやドリルダウンで集計結果を対話的に見るのはOLAPに当たります。",
+      "エ": "大量のデータを分析し、特徴的なパターンを見つける目的がデータマイニングに一致します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q11",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "CSMA/CD方式に関する記述のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "衝突発生時の再送動作によって、衝突の頻度が増すとスループットが下がる。",
+      "イ": "送信要求が発生したステーションは、共通伝送路の搬送波を検出してからデータを送信するので、データ送出後の衝突は発生しない。",
+      "ウ": "ハブによって複数のステーションが分岐接続されている構成では、衝突の検出ができないので、この方式は使用できない。",
+      "エ": "フレームとしては任意長のビットが直列に送出されるので、フレーム長がオクテットの整数倍である必要はない。"
+    },
+    "answer": "ア",
+    "explanation": "CSMA/CDの共有回線では、空きを確認しても信号が届くまでの時間差により送信が衝突することがあります。衝突が多いほど待機と再送が増え、有効なデータの転送量が減ります。",
+    "choiceExplanations": {
+      "ア": "衝突時に待機と再送が必要となるので、同じ時間に届けられるデータが減少します。",
+      "イ": "別の端末の信号がまだ届いていないと、複数の端末が空きと判断して同時に送ることがあります。",
+      "ウ": "リピータハブでつないだ半二重ネットワークでも、共有範囲内の衝突を検出するCSMA/CDを使用できます。",
+      "エ": "イーサネットのフレームはオクテット単位で定義され、任意のビット数をフレームにできるという説明は当たりません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q12",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "ドライブバイダウンロード攻撃の説明はどれか。",
+    "choices": {
+      "ア": "PCにUSB メモリが接続されたとき、USB メモリに保存されているプログラムを自動的に実行する機能を用いてマルウェアを実行し、PC をマルウェアに感染させる。",
+      "イ": "PC に格納されているファイルを勝手に暗号化して、復号することと引換えに金銭を要求する。",
+      "ウ": "不正にアクセスする目的で、建物の外部に漏れた無線LANの電波を傍受して、セキュリティの設定が脆弱な無線LANのアクセスポイントを見つけ出す。",
+      "エ": "利用者が Web サイトを閲覧したとき、利用者に気付かれないように、利用者のPCに不正プログラムを転送させる。"
+    },
+    "answer": "エ",
+    "explanation": "ドライブバイダウンロードは、利用者がWebサイトを閲覧した際に、気付かれないようプログラムを利用者側へ送り込む攻撃です。閲覧をきっかけに不正な転送が始まる点が特徴です。",
+    "choiceExplanations": {
+      "ア": "USBメモリの自動実行を契機にする感染です。Webサイトの閲覧を契機とする攻撃とは経路が異なります。",
+      "イ": "ファイルを暗号化して復号と引き換えに金銭を要求するのは、ランサムウェアの特徴です。",
+      "ウ": "脆弱な無線LANを探す手口です。Web閲覧に伴って利用者PCへプログラムを転送するものではありません。",
+      "エ": "Webサイトへのアクセスに伴って利用者の意図しないダウンロードを起こすので該当します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q13",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "暗号方式に関する記述のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "AES は公開鍵暗号方式、RSA は共通鍵暗号方式の一種である。",
+      "イ": "共通鍵暗号方式では、暗号化及び復号に同一の鍵を使用する。",
+      "ウ": "公開鍵暗号方式を通信内容の秘匿に使用する場合は、暗号化に使用する鍵を秘密にして、復号に使用する鍵を公開する。",
+      "エ": "ディジタル署名に公開鍵暗号方式が使用されることはなく、共通鍵暗号方式が使用される。"
+    },
+    "answer": "イ",
+    "explanation": "共通鍵暗号では送信者と受信者で同じ秘密鍵を共有し、暗号化と復号に使います。公開鍵暗号のように公開用と非公開用の鍵を使い分けません。",
+    "choiceExplanations": {
+      "ア": "AESは共通鍵暗号、RSAは公開鍵暗号です。選択肢は両者を逆にしています。",
+      "イ": "一つの共通鍵を暗号化と復号の両方に使うので正しい説明です。",
+      "ウ": "秘匿のための公開鍵暗号では、受信者の公開鍵で暗号化し、受信者だけが持つ秘密鍵で復号します。",
+      "エ": "ディジタル署名では公開鍵暗号の仕組みを使い、署名者の秘密鍵で署名し、対応する公開鍵で検証します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q14",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "サイバーレスキュー隊(J-CRAT)の役割はどれか。",
+    "choices": {
+      "ア": "外部からのサイバー攻撃などの情報セキュリティ問題に対して、政府横断的な情報収集や監視機能を整備し、政府機関の緊急対応能力強化を図る。",
+      "イ": "重要インフラに関わる業界などを中心とした参加組織と秘密保持契約を締結し、その契約の下に提供された標的型サイバー攻撃の情報を分析及び加工することによって、参加組織間で情報共有する。",
+      "ウ": "セキュリティオペレーション技術向上、オペレータ人材育成、及びサイバーセキュリティに関係する組織・団体間の連携を推進することによって、セキュリティオペレーションサービスの普及とサービスレベルの向上を促す。",
+      "エ": "標的型サイバー攻撃を受けた組織や個人から提供された情報を分析し、社会や産業に重大な被害を及ぼしかねない標的型サイバー攻撃の把握、被害の分析、対策の早期着手の支援を行う。"
+    },
+    "answer": "エ",
+    "explanation": "IPAのサイバーレスキュー隊（J-CRAT）は、標的型サイバー攻撃の被害情報を分析し、被害の把握や対策への早期着手を支援する活動を行います。",
+    "choiceExplanations": {
+      "ア": "政府機関横断の情報収集・監視に関する説明であり、被害組織のインシデントへの個別支援とは対象が違います。",
+      "イ": "参加組織間での攻撃情報共有の仕組みの説明です。J-CRATは被害の分析や対処の支援を行います。",
+      "ウ": "セキュリティ監視サービスの普及や人材育成を主眼とする説明です。標的型攻撃を受けた組織への早期支援を表していません。",
+      "エ": "被害情報を受けて攻撃を把握し、被害分析と対策着手を支援するという、J-CRATの実務に一致します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q15",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "WAFの説明はどれか。",
+    "choices": {
+      "ア": "Webアプリケーションへの攻撃を監視し阻止する。",
+      "イ": "Web ブラウザの通信内容を改ざんする攻撃をPC内で監視し検出する。",
+      "ウ": "サーバのOSへの不正なログインを監視する。",
+      "エ": "ファイルのマルウェア感染を監視し検出する。"
+    },
+    "answer": "ア",
+    "explanation": "WAFはWeb Application Firewallです。Webアプリケーションへのリクエストなどを監視し、アプリケーションを狙う不正な通信を検出・遮断します。",
+    "choiceExplanations": {
+      "ア": "Webアプリケーションを対象に通信を監視し、攻撃を阻止するのでWAFに当たります。",
+      "イ": "利用者PC内部でブラウザ通信の改ざんを監視する仕組みは、Webアプリケーション側を防御するWAFと異なります。",
+      "ウ": "サーバOSへのログインの監視は、OSの認証ログの監視などに当たります。",
+      "エ": "ファイル検査はマルウェア対策ソフトの機能です。WAFはWebアプリケーションへの通信を扱います。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q16",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "モジュール設計に関する記述のうち、モジュール強度(結束性)が最も強いものはどれか。",
+    "choices": {
+      "ア": "ある木構造データを扱う機能をこのデータとともに一つにまとめ、木構造データをモジュールの外から見えないようにした。",
+      "イ": "複数の機能のそれぞれに必要な初期設定の操作が、ある時点で一括して実行できるので、一つのモジュールにまとめた。",
+      "ウ": "二つの機能 A、Bのコードは重複する部分が多いので、A、Bを一つのモジュールにまとめ、A、Bの機能を使い分けるための引数を設けた。",
+      "エ": "二つの機能 A、Bは必ず A、B の順番に実行され、しかも A で計算した結果をBで使うことがあるので、一つのモジュールにまとめた。"
+    },
+    "answer": "ア",
+    "explanation": "一つのデータ構造とそれを操作する処理をまとめ、外からは操作だけを利用できるようにすると、モジュール内が一つの責務で強く結び付きます。",
+    "choiceExplanations": {
+      "ア": "木構造という一つの対象とその操作をまとめ、表現を隠しているので、各処理の関連が最も強くなります。",
+      "イ": "同じ時刻に実行するという共通点だけで初期化処理を集めており、機能としての関連は弱くなります。",
+      "ウ": "コードの重複や実装上の都合で別々の機能を束ねており、一つの機能やデータを扱うまとまりではありません。",
+      "エ": "実行順序や一部のデータ受渡しに結び付きがありますが、モジュール内の全体が一つのデータ構造を扱う場合ほど強くありません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q17",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "CMMIの説明はどれか。",
+    "choices": {
+      "ア": "ソフトウェア開発組織及びプロジェクトのプロセスの成熟度を評価するためのモデルである。",
+      "イ": "ソフトウェア開発のプロセスモデルの一種である。",
+      "ウ": "ソフトウェアを中心としたシステム開発及び取引のための共通フレームのことである。",
+      "エ": "プロジェクトの成熟度に応じてソフトウェア開発の手順を定義したモデルである。"
+    },
+    "answer": "ア",
+    "explanation": "CMMIは開発組織やプロジェクトがプロセスをどの程度確立し、管理・改善できているかを評価するモデルです。評価の結果をプロセス改善に生かせます。",
+    "choiceExplanations": {
+      "ア": "ソフトウェア開発のプロセスの成熟度を評価するモデルという説明が一致します。",
+      "イ": "ウォーターフォールのように開発工程をどう進めるかという手順のモデルではありません。",
+      "ウ": "開発と取引に関係する作業を記述する共通フレームは、成熟度評価を目的とするCMMIとは別です。",
+      "エ": "成熟度の水準を評価したり改善目標を示したりしますが、個々の開発手順を特定の順序で定義するモデルではありません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q18",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "プロジェクト管理においてパフォーマンス測定に使用する EVM の管理対象の組みはどれか。",
+    "choices": {
+      "ア": "コスト、スケジュール",
+      "イ": "コスト、リスク",
+      "ウ": "スケジュール、品質",
+      "エ": "品質、リスク"
+    },
+    "answer": "ア",
+    "explanation": "EVMでは予定していた作業の価値、完了した作業の価値、作業に掛かった費用を比較します。完了作業の量と支出の両方を使い、スケジュールとコストを一緒に評価します。",
+    "choiceExplanations": {
+      "ア": "出来高と計画価値の差で進捗の遅れを、出来高と実コストの差で予算の状況を測ります。",
+      "イ": "コストは評価対象ですが、個々のリスクの確率や影響度を直接計測する手法ではありません。",
+      "ウ": "スケジュールは評価できますが、製品の品質を表す検査結果を測る手法ではありません。",
+      "エ": "評価するのは完了した作業の価値、予定していた価値、実際の費用です。品質とリスクの組ではありません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q19",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "品質の定量的評価の指標のうち、ソフトウェアの保守性の評価指標になるものはどれか。",
+    "choices": {
+      "ア": "(最終成果物に含まれる誤りの件数)÷(最終成果物の量)",
+      "イ": "(修正時間の合計)÷(修正件数)",
+      "ウ": "(変更が必要となるソースコードの行数)÷(移植するソースコードの行数)",
+      "エ": "(利用者からの改良要求件数)÷(出荷後の経過月数)"
+    },
+    "answer": "イ",
+    "explanation": "保守性とは、誤りを直したり機能を変更したりすることの容易さです。修正時間の合計を件数で割った平均修正時間は、1件の修正に要する労力の目安になります。",
+    "choiceExplanations": {
+      "ア": "成果物の単位量当たりの誤り件数は欠陥密度です。誤りをどれだけ容易に修正できるかは分かりません。",
+      "イ": "1件当たりの修正時間を示すので、修正がどれだけ速く済むかを保守性の指標にできます。",
+      "ウ": "移植に伴い変更するコードの割合は、別環境へ移せる度合いである移植性の指標です。",
+      "エ": "月当たりの改良要求件数は、要求の発生頻度です。個々の変更を実施する難しさを直接示しません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q20",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "サービス提供時間帯が毎日6〜20時のシステムにおいて、ある月の停止時間、修復時間及びシステムメンテナンス時間は次のとおりであった。この月の可用性は何%か。ここで、1か月の稼働日数は30日、可用性(%)は小数第2位を四捨五入するものとする。\n\n〔停止時間、修復時間及びシステムメンテナンス時間〕\n・システム障害によるサービス提供時間内の停止時間:7時間\n・システム障害に対処するサービス提供時間外の修復時間:3時間\n・サービス提供時間外のシステムメンテナンス時間:8時間",
+    "choices": {
+      "ア": "95.7",
+      "イ": "97.6",
+      "ウ": "98.3",
+      "エ": "99.0"
+    },
+    "answer": "ウ",
+    "explanation": "サービスを提供するのは1日14時間なので、月の予定時間は14×30＝420時間です。この時間帯に止まったのは7時間で、(420−7)÷420×100≒98.333％を丸めて98.3％になります。",
+    "choiceExplanations": {
+      "ア": "提供時間外の修復3時間とメンテナンス8時間も差し引くと95.7％になりますが、可用性の対象時間帯に含みません。",
+      "イ": "提供時間外の修復3時間を停止に加えると97.6％となります。差し引くのは提供時間内の7時間だけです。",
+      "ウ": "提供予定420時間のうち利用できたのは413時間なので、98.3％です。",
+      "エ": "1日24時間で月720時間を分母にすると約99.0％になります。予定時間は毎日6時から20時までです。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "sa-2017a-am1-q21",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "システム監査の改善指導(フォローアップ)において、被監査部門による改善が計画よりも遅れていることが判明したとき、システム監査人が採るべき行動はどれか。",
+    "choices": {
+      "ア": "遅れを取り戻すために、具体的な対策の実施を、被監査部門の責任者に指示する。",
+      "イ": "遅れを取り戻すために、被監査部門の改善活動に参加する。",
+      "ウ": "遅れを取り戻すための方策について、被監査部門の責任者に助言する。",
+      "エ": "遅れを取り戻すための要員の追加を、人事部長に要求する。"
+    },
+    "answer": "ウ",
+    "explanation": "監査人は改善の実施状況を確認し、必要な対応を助言します。被監査部門の業務に直接関与すると、次にその対策を評価する際の独立性が損なわれます。",
+    "choiceExplanations": {
+      "ア": "監査人には被監査部門への具体的施策の実施命令を出す立場はありません。",
+      "イ": "改善活動に参加すると自ら関わった対策を後で監査することになり、独立性を保ちにくくなります。",
+      "ウ": "遅れを取り戻す方策を責任者に助言し、実施の判断と責任は被監査部門に委ねます。",
+      "エ": "要員配置を人事部長に要求するのは、監査人の助言の範囲を超えた業務管理への介入です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q22",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "在庫管理システムを対象とするシステム監査において、当該システムに記録された在庫データの網羅性のチェックポイントとして、適切なものはどれか。",
+    "choices": {
+      "ア": "設定された選定基準に従って、自動的に購入業者を選定していること",
+      "イ": "適正在庫高であることを、責任者が承認していること",
+      "ウ": "適正在庫量を維持するための発注点に達したときに、自動的に発注していること",
+      "エ": "入庫及び出庫記録に対して、自動的に連番を付与していること"
+    },
+    "answer": "エ",
+    "explanation": "網羅性とは、記録すべき取引が欠けず記録されていることです。入出庫記録に連番を付ければ、欠番などから未記録の取引がないか追跡できます。",
+    "choiceExplanations": {
+      "ア": "取引先選定が基準に合っているかの統制で、入出庫が全件記録されたことを確認するものではありません。",
+      "イ": "適正在庫の承認は在庫水準の妥当性に関する統制です。入出庫記録の漏れを判別できるわけではありません。",
+      "ウ": "発注点に応じた自動発注は在庫補充の統制です。入出庫の記録を照合する手続とは異なります。",
+      "エ": "連番の欠落を調べる手掛かりが得られるため、入出庫データの網羅性を確かめる統制になります。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q23",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "エンタープライズアーキテクチャにおいて、業務と情報システムの理想を表すモデルはどれか。",
+    "choices": {
+      "ア": "EA参照モデル",
+      "イ": "To-Beモデル",
+      "ウ": "ザックマンモデル",
+      "エ": "データモデル"
+    },
+    "answer": "イ",
+    "explanation": "EAのTo-Beモデルは、業務と情報システムが将来どうあるべきかを表します。現状のAs-Isモデルとの差を見れば、目指す状態に移行するための課題を整理できます。",
+    "choiceExplanations": {
+      "ア": "参照モデルは共通の考え方や分類を示すひな型です。対象組織の将来のあるべき姿を直接表すモデルとは限りません。",
+      "イ": "To-Beは現状に対する将来の目標像なので、業務と情報システムの理想を表します。",
+      "ウ": "ザックマンモデルは複数の観点からアーキテクチャを整理する枠組みで、理想状態そのものの呼称ではありません。",
+      "エ": "データモデルは情報の構造や項目間の関係を示します。業務と情報システム全体の目標像を指す語ではありません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q24",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "“情報システム・モデル取引・契約書”によれば、情報システムの開発において、多段階契約の考え方を採用する目的はどれか。ここで、多段階契約とは、工程ごとに個別契約を締結することである。",
+    "choices": {
+      "ア": "開発段階において、前工程の遂行の結果、後工程の見積前提条件に変更が生じた場合に、各工程の開始のタイミングで、再度見積りを可能とするため",
+      "イ": "サービスレベルの達成・未達の結果に対する対応措置(協議手続、解約権、ペナルティ・インセンティブなど) 及びベンダの報告条件などを定めるため",
+      "ウ": "正式な契約を締結する前に、情報システム構築を開始せざるを得ない場合の措置として、仮発注合意書(Letter of Intent: LOI)を交わすため",
+      "エ": "ユーザ及びベンダのそれぞれの役割分担を、システムライフサイクルプロセスに応じて、あらかじめ詳細に決定しておくため"
+    },
+    "answer": "ア",
+    "explanation": "前の工程で要件や仕様が詰まると、後工程の作業内容や見積りの前提が変わることがあります。工程ごとに契約を分けると、次の契約の前に判明した条件で再見積りできます。",
+    "choiceExplanations": {
+      "ア": "工程を区切ることによって、新しい前提を次の工程の範囲・費用・期間に反映できます。",
+      "イ": "サービス水準や違反時の処置を定義するのはサービスレベル合意などの論点です。",
+      "ウ": "正式契約前の作業開始を取り決める仮発注合意は、個別工程の契約を区切る目的とは異なります。",
+      "エ": "役割分担の明確化は契約形態全般で必要です。多段階契約を使う直接の理由は、未確定の前提を後で見直すことです。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q25",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "半導体ファブレス企業の説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "委託者の依頼を受けて、自社工場で半導体製造だけを行う。",
+      "イ": "自社で設計し、自社工場で生産した製品を相手先ブランドで納入する。",
+      "ウ": "自社内で回路設計から製造まで全ての設備をもち、自社ブランド製品を販売する。",
+      "エ": "製品の企画、設計及び開発は行うが、半導体製造の工場は所有しない。"
+    },
+    "answer": "エ",
+    "explanation": "ファブレス企業は半導体を企画・設計する一方で、自社の工場を持たず製造を外部に委託します。製造を請け負う側はファウンドリです。",
+    "choiceExplanations": {
+      "ア": "委託に応じて半導体を製造するのはファウンドリです。工場を持たないファブレス企業とは役割が異なります。",
+      "イ": "自社工場で生産して相手先ブランドで供給するので、工場を持たないという条件を満たしません。",
+      "ウ": "回路設計から製造まで自社で行う垂直統合型の企業です。",
+      "エ": "企画・設計・開発に注力し、自社製造設備を持たないという、ファブレスの特徴を説明しています。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q26",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 26,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "CRMを説明したものはどれか。",
+    "choices": {
+      "ア": "卸売業者・メーカが、小売店の経営活動を支援してその売上と利益を伸ばすことによって、自社との取引拡大につなげる方法である。",
+      "イ": "企業全体の経営資源を有効かつ総合的に計画して管理し、経営の高効率化を図るための手法である。",
+      "ウ": "企業内の全ての顧客チャネルで情報を共有し、サービスのレベルを引き上げて顧客満足度を高め、顧客ロイヤリティの最大化に結び付ける考え方である。",
+      "エ": "生産、在庫、購買、販売、物流などの全ての情報をリアルタイムに交換することによって、サプライチェーン全体の効率を大幅に向上させる経営手法である。"
+    },
+    "answer": "ウ",
+    "explanation": "CRMでは、店舗、Web、問い合わせ窓口などで得た顧客情報を企業内で共有します。各接点での対応を改善し、顧客との関係を長く維持することを目指します。",
+    "choiceExplanations": {
+      "ア": "メーカーや卸売業者が小売店を支援するのはリテールサポートです。",
+      "イ": "経営資源を企業全体で一元的に計画・管理する手法はERPです。",
+      "ウ": "チャネル間で顧客情報を共有してサービスを向上させ、顧客ロイヤルティを高めるのでCRMに当たります。",
+      "エ": "生産・在庫・物流などを連携させて供給網全体を効率化するのはSCMです。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q27",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 27,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "ISO、IEC、ITU などの国際標準に適合した製品を製造及び販売する利点として、適切なものはどれか。",
+    "choices": {
+      "ア": "WTO 政府調達協定の加盟国では、政府調達は国際標準の仕様に従って行われる。",
+      "イ": "国際標準に適合しない競合製品に比べて、技術的に優位であることが保証される。",
+      "ウ": "国際標準に適合するために必要な特許は、全て無償でライセンスを受けられる。",
+      "エ": "輸出先国の国内標準及び国内法規の規制を受けることなく製品を輸出できる。"
+    },
+    "answer": "ア",
+    "explanation": "WTO政府調達協定の対象となる調達では、技術仕様を設ける際、該当する国際標準がある場合にはそれを基礎にすることが原則です。その標準に適合していれば、調達で求められる仕様に対応しやすくなります。",
+    "choiceExplanations": {
+      "ア": "国際標準に準拠すると、対象となる政府調達でその標準を基礎とする要求仕様を満たしやすくなります。",
+      "イ": "標準は互換性や手順などの要件を定めます。同じ標準に合うことだけで性能や技術の優位性までは保証されません。",
+      "ウ": "標準に必要な特許にもライセンス条件はあり、全てが無料となるわけではありません。",
+      "エ": "輸出先の法令や別途課される国内規格への対応が不要になるわけではありません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q28",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 28,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "IoT の技術として注目されている、エッジコンピューティングの説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "演算処理のリソースを端末の近傍に置くことによって、アプリケーション処理の低遅延化や通信トラフィックの最適化を行う。",
+      "イ": "データの特徴を学習して、事象の認識や分類を行う。",
+      "ウ": "ネットワークを介して複数のコンピュータを結ぶことによって、全体として処理能力が高いコンピュータシステムを作る。",
+      "エ": "周りの環境から微小なエネルギーを収穫して、電力に変換する。"
+    },
+    "answer": "ア",
+    "explanation": "エッジコンピューティングは、センサーや利用端末に近い場所でデータを処理します。通信の往復を減らせるため、中央へのデータ送信量や応答の遅れを抑えられます。",
+    "choiceExplanations": {
+      "ア": "端末近くに計算資源を置くという構成と、遅延・通信量を抑える効果が一致します。",
+      "イ": "データの特徴を学習し認識や分類を行うのは機械学習です。学習・推論を端末に近い場所で行うことを条件としていません。",
+      "ウ": "複数の計算機を接続して全体の処理能力を高めるのは、クラスタなどの分散処理です。端末の近さは定義にありません。",
+      "エ": "環境の光や振動などを電力に変えるのはエネルギーハーベスティングです。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q29",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 29,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "予測手法の一つであるデルファイ法の説明はどれか。",
+    "choices": {
+      "ア": "現状の指標の中に将来の動向を示す指標があることに着目して予測する。",
+      "イ": "将来予測のためのモデル化した連立方程式を解いて予測する。",
+      "ウ": "同時点における複数の観測データの統計比較分析によって将来を予測する。",
+      "エ": "複数の専門家へのアンケートの繰返しによる回答の収束によって将来を予測する。"
+    },
+    "answer": "エ",
+    "explanation": "デルファイ法は、複数の専門家から予測を集め、回答の集計を示して再回答してもらう方法です。これを何回か行い、集団としての予測をまとめます。",
+    "choiceExplanations": {
+      "ア": "将来と関連する先行指標の動きから予測する方法で、専門家への反復調査ではありません。",
+      "イ": "連立方程式で表した因果関係を使って将来を計算するモデル型の予測です。",
+      "ウ": "同じ時点の複数対象を比較するクロスセクション分析です。",
+      "エ": "アンケート結果を基に専門家が回答を見直す過程を繰り返し、見解を収束させる点がデルファイ法の特徴です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "sa-2017a-am1-q30",
+    "exam": "sa",
+    "session": "am1",
+    "year": 2017,
+    "season": "autumn",
+    "qNumber": 30,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [],
+    "difficulty": 3,
+    "question": "企業が請負で受託して開発したか、又は派遣契約によって派遣された社員が開発したプログラムの著作権の帰属に関し契約に定めがないとき、著作権の原始的な帰属はどのようになるか。",
+    "choices": {
+      "ア": "請負の場合は発注先に帰属し、派遣の場合は派遣先に帰属する。",
+      "イ": "請負の場合は発注先に帰属し、派遣の場合は派遣元に帰属する。",
+      "ウ": "請負の場合は発注元に帰属し、派遣の場合は派遣先に帰属する。",
+      "エ": "請負の場合は発注元に帰属し、派遣の場合は派遣元に帰属する。"
+    },
+    "answer": "ア",
+    "explanation": "出題の前提では法人の発意で業務に従事する者が職務上作るプログラムの職務著作を考えます。請負では開発する発注先が、派遣では派遣労働者が業務に従事する派遣先が、契約で別段の定めがなければ著作者となります。",
+    "choiceExplanations": {
+      "ア": "請負の受託企業と、派遣労働者が就業してプログラムを作る派遣先という組合せが、設問の前提に合います。",
+      "イ": "請負の発注先は合っていますが、派遣の場合に作業を指揮しその業務として作らせるのは派遣先です。",
+      "ウ": "派遣先は合っていますが、請負で発注するだけでは、発注元に原始的に著作権が帰属することにはなりません。",
+      "エ": "発注元と派遣元はいずれも、設問の条件で実際にその業務としてプログラムを作成する側と一致しません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  }
+]

@@ -108,7 +108,7 @@ it("takes a signed-out PC learner from the free-trial link through sign-in to ho
   render(await StartCheckoutPage({ searchParams: searchParams(callback) }));
   expect(await screen.findByRole("radio", { name: "自動更新（いつでも解約できる）" })).not.toBeChecked();
   expect(fetcher.mock.calls.filter(([url]) => url === "/api/billing/checkout")).toHaveLength(1);
-  expect(capture).toHaveBeenCalledWith("checkout_plan_viewed", expect.anything());
+  await waitFor(() => expect(capture).toHaveBeenCalledWith("checkout_plan_viewed", expect.anything()));
 });
 
 it.each([undefined, "c965a749-d7a5-49a2-a193-814771f90b14"])("requires confirmation for a trial URL without a matching click (%s)", async trialAttempt => {

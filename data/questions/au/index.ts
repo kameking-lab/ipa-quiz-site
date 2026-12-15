@@ -1,5 +1,9 @@
 import supplementalExplanations from "./supplemental-explanations.json";
 import { appendReplenishedQuestions } from "../published";
+import official2011SpringAm1 from "./official-2011-spring-am1.json";
+import official2012SpringAm1 from "./official-2012-spring-am1.json";
+import official2013SpringAm1 from "./official-2013-spring-am1.json";
+import official2014SpringAm1 from "./official-2014-spring-am1.json";
 import officialWrittenQuestions from "./official-2024-autumn-pm1.json";
 
 import { AU_OFFICIAL_2022_AUTUMN_PM1 } from "./official-2022-autumn-pm1";
@@ -79,6 +83,10 @@ const REPLENISHED_AU_QUESTIONS = appendReplenishedQuestions([...CHOICE_EXPLANATI
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("au", RAW_AU_QUESTIONS),
 ), ...official2025Autumn as Question[]], [
+  official2011SpringAm1,
+  official2012SpringAm1,
+  official2013SpringAm1,
+  official2014SpringAm1,
   AU_OFFICIAL_2022_AUTUMN_PM1,
   AU_QUESTIONS_2022_AUTUMN_PM2,
   plan7116,

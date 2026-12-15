@@ -1,0 +1,934 @@
+[
+  {
+    "id": "es-2015h-am2-q1",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "割込み処理"
+    ],
+    "difficulty": 2,
+    "question": "内部割込みの要因として，適切なものはどれか。",
+    "choices": {
+      "ア": "DMA転送が完了した。",
+      "イ": "インターバルタイマが満了した。",
+      "ウ": "演算がオーバフローした。",
+      "エ": "電源電圧の低下を検出した。"
+    },
+    "answer": "ウ",
+    "explanation": "演算結果が命令で扱える範囲を超えると、その命令を実行したCPUが例外を検出します。実行中の命令自体に起因するため内部割込みです。",
+    "choiceExplanations": {
+      "ア": "DMAコントローラが転送の終了をCPUに通知する外部割込みです。",
+      "イ": "タイマ回路が設定時間の経過を通知する外部割込みです。",
+      "ウ": "結果を表現できないことを演算命令の実行中にCPUが検出するので、内部割込みです。",
+      "エ": "電源監視回路が電圧低下を通知するので、演算命令の実行とは独立した外部からの通知です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問1」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q2",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "記憶階層"
+    ],
+    "difficulty": 2,
+    "question": "キャッシュメモリに関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "キャッシュメモリの最適容量は，プログラムサイズから求めることができる。",
+      "イ": "キャッシュメモリの最適容量は，プロセッサの演算速度と主記憶容量から求めることができる。",
+      "ウ": "キャッシュメモリのヒット率は，キャッシュメモリの容量とほぼ正比例の関係にある。",
+      "エ": "キャッシュメモリのヒット率は，プログラムの構造によって変化する。"
+    },
+    "answer": "エ",
+    "explanation": "同じデータを繰り返し参照したり、近くのアドレスを順に参照したりする処理では、キャッシュ済みのデータを再利用しやすくなります。容量が同じでも、参照のしかたによってヒット率は変わります。",
+    "choiceExplanations": {
+      "ア": "同じサイズのプログラムでも、繰り返し使う命令やデータの量に差があるため、必要な容量は変わります。",
+      "イ": "演算速度と主記憶容量だけでは、実行中のデータ参照の局所性や参照頻度を判断できません。",
+      "ウ": "頻繁に参照するデータが既に収まっていれば、容量を増やしてもヒット率の伸びは小さくなります。",
+      "エ": "ループによる繰返しや配列の順次アクセスなど、プログラムの構造が参照の局所性に影響します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問2」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q3",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "機器間通信"
+    ],
+    "difficulty": 2,
+    "question": "組込みシステムで使用されるI²Cバスの特徴として，適切なものはどれか。",
+    "choices": {
+      "ア": "クロックとデータの2線式バスである。",
+      "イ": "シングルマスタバスである。",
+      "ウ": "データ転送の最高速度は，12 Mビット／秒である。",
+      "エ": "一つのバスに接続されるICは，最大15個と決められている。"
+    },
+    "answer": "ア",
+    "explanation": "I²Cはクロック線SCLと双方向のデータ線SDAを共有し、アドレスで通信相手を指定します。機器の数が増えても、機器ごとにデータ線を用意する必要がありません。",
+    "choiceExplanations": {
+      "ア": "SCLでタイミングを合わせ、SDAでアドレスやデータを送受信します。",
+      "イ": "複数の制御側が同じバスを共有でき、同時に送信を始めた場合は調停が行われます。",
+      "ウ": "転送速度は動作モードで異なります。例えばHigh-speed modeは最大3.4 Mビット／秒です。",
+      "エ": "接続できる機器数は使用可能なアドレスやバス容量などの制約を受け、規格で一律15個とはされていません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問3」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q4",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "補助記憶装置"
+    ],
+    "difficulty": 2,
+    "question": "RAIDの分類において，ミラーリングを用いることで信頼性を高め，障害発生時には冗長ディスクを用いてデータ復元を行う方式はどれか。",
+    "choices": {
+      "ア": "RAID1",
+      "イ": "RAID2",
+      "ウ": "RAID3",
+      "エ": "RAID4"
+    },
+    "answer": "ア",
+    "explanation": "RAID1は同じ内容を複数のディスクに書き込みます。一方が故障しても、正常なディスクに残る複製で処理を続け、交換したディスクへデータを再構築できます。",
+    "choiceExplanations": {
+      "ア": "内容を丸ごと複製するミラーリングを使う方式です。",
+      "イ": "データをビット単位で分散し、ハミング符号による誤り訂正を使う方式です。",
+      "ウ": "データを細かい単位で分散し、専用ディスクに置くパリティで復元する方式です。",
+      "エ": "データをブロック単位で分散し、専用ディスクに置くパリティで復元する方式です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問4」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q5",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "無線通信"
+    ],
+    "difficulty": 2,
+    "question": "ZigBeeの説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "携帯電話などのモバイル端末とヘッドセットなどの周辺機器とを接続するための近距離の無線通信として使われる。",
+      "イ": "赤外線を利用して実現される無線通信であり，テレビ，エアコンなどのリモコン，携帯電話間のデータ通信などに使われる。",
+      "ウ": "低消費電力で低速の通信を行い，センサネットワークとして使われる。",
+      "エ": "連絡用，業務用などに利用される小型の携帯型トランシーバに使われる。"
+    },
+    "answer": "ウ",
+    "explanation": "ZigBeeは、少量の測定値などを送る無線ネットワークに向きます。通信の高速化より省電力を重視するため、電池で動く温度センサなどに適しています。",
+    "choiceExplanations": {
+      "ア": "携帯電話からヘッドセットへ音声を送る代表的な方式はBluetoothです。",
+      "イ": "赤外線リモコンやIrDAなどの説明です。ZigBeeは電波を用います。",
+      "ウ": "電池で長く動かしながら少量のデータを送信するセンサネットワークは、ZigBeeの代表的な用途です。",
+      "エ": "携帯型トランシーバによる人同士の音声連絡は、センサの小容量データを集めるZigBeeの用途と異なります。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=5",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問5」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q6",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "信頼性評価"
+    ],
+    "difficulty": 2,
+    "question": "信頼性ブロック図の説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "システムで発生する欠陥数の累計を時系列に示したものであり，その傾向から将来の欠陥数を推定することができる。",
+      "イ": "システムを構成する各要素の故障が，システム全体へ影響するかどうかを示したものである。",
+      "ウ": "信頼性又は安全性の面から，発生が好ましくない事象について，その発生経路，発生原因及び発生確率をフォールトの木として示したものである。",
+      "エ": "設計の不完全性及び潜在的な欠陥を見いだすために，構成要素の故障モードとその上位アイテムへの影響を示したものである。"
+    },
+    "answer": "イ",
+    "explanation": "信頼性ブロック図は、どの要素が動けばシステムの機能を維持できるかを示します。直列ならどの要素の故障でもシステムが停止し、並列なら稼働している経路で機能を維持できます。",
+    "choiceExplanations": {
+      "ア": "欠陥の累積件数を追うのは信頼度成長曲線です。要素の故障とシステムの稼働条件は示しません。",
+      "イ": "要素を直列や並列に配置し、個々の故障が全体の停止につながる条件を示します。",
+      "ウ": "起きてほしくない事象を出発点に原因を論理的に分解するフォールトツリー解析（FTA）です。",
+      "エ": "個々の故障モードを起点として故障の影響を調べるFMEAです。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=5",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問6」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q7",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "リアルタイムOS"
+    ],
+    "difficulty": 3,
+    "question": "優先度に基づくスケジューリングを行うリアルタイムOSを用いたシステムで，タスクの状態遷移を計測したところ，図の結果を得た。タスクが待ち，実行可能，実行の三つの状態をもつとき，(A)，(B)，(C)に当てはまるタスクの状態の組合せとして，適切なものはどれか。\n\n| タスクと優先度 | 第1区間 | 第2区間 | 第3区間 |\n| --- | --- | --- | --- |\n| タスク1（高） | 実行 | (A) | (A) |\n| タスク2（中） | 実行可能 | 実行 | (B) |\n| タスク3（低） | 実行可能 | 実行可能 | (C) |",
+    "choices": {
+      "ア": "(A) 実行可能、(B) 実行、(C) 待ち",
+      "イ": "(A) 実行可能、(B) 待ち、(C) 実行",
+      "ウ": "(A) 待ち、(B) 実行可能、(C) 実行",
+      "エ": "(A) 待ち、(B) 待ち、(C) 実行"
+    },
+    "answer": "エ",
+    "explanation": "第2区間ではタスク2が実行されるので、優先度が上のタスク1は待ちでなければなりません。タスク3は直前まで実行可能です。第3区間でタスク3が実行に移れるように、タスク2も待ちになります。",
+    "choiceExplanations": {
+      "ア": "タスク1が実行可能なら、第2区間で優先度が下のタスク2が実行されることはありません。",
+      "イ": "タスク2が待ちだとしても、タスク1が実行可能なら第2区間のタスク2の実行を説明できません。",
+      "ウ": "第3区間でタスク2が実行可能なら、そのタスクがタスク3より先に実行されます。",
+      "エ": "上位のタスクがいずれも待ちになり、直前まで実行可能だったタスク3にCPUが割り当てられます。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=6",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問7」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q8",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "仮想記憶"
+    ],
+    "difficulty": 3,
+    "question": "ページング方式の仮想記憶において，ページ置換えアルゴリズムにLRU方式を採用した場合，ページの参照順序が1，2，3，2，3，1，4，2，4，3，1であるプログラムを実行するとき，ページの読込みは何回発生するか。ここで，主記憶のページ枠は3で，初期状態では主記憶にどのページも存在しないものとする。",
+    "choices": {
+      "ア": "4",
+      "イ": "5",
+      "ウ": "6",
+      "エ": "7"
+    },
+    "answer": "エ",
+    "explanation": "最初の3参照では空き枠に読み込みます。その後、参照時点で枠にないページが現れるたびに、最後に使った時点が最も古いページを追い出します。読込みは1、2、3、7、8、10、11回目の参照で発生します。",
+    "choiceExplanations": {
+      "ア": "7回目で4を読むまでが4回です。8回目の2は既に追い出されているので追加で読み込みます。",
+      "イ": "8回目で2を読み戻すまでが5回です。そのとき追い出した3を、10回目で読み戻します。",
+      "ウ": "10回目で3を読み戻すまでが6回です。そのとき追い出した1は最後の参照でもう一度必要です。",
+      "エ": "初回の3回に加え、7、8、10、11回目にも読み込むので7回です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=6",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問8」。",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2015h-am2-q9",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "割込み処理"
+    ],
+    "difficulty": 3,
+    "question": "多重割込みを処理するリアルタイムOSの割込みハンドラの説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "処理の中断を極力避けるために，先頭で一時的に割込みを可能にした後は割込み禁止状態で処理を行う。",
+      "イ": "先頭でタイマを設定し，一定期間は割込み禁止状態にして処理を行う。",
+      "ウ": "タスクで行う処理を少なくするために，割込みに起因する多くの処理は割込み可能状態にしたまま，割込みハンドラの中で行う。",
+      "エ": "割込み禁止状態での処理を極力減らして，割込み可能状態で動作する。"
+    },
+    "answer": "エ",
+    "explanation": "多重割込みでは、実行中のハンドラより優先度の高い割込みを受け付けられることが重要です。共有状態の操作など必要な部分だけを禁止区間にし、残りは割込みを受け付けられる状態で実行します。",
+    "choiceExplanations": {
+      "ア": "ハンドラの大部分で割込みを禁止すると、後から来た高優先度の割込みへの応答が遅れます。",
+      "イ": "禁止の期間をあらかじめタイマで固定すると、処理上必要な区間を過ぎても応答できない時間が生じます。",
+      "ウ": "後回しにできる処理までハンドラ内で行うと、通常のタスクの実行や同じ優先度の割込みへの応答を遅らせます。",
+      "エ": "禁止区間を短くすれば、ハンドラの実行中にも優先度の高い割込みに応答できます。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問9」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q10",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "タスクスケジューリング"
+    ],
+    "difficulty": 3,
+    "question": "優先度に基づくプリエンプティブなスケジューリングで動作する，二つの周期タスクA，Bがある。AはBよりも優先度が高く，周期は2ミリ秒，実行時間は1ミリ秒である。Bの周期が10ミリ秒のとき，1周期中に実行を完了できるBの実行時間は最大何ミリ秒か。ここで，A，B以外のタスクはなく，タスク切替えによるオーバヘッドはないものとする。",
+    "choices": {
+      "ア": "3",
+      "イ": "5",
+      "ウ": "7",
+      "エ": "9"
+    },
+    "answer": "イ",
+    "explanation": "優先度の高いAは、Bの10ミリ秒の周期内に5回、各1ミリ秒ずつ実行します。BはAの実行時間を除いた5ミリ秒を使えます。切替えのオーバヘッドは条件によってゼロです。",
+    "choiceExplanations": {
+      "ア": "Aは全体で5ミリ秒を使用するので、Bが使える時間は3ミリ秒より長くなります。",
+      "イ": "10÷2＝5回のAの実行が各1ミリ秒なので、残りは10−5＝5ミリ秒です。",
+      "ウ": "7ミリ秒をBに割り当てると、Aの実行時間が3ミリ秒しか残らず、5回の実行が入りません。",
+      "エ": "9ミリ秒をBに割り当てると、Aが1回分しか動けず、Aの周期を満たせません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問10」。",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2015h-am2-q11",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "コンポーネント技術"
+    ],
+    "difficulty": 2,
+    "question": "サーバでの実行を前提とした，オブジェクト指向技術に基づいたコンポーネントソフトウェアの仕様はどれか。",
+    "choices": {
+      "ア": "EAI（Enterprise Application Integration）",
+      "イ": "EJB（Enterprise JavaBeans）",
+      "ウ": "ERP（Enterprise Resource Planning）",
+      "エ": "UML（Unified Modeling Language）"
+    },
+    "answer": "イ",
+    "explanation": "EJBは、業務ロジックをサーバ側で実行するコンポーネントの仕様です。実行環境はトランザクション管理などの共通機能をコンポーネントに提供できます。",
+    "choiceExplanations": {
+      "ア": "EAIは異なる業務アプリケーション間でデータや処理を連携させる考え方です。",
+      "イ": "EJBはサーバ上に配置して実行するJavaの業務コンポーネントを定めます。",
+      "ウ": "ERPは会計や生産、販売などの業務を横断して経営資源を管理する考え方やシステムです。",
+      "エ": "UMLはソフトウェアなどの構造や振る舞いを図で表すためのモデリング言語です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問11」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q12",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "モータ制御"
+    ],
+    "difficulty": 2,
+    "question": "DCモータにおけるPWM制御方法はどれか。",
+    "choices": {
+      "ア": "パルス周期によって，モータの回転角を制御する。",
+      "イ": "パルス数によって，モータの回転角を制御する。",
+      "ウ": "パルス数によって，モータの回転数を制御する。",
+      "エ": "パルスのデューティ比によって，モータの回転数を制御する。"
+    },
+    "answer": "エ",
+    "explanation": "PWMでは、周期内で通電している時間の割合を変えます。電源電圧が一定なら、その割合が大きいほどモータへの平均印加電圧が上がり、回転速度を調節できます。",
+    "choiceExplanations": {
+      "ア": "PWMで変えるのは周期そのものではなく、各周期のオン時間です。また設問の制御対象は回転角ではありません。",
+      "イ": "パルス数で回転角を指定する方法はステッピングモータなどで用いられ、DCモータのPWM制御とは異なります。",
+      "ウ": "この方式で速度を決める操作量は、単位時間内のパルス数ではなく、オン時間の割合です。",
+      "エ": "オン時間と周期の比を変えることで平均印加電圧を調節し、回転速度を制御します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=8",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問12」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q13",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "周波数制御"
+    ],
+    "difficulty": 3,
+    "question": "図に示すPLLがロック状態の場合，出力周波数 f_out を基準周波数 f_ref で表したものはどれか。ここで，分周器の分周比はNとする。\n\n| 経路 | 図の接続 |\n| --- | --- |\n| 基準信号 | f_ref → 位相比較器の一方の入力 |\n| 出力までの経路 | 位相比較器 → ループフィルタ → 電圧制御発振器（VCO） → f_out |\n| 帰還経路 | f_out → 1/N分周器 → 位相比較器のもう一方の入力 |",
+    "choices": {
+      "ア": "f_ref / N",
+      "イ": "N / f_ref",
+      "ウ": "1 / (N f_ref)",
+      "エ": "N f_ref"
+    },
+    "answer": "エ",
+    "explanation": "ロック状態では位相比較器に入る二つの信号の周波数が等しくなります。一方は f_ref、もう一方は出力 f_out をN分周した f_out / N です。f_out / N = f_ref を解くと f_out = N f_ref です。",
+    "choiceExplanations": {
+      "ア": "分周器に入るのは出力側の信号です。基準信号を分周する計算では出力周波数を求められません。",
+      "イ": "分周比Nは無次元なので、周波数を分母に置くと単位は時間になり、出力周波数を表せません。",
+      "ウ": "基準周波数の逆数を使っているため時間の次元になります。",
+      "エ": "出力が基準のN倍なら、N分周した帰還信号の周波数が基準と一致します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=8",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問13」。",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2015h-am2-q14",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "メモリインタフェース"
+    ],
+    "difficulty": 3,
+    "question": "プログラムと定数をROMから読み出すために，アドレスバスとチップセレクト信号（C̄S̄）を図のように接続した。アドレスバスは A₀ がLSBである。このROMにアクセスできるメモリアドレスの範囲はどれか。ここで，解答群の数値は16進数で表記してある。\n\n| 経路 | 図の接続 |\n| --- | --- |\n| 上位2ビット | A₁₅ と A₁₄ → NOR素子 → ROMのチップセレクト入力（負論理、入力に○印） |\n| 下位14ビット | A₁₃ ～ A₀ → ROMのアドレス入力に直接接続 |",
+    "choices": {
+      "ア": "0000～1FFF",
+      "イ": "4000～7FFF",
+      "ウ": "4000～FFFF",
+      "エ": "C000～FFFF"
+    },
+    "answer": "ウ",
+    "explanation": "負論理のチップセレクトはNOR出力が0のときに有効です。上位2ビット A₁₅A₁₄ は01、10、11が該当します。下位14ビットは任意なので、最小は4000、最大はFFFFです。",
+    "choiceExplanations": {
+      "ア": "0000～1FFFでは上位2ビットが00なのでNOR出力は1となり、ROMは選択されません。",
+      "イ": "上位2ビットが01の範囲だけです。10や11でもチップセレクトは有効になります。",
+      "ウ": "上位2ビットが01、10、11の連続する三つの領域をすべて含む範囲です。",
+      "エ": "上位2ビットが11の範囲だけです。01や10のときもROMにアクセスできます。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=9",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問14」。",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2015h-am2-q15",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "クロック設計"
+    ],
+    "difficulty": 3,
+    "question": "マイコンに供給するクロックとシリアル通信ポートに使用するクロックを共用するマイコンシステムがある。クロックを 2ⁿ 分の1に分周するだけで57.6 kビット／秒の通信速度を得るためには，マイコンに供給するクロックを何MHzにするのが最も適切か。ここで，シリアル通信ポートのクロックの精度は5％以内に収まればよいものとする。\n\n| 経路 | 図の接続 |\n| --- | --- |\n| マイコン用クロック | クロック発生器 → マイコン |\n| シリアル通信ポート用クロック | 同じクロックを分岐 → 分周器 → シリアル通信ポート |\n| 通信 | シリアル通信ポート ↔ 伝送線路 |",
+    "choices": {
+      "ア": "52",
+      "イ": "60",
+      "ウ": "66",
+      "エ": "72"
+    },
+    "answer": "イ",
+    "explanation": "候補のMHz帯では、57.6 kHzに近づける分周比は1/1024です。理想の供給クロックは57.6 kHz×1024＝58.9824 MHzです。60 MHzを1024で割ると約58.59 kHzになり、57.6 kHzとの差は約1.7％です。",
+    "choiceExplanations": {
+      "ア": "1024分周すると約50.78 kHzになり、目的値より約12％低くなります。",
+      "イ": "1024分周して得る約58.59 kHzは、57.6 kHzから5％以内に入ります。",
+      "ウ": "1024分周すると約64.45 kHzになり、目的値を約12％上回ります。",
+      "エ": "1024分周すると約70.31 kHzになり、目的値を約22％上回ります。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=9",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問15」。",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2015h-am2-q16",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "アナログ回路"
+    ],
+    "difficulty": 3,
+    "question": "図に示す反転増幅器の電圧ゲインはどれか。ここで，図の演算増幅器は理想的な演算増幅器とする。\n\n| 経路 | 図の接続 |\n| --- | --- |\n| 入力 | 入力 → R₁ → 演算増幅器の反転入力（−） |\n| 帰還 | 演算増幅器の出力 → R₂ → 反転入力（−） |\n| 接地 | 非反転入力（＋） → R₃ → 接地 |",
+    "choices": {
+      "ア": "−(1 + R₁/R₃)",
+      "イ": "−(1 + R₂/R₁)",
+      "ウ": "−R₂/(R₁ + R₃)",
+      "エ": "−R₂/R₁"
+    },
+    "answer": "エ",
+    "explanation": "入力端子には電流が流れないので、接地したR₃には電圧降下がなく、非反転入力は0 Vです。負帰還により反転入力も0 Vとなります。R₁を流れる電流とR₂を流れる電流が等しいため、入力電圧を V_in、出力電圧を V_out とすると V_in/R₁ = −V_out/R₂ です。",
+    "choiceExplanations": {
+      "ア": "非反転入力側のR₃には電流が流れないため、ゲインはR₁とR₃の比では決まりません。",
+      "イ": "1 ＋ R₂/R₁は非反転増幅器で現れる形です。この回路での電流の釣合いに定数項1は現れません。",
+      "ウ": "R₃はR₁と直列に接続されていないため、入力側の抵抗はR₁です。",
+      "エ": "V_out/V_in = −R₂/R₁です。負号は入力と出力の極性が反転することを表します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=10",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問16」。",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2015h-am2-q17",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "通信プロトコル"
+    ],
+    "difficulty": 2,
+    "question": "PPPの説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "電子メールのメッセージ交換を行う簡易メール転送プロトコルである。",
+      "イ": "認証機能や圧縮機能をもち，2点間を接続する通信プロトコルである。",
+      "ウ": "ネットワーク間のファイル転送をTCP上で行うプロトコルである。",
+      "エ": "ネットワーク内のIPアドレスを一元管理し，動的にIPアドレスを割り当てるプロトコルである。"
+    },
+    "answer": "イ",
+    "explanation": "PPPは二つの通信機器の間にデータリンクを確立する方式です。接続設定のやり取りを行い、オプションとして認証や圧縮を使えます。",
+    "choiceExplanations": {
+      "ア": "電子メールの配送に使うSMTPの説明です。",
+      "イ": "2点を結ぶデータリンクの上で各種ネットワーク層のデータを運ぶPPPの説明です。",
+      "ウ": "TCPの上でファイルを転送するFTPの説明です。",
+      "エ": "端末などにIPアドレスや関連設定を自動配布するDHCPの説明です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=10",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問17」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q18",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "暗号方式"
+    ],
+    "difficulty": 3,
+    "question": "共通鍵暗号方式において，100人の送受信者のそれぞれが，相互に暗号化通信を行うときに必要な共通鍵の総数は幾つか。",
+    "choices": {
+      "ア": "200",
+      "イ": "4,950",
+      "ウ": "9,900",
+      "エ": "10,000"
+    },
+    "answer": "イ",
+    "explanation": "通信する二人につき同じ共通鍵を1個使います。自分以外の99人を100人のそれぞれについて数え、通信方向を逆にした重複分を除くと、100×99÷2＝4,950個です。",
+    "choiceExplanations": {
+      "ア": "一人に2鍵ずつ割り当てる200個では、相手ごとに異なる鍵を共有する組数を表せません。",
+      "イ": "100人から異なる2人を選ぶ順序なしの組合せは4,950通りです。",
+      "ウ": "100×99は、同じ二人を送信側と受信側を入れ替えて二重に数えています。",
+      "エ": "100×100は同一人物同士の組も数え、さらに通信方向の重複を除いていません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=10",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問18」。",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2015h-am2-q19",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "情報漏えい対策"
+    ],
+    "difficulty": 2,
+    "question": "テンペスト技術の説明とその対策として，適切なものはどれか。",
+    "choices": {
+      "ア": "ディスプレイなどから放射される電磁波を傍受し，表示内容などを盗み見る技術であり，その対策としては，電磁波を遮断する。",
+      "イ": "データ通信の途中でパケットを横取りし，内容を改ざんする技術であり，その対策としては，ディジタル署名を利用して改ざんを検知する。",
+      "ウ": "マクロウイルスにおいて使われる技術であり，その対策としては，ウイルス対策ソフトを導入し，最新の定義ファイルを適用する。",
+      "エ": "無線LANの信号を傍受し，通信内容を解析する技術であり，その対策としては，通信パケットを暗号化する。"
+    },
+    "answer": "ア",
+    "explanation": "機器が意図せず放射する電磁波に、画面の表示内容などを推定できる情報が含まれる場合があります。機器や配線からの放射をシールドで抑えることが対策になります。",
+    "choiceExplanations": {
+      "ア": "機器の動作に伴う電磁波による情報漏えいと、それを低減するシールドの組合せです。",
+      "イ": "通信パケットの改ざんに関する説明です。署名では機器本体からの電磁波の放射を防げません。",
+      "ウ": "ファイル内の悪意あるマクロに対する対策です。機器から漏れる電磁波を対象にしていません。",
+      "エ": "無線LANが意図的に送出する信号への対策です。機器が意図せず放射する信号は、通信の暗号化だけでは抑えられません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=11",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問19」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q20",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "システム開発工程"
+    ],
+    "difficulty": 3,
+    "question": "共通フレームによれば，システム要件の評価タスクにおいて見極めることはどれか。",
+    "choices": {
+      "ア": "システム要件とシステム方式との間に一貫性があるかどうか。",
+      "イ": "システム要件とシステム方式との関連が追跡できるかどうか。",
+      "ウ": "システム要件を満たすシステム方式設計が実現可能かどうか。",
+      "エ": "ソフトウェア品目が割り当てられたシステム要件を満たすかどうか。"
+    },
+    "answer": "ウ",
+    "explanation": "要件を評価する段階では、その要件を満たす方式を実際に設計できるかを確認します。方式を具体化してからは、個々の設計要素と要件との対応や整合性を評価できます。",
+    "choiceExplanations": {
+      "ア": "方式と要件が矛盾しないことの確認には、候補となる方式が具体化されている必要があります。",
+      "イ": "方式の要素から対応する要件をたどれるかは、方式設計を評価するときの観点です。",
+      "ウ": "実現できない要件を設計に持ち込まないように、要件を満たす方式設計が可能かを先に確認します。",
+      "エ": "システム要件を個々のソフトウェア品目に割り当てた後に確認する事項です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=11",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問20」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q21",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "組込み開発"
+    ],
+    "difficulty": 2,
+    "question": "マイコンのJTAGを利用したデバッグ手法の説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "ROMにデバッグ対象プログラムを制御するプログラムを格納させておき，PCと当該ROMが搭載されているボードとをシリアル通信で接続して，デバッグを行う。",
+      "イ": "ROMをモニタプログラム内蔵のRAMに置き換え，デバッグ対象プログラムが格納されたROMを模擬しながらデバッグを行う。",
+      "ウ": "ボード上のマイコン用のICソケットに当該マイコンを模擬する装置を接続して，デバッグを行う。",
+      "エ": "マイコンの端子を通して，外部からマイコン内蔵のデバッグ支援機能を操作し，デバッグを行う。"
+    },
+    "answer": "エ",
+    "explanation": "JTAGを介したデバッグでは基板上のマイコンを使い、専用端子を経由して内蔵のデバッグ回路を操作します。対応する環境では、この経路からプログラムの停止やレジスタの読出しなどを行えます。",
+    "choiceExplanations": {
+      "ア": "ROMに置いた監視プログラムとPCを接続する手法です。マイコン内蔵のデバッグ回路をJTAG端子から操作する手法とは異なります。",
+      "イ": "ROMを外部から書き換えられるメモリで置き換えるROMエミュレータの考え方です。",
+      "ウ": "ICソケットにマイコンの代替装置を挿すインサーキットエミュレータの従来方式です。",
+      "エ": "実マイコンの端子を経由し、チップに組み込まれたデバッグ機能を制御します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=11",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問21」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q22",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "組込み開発"
+    ],
+    "difficulty": 2,
+    "question": "MISRA-Cの説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "オブジェクト指向の機能をもち，スマートフォンの開発などに使用されている，C言語の上位互換言語",
+      "イ": "可変長配列，複素数型などをサポートする，ISOが制定したC言語の規格",
+      "ウ": "協調設計（コデザイン）でシステムをシミュレートするために使用する，C++を利用したシステム記述言語",
+      "エ": "車載システムの品質向上を目的に制定されたC言語実装法のガイドライン"
+    },
+    "answer": "エ",
+    "explanation": "MISRA-Cは、Cの仕様の範囲内で、移植時の差や誤動作を招きやすい書き方を制限するコーディングガイドラインです。車載ソフトウェアの品質向上を出発点としています。",
+    "choiceExplanations": {
+      "ア": "Cにオブジェクト指向の機能を加える別言語の説明です。MISRA-Cは既存のCコードの書き方にルールを設けます。",
+      "イ": "可変長配列や複素数型を導入したのはC99です。言語規格自体を規定するのはISOの役割です。",
+      "ウ": "C++を用いてハードウェアとソフトウェアをモデル化するSystemCの説明です。",
+      "エ": "車載システムなどで、Cの曖昧な挙動や実装依存の書き方を管理するための指針です。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=12",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問22」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q23",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "ソフトウェアテスト"
+    ],
+    "difficulty": 3,
+    "question": "データが昇順に並ぶようにリストへデータを挿入するサブルーチンを作成した。このサブルーチンのテストに用いるデータの組合せのうち，網羅性の観点から適切なものはどれか。ここで，データは左側から順にサブルーチンへ入力する。",
+    "choices": {
+      "ア": "1，3，2，4",
+      "イ": "3，1，4，2",
+      "ウ": "3，4，2，1",
+      "エ": "4，3，2，1"
+    },
+    "answer": "イ",
+    "explanation": "空のリストへの初回挿入に加え、既存リストの先頭・途中・末尾に入る場合を確認します。3、1、4、2の順なら、1は3の前、4は3の後、2は1と3の間に入ります。",
+    "choiceExplanations": {
+      "ア": "1を入れた後、3と4は末尾、2は途中に入ります。既存リストの先頭に入れるケースがありません。",
+      "イ": "3を最初に入れた後、1は先頭、4は末尾、2は途中に入るので、各場合を試せます。",
+      "ウ": "3の後、4は末尾、2と1は先頭に入ります。途中への挿入を試せません。",
+      "エ": "4を最初に入れた後は毎回先頭への挿入になります。途中と末尾への挿入を試せません。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=12",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問23」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q24",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "ソフトウェアテスト"
+    ],
+    "difficulty": 2,
+    "question": "問題を引き起こしそうなデータを大量に入力して，そのときの応答や挙動を監視することによって，ソフトウェアの脆弱性を検出するテスト手法はどれか。",
+    "choices": {
+      "ア": "限界値分析",
+      "イ": "実験計画法",
+      "ウ": "ファジング",
+      "エ": "ロードテスト"
+    },
+    "answer": "ウ",
+    "explanation": "ファジングは、さまざまな入力に対する処理の応答を調べ、入力処理の異常を発見する試験です。この設問の着目点は、入力の種類を広く変えたときの挙動を観察することです。",
+    "choiceExplanations": {
+      "ア": "限界値分析は、値が有効範囲に入る境目とその直前・直後などに絞ってテストします。",
+      "イ": "実験計画法は、因子の組合せを計画し、どの因子が結果に影響するかを効率よく評価する方法です。",
+      "ウ": "多様なデータを処理させて応答を観察し、入力の処理に起因する異常を検出します。",
+      "エ": "ロードテストは、利用者数や処理量などの負荷を与え、応答時間や処理能力を評価します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=12",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問24」。",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2015h-am2-q25",
+    "exam": "es",
+    "year": 2015,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "組込みシステム",
+    "topicTags": [
+      "ソフトウェアの権利"
+    ],
+    "difficulty": 2,
+    "question": "A社は，新規に量産販売する組込みシステムにB社が開発し市販しているOSを改造することなく搭載しようとしている。A社がB社から許諾を受けなければならないものはどれか。",
+    "choices": {
+      "ア": "再実施権",
+      "イ": "独占的使用権",
+      "ウ": "複製権",
+      "エ": "翻案権"
+    },
+    "answer": "ウ",
+    "explanation": "製品を量産するには、各製品にOSのプログラムのコピーを記録します。出題の条件では、この複製に対する許諾が必要です。",
+    "choiceExplanations": {
+      "ア": "他者に実施を許諾する場面の権利です。ここで必要なのは製造する各機器へのコピーに対する許諾です。",
+      "イ": "OSを独占して使う必要はありません。同じOSを他社が使えるかどうかは各機器へのコピーとは別の問題です。",
+      "ウ": "OSを改造しなくても、各製品に書き込めばプログラムを複製することになります。",
+      "エ": "翻案権は原著作物に創作的な変更を加える場合に関わります。設問ではOSを改造せず搭載します。"
+    },
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_qs.pdf#page=12",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_es_am2_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2015h27.html"
+    ],
+    "sourceAttribution": "出典：IPA「エンベデッドシステムスペシャリスト試験 2015年度春期 午前II 問25」。",
+    "license": "IPA-public"
+  }
+]

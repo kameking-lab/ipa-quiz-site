@@ -40,6 +40,18 @@ function q(overrides: Partial<Question>): Question {
 }
 
 describe("morning-I canonical representative", () => {
+  it("shares the SC canonical for both transcriptions of the 2018 autumn page-fault heading", () => {
+    const slot = { yearSeason: "2018-autumn", section: "am1", qnum: "q6" };
+    const sm = findQuestionByRoute(ALL_QUESTIONS, { ...slot, exam: "sm" })!;
+    const sc = findQuestionByRoute(ALL_QUESTIONS, { ...slot, exam: "sc" })!;
+    expect(sc.question).toContain("\n[ページフォールト発生時の処理時間〕\n");
+    expect(sc.question.replace("[ページフォールト発生時の処理時間〕", "〔ページフォールト発生時の処理時間〕"))
+      .toBe(sm.question);
+    expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, sm))).toBe(
+      "/q/sc/2018-autumn/am1/q6",
+    );
+  });
+
   it("restores figures only for matching common morning-I questions and keeps the canonical source", async () => {
     const byId = new Map(ALL_QUESTIONS.map(question => [question.id, question]));
     const sitemapIds = new Set(getSitemapQuestions().map(q => q.id));
@@ -106,6 +118,15 @@ describe("morning-I canonical representative", () => {
     expect(getQuestionCanonicalRepresentative(pool, sc)).toBe(sc);
     expect(getQuestionCanonicalRepresentative(pool, au)).toBe(au);
     expect(getQuestionCanonicalRepresentative(pool, older)).toBe(older);
+  });
+
+  it("keeps the 2018 autumn page-fault question canonical after correcting the NW heading", () => {
+    const slot = { yearSeason: "2018-autumn", section: "am1", qnum: "q6" };
+    const nw = findQuestionByRoute(ALL_QUESTIONS, { ...slot, exam: "nw" })!;
+    expect(nw.question).toContain("\n〔ページフォールト発生時の処理時間〕\n");
+    expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, nw))).toBe(
+      "/q/sc/2018-autumn/am1/q6",
+    );
   });
 
   it("does not consolidate identical morning-II questions", () => {

@@ -1,0 +1,1194 @@
+[
+  {
+    "id": "db-2013h-am1-q1",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "ハミング符号"
+    ],
+    "difficulty": 3,
+    "question": "ハミング符号とは、データに冗長ビットを付加して、1ビットの誤りを訂正できるようにしたものである。ここでは、X1, X2, X3, X4の4ビットから成るデータに、3ビットの冗長ビットP3, P2, P1を付加したハミング符号 X₁ X₂ X₃ P₃ X₄ P₂ P₁を考える。\n付加ビット P1, P2, P3は、それぞれ\nX1 ⊕ X3 ⊕ X4 ⊕ P1 = 0\nX1 ⊕ X2 ⊕ X4 ⊕ P2 = 0\nX1 ⊕ X2 ⊕ X3 ⊕ P3 = 0\nとなるように決める。ここで、⊕は排他的論理和を表す。\nハミング符号 1110011 には1ビットの誤りが存在する。誤りビットを訂正したハミング符号はどれか。",
+    "choices": {
+      "ア": "0110011",
+      "イ": "1010011",
+      "ウ": "1100011",
+      "エ": "1110111"
+    },
+    "answer": "ア",
+    "explanation": "ハミング符号は、元のデータに検査用のビットを足し、1か所の誤りを直す方法です。入力1110011を左からX₁、X₂、X₃、P₃、X₄、P₂、P₁に当てます。検査式の⊕は、1の個数が奇数なら1になる演算です。三つの式は順に 1⊕1⊕0⊕1、1⊕1⊕0⊕1、1⊕1⊕1⊕0 で全て1です。全式に共通するX₁を0に直すと全式が0になり、0110011が得られます。",
+    "choiceExplanations": {
+      "ア": "Ｘ１を１から０へ反転すると、Ｐ１、Ｐ２、Ｐ３の全ての検査式が０となり、条件を満たします。",
+      "イ": "Ｘ２はＰ１の検査式には含まれないので、Ｘ２だけを反転してもＰ１の不一致が残ります。",
+      "ウ": "Ｘ３はＰ２の検査式には含まれないため、そのビットを訂正してもＰ２の検査結果は１のままです。",
+      "エ": "Ｘ４はＰ３の検査式には含まれないので、Ｘ４を反転してもＰ３に関する不一致を解消できません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=3",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問1」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "isCalculation": true
+  },
+  {
+    "id": "db-2013h-am1-q2",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "再帰"
+    ],
+    "difficulty": 3,
+    "question": "fact (n)は、非負の整数nに対してnの階乗を返す。fact (n) の再帰的な定義はどれか。",
+    "choices": {
+      "ア": "if n=0 then return 0 else return n× fact (n-1)",
+      "イ": "if n=0 then return 0 else return n× fact (n+1)",
+      "ウ": "if n=0 then return 1 else return n× fact (n-1)",
+      "エ": "if n=0 then return 1 else return n× fact (n+1)"
+    },
+    "answer": "ウ",
+    "explanation": "階乗関数 fact(n) の再帰的な定義は、ベースケースとして n=0 のときに1を返し、それ以外のケースでは n × fact(n-1) と再帰的に自身を呼び出す形をとります。選択肢ウは、0の階乗が1であること（0!=1）と、nの階乗が n × (n-1)! であるという数学的な定義に合致しています。",
+    "choiceExplanations": {
+      "ア": "終了条件の戻り値を０にすると、最後に全ての積が０になり、正のｎの階乗を返せません。階乗の再帰定義では、０の階乗を１とし、正のｎではｎ×（ｎ－１）の階乗へ分解します。",
+      "イ": "０の戻り値が誤りであり、さらにｎを増やす再帰では正の入力から０の終了条件へ到達しません。階乗の再帰定義では、０の階乗を１とし、正のｎではｎ×（ｎ－１）の階乗へ分解します。",
+      "ウ": "０なら１を返し、それ以外では引数を１ずつ減らすので、有限回で正しい階乗を計算できます。階乗の再帰定義では、０の階乗を１とし、正のｎではｎ×（ｎ－１）の階乗へ分解します。",
+      "エ": "０の戻り値は正しくても、正のｎを増やし続けるため終了条件に近づかず、階乗を求められません。階乗の再帰定義では、０の階乗を１とし、正のｎではｎ×（ｎ－１）の階乗へ分解します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=3",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問2」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q3",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "並列処理",
+      "同期"
+    ],
+    "difficulty": 3,
+    "question": "流れ図に示す処理の動作の記述として，適切なものはどれか。ここで，二重線は並列処理の同期を表す。",
+    "choices": {
+      "ア": "ABC又はACBを実行してデッドロックになる。",
+      "イ": "AB又はACを実行してデッドロックになる。",
+      "ウ": "Aの後にBC又はCB，BC又はCB，…と繰り返して実行する。",
+      "エ": "Aの後にBの無限ループ又はCの無限ループになる。"
+    },
+    "answer": "ウ",
+    "explanation": "Aの後でBとCの両方に分岐します。下の二重線では，早く終わった側がもう一方の終了を待ちます。両方がそろうとそれぞれの処理の直前に戻るため，BとCは一組ずつ繰り返されます。",
+    "choiceExplanations": {
+      "ア": "下側の同期点にBとCの両方が到着すれば処理を再開できるため，1回目で停止しません。",
+      "イ": "上側の二重線からBとCの両方が開始されるため，B又はCの片方だけが実行される流れではありません。",
+      "ウ": "Aの後は各回でBとCの両方を実行する構造です。実行順にかかわらず両方の完了を待ってから次の回へ進みます。",
+      "エ": "BとCにはそれぞれ戻り矢印がありますが，下側の二重線で同期するため，片方だけが次の回へ進み続けることはありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2013h-am1-q3.png"
+    ],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問3」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "imageAltTexts": [
+      "処理Aから処理Bと処理Cへ分岐し、二重線で同期する流れ図"
+    ]
+  },
+  {
+    "id": "db-2013h-am1-q4",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "ライトバック方式"
+    ],
+    "difficulty": 3,
+    "question": "キャッシュの書込み方式には、ライトスルー方式とライトバック方式がある。ライトバック方式を使用する目的として、適切なものはどれか。",
+    "choices": {
+      "ア": "キャッシュと主記憶の一貫性(コヒーレンシ)を保ちながら、書込みを行う。",
+      "イ": "キャッシュミスが発生したときに、キャッシュの内容の主記憶への書き戻しを不要にする。",
+      "ウ": "個々のプロセッサがそれぞれのキャッシュをもつマルチプロセッサシステムにおいて、キャッシュ管理を簡単な回路構成で実現する。",
+      "エ": "プロセッサから主記憶への書込み頻度を減らす。"
+    },
+    "answer": "エ",
+    "explanation": "キャッシュは、CPUが素早く使える小さな記憶場所です。ライトバックでは、まずキャッシュだけを書き換えます。同じ場所を何度も更新しても、その内容を追い出すときなどに最後の値を主記憶へまとめて書きます。そのため主記憶へ書く回数が減ります。",
+    "choiceExplanations": {
+      "ア": "書込みのたびに主記憶も更新して内容を合わせやすくするのはライトスルーです。ライトバックでは最新値がキャッシュだけにある期間が生じます。",
+      "イ": "キャッシュミスで更新済みのブロックを追い出すとき、主記憶への書戻しが必要です。追出し時の書戻しを不要にするための方式ではありません。",
+      "ウ": "複数キャッシュの内容をそろえるため、追加の管理が必要になることがあります。回路が単純になるという点がライトバックの本来の目的ではありません。",
+      "エ": "同じブロックを繰り返し更新しても、主記憶へ毎回書く必要をなくせます。更新済み内容をまとめて反映し、主記憶への書込み頻度を減らします。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問4」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q5",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "密結合マルチプロセッサ"
+    ],
+    "difficulty": 3,
+    "question": "密結合マルチプロセッサの性能が、1台当たりのプロセッサの性能とプロセッサ数の積に等しくならない要因として、最も適切なものはどれか。",
+    "choices": {
+      "ア": "主記憶へのアクセスの競合",
+      "イ": "通信回線を介したプロセッサ間通信",
+      "ウ": "プロセッサのディスパッチ処理",
+      "エ": "割込み処理"
+    },
+    "answer": "ア",
+    "explanation": "密結合マルチプロセッサでは、複数のCPUが一つの主記憶を共有します。同時に読み書きしたいCPUが増えると、順番を待つ時間が生じます。窓口が一つのまま利用者を増やすのと同じです。CPUを2倍にしても、共有部分の待ちが増えると全体の処理は2倍の速さになりません。",
+    "choiceExplanations": {
+      "ア": "複数のプロセッサが共有する主記憶やバスを同時に使おうとすると待ちが発生します。各CPUが単独時の性能を常に発揮できず、単純な台数倍になりません。",
+      "イ": "通信回線を介した計算機間の通信は疎結合の構成で問題になる説明です。密結合では共有主記憶などの共通資源への競合が代表的な要因です。",
+      "ウ": "ディスパッチには処理負担がありますが、一台でも生じます。密結合でCPU数を増やしても比例した性能にならない代表的な要因は共有資源の競合です。",
+      "エ": "割込み処理は単一プロセッサでも必要です。設問の密結合に特徴的な台数比例を妨げる要因としては、主記憶を同時利用する際の待ちが適切です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=5",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問5」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q6",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "フォールトアボイダンス"
+    ],
+    "difficulty": 3,
+    "question": "システムの信頼性向上技術に関する記述のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "故障が発生したときに、あらかじめ指定されている安全な状態にシステムを保つことを、フェールソフトという。",
+      "イ": "故障が発生したときに、あらかじめ指定されている縮小した範囲のサービスを提供することを、フォールトマスキングという。",
+      "ウ": "故障が発生したときに、その影響が誤りとなって外部に出ないように訂正することを、フェールセーフという。",
+      "エ": "故障が発生したときに対処するのではなく、品質管理などを通じてシステム構成要素の信頼性を高めることを、フォールトアボイダンスという。"
+    },
+    "answer": "エ",
+    "explanation": "フォールトアボイダンスとは、故障が起きる回数そのものを減らす考え方です。例えば製造時に弱い部品を見つけて交換したり、設計を改善して部品が熱くなりすぎないようにしたりします。故障が起きる前に、部品や作り方の信頼性を上げるエが当てはまります。",
+    "choiceExplanations": {
+      "ア": "障害時に安全な状態を保つのはフェールセーフです。フェールソフトは機能や性能を縮小しながら必要なサービスを継続する考え方です。",
+      "イ": "機能を縮小してサービスを提供するのはフェールソフトです。フォールトマスキングは故障の影響を外部に現さないようにする考え方です。",
+      "ウ": "故障の影響を隠して外部の動作を正常に見せるのはフォールトマスキングです。フェールセーフは障害時の安全側への制御を意味します。",
+      "エ": "フォールトアボイダンスは部品品質や設計・製造の管理を改善して、故障自体を起きにくくします。障害が起きた後の救済とは異なります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=5",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問6」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q7",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "値呼出し",
+      "参照呼出し"
+    ],
+    "difficulty": 3,
+    "question": "メインプログラムを実行した後，メインプログラムの変数X，Yの値は幾つになるか。ここで，仮引数Xは値呼出し（call by value），仮引数Yは参照呼出し（call by reference）であるとする。\n\nメインプログラム\n\n```text\nX=2;\nY=2;\nadd(X,Y);\n```\n\n手続 add(X,Y)\n\n```text\nX=X+Y;\nY=X+Y;\nreturn;\n```",
+    "choices": {
+      "ア": "X＝2，Y＝4",
+      "イ": "X＝2，Y＝6",
+      "ウ": "X＝4，Y＝2",
+      "エ": "X＝4，Y＝6"
+    },
+    "answer": "イ",
+    "explanation": "手続の1行目で仮引数Xは2＋2＝4になります。値呼出しなので，この変更はメインのXに及びません。次の行では更新後の仮引数Xを使ってYに4＋2＝6を代入します。Yは参照呼出しなので，メインのYも6になります。",
+    "choiceExplanations": {
+      "ア": "Yへの代入では変更後の仮引数X＝4を使います。手続を呼んだときのX＝2をそのまま加える計算にはなりません。",
+      "イ": "値呼出しのXは呼出し元の2のままです。参照呼出しのYは2行目の代入を反映して6になります。",
+      "ウ": "Xの4は手続内の値です。一方，Yの代入は呼出し元にも反映されるため，Yは2のままにはなりません。",
+      "エ": "Y＝6は正しい計算結果です。X＝4は仮引数だけの更新なので，メインのXは2です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=6",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問7」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q8",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [
+      "RFID"
+    ],
+    "difficulty": 3,
+    "question": "RFID のパッシブ方式 RFタグの説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "アンテナから電力が供給される。",
+      "イ": "可視光でデータ通信する。",
+      "ウ": "静電容量の変化を捉えて位置を検出する。",
+      "エ": "赤外線でデータ通信する。"
+    },
+    "answer": "ア",
+    "explanation": "RFIDは、電波を使って小さなタグに書かれた番号などを読み取る仕組みです。パッシブ方式のタグは自分の電池を持ちません。読み取り機から届く電波のエネルギーを電力にして回路を動かし、登録した情報を返します。電池の交換が要らないので、商品などに付けて使えます。",
+    "choiceExplanations": {
+      "ア": "読取機側の電波をタグのアンテナで受け、動作に必要な電力を得ます。自前の電池を使わないパッシブ方式の特徴に合致します。",
+      "イ": "RFIDは無線周波数の電波を使う識別技術です。可視光を読み取るバーコードなどの光学的な方式とは、通信に用いる媒体が異なります。",
+      "ウ": "静電容量の変化で位置を検出するのはタッチセンサなどの仕組みです。タグの識別情報を電波で読み取るパッシブRFIDの説明ではありません。",
+      "エ": "赤外線は光による通信に使われますが、RFIDのRFは無線周波数を指します。パッシブタグは読取機から受ける電波を利用します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=6",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問8」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q9",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "PCMと標本化"
+    ],
+    "difficulty": 3,
+    "question": "音声などのアナログデータをディジタル化するために用いられる PCMで、音の信号を一定の周期でアナログ値のまま切り出す処理はどれか。",
+    "choices": {
+      "ア": "逆量子化",
+      "イ": "標本化",
+      "ウ": "符号化",
+      "エ": "量子化"
+    },
+    "answer": "イ",
+    "explanation": "音のように連続した信号をデジタルにするPCMでは、三つの段階を区別します。まず一定間隔で音の大きさを記録するのが標本化です。次にその大きさを決められた段階へ丸めるのが量子化で、最後に段階をビット列で表すのが符号化です。問われているのは最初の標本化です。",
+    "choiceExplanations": {
+      "ア": "逆量子化は量子化された値から対応する振幅値などを得る復元側の処理です。連続信号から時間ごとに値を取り出す標本化とは異なります。",
+      "イ": "標本化は一定の時間間隔でアナログ信号の値を取り出します。時間方向を離散化する段階で、振幅の値はまだアナログのままです。",
+      "ウ": "符号化は量子化された値をビット列に対応付ける処理です。設問は振幅をアナログのまま取り出しているので、この段階には進んでいません。",
+      "エ": "量子化は振幅の値を有限段階に丸める処理です。信号を一定の周期で取り出す時間方向の処理である標本化とは、離散化する対象が違います。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=6",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問9」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q10",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "ストアドプロシージャ"
+    ],
+    "difficulty": 3,
+    "question": "クライアントサーバシステムにおいて、クライアント側からストアドプロシージャを利用したときの利点として、適切なものはどれか。",
+    "choices": {
+      "ア": "クライアントとサーバの間の通信量を削減できる。",
+      "イ": "サーバ内でのデータベースファイルへのアクセス量を削減できる。",
+      "ウ": "サーバのメモリ使用量を削減できる。",
+      "エ": "データの格納領域を削減できる。"
+    },
+    "answer": "ア",
+    "explanation": "ストアドプロシージャは、データベース側にあらかじめ保存しておく一連の処理です。端末が処理を一つずつ頼み、そのたびに結果を受け取ると通信が増えます。サーバ側にまとめてあれば、端末は一度頼むだけでよく、途中のやり取りを減らせます。",
+    "choiceExplanations": {
+      "ア": "複数のSQLをサーバ側の手続にまとめれば、クライアントは少ない呼出しで処理できます。各文や中間結果の転送を減らし通信量を削減できます。",
+      "イ": "一つの手続でも内部の各SQLには実行計画が必要です。計画を再利用できる場合はありますが、一括処理にしただけで計画の数が減るとはいえません。",
+      "ウ": "必要なバッファは扱うデータや実行方法などによって決まります。手続の呼出しにまとめることだけで、DBMS内部の必要バッファ数は減りません。",
+      "エ": "同じデータ処理ならディスクへの入出力も必要です。手続化の主な効果はクライアントとの通信削減であり、ディスクI/Oの削減を直接保証しません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問10」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q11",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "複合主キー"
+    ],
+    "difficulty": 3,
+    "question": "“プログラマは全て社員であり、社員の約10%を占める。社員は社員番号と氏名をもち、職種がプログラマである場合は、使用できるプログラム言語を一つ以上もつ。”という状況を記録するデータベース設計案として、適切なものはどれか。ここで、各選択肢には主キーと外部キーを明記する。",
+    "choices": {
+      "ア": "社員（社員番号，氏名，職種，プログラム言語）\n主キー：社員番号",
+      "イ": "社員（社員番号，氏名，プログラム言語）\n主キー：社員番号",
+      "ウ": "社員（社員番号，氏名）：主キーは社員番号\nプログラマ（社員番号，プログラム言語）：主キーは社員番号、外部キーは社員番号",
+      "エ": "社員（社員番号，氏名）：主キーは社員番号\nプログラマ（社員番号，プログラム言語）：主キーは社員番号・プログラム言語、外部キーは社員番号"
+    },
+    "answer": "エ",
+    "explanation": "主キーは表の1行を区別する列や列の組です。社員の氏名は社員番号で区別できるので、社員表に一人1行で置きます。言語の表では、同じ社員番号でもPythonの行とJavaの行を置けるよう、社員番号と言語を組にして主キーにします。その社員番号が社員表にあることは、外部キーで確かめられます。",
+    "choiceExplanations": {
+      "ア": "社員番号だけをキーにして言語も一列に置くと、一人が使える複数言語を個別の行として記録できません。非プログラマには言語が不要な点も分離できません。",
+      "イ": "職種の区別もなく、社員番号だけをキーにした言語列では複数言語を表しにくくなります。社員と、その一部のプログラマの情報を分ける必要があります。",
+      "ウ": "プログラマ表の主キーが社員番号だけでは、一人につき一行しか置けません。一人が一つ以上の言語を使えるという条件を満たすには言語もキーに含めます。",
+      "エ": "社員番号と言語の組をキーにすれば、一人に複数の言語を登録できます。社員番号を社員表への外部キーにして、プログラマが社員である条件も表せます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問11」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q12",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "HTTPSとTLS"
+    ],
+    "difficulty": 3,
+    "question": "HTTPS 通信において、暗号化とサーバ認証に使用されるものはどれか。",
+    "choices": {
+      "ア": "Cookie",
+      "イ": "S/MIME",
+      "ウ": "SSL/TLS",
+      "エ": "ダイジェスト認証"
+    },
+    "answer": "ウ",
+    "explanation": "HTTPS通信は、WebブラウザとWebサーバ間の通信を暗号化し、サーバの正当性を認証するために使用されます。この暗号化とサーバ認証の機能は、SSL（Secure Sockets Layer）またはその後継であるTLS（Transport Layer Security）プロトコルによって提供されます。",
+    "choiceExplanations": {
+      "ア": "CookieはWeb通信で状態や識別情報などを保持する仕組みです。通信路の暗号化とサーバの証明書による認証を提供するSSL/TLSとは役割が異なります。",
+      "イ": "S/MIMEは電子メールの暗号化や署名に用いる仕組みです。HTTPSの通信路を暗号化してサーバを認証するための方式はSSL/TLSです。",
+      "ウ": "HTTPS（Hypertext Transfer Protocol Secure）は、HTTPプロトコルにセキュリティ機能を追加したものであり、通信の暗号化とサーバ認証には主にSSL/TLSプロトコルが使用されます。SSL/TLSは、通信内容を暗号化して盗聴を防ぐとともに、サーバ証明書を用いてアクセスしているサーバが正規のものであることをクライアントに証明します。",
+      "エ": "ダイジェスト認証はHTTPで利用者を認証する方式です。HTTPSで通信全体を暗号化しサーバの真正性を確認するSSL/TLSという仕組みではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問12」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q13",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "公開鍵暗号の鍵数"
+    ],
+    "difficulty": 3,
+    "question": "公開鍵暗号を使って n 人が相互に通信する場合,全体で何個の異なる鍵が必要になるか。ここで、一組の公開鍵と秘密鍵は2個と数える。",
+    "choices": {
+      "ア": "n+1",
+      "イ": "2n",
+      "ウ": "n(n-1)/2",
+      "エ": "log₂ n"
+    },
+    "answer": "イ",
+    "explanation": "公開鍵暗号では、一人が公開鍵と秘密鍵の2個を組で持ちます。公開鍵は相手に渡せますが、秘密鍵は本人が管理します。同じ公開鍵を何人にも知らせられるので、相手ごとに別の組を作りません。利用者がn人なら、1人当たり2個をn人分数えて2×n＝2n個です。",
+    "choiceExplanations": {
+      "ア": "n人がそれぞれ異なる鍵対を持つので、公開鍵n個に秘密鍵n個が必要です。秘密鍵を全員で一つに共用するn+1個ではありません。",
+      "イ": "一人が公開鍵と秘密鍵を一つずつ持ち、それを通信相手ごとに作り直す必要はありません。n人分で2×n＝2n個になります。",
+      "ウ": "n(n−1)/2は二者間ごとに異なる共通鍵を持つ場合の組数です。公開鍵方式は各人の鍵対を使うため、相手の組数では数えません。",
+      "エ": "人数の対数で鍵数が決まる仕組みではありません。一人に二つの異なる鍵が必要なので、全体の鍵数は人数に比例して2n個です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=8",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問13」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "isCalculation": true
+  },
+  {
+    "id": "db-2013h-am1-q14",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "標的型攻撃メール"
+    ],
+    "difficulty": 3,
+    "question": "ソーシャルエンジニアリング手法を利用した標的型攻撃メールの特徴はどれか。",
+    "choices": {
+      "ア": "件名に“未承諾広告※”と記述されている。",
+      "イ": "件名や本文に、受信者の業務に関係がありそうな内容が記述されている。",
+      "ウ": "支払う必要がない料金を振り込ませるために、債権回収会社などを装い無差別に送信される。",
+      "エ": "偽のホームページにアクセスさせるために、金融機関などを装い無差別に送信される。"
+    },
+    "answer": "イ",
+    "explanation": "標的型攻撃メールは、特定の組織や人を狙う不審なメールです。ソーシャルエンジニアリングは人の信頼や思い込みにつけ込むことです。業務に見覚えのある内容でも正規の連絡とは限りません。添付やリンクの扱いに迷うときは、登録済みの連絡先で相手に確認します。",
+    "choiceExplanations": {
+      "ア": "広告であることを示す件名は、特定の受信者の業務に合わせて偽装する特徴ではありません。広告の表示だけで標的型攻撃とは判断できません。",
+      "イ": "業務上の関係者や資料を装うことで、受信者の関心や信頼を利用します。特定の相手に合わせた内容で添付やリンクを開かせる特徴が対応します。",
+      "ウ": "不特定多数へ料金の支払を要求するのは架空請求の説明です。相手の業務に合った内容を準備する標的型攻撃の特徴とは異なります。",
+      "エ": "金融機関などを装って無差別に偽サイトへ誘導するのは典型的なフィッシングの説明です。特定の対象者の業務へ合わせる点を示していません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=8",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問14」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q15",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "パケットフィルタリング"
+    ],
+    "difficulty": 3,
+    "question": "パケットフィルタリング型ファイアウォールのフィルタリングルールを用いて、本来必要なサービスに影響を及ぼすことなく防げるものはどれか。",
+    "choices": {
+      "ア": "外部に公開しないサービスへのアクセス",
+      "イ": "サーバで動作するソフトウェアの脆弱性を突く攻撃",
+      "ウ": "電子メールに添付されたファイルに含まれるマクロウイルスの侵入",
+      "エ": "電子メール爆弾などのDoS 攻撃"
+    },
+    "answer": "ア",
+    "explanation": "パケットは、通信を小分けにした単位です。パケットフィルタは宛先などの宛名部分を読み、設定された条件で通すか止めるかを決めます。どのサービス宛てかはポート番号から判断できます。外部に公開しないサービスへの通信を止める用途に合い、許可した通信の中身は別の仕組みで確かめます。",
+    "choiceExplanations": {
+      "ア": "外部に公開しないポートへの通信を遮断すれば、必要な公開サービスを許可したまま制限できます。サービス単位のルールで対処できる例です。",
+      "イ": "公開が必要なサービスへの通信に脆弱性攻撃が含まれる場合、ポート番号だけでは区別できません。ソフトウェアの修正なども必要です。",
+      "ウ": "許可したメールの中身に含まれるマクロは、基本のパケットフィルタだけでは判定できません。添付ファイルの解析など内容に応じた対策が必要です。",
+      "エ": "通常のメールと攻撃メールが同じ通信条件を使う場合、単純な許可・遮断だけで区別できません。必要なサービスを保ちながら確実に防げるとはいえません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=8",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問15」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q16",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "ソフトウェア開発",
+    "topicTags": [
+      "UML",
+      "クラス図",
+      "多重度"
+    ],
+    "difficulty": 3,
+    "question": "図は「顧客が商品を注文する」を表現したUMLのクラス図である。「顧客が複数の商品をまとめて注文する」を表現したクラス図はどれか。ここで，「注文明細」は一つの注文に含まれる1種類の商品に対応し，「注文」は複数の「注文明細」を束ねた一つの注文に対応する。\n\n顧客(1) ─ (0..*)注文(0..*) ─ (1)商品\n\n「─」は関連，「◆」はコンポジションの全体側を示す。多重度の1は必ず1，0..*は0以上，1..*は1以上を表す。",
+    "choices": {
+      "ア": "顧客(1) ─ (0..*)注文　／　注文(1) ◆─ (1..*)注文明細　／　注文明細(0..*) ─ (1)商品",
+      "イ": "顧客(1) ─ (0..*)注文　／　注文(1..*) ─◆ (1)注文明細　／　注文明細(0..*) ─ (1)商品",
+      "ウ": "顧客(1) ─ (0..*)注文明細　／　注文(1) ◆─ (1..*)注文明細　／　注文(0..*) ─ (1)商品",
+      "エ": "顧客(1) ─ (0..*)注文明細　／　注文(1..*) ─◆ (1)注文明細　／　注文(0..*) ─ (1)商品"
+    },
+    "answer": "ア",
+    "explanation": "1人の顧客は0件以上の注文を行い，各注文は1人の顧客に属します。注文が全体で，その中に1件以上の注文明細が入ります。商品は注文明細1件につき1種類なので，商品への関連は注文明細に結び付きます。",
+    "choiceExplanations": {
+      "ア": "ひし形が注文側にあり，1件の注文に1件以上の明細が対応します。顧客と商品への関連もそれぞれ注文と明細に付いています。",
+      "イ": "ひし形が注文明細側にあるため，明細が全体として扱われます。多重度も明細1件に注文が1件以上対応する表現です。",
+      "ウ": "商品への関連が注文に付いており，注文1件に1種類の商品しか対応できません。顧客も注文ではなく明細に対応しています。",
+      "エ": "明細側のひし形は全体と部分を逆にしています。また，商品への関連が注文についているため，明細ごとに商品を対応させられません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=9",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問16」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q17",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "使用性"
+    ],
+    "difficulty": 3,
+    "question": "ソフトウェアの使用性を評価する指標の目標設定の例として、適切なものはどれか。",
+    "choices": {
+      "ア": "ソフトウェアに障害が発生してから1時間以内に、利用者が使用できること",
+      "イ": "利用者が使用したい機能の改善を、1週間以内に実装できること",
+      "ウ": "利用者が使用したい機能を,100%提供できていること",
+      "エ": "利用者が、使用したいソフトウェアの使用方法を1時間以内に習得できること"
+    },
+    "answer": "エ",
+    "explanation": "使用性とは、使う人が目的の操作をどれだけ分かりやすく行えるかという品質です。「使い方を1時間以内に覚える」と目標を決めれば、初めて使う人でも学びやすいかを測れます。故障からの回復時間や作る側の改修時間は、別の品質を測ります。",
+    "choiceExplanations": {
+      "ア": "障害から一時間で利用可能になるのは回復性など信頼性に関わる目標です。利用者が操作を理解・習得しやすいかという使用性とは異なります。",
+      "イ": "改善要求を短期間で実装できるのは変更や保守のしやすさに関する目標です。利用者自身がソフトウェアを使いやすいかを直接測っていません。",
+      "ウ": "必要な機能を全て提供することは機能の充足に関する目標です。機能が存在することと、利用者が容易に使い方を覚えられることは別の品質です。",
+      "エ": "使用方法を一時間以内に習得できるという目標は、利用者の学習のしやすさを測ります。使用性に含まれる習得の容易さに対応する指標です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=10",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問17」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q18",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "品質管理の図表"
+    ],
+    "difficulty": 3,
+    "question": "プロジェクトで発生している品質問題を解決するために、図を作成して原因の傾向を分析したところ、発生した問題の80%以上が少数の原因で占められていることが判明した。作成した図はどれか。",
+    "choices": {
+      "ア": "管理図",
+      "イ": "散布図",
+      "ウ": "特性要因図",
+      "エ": "パレート図"
+    },
+    "answer": "エ",
+    "explanation": "パレート図は、問題の原因や不良項目を発生頻度や影響度が大きい順に並べた棒グラフと、その累積構成比を示す折れ線グラフを組み合わせたものです。「発生した問題の80%以上が少数の原因で占められている」というパレートの法則を視覚的に把握するのに最も適した図です。",
+    "choiceExplanations": {
+      "ア": "管理図は時間順の測定値と管理限界を用いて工程の状態を調べます。原因ごとの頻度を多い順に並べ、累積割合から重要な少数を見つける図はパレート図です。",
+      "イ": "散布図は二つの変数の関係を点で表します。原因ごとの件数や累積割合を示す図ではないため、少数原因が全体の80%以上を占めるという分析にはパレート図が適します。",
+      "ウ": "特性要因図は結果と考えられる原因を構造的に整理します。原因ごとの発生件数を順位と累積割合で示して、重点的な原因を特定するパレート図とは用途が異なります。",
+      "エ": "「発生した問題の80%以上が少数の原因で占められている」という状況は、パレートの法則（80-20の法則）に合致する典型的な分析結果です。パレート図は、項目を発生頻度や影響度の大きい順に並べ、累積構成比を併記したグラフであり、問題の主要な原因（上位20%程度）を特定し、対策の優先順位を決定するのに非常に有効です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=10",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問18」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q19",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "リスクの軽減"
+    ],
+    "difficulty": 3,
+    "question": "プロジェクト要員がインフルエンザに感染することを予防するために、“ワクチン接種”費用をプロジェクトで負担し、また“アルコール製剤”をプロジェクトルームの入り口やトイレに配備する。このリスク対応策は、どのリスク対応戦略に該当するか。ここで、リスク対応戦略の分類はPMBOK に従うものとする。",
+    "choices": {
+      "ア": "回避",
+      "イ": "軽減",
+      "ウ": "受容",
+      "エ": "転嫁"
+    },
+    "answer": "イ",
+    "explanation": "リスク軽減は、リスクの発生確率や、リスクが発生した場合の影響を低減させるための対策を講じる戦略です。インフルエンザワクチン接種費用を負担したり、アルコール製剤を配備したりすることは、インフルエンザ感染というリスクの発生確率を低減し、万が一感染した場合の影響（重症化や蔓延）を抑えるための対策であり、リスク軽減に該当します。",
+    "choiceExplanations": {
+      "ア": "回避はリスクの原因となる活動をやめるなどして脅威をなくします。ここではプロジェクトを続けながら予防策で感染の可能性を下げるので、軽減です。",
+      "イ": "プロジェクトのリスク対応戦略において、「軽減（Mitigate）」は、リスクの発生確率や、リスクが発生した場合の影響度を許容可能なレベルまで減少させるための対策を講じることを指します。インフルエンザのワクチン接種やアルコール製剤の配備は、感染症というリスクの発生確率を低減させる具体的な手段であるため、「軽減」に該当します。",
+      "ウ": "受容はリスクを認識して引き受ける対応です。設問では費用を負担して予防策を実施し、発生確率を下げようとしているため、能動的な軽減に当たります。",
+      "エ": "転嫁は保険や契約などで影響や負担を第三者へ移す対応です。予防に費用を使っても他者へリスクを移すわけではなく、発生確率を下げる軽減です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=10",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問19」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q20",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "SLA"
+    ],
+    "difficulty": 3,
+    "question": "SLAを説明したものはどれか。",
+    "choices": {
+      "ア": "ITサービスマネジメントのベストプラクティスを集めたフレームワーク",
+      "イ": "開発から保守までのソフトウェアライフサイクルプロセス",
+      "ウ": "サービス及びサービス目標値に関するサービス提供者と顧客間の合意",
+      "エ": "品質マネジメントシステムに関する国際規格"
+    },
+    "answer": "ウ",
+    "explanation": "SLA（Service Level Agreement）は、サービス提供者と顧客との間で取り交わされる、提供されるITサービスの品質水準に関する合意文書です。具体的には、サービスの範囲、目標とする性能値（稼働率、応答時間など）、責任範囲、サービスが目標に達しなかった場合の対応などが明記されます。",
+    "choiceExplanations": {
+      "ア": "ITサービス管理のベストプラクティスを集めたフレームワークはITILです。SLAはその運営等でも利用する、提供者と顧客によるサービス水準の合意です。",
+      "イ": "ソフトウェアの開発・運用・保守などのプロセスを定める枠組みの説明です。SLAはライフサイクル全体の標準ではなく、サービスと目標値を合意するものです。",
+      "ウ": "SLA（Service Level Agreement）は、サービス提供者と顧客との間で締結される契約であり、提供されるITサービスの範囲、品質レベル、応答時間などの具体的なサービス目標値、およびそれらの達成に関する取り決めを明記したものです。この合意は、サービスの品質と期待値を明確にし、双方の責任範囲を定めるために用いられます。",
+      "エ": "品質マネジメントシステムの国際規格はISO 9001などです。SLAは国際規格そのものではなく、具体的なサービス提供者と顧客との間の合意です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=10",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問20」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q21",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "退職後の守秘責任"
+    ],
+    "difficulty": 3,
+    "question": "情報セキュリティに関する従業員の責任について、“情報セキュリティ管理基準”に基づいて監査を行った。指摘事項に該当するものはどれか。",
+    "choices": {
+      "ア": "雇用の終了をもって守秘責任が解消されることが、雇用契約に定められている。",
+      "イ": "定められた勤務時間以外においても守秘責任を負うことが、雇用契約に定められている。",
+      "ウ": "定められた守秘責任を果たさなかった場合,相応の措置がとられることが、雇用契約に定められている。",
+      "エ": "定められた内容の守秘義務契約書に署名することが、雇用契約に定められている。"
+    },
+    "answer": "ア",
+    "explanation": "情報セキュリティ管理基準において、従業員の守秘責任は雇用契約の終了後も継続されるべきであることが一般的です。したがって、雇用が終了した時点で守秘責任が解消されると契約に定められていることは、情報セキュリティ管理上不適切であり、監査において指摘事項となります。",
+    "choiceExplanations": {
+      "ア": "情報セキュリティ管理基準においては、従業員は雇用契約期間中だけでなく、雇用の終了後においても、業務上知り得た機密情報を守秘する責任を負うとされています。選択肢アの「雇用の終了をもって守秘責任が解消されることが、雇用契約に定められている」という内容は、この基準に反するため、情報セキュリティ監査における指摘事項に該当します。",
+      "イ": "勤務時間外にも秘密を守る責任を定めることは適切です。秘密の保護は勤務中だけに限定せず、業務外に情報を漏らすことも防ぐ必要があり、指摘事項ではありません。",
+      "ウ": "守秘責任を果たさない場合の措置を契約で明確にすることは適切です。責任の周知や違反への対応を定める管理であり、監査で問題とする条件ではありません。",
+      "エ": "守秘義務契約書への署名を要求することは、責任の理解と合意を明確にする適切な管理です。問題なのは雇用終了と同時に守秘責任をなくすアです。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=11",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問21」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q22",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "特権IDの運用"
+    ],
+    "difficulty": 3,
+    "question": "特権ID(システムの設定やデータの追加、変更、削除及びそれらの権限の設定が可能なID)の不正使用を発見するコントロールはどれか。",
+    "choices": {
+      "ア": "特権ID の貸出し及び返却の管理簿と,特権IDのログを照合する。",
+      "イ": "特権IDの使用を許可された者も、通常の操作では一般利用者 ID を使用する。",
+      "ウ": "特権IDの使用を必要とする者は、使用の都度,特権IDの貸出しを受ける。",
+      "エ": "特権ID の設定内容や使用範囲を,用途に応じて細分化する。"
+    },
+    "answer": "ア",
+    "explanation": "特権IDの不正使用を発見するためのコントロールとしては、特権IDの使用履歴や操作ログを監査し、その記録と正規の貸し出し・返却記録とを照合することが効果的です。これにより、許可されていない特権IDの使用や、許可された範囲外での使用を検知することができます。",
+    "choiceExplanations": {
+      "ア": "特権IDの不正使用を「発見する」コントロールとは、不正行為が行われた後にその事実を検知・特定する仕組みを指します。特権IDの貸出し記録（管理簿）と、システムに残された特権IDの操作ログを定期的に照合することで、許可されていない使用や目的外の操作があった場合にそれを検知し、不正使用の発見につながります。",
+      "イ": "普段は一般IDを使うことで特権の不用意な使用を減らす、予防的な対策です。不正使用を発見するには、実際の特権ログと貸出・返却の記録を照合します。",
+      "ウ": "使用の都度に貸出しを受けるのは特権の利用を統制する予防的な対策です。貸出しが守られたか、不正な利用がないかの発見にはログとの照合が必要です。",
+      "エ": "用途ごとに権限を分けるのは不適切な操作の範囲を制限する予防的な対策です。実際に起きた不正使用を発見するという目的には、使用記録の検査が該当します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=11",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問22」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q23",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "KPI",
+      "業務改善"
+    ],
+    "difficulty": 3,
+    "question": "物流業務において，10％の物流コストの削減の目標を立てて，図のような業務プロセスの改善活動を実施している。図中のcに相当する活動はどれか。",
+    "choices": {
+      "ア": "CSF（Critical Success Factor）の抽出",
+      "イ": "KGI（Key Goal Indicator）の設定",
+      "ウ": "KPI（Key Performance Indicator）の設定",
+      "エ": "MBO（Management by Objectives）の導入"
+    },
+    "answer": "ウ",
+    "explanation": "図のcでは「在庫日数7日以内」「誤出荷率3％以内」と，改善の進み具合を数値で追える指標を決めています。最終目標に至る業務の成果を測る指標がKPIです。",
+    "choiceExplanations": {
+      "ア": "CSFは目標達成に欠かせない要因です。図の「在庫の削減」「誤出荷の削減」が該当し，それを測る数値を決めるcは次の段階です。",
+      "イ": "KGIは最終目標の達成を測る指標です。この図なら「10％の物流コストの削減」に対応し，在庫日数や誤出荷率とは役割が異なります。",
+      "ウ": "在庫日数と誤出荷率に基準値を置くことで，コスト削減につながる業務の改善状況を定量的に確認できます。",
+      "エ": "MBOは目標による管理の仕組みです。cで行うのは人や組織の目標管理の導入ではなく，改善活動を測る指標の設定です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2013h-am1-q23.png"
+    ],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=12",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問23」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "imageAltTexts": [
+      "物流コストの削減に向けた改善活動a〜cと目標の設定例"
+    ]
+  },
+  {
+    "id": "db-2013h-am1-q24",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "スマートグリッド"
+    ],
+    "difficulty": 3,
+    "question": "スマートグリッドの説明はどれか。",
+    "choices": {
+      "ア": "健康診断結果や投薬情報など、類似した症例に基づく分析を行い、個人ごとに最適な健康アドバイスを提供できるシステム",
+      "イ": "在宅社員やシニアワーカなど、様々な勤務形態で働く労働者の相互のコミュニケーションを可能にし、多様なワークスタイルを支援するシステム",
+      "ウ": "自動車に設置された情報機器を用いて、飲食店・娯楽情報などの検索,交通情報の受発信、緊急時の現在位置の通報などが行えるシステム",
+      "エ": "通信と情報処理技術によって,発電と電力消費を総合的に制御し、再生可能エネルギーの活用,安定的な電力供給,最適な需給調整を図るシステム"
+    },
+    "answer": "エ",
+    "explanation": "スマートグリッドは、電力網に情報通信技術を導入し、発電と消費を総合的に制御する次世代電力網です。これにより、再生可能エネルギーの効率的な活用や安定的な電力供給、最適な需給調整が可能になります。",
+    "choiceExplanations": {
+      "ア": "健康情報を分析して助言するヘルスケアのシステムです。スマートグリッドは電力網へ通信・情報処理を導入し、発電と需要を調整する仕組みです。",
+      "イ": "様々な勤務形態を情報通信で支援する働き方のシステムです。スマートグリッドは人の勤務ではなく、電力の供給と消費を連携して制御する電力網です。",
+      "ウ": "自動車の通信を用いるテレマティクスなどの説明です。スマートグリッドは交通情報ではなく、電力網の情報を用いて需給や再生可能エネルギーを管理します。",
+      "エ": "スマートグリッド（Smart Grid）とは、次世代の電力網を指し、通信技術や情報処理技術を電力インフラに導入し、発電から送電、配電、消費までの電力の流れを総合的に制御するシステムです。これにより、再生可能エネルギーの効率的な活用、電力需給のリアルタイムな調整、安定的な電力供給の実現などを目指します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=13",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問24」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q25",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "業務フローのモデリング"
+    ],
+    "difficulty": 3,
+    "question": "業務要件定義において、業務フローを記述する際に、処理の分岐や並行処理,処理の同期などを表現できる図はどれか。",
+    "choices": {
+      "ア": "アクティビティ図",
+      "イ": "クラス図",
+      "ウ": "状態遷移図",
+      "エ": "ユースケース図"
+    },
+    "answer": "ア",
+    "explanation": "アクティビティ図はUMLの一種で、システムや業務の処理の流れを表現するのに用いられます。この図では、処理の分岐（条件分岐）や並行処理、処理の同期といった複雑なフローを明確に記述することができます。",
+    "choiceExplanations": {
+      "ア": "アクティビティ図では、分岐やフォーク、ジョインを用いて処理の順序と並行処理の同期を表現できます。業務の処理順序、条件分岐、並行する流れと合流を表すには、活動の流れを記述する図を使います。",
+      "イ": "クラス図は属性や操作、関連から静的な構造を示すもので、業務処理の順序や同期の流れを表す図ではありません。業務の処理順序、条件分岐、並行する流れと合流を表すには、活動の流れを記述する図を使います。",
+      "ウ": "状態遷移図は対象の状態とイベントによる変化を表し、処理の並行した流れを中心に業務を表す図とは異なります。業務の処理順序、条件分岐、並行する流れと合流を表すには、活動の流れを記述する図を使います。",
+      "エ": "ユースケース図は利用者と機能の関係を示すもので、機能内部の分岐や同期の詳細を表す図ではありません。業務の処理順序、条件分岐、並行する流れと合流を表すには、活動の流れを記述する図を使います。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=13",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問25」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q26",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 26,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "プロダクトポートフォリオマネジメント"
+    ],
+    "difficulty": 3,
+    "question": "プロダクトポートフォリオマネジメント(PPM)において、投資用の資金源と位置付けられる事業はどれか。",
+    "choices": {
+      "ア": "市場成長率が高く,相対的市場占有率が高い事業",
+      "イ": "市場成長率が高く,相対的市場占有率が低い事業",
+      "ウ": "市場成長率が低く、相対的市場占有率が高い事業",
+      "エ": "市場成長率が低く,相対的市場占有率が低い事業"
+    },
+    "answer": "ウ",
+    "explanation": "プロダクトポートフォリオマネジメント（PPM）において、「金のなる木（Cash Cow）」と呼ばれる事業が投資用の資金源と位置付けられます。これは市場成長率が低いにもかかわらず、高い市場占有率を誇り、安定して多くの利益（キャッシュ）を生み出す事業であるためです。",
+    "choiceExplanations": {
+      "ア": "高成長、高シェアは花形で、競争力はあっても成長に向けた投資需要が大きく、主な資金源とは位置付けません。ＰＰＭは市場成長率と相対的市場占有率で事業を分類し、必要資金と生み出す資金の関係を見ます。",
+      "イ": "高成長、低シェアは問題児で、地位を高めるための投資が必要となり、一般に資金の供給源ではありません。ＰＰＭは市場成長率と相対的市場占有率で事業を分類し、必要資金と生み出す資金の関係を見ます。",
+      "ウ": "低成長、高シェアは金のなる木で、大きな成長投資を要さず、他事業へ回す資金を生み出す位置付けです。ＰＰＭは市場成長率と相対的市場占有率で事業を分類し、必要資金と生み出す資金の関係を見ます。",
+      "エ": "低成長、低シェアは負け犬で、成長性も競争力も乏しく、他事業の投資を支える資金源とは見なしません。ＰＰＭは市場成長率と相対的市場占有率で事業を分類し、必要資金と生み出す資金の関係を見ます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=13",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問26」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q27",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 27,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "MRP"
+    ],
+    "difficulty": 3,
+    "question": "MRP の特徴はどれか。",
+    "choices": {
+      "ア": "顧客の注文を受けてから製品の生産を行う。",
+      "イ": "作業指示票を利用して作業指示,運搬指示をする。",
+      "ウ": "製品の開発,設計,生産準備を同時並行で行う。",
+      "エ": "製品の基準生産計画を基に、部品の手配数量を算出する。"
+    },
+    "answer": "エ",
+    "explanation": "MRP（Materials Requirement Planning：資材所要量計画）は、製品の基準生産計画（MPS）に基づいて、必要な部品や原材料の数量と手配時期を算出するシステムです。これにより、必要な資材を必要な時に必要な量だけ調達し、生産を効率化します。",
+    "choiceExplanations": {
+      "ア": "注文を受けてから作る受注生産の説明です。MRPは基準生産計画、部品表、在庫などを使い、部品の必要数量と必要時期を算出する資材所要量計画です。",
+      "イ": "票によって工程間の作業や運搬を指示する説明はかんばん方式などに関わります。MRPは製品の計画から部品の所要量を展開して手配数量を求めます。",
+      "ウ": "開発、設計、生産準備を並行して進めるコンカレントエンジニアリングの説明です。MRPは製品の生産計画に基づく部品の数量・時期の計画です。",
+      "エ": "MRP（資材所要量計画）は、最終製品の基準生産計画（MPS）に基づき、製品を構成する部品や原材料がいつ、どれだけ必要になるかを計算するシステムです。これにより、必要な資材を適切なタイミングで手配し、過剰在庫や品切れを防ぎます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=14",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問27」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2013h-am1-q28",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 28,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "生産計画"
+    ],
+    "difficulty": 3,
+    "question": "ある会社の生産計画部では、毎月25日に次の手続で翌月分の計画生産量を決定している。8月分の計画生産量を求める式はどれか。\n〔手続〕\n(1) 当月末の予想在庫量を、前月末の実在庫量と当月分の計画生産量と予想販売量から求める。\n(2) 当月末の予想在庫量と、翌月分の予想販売量から、翌月末の予想在庫量が翌々月から3か月間の予想販売量と等しくなるように翌月分の計画生産量を決定する。\n\n\n\n〔記号〕\nIn：n月の月末在庫量、Pn：n月分の生産量、Sn：n月分の販売量。\nI6：6月末実在庫量、I7：7月末予想在庫量、I8：8月末予想在庫量。\nP7：7月分計画生産量、P8：8月分計画生産量。\nS7、S8、S9、S10、S11：それぞれ7、8、9、10、11月分の予想販売量。",
+    "choices": {
+      "ア": "I6＋P7−S7＋S8",
+      "イ": "S8＋S9＋S10＋S11−I7",
+      "ウ": "S8＋S9＋S10＋S11−I8",
+      "エ": "S9＋S10＋S11−I7"
+    },
+    "answer": "イ",
+    "explanation": "8月末の在庫は、7月末の在庫I₇に8月生産P₈を足し、8月販売S₈を引いたI₇＋P₈−S₈です。8月末には9月・10月・11月に売る分を残すので、これをS₉＋S₁₀＋S₁₁にします。P₈だけを左に置くと、P₈＝S₈＋S₉＋S₁₀＋S₁₁−I₇です。開始時にすでに持っているI₇の分だけ、生産を減らせます。",
+    "choiceExplanations": {
+      "ア": "I₆+P₇−S₇は7月末在庫I₇です。そこへ8月販売S₈を足しても、9〜11月の販売量を目標在庫にする条件が反映されません。",
+      "イ": "8月末の目標在庫はS₉+S₁₀+S₁₁です。I₇+P₈−S₈をこれに等しく置くと、P₈＝S₈+S₉+S₁₀+S₁₁−I₇になります。",
+      "ウ": "計画生産量を決めるときに差し引くのは、8月の期首に当たる7月末在庫I₇です。結果として決まる8月末在庫I₈を引く式ではありません。",
+      "エ": "目標の9〜11月分から7月末在庫を引いていますが、8月中に販売するS₈を補う分が抜けています。8月販売も含めた必要量から在庫を引きます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=14",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問28」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "isCalculation": true
+  },
+  {
+    "id": "db-2013h-am1-q29",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 29,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "マクシミン原理"
+    ],
+    "difficulty": 3,
+    "question": "経営会議で来期の景気動向を議論したところ、景気は悪化する、横ばいである、好転するという三つの意見に完全に分かれてしまった。来期の投資計画について、積極的投資,継続的投資,消極的投資のいずれかに決定しなければならない。表の予想利益については意見が一致した。意思決定に関する記述のうち、適切なものはどれか。\n\n予想利益（万円）\n\n| 投資計画 ＼ 景気動向 | 悪化 | 横ばい | 好転 |\n|---|---:|---:|---:|\n| 積極的投資 | 50 | 150 | 500 |\n| 継続的投資 | 100 | 200 | 300 |\n| 消極的投資 | 400 | 250 | 200 |",
+    "choices": {
+      "ア": "混合戦略に基づく最適意思決定は、積極的投資と消極的投資である。",
+      "イ": "純粋戦略に基づく最適意思決定は、積極的投資である。",
+      "ウ": "マクシマックス原理に基づく最適意思決定は、継続的投資である。",
+      "エ": "マクシミン原理に基づく最適意思決定は、消極的投資である。"
+    },
+    "answer": "エ",
+    "explanation": "マクシミン原理は、一つの案を選んだときに最も悪い場合でも得られる利益を比べる考え方です。表の各行から最小値を取ると、積極的投資は50万円、継続的投資は100万円、消極的投資は200万円です。三つの中で最小値が最も大きい消極的投資なら、景気がどの場合でも少なくとも200万円を見込めます。\n複数案を確率で使い分け、最悪の場合の期待利益を最大にする別の設定なら、積極的投資を12.5％、消極的投資を87.5％とすると、横ばいと好転の期待利益がともに237.5万円になります。この設問は来期に採る案を一つに決める条件です。",
+    "choiceExplanations": {
+      "ア": "混合戦略は、案を選ぶ確率をあらかじめ決めて使い分ける方法です。この設問では来期に採る投資計画を一つに決めます。",
+      "イ": "純粋戦略では一つの案を確定して使います。どの案を選ぶとよいかは、最小利益などの比較基準を定めて初めて決まります。",
+      "ウ": "マクシマックスは各行の最大利益を比べます。順に500、300、400万円なので、この基準では積極的投資を選びます。",
+      "エ": "各案の最小利益は50、100、200万円です。最も悪い場合の利益を最大にする基準なら、200万円の消極的投資を選びます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=15",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問29」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14",
+    "needsReview": true,
+    "publicAllowed": false
+  },
+  {
+    "id": "db-2013h-am1-q30",
+    "exam": "db",
+    "year": 2013,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 30,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "請負契約"
+    ],
+    "difficulty": 3,
+    "question": "発注者と受注者の間でソフトウェア開発における請負契約を締結した。ただし、発注者の事業所で作業を実施することになっている。この場合,指揮命令権と雇用契約に関して、適切なものはどれか。",
+    "choices": {
+      "ア": "指揮命令権は発注者にあり、更に、発注者の事業所での作業を実施可能にするために、受注者に所属する作業者は、新たな雇用契約を発注者と結ぶ。",
+      "イ": "指揮命令権は発注者にあり、受注者に所属する作業者は、新たな雇用契約を発注者と結ぶことなく、発注者の事業所で作業を実施する。",
+      "ウ": "指揮命令権は発注者にないが、発注者の事業所で作業を実施可能にするために、受注者に所属する作業者は、新たな雇用契約を発注者と結ぶ。",
+      "エ": "指揮命令権は発注者になく、受注者に所属する作業者は、新たな雇用契約を発注者と結ぶことなく、発注者の事業所で作業を実施する。"
+    },
+    "answer": "エ",
+    "explanation": "請負契約においては、受注者が独立して業務を遂行し、発注者は個々の作業者に対する指揮命令権を持ちません。また、作業者は受注者と雇用契約を結んでいるため、発注者の事業所で作業する場合であっても、発注者と新たに雇用契約を結ぶ必要はありません。",
+    "choiceExplanations": {
+      "ア": "請負では受注者が自社の作業者を指揮し、作業者の雇用も受注者との関係のままです。発注者の場所で働くことだけで、指揮命令や雇用が発注者へ移るわけではありません。",
+      "イ": "新たな雇用契約は不要ですが、請負の発注者が作業者へ直接指揮命令することは適切ではありません。作業場所によらず、受注者が作業の実施を管理します。",
+      "ウ": "発注者に指揮命令権がない点は正しいですが、発注者の事業所で作業するために新たな雇用契約を結ぶ必要はありません。作業者は受注者との雇用関係を維持します。",
+      "エ": "請負契約においては、仕事の完成責任と作業者への指揮命令権は受注者にあります。発注者の事業所で作業を行う場合でも、作業者は発注者と直接の雇用関係を結ぶことはなく、発注者が作業者に直接指揮命令をすることはできません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_qs.pdf#page=15",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA「2013年度春期 高度試験共通 午前I 問30」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  }
+]

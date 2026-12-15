@@ -1,0 +1,86 @@
+[
+  {
+    "id": "au-2012h-am1-q2",
+    "exam": "au",
+    "year": 2012,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "パリティ",
+      "誤り訂正"
+    ],
+    "difficulty": 3,
+    "question": "表のように16ビットのデータを4×4の正方形状に並べ，行と列にパリティビットを付加することによって何ビットまでの誤りを訂正できるか。\n\n| | 1列目 | 2列目 | 3列目 | 4列目 | パリティ列 |\n|---|---|---|---|---|---|\n| 1行目 | 1 | 0 | 0 | 0 | 1 |\n| 2行目 | 0 | 1 | 1 | 0 | 0 |\n| 3行目 | 0 | 0 | 1 | 0 | 1 |\n| 4行目 | 1 | 1 | 0 | 1 | 1 |\n| パリティ行 | 0 | 0 | 0 | 1 | |",
+    "choices": {
+      "ア": "1",
+      "イ": "2",
+      "ウ": "3",
+      "エ": "4"
+    },
+    "answer": "ア",
+    "explanation": "データ部で1ビット反転すると，そのビットの行と列でパリティが合わなくなります。交点のビットを反転すれば元に戻せます。複数の反転では不一致の行と列の組合せから位置を一意に決められない場合があるため，必ず訂正できるのは1ビットまでです。",
+    "choiceExplanations": {
+      "ア": "1ビットだけなら，不一致の行と列の交点がその位置です。パリティビット自体が反転した場合は対応する行又は列だけが不一致になります。",
+      "イ": "異なる2行・2列で各1ビットが反転した場合，二つの対角線のどちらが反転したかを区別できません。",
+      "ウ": "長方形の3頂点で反転すると，不一致の行と列は残りの1頂点だけが反転した場合と同じになります。",
+      "エ": "長方形の4頂点で反転すると，各行・各列で2回ずつ反転するため，全てのパリティが一致してしまいます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_koudo_am1_qs.pdf#page=3",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_koudo_am1_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成24年度春期 高度試験共通 午前I 問2」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "au-2012h-am1-q7",
+    "exam": "au",
+    "year": 2012,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "タスク管理",
+      "CPUスケジューリング"
+    ],
+    "difficulty": 3,
+    "question": "二つのタスクの優先度と各タスクを単独で実行した場合のCPUと入出力装置（I/O）の動作順序と処理時間は，表のとおりである。二つのタスクが同時に実行可能状態になってから，全てのタスクの実行が終了するまでの経過時間は何ミリ秒か。ここで，CPUは1個であり，I/Oの同時動作はできないものとし，OSのオーバヘッドは考慮しないものとする。また，表の（ ）内の数字は処理時間を示すものとする。",
+    "choices": {
+      "ア": "19",
+      "イ": "20",
+      "ウ": "21",
+      "エ": "22"
+    },
+    "answer": "エ",
+    "explanation": "高優先度タスクのI/Oは時刻2～9と12～16，低優先度タスクのI/Oは9～12と16～18です。時刻18に低優先度タスクの最後のI/Oが終わりますが，高優先度タスクが時刻19までCPUを使うため，低優先度タスクの最後のCPU処理3ミリ秒は19～22になります。",
+    "choiceExplanations": {
+      "ア": "19ミリ秒は高優先度タスクが終了する時刻です。低優先度タスクにはこの時点でCPU処理が3ミリ秒残っています。",
+      "イ": "20ミリ秒では，低優先度タスクが19ミリ秒から再開して1ミリ秒しか実行していません。",
+      "ウ": "低優先度タスクのI/Oは18ミリ秒で終わりますが，CPUを直ちに使えるわけではありません。高優先度タスクが19ミリ秒まで使います。",
+      "エ": "CPUが空く19ミリ秒に低優先度タスクの最後のCPU処理を開始し，3ミリ秒後の22ミリ秒で両方が終了します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2012h-am1-q7.png"
+    ],
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p900000038er-att/2012h24h_koudo_am1_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成24年度春期 高度試験共通 午前I 問7」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  }
+]

@@ -58,8 +58,7 @@ const edition = z.object({
   questions: z.array(question).length(16),
 }).strict();
 const powerLawEdition = edition.safeExtend({
-  excludedPrimaryHolds: z.tuple([z.literal("law-q03"), z.literal("law-q05"), z.literal("law-q06")]),
-  questions: z.array(question).length(11),
+  questions: z.array(question).length(14),
 });
 
 export type NativeQuestion = z.infer<typeof question>;
@@ -141,7 +140,7 @@ if (NATIVE_2025_POWER_LAW.year !== 2025 || NATIVE_2025_POWER_LAW.examDate !== NA
 }
 const expectedPowerLaw = [
   ...Array.from({ length: 7 }, (_, i) => ["power", i + 1] as const),
-  ...[1, 2, 4, 7].map(number => ["law", number] as const),
+  ...Array.from({ length: 7 }, (_, i) => ["law", i + 1] as const),
 ];
 for (const [index, [subject, number]] of expectedPowerLaw.entries()) {
   const q = NATIVE_2025_POWER_LAW.questions[index];

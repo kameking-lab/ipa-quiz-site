@@ -16,6 +16,14 @@ import { buildQuestionJsonLd, withQuotaPaywall } from "@/lib/seo/question-jsonld
 import { ALL_QUESTIONS } from "@/data/questions";
 import { trackExplanationContinuation } from "@/lib/analytics/explanation-continuation";
 import * as posthog from "@/lib/posthog";
+import { downloads } from "@/mobile/src/downloads";
+
+// These online requests have no cached question. Loading the real downloads
+// module in jsdom can reinitialize Capacitor and overwrite the platform stub.
+vi.mock("@/mobile/src/downloads", () => ({
+  downloads: { findQuestion: vi.fn().mockResolvedValue(null) },
+  hex: vi.fn(),
+}));
 
 const access = { kind: "guest", freeDaily: 10, remaining: 0, resetAt: "2026-11-07T15:00:00.000Z", retryAfter: null };
 const beacon = vi.fn<(url: string, data: Blob) => boolean>(() => true);
@@ -82,8 +90,9 @@ describe("individual question pages count toward the shared daily free 10", () =
     { enabled: false, startsAt: Date.parse("2099-01-01T00:00:00Z") },
   ])("records one native view for a scored question inside its page gate ($enabled)", async props => {
     vi.mocked(captureActivity).mockClear();
+    vi.mocked(downloads.findQuestion).mockClear();
     vi.stubGlobal("Capacitor", { isNativePlatform: () => true });
-    const fetcher = vi.fn(async (url: string) => url === "/api/billing/question"
+    const fetcher = vi.fn<typeof fetch>(async url => url === "/api/billing/question"
       ? Response.json({ error: "daily_limit", access }, { status: 429 }) : Response.json({ sessions: [] }));
     vi.stubGlobal("fetch", fetcher);
     const question = ALL_QUESTIONS.find(q => q.id === "fp2-202405-gakka-q53")!;
@@ -92,7 +101,10 @@ describe("individual question pages count toward the shared daily free 10", () =
     </QuestionPracticeGate>);
     await screen.findByRole("heading", { name: "今日の無料10問はここまで" });
     expect(screen.getAllByText("今日の無料10問はここまで")).toHaveLength(1);
-    expect(fetcher.mock.calls.filter(([url]) => url === "/api/billing/question")).toHaveLength(1);
+    expect(downloads.findQuestion).toHaveBeenCalledExactlyOnceWith(question.id);
+    expect(fetcher.mock.calls.filter(([url]) => url === "/api/billing/question")).toEqual([
+      ["/api/billing/question", expect.objectContaining({ headers: expect.objectContaining({ "X-Kakomon-Native": "ios" }) })],
+    ]);
     expect(vi.mocked(captureActivity).mock.calls.filter(([event]) => event === "native_paywall_view_trial_first_v1")).toHaveLength(1);
   });
 

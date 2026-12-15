@@ -166,11 +166,11 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialReuseTermsUrl: "https://apefdapf.org/dapf/presentation/exemples", status: "live",
 
-    reuseSummary: "2015年度秋季の公式公開サンプルから、筆記問題3・4・6の12設問を全肢解説付きで部分収録。",
+    reuseSummary: "2015年度秋季の筆記全41設問を収録。選択式は全選択肢の解説、記述式は公式解答例付きです。",
 
     attributionTemplate: "出典：公益財団法人フランス語教育振興協会『2015年度秋季 実用フランス語技能検定試験3級』公式公開サンプル。解説は過去問AIの独自作成。",
 
-    remainingWork: ["筆記の残り29回答欄と聞き取り3大問の補充"],
+    remainingWork: ["聞き取り3大問の補充"],
 
   },
   {
@@ -332,7 +332,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
   },
   {"slug": "gijutsushi1-kensetsu", "examCode": "gijutsushi1-kensetsu", "shortName": "技術士第一次試験（建設部門）", "fullName": "技術士第一次試験（建設部門）", "domain": "construction", "administrator": "日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "2023年度の建設部門・専門科目を収録。", "remainingWork": []},
   {"slug": "building-cleaning-1", "examCode": "building-cleaning-1", "shortName": "ビルクリーニング技能検定1級", "fullName": "ビルクリーニング技能検定1級", "domain": "personal-services", "administrator": "全国ビルメンテナンス協会", "officialQuestionsUrl": "https://www.j-bma.or.jp/qualification-training/building-cleaning", "officialReuseTermsUrl": "https://www.j-bma.or.jp/qualification-training/building-cleaning", "status": "live", "reuseSummary": "2024・2025年度の学科試験を計100問収録。", "remainingWork": []},
-  {"slug": "gijutsushi1-tekisei", "examCode": "gijutsushi1-tekisei", "shortName": "技術士第一次試験（適性科目）", "fullName": "技術士第一次試験（適性科目）", "domain": "construction", "administrator": "日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "令和5年度の適性科目15問を肢別解説付きで収録。", "remainingWork": []},
+  {"slug": "gijutsushi1-tekisei", "examCode": "gijutsushi1-tekisei", "shortName": "技術士第一次試験（適性科目）", "fullName": "技術士第一次試験（適性科目）", "domain": "construction", "administrator": "日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "令和3～7年度の適性科目を各15問、計75問収録。", "remainingWork": []},
   {"slug": "juishi", "examCode": "juishi", "shortName": "獣医師国家試験", "fullName": "獣医師国家試験", "domain": "welfare", "administrator": "農林水産省", "officialQuestionsUrl": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/shiken.html", "officialReuseTermsUrl": "https://www.maff.go.jp/j/use/", "status": "live", "reuseSummary": "第77回の必須問題と学説試験 問題A・Bを収録。", "remainingWork": []},
   {
     slug: "dekyo-charge-3",
@@ -1289,9 +1289,9 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.shiken.or.jp/chief/second/qa/",
     officialReuseTermsUrl: "https://www.shiken.or.jp/shiken/faq/faq08/000082.html",
     status: "live",
-    reuseSummary: "2026年度一次試験は理論・電力・機械・法規の30原問・155回答欄、2025年度は理論・機械16原問・80回答欄と電力・法規11原問・55回答欄を収録。計57原問・290回答欄です。公式問題の図・数式・解答群と、各欄の正答・解説を確認できます。",
+    reuseSummary: "一次試験は理論・電力・機械・法規の2026年度30原問・155回答欄、2025年度30原問・150回答欄を収録。計60原問・305回答欄です。公式問題の図・数式・解答群と、各欄の正答・解説を確認できます。",
     attributionTemplate: "出典：令和○年度第二種電気主任技術者一次試験○○科目○問題問○",
-    remainingWork: ["2024年度以前の一次試験の未収録原問の追加", "2025年度法規の未収録3原問、2024年度の電力・機械・法規、2023年度以前の一次試験の追加", "2023年度以前の二次試験の追加", "2025年度法規の未収録3原問と2024年度以前の未収録科目の追加", "2025年度法規の未収録3原問と、2024年度以前の未収録原問の追加", "2025・2024年度以外の二次試験の追加", "2025年度法規の未収録3原問と2024年度以前の未収録原問の追加", "2021年度機械・制御以外の二次試験の追加"],
+    remainingWork: ["2024年度以前の一次試験の未収録原問の追加", "2025・2024年度以外の二次試験の未収録原問の追加"],
 },
   {
 
@@ -2021,7 +2021,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     fullName: "診療放射線技師国家試験",
     domain: "welfare",
     administrator: "厚生労働省",
-    officialQuestionsUrl: "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_01.pdf",
+    officialQuestionsUrl: "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-06.html",
     officialReuseTermsUrl: "https://www.mhlw.go.jp/chosakuken/index.html",
     status: "live",
     reuseSummary: "第77・78回（2025・2026年実施）の午前・午後から398原問を全五肢解説・必要図版付きで収録。第77回は午前100・午後100問、第78回は午前98・午後100問です。第76回（2024年）の午前100問、第75・74回（2023・2022年）の午前各10問も収録しています。第78回午前23は公式に採点除外、午前15は公式別冊図が省略されているため出題対象に含めていません。解説は独自作成です。",
@@ -2178,7 +2178,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialReuseTermsUrl: "https://www.jaeic.or.jp/shiken/bmee/bmee-mondai.html", status: "live",
 
-    reuseSummary: "令和6年の建築一般知識27問と令和7・8年の第一次試験から236問を収録。全肢解説・原図付きで年度・科目別に演習できます。法令は各回の基準日時点の内容です。",
+    reuseSummary: "令和6〜8年の第一次試験から、建築一般知識・建築法規・建築設備を収録。図表と全選択肢の解説付きで、年度・科目別に演習できます。法令は各回の基準日時点の内容です。",
 
     attributionTemplate: "出典：公益財団法人建築技術教育普及センター 建築設備士第一次試験（年度・科目・問番号）。解説は当サイト独自作成。",
 
@@ -3904,7 +3904,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.jinji.go.jp/saiyo/siken/mondairei/mondairei_31.html",
     officialReuseTermsUrl: "https://www.jinji.go.jp/shinsei/notice.html",
     status: "live",
-    reuseSummary: "2023～2026年度の特別試験、2023・2024年度の通常試験の基礎能力試験221問と、2023～2025年度の学科試験（数学・英語・物理）97問を公式正答・全肢解説付きで収録。",
+    reuseSummary: "2023～2026年度の特別試験、2023～2025年度の通常試験の基礎能力試験261問と、2023～2025年度の学科試験（数学・英語・物理）97問を公式正答・全肢解説付きで収録。",
     attributionTemplate: "出典：人事院「海上保安学校学生採用試験 基礎能力試験」。解説は過去問AIの独自作成。",
     remainingWork: [],
   },

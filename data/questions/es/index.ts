@@ -1,5 +1,7 @@
 import supplementalExplanations from "./supplemental-explanations.json";
 import { appendReplenishedQuestions } from "../published";
+import { ES_OFFICIAL_2011_2014_SPRING_AM1 } from "./official-2011-2014-spring-am1";
+import official2015SpringAm2 from "./official-2015-spring-am2.json";
 import officialWrittenQuestions from "./official-2025-autumn-pm2.json";
 
 
@@ -62,6 +64,29 @@ import official2019SpringAm2 from "./official-2019-spring-am2.json";
 
 import official2018SpringAm2 from "./official-2018-spring-am2.json";
 
+import official2015SpringAm1 from "./official-2015-spring-am1.json";
+import official2016SpringAm1 from "./official-2016-spring-am1.json";
+import official2017SpringAm1 from "./official-2017-spring-am1.json";
+import official2018SpringAm1 from "./official-2018-spring-am1.json";
+import official2019SpringAm1 from "./official-2019-spring-am1.json";
+
+import official2011SpringAm2 from "./official-2011-spring-am2.json";
+import official2012SpringAm2 from "./official-2012-spring-am2.json";
+import official2013SpringAm2 from "./official-2013-spring-am2.json";
+import official2014SpringAm2 from "./official-2014-spring-am2.json";
+import official2009SpringPm1 from "./official-2009-spring-pm1.json";
+import official2009SpringPm2 from "./official-2009-spring-pm2.json";
+import official2010SpringPm1 from "./official-2010-spring-pm1.json";
+import official2010SpringPm2 from "./official-2010-spring-pm2.json";
+import official2011SpringPm1 from "./official-2011-spring-pm1.json";
+import official2011SpringPm2 from "./official-2011-spring-pm2.json";
+import official2012SpringPm1 from "./official-2012-spring-pm1.json";
+import official2012SpringPm2 from "./official-2012-spring-pm2.json";
+import official2013SpringPm1 from "./official-2013-spring-pm1.json";
+import official2013SpringPm2 from "./official-2013-spring-pm2.json";
+import official2014SpringPm1 from "./official-2014-spring-pm1.json";
+import official2014SpringPm2 from "./official-2014-spring-pm2.json";
+
 const RAW_ES_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQuestions as Question[])];
 
 // Keep independent overlays ordered, after the official question corrections.
@@ -71,6 +96,8 @@ const REPLENISHED_ES_QUESTIONS = appendReplenishedQuestions([...CHOICE_EXPLANATI
   (questions, overlay) => applyChoiceExplanationOverlay(questions, overlay),
   applyIpaCorrections("es", RAW_ES_QUESTIONS),
 ), ...official2025Autumn as Question[]], [
+  ES_OFFICIAL_2011_2014_SPRING_AM1,
+  official2015SpringAm2,
   ES_OFFICIAL_2023_AUTUMN_PM2,
   ES_QUESTIONS_2022_AUTUMN_PM1,
   official2021AutumnPM2,
@@ -87,6 +114,28 @@ const REPLENISHED_ES_QUESTIONS = appendReplenishedQuestions([...CHOICE_EXPLANATI
   official2017SpringPm2,
   official2019SpringAm2,
   official2018SpringAm2,
+  official2011SpringAm2,
+  official2012SpringAm2,
+  official2013SpringAm2,
+  official2014SpringAm2,
+  // These papers are held until the complete question figures and answer tables are verified.
+  official2009SpringPm1,
+  official2009SpringPm2,
+  official2010SpringPm1,
+  official2010SpringPm2,
+  official2011SpringPm1,
+  official2011SpringPm2,
+  official2012SpringPm1,
+  official2012SpringPm2,
+  official2013SpringPm1,
+  official2013SpringPm2,
+  official2014SpringPm1,
+  official2014SpringPm2,
+  official2015SpringAm1,
+  official2016SpringAm1,
+  official2017SpringAm1,
+  official2018SpringAm1,
+  official2019SpringAm1,
 ]);
 
 const BASE_ES_QUESTIONS = [

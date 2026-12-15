@@ -1,13 +1,43 @@
 import { describe, expect, it } from "vitest";
 import { IJI_SHUZEN_QUESTIONS } from "@/data/questions/iji-shuzen";
+import additionalPapers from "@/data/questions/iji-shuzen/additional-papers.json";
 import audit from "@/reports/iji-shuzen-source-audit.json";
 import { ALL_QUESTIONS, QUESTIONS_BY_EXAM } from "@/data/questions";
 import { ALL_EXAM_CODES, ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import { getQuestionsForExam, getRegisteredExamCodes } from "@/lib/questions/get-questions";
+import { parseQuestionBlocks } from "@/lib/questions/question-blocks";
 import { getAvailableExams } from "@/lib/seo/exam-meta";
 import { isExamPublished } from "@/lib/qualifications/catalog";
 
 const keys = ["ア", "イ", "ウ", "エ"];
+
+it("第22回の全47問を公式の正答順と採点条件に沿って読み込む", async () => {
+  const official = [4, 3, 1, 4, 4, 3, 3, 4, 3, 3, 4, 4, 4, 2, 2, 3, 3, 3, 4, 1, 2, 2, 1, 3, 1, 1, 2, 4, 4, 3, 3, 4, 3, 1, 3, 1, 3, 4, 2, 1, 4, 4, 2, 4, 4];
+  const paper = additionalPapers.filter(q => q.year === 2022);
+  expect(paper.map(q => q.qNumber)).toEqual(Array.from({ length: 47 }, (_, i) => i + 1));
+  for (const q of paper.slice(0, official.length)) {
+    expect(q.answer).toBe(keys[official[q.qNumber - 1] - 1]);
+    expect(Object.keys(q.choiceExplanations ?? {})).toEqual(keys);
+  }
+  const signs = parseQuestionBlocks(paper[44].question).filter(block => block.kind === "table");
+  expect(signs.map(table => table.header[0])).toEqual(["建設業の許可票", "建築基準法による確認済", "労災保険関係成立票"]);
+  expect(signs.map(table => table.rows.length)).toEqual([10, 8, 6]);
+  const written = paper.slice(45);
+  expect(written.map(q => q.type)).toEqual(["descriptive", "descriptive"]);
+  expect(written.map(q => q.modelAnswer)).toEqual([
+    "【解答欄1】１年間である。\n【解答欄2】全国である。\n【解答欄3】５年間である。",
+    "管理業務主任者又はマンション管理士で、マンション管理業協会指定の講習を受講し、修了した者でなくてはならない。",
+  ]);
+  for (const q of written) {
+    expect(q.question).toContain("句読点と算用数字も一つずつ1字");
+    expect(q.question).toContain("太枠内に収まった部分だけが採点対象");
+  }
+
+  const expected = paper.map(q => q.id);
+  expect(ALL_QUESTIONS.filter(q => q.exam === "iji-shuzen" && q.year === 2022).map(q => q.id)).toEqual(expected);
+  expect((await getQuestionsForExam("iji-shuzen")).filter(q => q.year === 2022).map(q => q.id)).toEqual(expected);
+});
+
 describe("マンション維持修繕技術者の第24回から第26回", () => {
   it("全141原問と135問の公式正答、記述6問の公式正解例を保持する", () => {
     expect(IJI_SHUZEN_QUESTIONS).toHaveLength(141);
