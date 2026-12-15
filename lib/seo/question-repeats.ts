@@ -66,6 +66,9 @@ export function repeatedQuestions(questions: readonly Question[], representative
   function priority(q: Question) {
     if (existingTargets.has(q.id) || sharedTargets.has(q.id) ||
         (q.session === "am1" && archiveSlots.has(bookletSlot(q)))) return 2;
+    // The 2024 common aptitude booklet was first published under food sanitation.
+    if (q.exam === "shokuhin-eisei-kanshiin" && q.year === 2024 && q.session === "kiso" &&
+        q.sourcePdfUrl.split("#", 1)[0] === "https://www.jinji.go.jp/content/000007518.pdf") return 2;
     // Keep the common 2026 booklet's original destination as more classes are added.
     if (q.exam === "kikenbutsu-otsu3" && q.year === 2026 && q.season === "published" && q.qNumber <= 25) return 2;
     return q.session === "am1" || q.session === "kyotsu" ? 1 : 0;
