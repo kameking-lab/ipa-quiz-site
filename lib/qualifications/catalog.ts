@@ -3904,7 +3904,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.jinji.go.jp/saiyo/siken/mondairei/mondairei_31.html",
     officialReuseTermsUrl: "https://www.jinji.go.jp/shinsei/notice.html",
     status: "live",
-    reuseSummary: "2023～2026年度の特別試験、2023・2024年度の通常試験の基礎能力試験221問と、2023～2025年度の学科試験（数学・英語・物理）97問を公式正答・全肢解説付きで収録。",
+    reuseSummary: "2023～2026年度の特別試験、2023～2025年度の通常試験の基礎能力試験261問と、2023～2025年度の学科試験（数学・英語・物理）97問を公式正答・全肢解説付きで収録。",
     attributionTemplate: "出典：人事院「海上保安学校学生採用試験 基礎能力試験」。解説は過去問AIの独自作成。",
     remainingWork: [],
   },
