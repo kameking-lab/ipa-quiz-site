@@ -19,7 +19,7 @@ export const KenchikuQuestionSchema = z.object({
   hasImage: z.boolean(), imageUrls: z.array(text).optional(), choiceImageUrls: fourChoices.partial().optional(),
   sourcePdfUrl: officialPdf, sourceAnswerUrl: officialPdf, sourceAttribution: text,
   license: z.literal("JAEIC-permission-required"), lawReferenceDate: z.iso.date(),
-  lastUpdated: z.iso.date(), needsReview: z.boolean(),
+  lastUpdated: z.iso.date(), needsReview: z.boolean(), publicAllowed: z.literal(false).optional(),
   assessmentMode: z.literal("reference-only").optional(), questionNotice: text.optional(),
 }).passthrough().superRefine((q, ctx) => {
   const expectedId = `kenchiku-setsubishi-${q.year}-annual-${q.session}-q${q.qNumber}`;
@@ -27,8 +27,10 @@ export const KenchikuQuestionSchema = z.object({
   if (q.id !== expectedId || q.answer !== keys[Number(q.officialAnswerNumber) - 1])
     ctx.addIssue({ code: "custom", message: "Original ID/official answer mismatch" });
   const special = q.id === "kenchiku-setsubishi-2026-annual-am2-q18";
-  if (special ? q.assessmentMode !== "reference-only" || !q.needsReview || !q.questionNotice : q.assessmentMode !== undefined || q.needsReview)
+  if (special ? q.assessmentMode !== "reference-only" || !q.needsReview || !q.questionNotice : q.assessmentMode !== undefined)
     ctx.addIssue({ code: "custom", message: "Reference-only/review boundary mismatch" });
+  if (!special && q.needsReview !== (q.publicAllowed === false))
+    ctx.addIssue({ code: "custom", message: "Questions awaiting review must be private" });
   if (q.hasImage !== Boolean(q.imageUrls?.length || Object.keys(q.choiceImageUrls ?? {}).length))
     ctx.addIssue({ code: "custom", message: "Figure reference mismatch" });
 });

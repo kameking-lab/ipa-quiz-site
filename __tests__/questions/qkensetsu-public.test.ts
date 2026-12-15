@@ -13,6 +13,7 @@ import { questionSourceExam } from "@/lib/questions/source-label";
 import { choiceDisplayLabel } from "@/lib/questions/display";
 import { sessionLabel } from "@/lib/seo/question-jsonld";
 import { getHomeDirectory } from "@/lib/home/home-directory";
+import { KENCHIKU_SETSUBISHI_QUESTIONS } from "@/data/questions/kenchiku-setsubishi";
 
 const exam = "kenchiku-setsubishi";
 const excluded = `${exam}-2026-annual-am2-q18`;
@@ -54,6 +55,32 @@ describe("Building equipment public integration", () => {
     expect(result.total).toBe(17);
     expect(result.hits.some((q: { id: string }) => q.id === excluded)).toBe(false);
     expect(result.hits.every((q: { exam: string }) => q.exam === exam)).toBe(true);
+  });
+
+  it("loads the 2024 subjects and keeps questions awaiting figures out of practice and search", async () => {
+    const questions = await getQuestionsForExam(exam);
+    for (const [session, officialAnswers, hidden] of [
+      ["am2", "231222321114434433", []],
+      ["pm", "211424331113424341342433112224223441243213133114424413124233", [5, 19, 23, 32]],
+    ] as const) {
+      const originals = KENCHIKU_SETSUBISHI_QUESTIONS.filter(q => q.year === 2024 && q.session === session);
+      expect(originals.map(q => q.qNumber)).toEqual(Array.from({ length: officialAnswers.length }, (_, i) => i + 1));
+      expect(originals.map(q => q.answer).join("")).toBe([...officialAnswers].map(n => "アイウエ"[Number(n) - 1]).join(""));
+      expect(originals.filter(q => q.needsReview).map(q => q.qNumber)).toEqual(hidden);
+      const visible = originals.filter(q => !q.needsReview);
+      expect(questions.filter(q => q.year === 2024 && q.session === session)).toEqual(visible);
+      for (const number of hidden) {
+        expect(getQuestionById(`${exam}-2024-annual-${session}-q${number}`)).toBeUndefined();
+      }
+      if (session === "pm") {
+        expect(visible.filter(q => q.hasImage).map(q => q.qNumber)).toEqual([10, 33]);
+      }
+      const response = await GET(new Request(`http://localhost/api/search/questions?exam=${exam}&year=2024&session=${session}&limit=60`));
+      expect(response.status).toBe(200);
+      const result = await response.json();
+      expect(result.total).toBe(visible.length);
+      expect(new Set(result.hits.map((q: { id: string }) => q.id))).toEqual(new Set(visible.map(q => q.id)));
+    }
   });
 
   it("retains the official Q17 text correction and unambiguous Q1 commentary", () => {
