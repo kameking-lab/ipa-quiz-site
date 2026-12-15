@@ -166,11 +166,11 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialReuseTermsUrl: "https://apefdapf.org/dapf/presentation/exemples", status: "live",
 
-    reuseSummary: "2015年度秋季の公式公開サンプルから、筆記問題3・4・6の12設問を全肢解説付きで部分収録。",
+    reuseSummary: "2015年度秋季の筆記全41設問を収録。選択式は全選択肢の解説、記述式は公式解答例付きです。",
 
     attributionTemplate: "出典：公益財団法人フランス語教育振興協会『2015年度秋季 実用フランス語技能検定試験3級』公式公開サンプル。解説は過去問AIの独自作成。",
 
-    remainingWork: ["筆記の残り29回答欄と聞き取り3大問の補充"],
+    remainingWork: ["聞き取り3大問の補充"],
 
   },
   {

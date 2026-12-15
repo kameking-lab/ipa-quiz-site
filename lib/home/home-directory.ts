@@ -564,7 +564,7 @@ const OTHER_CARDS: readonly OtherCardDef[] = [
   { code: "kokka-sogo-dai", name: "国家総合職（大卒程度）", sub: "2026年度・基礎能力9問を全肢解説付きで部分収録", domain: "money" },
   { code: "boueki-c", name: "貿易実務検定C級", sub: "公式出題例・英語7問を全肢解説付きで部分収録", domain: "money" },
   { code: "service2", name: "サービス接遇検定2級", sub: "公式出題例・択一3問を全肢解説付きで部分収録", domain: "welfare" },
-  { code: "apef3", name: "仏検3級", sub: "2015年度秋季・筆記12設問、全肢解説", domain: "welfare" },
+  { code: "apef3", name: "仏検3級", sub: "2015年度秋季・筆記全41設問", domain: "welfare" },
   { code: "ishi", name: "医師国家試験", sub: "第120回・問題Aの問1〜15、全肢解説", domain: "welfare" },
   { code: "shika-ishi", name: "歯科医師", sub: "問題A〜Dの公式過去問を年度別に収録", domain: "welfare" },
   { code: "yakuzaishi", name: "薬剤師", sub: "第110回1日目③の45問など、第108・110・111回の407問", domain: "welfare" },
