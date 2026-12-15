@@ -31,6 +31,7 @@ function q(partial: Partial<Question> & { id?: string }): Question {
     question: partial.question ?? "問題文です",
     // 実データの四択はすべて肢を持つ。肢の無い四択は「答えが選べない」ため出題から外れる（k30q）。
     choices: "choices" in partial ? partial.choices : { ア: "選択肢ア", イ: "選択肢イ", ウ: "選択肢ウ", エ: "選択肢エ" },
+    preserveChoiceOrder: partial.preserveChoiceOrder,
     answer: partial.answer ?? "ア",
     explanation: partial.explanation ?? "これは十分に長い実際の解説文です。",
     hasImage: partial.hasImage ?? false,
@@ -266,6 +267,18 @@ describe("shuffleChoices", () => {
     vi.spyOn(Math, "random").mockReturnValue(0);
     expect(shuffleChoices(original)).toBe(original);
     expect(original.choices?.イ).toBe("124");
+  });
+
+  it("keeps the answer labels printed in a question image", () => {
+    vi.spyOn(Math, "random").mockReturnValue(0);
+    const original = q({
+      choices: { ア: "0.81", イ: "0.90", ウ: "0.96", エ: "0.99" },
+      answer: "エ",
+      hasImage: true,
+      imageUrls: ["/questions/ipa-archive/2017h29h_koudo_am1-q5.webp"],
+      preserveChoiceOrder: true,
+    });
+    expect(shuffleChoices(original)).toBe(original);
   });
 
   it("choices を持たない問題はそのまま返す", () => {

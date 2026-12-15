@@ -1,0 +1,91 @@
+[
+  {
+    "id": "db-2016h-am1-q9",
+    "exam": "db",
+    "year": 2016,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "参照整合性",
+      "外部キー"
+    ],
+    "difficulty": 3,
+    "question": "次の表において,“在庫”表の製品番号に定義された参照制約によって拒否される可能性がある操作はどれか。ここで、実線の下線は主キーを、破線の下線は外部キーを表す。\n\n在庫(在庫管理番号,製品番号,在庫量)\n製品(製品番号,製品名,型,単価)",
+    "choices": {
+      "ア": "“在庫”表の行削除",
+      "イ": "“在庫”表の表削除",
+      "ウ": "“在庫”表への行追加",
+      "エ": "“製品”表への行追加"
+    },
+    "preserveChoiceOrder": true,
+    "answer": "ウ",
+    "explanation": "在庫表の製品番号は、製品表の主キーである製品番号を参照します。例えば、製品表にない製品番号を指定して在庫の行を追加すると、参照先が存在しないため拒否されます。判定のポイントは、操作によって参照先のない外部キーが生まれるかどうかです。",
+    "choiceExplanations": {
+      "ア": "在庫の行を削除すると、その行が持つ参照も消えます。製品を参照したままの在庫行に影響はありません。",
+      "イ": "参照元である在庫表の削除で、その外部キーも消えます。在庫表の製品番号に定義された参照制約は、この表の削除を拒否する根拠になりません。",
+      "ウ": "追加する在庫行の製品番号が製品表に存在しない場合、外部キーの参照先がないので拒否されます。",
+      "エ": "参照先である製品表へ製品を追加しても、既存の在庫行が参照している製品は失われません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-archive/2016h28h_koudo_am1-q9.webp"
+    ],
+    "imageAltTexts": [
+      "在庫表の主キーは在庫管理番号、外部キーは製品番号。製品表の主キーは製品番号。"
+    ],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf#page=6",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "sourceAttribution": "出典：IPA 2016年度春期 高度試験共通 午前I 問9。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2016h-am1-q28",
+    "exam": "db",
+    "year": 2016,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 28,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "製品開発",
+      "経営資源",
+      "開発期間短縮"
+    ],
+    "difficulty": 3,
+    "question": "製品開発のスピードアップ手法を次の a~d に分類した場合,bに相当するものはどれか。ここで、ア〜エは、a~dのいずれかに該当する。\n\n[図: 2x2マトリクス]\n縦軸: 経営資源の確保 (上: 組織内から, 下: 組織外から)\n横軸: 実現方法 (左: 技術的アプローチ, 右: 組織的アプローチ)\nセル: \n(組織内から, 技術的アプローチ): a\n(組織内から, 組織的アプローチ): b\n(組織外から, 技術的アプローチ): c\n(組織外から, 組織的アプローチ): d",
+    "choices": {
+      "ア": "CAD, CAM, CAEなど既に一部利用しているツールの積極的な活用",
+      "イ": "消費者ニーズを調査し、製品開発につなげるための市場調査会社の活用",
+      "ウ": "設計部門と生産部門の作業を並列に進めるコンカレントエンジニアリング",
+      "エ": "大学との共同研究開発や、同業他社からの技術導入"
+    },
+    "preserveChoiceOrder": true,
+    "answer": "ウ",
+    "explanation": "図の b は、組織内の経営資源を使い、組織的な方法で開発を速める位置です。コンカレントエンジニアリングでは、自社の設計部門と生産部門が作業を並行して進めます。例えば、設計が固まる前に生産部門が加工上の制約を伝えられるので、後工程での設計の手戻りを減らせます。",
+    "choiceExplanations": {
+      "ア": "社内ですでに使用しているCADなどのツールの活用です。経営資源は組織内で、実現方法は技術的なので a に当たります。",
+      "イ": "市場調査会社に調査を依頼します。組織外の経営資源を組織間の役割分担で活用するので d に当たります。",
+      "ウ": "社内の設計部門と生産部門の進め方を変え、作業を並行させます。組織内の経営資源を使う組織的なアプローチなので b に当たります。",
+      "エ": "大学や同業他社から技術を取り入れます。組織外の経営資源を活用する技術的なアプローチなので c に当たります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-archive/2016h28h_koudo_am1-q28.webp"
+    ],
+    "imageAltTexts": [
+      "2016年度春期 高度試験共通 午前I 問28の原本図表"
+    ],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf#page=14",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "sourceAttribution": "出典：IPA 2016年度春期 高度試験共通 午前I 問28。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  }
+]

@@ -21,7 +21,10 @@ import plan7173 from "./official-2018-spring-pm2.json";
 import official2016SpringPm1 from "./official-2016-spring-pm1.json";
 
 
+import official2016SpringAm1 from "./official-2016-spring-am1.json";
 import official2016SpringAm2 from "./official-2016-spring-am2.json";
+import official2017SpringAm1 from "./official-2017-spring-am1.json";
+import official2019SpringAm1 from "./official-2019-spring-am1.json";
 
 
 import official2017SpringPm2 from "./official-2017-spring-pm2.json";
@@ -87,7 +90,10 @@ export const DB_QUESTIONS: Question[] = appendReplenishedQuestions([...QB13_OFFI
   plan7174,
   plan7173,
   official2016SpringPm1,
+  official2016SpringAm1,
   official2016SpringAm2,
+  official2017SpringAm1,
+  official2019SpringAm1,
   official2017SpringPm2,
   official2016SpringPm2,
   official2022AutumnPm1,
