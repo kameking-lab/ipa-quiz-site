@@ -38,6 +38,15 @@ describe("topic consolidation", () => {
     }
   });
 
+  it.each([
+    `/kounin/topic/${encodeURIComponent("英語")}`,
+    `/topics/${encodeURIComponent("対話文")}`,
+  ])("keeps the existing HTTP 301 from %s to the kounin landing page", (path) => {
+    const response = middleware(new NextRequest(`https://example.com${path}?from=bookmark`));
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("https://example.com/kounin?from=bookmark");
+  });
+
   it("sends a double-encoded topic directly to its final destination", () => {
     const canonical = "/topics/" + encodeURIComponent("第32回");
     const destination = topicRedirectForPath(canonical);

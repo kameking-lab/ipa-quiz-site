@@ -48,7 +48,12 @@ export function buildTopicRedirects(questions: Question[]) {
   for (const [path, pool] of editions) byMembers.set(membership(pool), path);
   for (const [exam, pool] of exams) byMembers.set(membership(pool), examHome(exam));
 
-  const decisions = new Map<string, string>();
+  // Keep these published redirects even when new questions give the topics
+  // enough evidence to qualify for their own pages.
+  const decisions = new Map([
+    ["kounin/英語", "/kounin"],
+    ["topics/対話文", "/kounin"],
+  ]);
   const categoryPath = (q: Question) => `/${q.exam}/topic/${encodeURIComponent(q.category)}`;
   const editionPath = (q: Question) => `/${q.exam}/${q.year}-${q.season}`;
   function commonEditionOrExam(pool: Question[]) {
@@ -57,6 +62,7 @@ export function buildTopicRedirects(questions: Question[]) {
       ? editionPath(first) : examHome(first.exam);
   }
   for (const [key, pool] of categories) {
+    if (decisions.has(key)) continue;
     const signature = membership(pool);
     const identical = byMembers.get(signature);
     const first = pool[0];
@@ -71,10 +77,11 @@ export function buildTopicRedirects(questions: Question[]) {
   const keptTags = new Set<string>();
   const sortedTags = [...tags].sort(([a], [b]) => a.localeCompare(b, "ja") || a.localeCompare(b, "en"));
   for (const [slug, pool] of sortedTags) {
-    if (exams.has(slug) || !hasSubjectEvidence(pool, slug)) continue;
+    const key = `topics/${slug}`;
+    if (decisions.has(key) || exams.has(slug) || !hasSubjectEvidence(pool, slug)) continue;
     const signature = membership(pool);
     const identical = byMembers.get(signature);
-    if (identical) decisions.set(`topics/${slug}`, identical);
+    if (identical) decisions.set(key, identical);
     else {
       keptTags.add(slug);
       byMembers.set(signature, `/topics/${encodeURIComponent(slug)}`);
