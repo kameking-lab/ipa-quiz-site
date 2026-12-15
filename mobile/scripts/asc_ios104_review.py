@@ -32,6 +32,7 @@ SUBMITTED_VERSION_STATES = {
 }
 REVIEW_CONTACT = ("contactFirstName", "contactLastName", "contactPhone", "contactEmail")
 REVIEW_FIELDS = (*REVIEW_CONTACT, "demoAccountName", "demoAccountRequired")
+REVIEW_DEMO_NAMES = frozenset({"App Review", "AppReview"})
 VERSION_METADATA = {
     "description": "description", "keywords": "keywords", "promotionalText": "promotional_text",
     "supportUrl": "support_url", "whatsNew": "release_notes",
@@ -185,7 +186,8 @@ def verify_contact(client, version):
     detail = review_detail_resource(client, version, (*REVIEW_FIELDS, "demoAccountPassword"))["attributes"]
     if not all((detail.get(field) or "").strip() for field in REVIEW_CONTACT):
         raise DraftStateError(67, "The ASC review contact is incomplete")
-    if detail.get("demoAccountRequired") is not True or detail.get("demoAccountName") != "App Review":
+    # ASC keeps the owner-entered label without the space ("AppReview"); reviewers never type it.
+    if detail.get("demoAccountRequired") is not True or detail.get("demoAccountName") not in REVIEW_DEMO_NAMES:
         raise DraftStateError(75, "The ASC review demo account metadata is incomplete")
     code = detail.get("demoAccountPassword")
     if not isinstance(code, str) or not re.fullmatch(r"[A-Za-z0-9_-]{43,128}", code):

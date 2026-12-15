@@ -121,6 +121,14 @@ class IosUpdateReleaseTest(unittest.TestCase):
         for length in (43, 128):
             detail["demoAccountPassword"] = "A_-" + "9" * (length - 3)
             verify_contact(client, version)
+        # ASC stores the 1.0.5 demo label without the space; other labels still stop the listing.
+        detail["demoAccountName"] = "AppReview"
+        verify_contact(client, version)
+        for name in ("demo", "", None):
+            detail["demoAccountName"] = name
+            with self.assertRaises(DraftStateError) as error:
+                verify_contact(client, version)
+            self.assertEqual(error.exception.code, 75)
         self.assertIn("demoAccountPassword", client.one.call_args.args[1]["fields[appStoreReviewDetails]"].split(","))
 
     def test_submit_tag_rechecks_store_content_before_staging(self):
