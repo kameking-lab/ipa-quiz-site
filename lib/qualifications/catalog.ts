@@ -2178,7 +2178,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialReuseTermsUrl: "https://www.jaeic.or.jp/shiken/bmee/bmee-mondai.html", status: "live",
 
-    reuseSummary: "令和6年の建築一般知識27問と令和7・8年の第一次試験から236問を収録。全肢解説・原図付きで年度・科目別に演習できます。法令は各回の基準日時点の内容です。",
+    reuseSummary: "令和6〜8年の第一次試験から、建築一般知識・建築法規・建築設備を収録。図表と全選択肢の解説付きで、年度・科目別に演習できます。法令は各回の基準日時点の内容です。",
 
     attributionTemplate: "出典：公益財団法人建築技術教育普及センター 建築設備士第一次試験（年度・科目・問番号）。解説は当サイト独自作成。",
 
