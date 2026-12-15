@@ -14,8 +14,26 @@ import { SITE_BASE_URL } from "@/lib/seo/config";
 
 describe("topic consolidation", () => {
   it("keeps the edge redirect list in sync with the entire published corpus", () => {
-    expect(buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion))).toEqual(groups);
+    expect(buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion), groups)).toEqual(groups);
     expect(Object.keys(groups).filter(path => topicRedirectForPath(path))).toEqual([]);
+  });
+
+  it.each([
+    ["/sa/topic/データモデリング", "/sa/2017-autumn"],
+    ["/sa/topic/オブジェクト指向", "/sa/2019-autumn"],
+    ["/sa/topic/ソフトウェアテスト", "/sa/2019-autumn"],
+    ["/sa/topic/エンタープライズアーキテクチャ", "/sa/2016-autumn"],
+    ["/topics/プロジェクト管理", "/ap/2021-autumn"],
+    ["/topics/モジュール設計", "/ap/2021-autumn"],
+    ["/topics/ソフトウェア開発", "/nw/2014-autumn"],
+    ["/topics/レビュー", "/topics"],
+    ["/topics/ストレージ", "/topics"],
+    ["/topics/ソフトウェア保守", `/ip/topic/${encodeURIComponent("マネジメント")}`],
+    ["/topics/公開鍵基盤", `/ip/topic/${encodeURIComponent("テクノロジ")}`],
+  ])("retains the published redirect from %s", (source, destination) => {
+    const response = middleware(new NextRequest("https://example.org" + source));
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("https://example.org" + destination);
   });
 
   it("sends double-encoded and trailing-slash variants directly to the retained topic", () => {

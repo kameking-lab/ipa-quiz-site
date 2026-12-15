@@ -44,6 +44,16 @@ describe("repeated printed questions", () => {
     }
   });
 
+  it.each([
+    ["/q/ap/2013-autumn/am/q35", "/q/sa/2013-autumn/am1/q12", "/q/ap/2009-autumn/am/q36"],
+    ["/q/sa/2017-autumn/am2/q13", "/q/sa/2013-autumn/am2/q13", "/q/sa/2015-autumn/am2/q13"],
+  ])("keeps the published destination of %s when %s is added", (published, added, destination) => {
+    const redirects = questionRedirects(ALL_QUESTIONS);
+    expect(redirects[published]).toBe(destination);
+    expect(redirects[added]).toBe(destination);
+    expect(redirects[destination]).toBeUndefined();
+  });
+
   it("merges shared figures only if the figure and other material match", () => {
     const figure = { hasImage: true, imageUrls: ["/common.webp"] };
     const a = { ...original, ...figure };

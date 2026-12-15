@@ -757,9 +757,9 @@ export const SA_QUESTIONS_2012_AUTUMN_AM1: Question[] = [
     "season": "autumn",
     "qNumber": 22,
     "type": "multiple-choice",
-    "category": "企業と法務",
+    "category": "サービスマネジメント",
     "topicTags": [
-      "企業と法務"
+      "サービスマネジメント"
     ],
     "difficulty": 3,
     "question": "システム監査人が負う責任はどれか。",

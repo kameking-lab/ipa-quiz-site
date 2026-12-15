@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useState } from "react";
+import { StrictMode, useLayoutEffect, useState } from "react";
 import type { Question } from "@/lib/questions/types";
 import { useQuestionActivity } from "@/lib/study-plan/use-question-activity";
 import { getLearningActions } from "@/lib/study-plan/pace-storage";
@@ -29,6 +29,24 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 describe("existing quiz instrumentation", () => {
+  it("records an answer before the activity effect and keeps it when the effect starts", () => {
+    function ImmediateAnswer({ id }: { id: string }) {
+      const { recordAnswer } = useQuestionActivity({ ...question, id }, false, true);
+      useLayoutEffect(() => {
+        recordAnswer(true);
+      }, [recordAnswer]);
+      return <button onClick={() => recordAnswer(false)}>answer again</button>;
+    }
+    const view = render(<StrictMode><ImmediateAnswer id={question.id} /></StrictMode>);
+    view.rerender(<StrictMode><ImmediateAnswer id="another-question" /></StrictMode>);
+    fireEvent.click(screen.getByText("answer again"));
+    expect(getLearningActions()).toHaveLength(2);
+    expect(getLearningActions()).toEqual(expect.arrayContaining([
+      expect.objectContaining({ questionId: question.id, correct: true, activeMs: 0 }),
+      expect.objectContaining({ questionId: "another-question", correct: true, activeMs: 0 }),
+    ]));
+  });
+
   it("retains the attempt across navigation and excludes time on another question", () => {
     const hook = renderHook(({ id }) => useQuestionActivity({ ...question, id }, false, true), { initialProps: { id: question.id } });
     now = 3000;

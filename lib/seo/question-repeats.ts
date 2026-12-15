@@ -4,7 +4,13 @@ import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { BILLING_SAMPLE_ID } from "@/lib/billing/sample";
 import archiveDuplicates from "@/docs/question-sources/ipa-archive-duplicates.json";
 
-const existingTargets = new Set([BILLING_SAMPLE_ID, ...Object.values(archiveDuplicates)]);
+const existingTargets = new Set([
+  BILLING_SAMPLE_ID,
+  ...Object.values(archiveDuplicates),
+  // These published 301 destinations must stay reachable as more SA papers are added.
+  "ap-2009a-am-q36",
+  "sa-2015a-am2-q13",
+]);
 
 function bookletSlot(q: Question) {
   return [q.sourcePdfUrl, q.year, q.season, q.session, q.qNumber].join("|");
