@@ -229,8 +229,9 @@ it.each(["mock", "review"])("shows the shared offer only after the %s request is
   const link = await screen.findByRole("link", { name: "月額プランで続きを解く" });
   const target = new URL(link.getAttribute("href")!, location.origin);
   expect(target.searchParams.get("returnTo")).toBe(player === "mock" ? "/mock-exam?exam=ap&count=10" : "/review?exam=ap&question=ap-new");
-  expect(capture.mock.calls.map(([event]) => event).filter(event => event.startsWith("practice_")))
-    .toEqual(["practice_free_limit_reached", "practice_limit_viewed"]);
+  // The link commits before the offer's analytics effect can run.
+  await waitFor(() => expect(capture.mock.calls.map(([event]) => event).filter(event => event.startsWith("practice_")))
+    .toEqual(["practice_free_limit_reached", "practice_limit_viewed"]));
 });
 
 it.each([10, 3])("records the last free grant on a successful %i-question mock without blocking it", async count => {

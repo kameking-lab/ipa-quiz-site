@@ -41,7 +41,8 @@ const access: PracticeAccess = {
 const todayQuizWait = { timeout: 30_000 };
 
 function mockPractice(...questions: { id: string }[]) {
-  const grant = vi.fn((id: string) => Response.json({ question: questions.find(q => q.id === id), access }));
+  const grant = vi.fn<(id: string) => Response | Promise<Response>>(id =>
+    Response.json({ question: questions.find(q => q.id === id), access }));
   vi.stubGlobal("fetch", vi.fn(async (url: string, options?: RequestInit) => {
     if (url === "/api/billing/question") return grant(JSON.parse(options!.body as string).id);
     if (url === "/api/billing/status") return Response.json({ entitled: false });
@@ -187,9 +188,14 @@ describe("one graded answer per question visit", () => {
     };
     savePacePlan(createPacePlan({ id: "library-once", exam: paperQuestion.exam, sessionId: null, examDate: "2026-11-20", startDate: "2026-11-01" }, [paperQuestion], "2026-11-01T00:00:00+09:00"));
     const grant = mockPractice(paperQuestion);
+    const paperResponse = Promise.withResolvers<Response>();
+    grant.mockReturnValueOnce(paperResponse.promise);
     const reward = vi.spyOn(studyReward, "recordStudyReward");
     render(<StrictMode><TodayQuiz planId="library-once" billingGateEnabled /></StrictMode>);
-    await screen.findByText(paperQuestion.text, {}, { timeout: 5000 });
+    await waitFor(() => expect(grant.mock.calls).toEqual([[paperQuestion.id]]), todayQuizWait);
+    // Flush the activity effect for the granted question before answering it.
+    await act(async () => paperResponse.resolve(Response.json({ question: paperQuestion, access })));
+    expect(screen.getByText(paperQuestion.text)).toBeVisible();
     const [first, second] = screen.getAllByRole("radio");
     answerBeforeRender(first, second, "2");
     expect(first).toBeChecked();

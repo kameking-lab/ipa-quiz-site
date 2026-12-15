@@ -14,8 +14,19 @@ import { SITE_BASE_URL } from "@/lib/seo/config";
 
 describe("topic consolidation", () => {
   it("keeps the edge redirect list in sync with the entire published corpus", () => {
-    expect(buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion))).toEqual(groups);
+    expect(buildTopicRedirects(ALL_QUESTIONS.filter(isPracticeReadyQuestion), groups)).toEqual(groups);
     expect(Object.keys(groups).filter(path => topicRedirectForPath(path))).toEqual([]);
+  });
+
+  it("retains existing sources and keeps their destinations out of new redirects", () => {
+    const q = { ...ALL_QUESTIONS[0], topicTags: ["MTTR", "MTBF", "信頼性"] };
+    const previous = { "/topics/MTTR": ["topics/平均修復時間"], "/sc/2011-spring": ["topics/MTBF"] };
+    const generated = buildTopicRedirects([q], previous);
+    expect(generated["/topics/MTTR"]).toContain("topics/平均修復時間");
+    expect(generated["/sc/2011-spring"]).toContain("topics/MTBF");
+    expect(Object.values(generated).flat()).not.toContain("topics/MTTR");
+    expect(Object.values(generated).flat()).toContain("topics/信頼性");
+    expect(topicRedirectForPath("/topics/MTBF")).toBe("/sc/2011-spring");
   });
 
   it("sends double-encoded and trailing-slash variants directly to the retained topic", () => {
