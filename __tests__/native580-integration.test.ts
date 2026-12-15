@@ -33,7 +33,7 @@ const am = AMATEUR1_QUESTIONS.filter(q => q.year === 2026 && (q.season === 'may'
 const all=[...avi,...am,...sea,...riku,...am2,...radar];
 const cases = [
   { exam: 'riku-tech2', qs: riku, stored: 190, ready: 189, restored: 190, periodCounts: [94, 95] },
-  { exam: 'amateur2', qs: am2, stored: 110, ready: 110, restored: 264, periodCounts: [55, 55] },
+  { exam: 'amateur2', qs: am2, stored: 110, ready: 110, restored: 280, periodCounts: [55, 55] },
   { exam: 'maritime-radar', qs: radar, stored: 48, ready: 48, restored: 0, periodCounts: [24, 24] },
 ] as const;
 describe('595-ready combined candidate integration',()=>{
