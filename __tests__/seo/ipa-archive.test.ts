@@ -43,7 +43,9 @@ describe("IPA question archive", () => {
         const target = destination && byPath.get(destination);
         const duplicateId = (duplicates as Record<string, string>)[q.id];
         const duplicate = byId.get(duplicateId);
-        const same = target && (target.sourcePdfUrl === q.sourcePdfUrl && target.qNumber === q.qNumber ||
+        const samePaperSlot = target && target.qNumber === q.qNumber &&
+          target.sourcePdfUrl.split("#", 1)[0] === q.sourcePdfUrl.split("#", 1)[0];
+        const same = target && (samePaperSlot ||
           duplicate && getQuestionCanonicalRepresentative(pool, duplicate).id === target.id);
         if (!target || !isPracticeReadyQuestion(target) || !same ||
             questionPagePath(getQuestionCanonicalRepresentative(pool, target)) !== destination) failures.push(path);

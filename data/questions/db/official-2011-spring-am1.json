@@ -1,0 +1,1179 @@
+[
+  {
+    "id": "db-2011h-am1-q1",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "相関係数"
+    ],
+    "difficulty": 3,
+    "question": "相関係数に関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "すべての標本点が正の傾きをもつ直線上にあるときは，相関係数が +1 になる。",
+      "イ": "変量間の関係が線形のときは，相関係数が 0 になる。",
+      "ウ": "変量間の関係が非線形のときは，相関係数が負になる。",
+      "エ": "無相関のときは，相関係数が −1 になる。"
+    },
+    "answer": "ア",
+    "explanation": "相関係数は線形関係の向きと強さを表し、完全な正の線形関係で +1、完全な負の線形関係で −1 になります。",
+    "choiceExplanations": {
+      "ア": "標本点が正の傾きの直線上にそろうので、完全な正の相関です。",
+      "イ": "直線上にそろう場合、傾きが正なら +1、負なら −1 です。",
+      "ウ": "非線形であることだけから、相関係数の符号は決まりません。",
+      "エ": "無相関なら相関係数は 0 です。−1 は完全な負の相関を表します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=3",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問1」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q2",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "BNF"
+    ],
+    "difficulty": 3,
+    "question": "あるプログラム言語において，識別子（identifier）は，先頭が英字で始まり，それ以降に任意個の英数字が続く文字列である。これを BNF で定義したとき，a に入るものはどれか。\n\n```text\n<digit> ::= 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9\n<letter> ::= A | B | C | … | X | Y | Z | a | b | c | … | x | y | z\n<identifier> ::= □ a\n```",
+    "choices": {
+      "ア": "<letter> | <digit> | <identifier><letter> | <identifier><digit>",
+      "イ": "<letter> | <digit> | <letter><identifier> | <identifier><digit>",
+      "ウ": "<letter> | <identifier><digit>",
+      "エ": "<letter> | <identifier><digit> | <identifier><letter>"
+    },
+    "answer": "エ",
+    "explanation": "識別子の再帰を英字1文字で止め、末尾に英字か数字を1文字ずつ付けると、先頭の条件を保ったまま任意の長さにできます。",
+    "choiceExplanations": {
+      "ア": "数字1文字も基底になるため、数字で始まる識別子を生成できます。",
+      "イ": "数字1文字を基底にできるので、先頭を英字に限定できません。",
+      "ウ": "末尾に英字を追加する規則がなく、たとえば AB を生成できません。",
+      "エ": "英字から始まり、末尾に数字と英字のどちらも何回でも追加できます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=3",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問2」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q3",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "ハッシュ表"
+    ],
+    "difficulty": 3,
+    "question": "キーが小文字のアルファベット1文字（a，b，…，z のいずれか）であるデータを，大きさが10のハッシュ表に格納する。ハッシュ関数として，アルファベットの ASCII コードを10進表記法で表したときの1の位の数を用いることにする。衝突が起こるキーの組合せはどれか。ASCII コードでは，昇順に連続した2進数が，アルファベット順にコードとして割り当てられている。",
+    "choices": {
+      "ア": "a と i",
+      "イ": "b と r",
+      "ウ": "c と l",
+      "エ": "d と x"
+    },
+    "answer": "エ",
+    "explanation": "ASCII コードはアルファベット順に1ずつ増えます。10進数の1の位が一致する条件は、文字のコードの差が10の倍数になることです。",
+    "choiceExplanations": {
+      "ア": "a と i のコード差は8で、1の位は一致しません。",
+      "イ": "b と r のコード差は16で、1の位は一致しません。",
+      "ウ": "c と l のコード差は9で、1の位は一致しません。",
+      "エ": "d と x のコード差は20です。d は100、x は120なので、どちらもハッシュ値は0になります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=3",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問3」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q4",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "ライトバック"
+    ],
+    "difficulty": 3,
+    "question": "主記憶アクセスの高速化技術であるライトバック方式における，キャッシュメモリ及び主記憶への書込みの説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "キャッシュメモリ及び主記憶の両方に同時に書き込む。",
+      "イ": "キャッシュメモリにだけ書き込み，対応する主記憶の更新は，キャッシュメモリからデータが追い出されるときに行う。",
+      "ウ": "キャッシュメモリへの書込みと同時にバッファに書き込んだ後，バッファから主記憶へ順次書き込む。",
+      "エ": "主記憶を，独立して動作する複数のブロックに分けて，各ブロックに並列に書き込む。"
+    },
+    "answer": "イ",
+    "explanation": "ライトバックでは、書込みをまずキャッシュに反映し、変更したキャッシュブロックを置き換えるときに主記憶へ書き戻します。",
+    "choiceExplanations": {
+      "ア": "キャッシュと主記憶の両方に反映するのはライトスルーです。",
+      "イ": "変更をキャッシュにため、追い出すときに主記憶へ反映します。",
+      "ウ": "書込みバッファを使って主記憶への書込みを順次処理する説明です。ライトバックの書戻し条件はキャッシュからの追出しです。",
+      "エ": "複数のメモリバンクにアクセスを分散するメモリインタリーブの説明です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問4」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q5",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "稼働率"
+    ],
+    "difficulty": 3,
+    "question": "システムの稼働率を表す式はどれか。",
+    "choices": {
+      "ア": "（平均故障間隔 ＋ 平均修理時間）／ 平均修理時間",
+      "イ": "（平均故障間隔 − 平均修理時間）／ 平均故障間隔",
+      "ウ": "平均故障間隔 ／ （平均故障間隔 ＋ 平均修理時間）",
+      "エ": "平均修理時間 ／ （平均故障間隔 ＋ 平均修理時間）"
+    },
+    "answer": "ウ",
+    "explanation": "一つのサイクルを稼働時間と修理時間に分けると、稼働率は稼働時間に当たる平均故障間隔を、両者の和で割った割合になります。",
+    "choiceExplanations": {
+      "ア": "サイクル全体を修理時間で割っているので、非稼働率の逆数になります。",
+      "イ": "平均故障間隔はすでに稼働時間を表します。そこから修理時間を引く必要はありません。",
+      "ウ": "平均故障間隔を、平均故障間隔と平均修理時間の和で割っています。",
+      "エ": "修理時間が分子にあるので、求まるのは非稼働率です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問5」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q6",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "CPUスケジューリング"
+    ],
+    "difficulty": 3,
+    "question": "OSのスケジューリング方式に関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "処理時間順方式では，既に消費したCPU時間の長いジョブに高い優先度を与える。",
+      "イ": "到着順方式では，ラウンドロビン方式に比べて特に処理時間の短いジョブの応答時間が短くなる。",
+      "ウ": "優先度順方式では，一部のジョブの応答時間が極端に長くなることがある。",
+      "エ": "ラウンドロビン方式では，ジョブに割り当てるCPU時間（タイムクウォンタム）を短くするほど，到着順方式に近づく。"
+    },
+    "answer": "ウ",
+    "explanation": "優先度順方式では、高優先度のジョブが待ち行列に入り続けると、低優先度のジョブはCPUを割り当てられず、長時間待つことがあります。",
+    "choiceExplanations": {
+      "ア": "処理時間順で優先するのは一般に処理時間の短いジョブです。過去に長くCPUを使ったことを優先の基準にはしません。",
+      "イ": "到着順では短いジョブが長い先着ジョブの完了を待つことがあります。ラウンドロビンでは時間片ごとにCPUが回ります。",
+      "ウ": "高優先度ジョブが続くと低優先度ジョブの応答が極端に遅れることがあります。",
+      "エ": "時間片を長くし、各ジョブが切替え前に完了するようにすると、到着順方式に近づきます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=4",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問6」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q7",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "コンパイラ"
+    ],
+    "difficulty": 3,
+    "question": "あるコンピュータ上で，異なる命令形式のコンピュータで実行できる目的プログラムを生成する言語処理プログラムはどれか。",
+    "choices": {
+      "ア": "エミュレータ",
+      "イ": "クロスコンパイラ",
+      "ウ": "最適化コンパイラ",
+      "エ": "プログラムジェネレータ"
+    },
+    "answer": "イ",
+    "explanation": "コンパイラが動作するコンピュータと、生成したプログラムを実行するコンピュータの命令形式が異なる場合、クロスコンパイルと呼びます。",
+    "choiceExplanations": {
+      "ア": "エミュレータは別の環境の動作を再現します。設問で問うのは目的コードを生成する言語処理系です。",
+      "イ": "開発側のコンピュータで、実行先の異なる命令形式に合わせた目的コードを作れます。",
+      "ウ": "最適化はコードの速度や大きさなどを改善する処理です。実行環境の違いを示す名称はクロスコンパイラです。",
+      "エ": "仕様やひな型などからプログラムを生成する道具で、別の命令体系に翻訳することを指す名称ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=5",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問7」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q8",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "論理回路",
+      "ド・モルガンの法則"
+    ],
+    "difficulty": 3,
+    "question": "NAND素子を用いた次の組合せ回路の出力Zを表す式はどれか。ここで，論理式中の「・」は論理積，「＋」は論理和を表す。原本で上線を付けた否定は，¬で表す。\n\n| NAND素子 | 入力1 | 入力2 | 出力先 |\n|---|---|---|---|\n| 上段 | X | X | 右側のNAND素子の入力1 |\n| 下段 | Y | Y | 右側のNAND素子の入力2 |\n| 右側 | 上段の出力 | 下段の出力 | Z |",
+    "choices": {
+      "ア": "X・Y",
+      "イ": "X＋Y",
+      "ウ": "¬(X・Y)",
+      "エ": "¬(X＋Y)"
+    },
+    "answer": "イ",
+    "explanation": "最初の2個のNAND素子では，同じ信号を二つの入力端子に入れるので，それぞれ¬Xと¬Yが出力されます。最終段はその二つのNANDを取るため，Z＝¬(¬X・¬Y)です。ド・モルガンの法則でX＋Yになります。",
+    "choiceExplanations": {
+      "ア": "論理積はX＝1，Y＝0で0です。この回路では最終段の入力が0と1になり，Zは1です。",
+      "イ": "最終段の入力は¬Xと¬Yです。その論理積の否定は，ド・モルガンの法則によりX＋Yになります。",
+      "ウ": "X・Yの否定はX＝0，Y＝0で1です。この回路では最終段の入力がともに1になり，Zは0です。",
+      "エ": "論理和の否定はX＝1，Y＝1で0です。この回路では最終段の入力がともに0になり，Zは1です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=5",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問8」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q9",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "アクセシビリティ"
+    ],
+    "difficulty": 3,
+    "question": "Web ページの設計の例のうち，アクセシビリティを高める観点から適切なものはどれか。",
+    "choices": {
+      "ア": "音声を利用者に確実に聞かせるために，表示時に自動的に再生する。",
+      "イ": "体裁の良いレイアウトにするために，表組みを用いる。",
+      "ウ": "入力が必須な項目は，色で強調するだけでなく，項目名の隣に “(必須)” などと明記する。",
+      "エ": "ハイパリンク先の内容が予測できるように，ハイパリンク画像の alt 属性にリンク先の URL を付記する。"
+    },
+    "answer": "ウ",
+    "explanation": "入力必須のように操作に必要な情報を文字でも示すと、色が区別しにくい利用者や読み上げを使う利用者も判断できます。",
+    "choiceExplanations": {
+      "ア": "自動再生は読み上げ音声と重なることがあり、利用者が再生を選べる設計の方が操作しやすくなります。",
+      "イ": "見た目だけのために表を使うと、読み上げの順序や表の意味が分かりにくくなることがあります。",
+      "ウ": "必須という意味を文字で示し、色の識別に依存しない設計です。",
+      "エ": "画像がリンクになっているときは、URLを並べるより、リンクの目的が分かる代替テキストが適しています。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=5",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問9」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q10",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "マルチメディアの記述形式"
+    ],
+    "difficulty": 3,
+    "question": "動画や音声などのマルチメディアコンテンツのレイアウトや再生のタイミングをXMLフォーマットで記述するためのW3C勧告はどれか。",
+    "choices": {
+      "ア": "Ajax",
+      "イ": "CSS",
+      "ウ": "SMIL",
+      "エ": "SVG"
+    },
+    "answer": "ウ",
+    "explanation": "SMIL は、音声や映像などの表示領域、再生開始時点、同時再生や順次再生といった同期の関係をXMLで記述します。",
+    "choiceExplanations": {
+      "ア": "Ajax はWebページから非同期通信を行い、画面の一部を更新する手法です。",
+      "イ": "CSS は主に表示のスタイルやレイアウトを指定します。この設問は複数のメディアの同期を記述するXML形式を問うています。",
+      "ウ": "映像と音声をいつ、どこで表示・再生するかを記述できます。",
+      "エ": "SVG は主にベクター画像をXMLで記述する形式です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=6",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問10」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q11",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "関係演算"
+    ],
+    "difficulty": 3,
+    "question": "関係データベースにおいて，表の中から特定の列だけを取り出す操作はどれか。",
+    "choices": {
+      "ア": "結合（join）",
+      "イ": "射影（projection）",
+      "ウ": "選択（selection）",
+      "エ": "和（union）"
+    },
+    "answer": "イ",
+    "explanation": "射影は、関係の属性のうち、指定した列を残す演算です。たとえば社員表から社員番号列だけを取り出す操作が該当します。",
+    "choiceExplanations": {
+      "ア": "結合は共通の値などを条件として複数の表の行をつなぎます。",
+      "イ": "取り出す対象を列で指定するので、射影です。",
+      "ウ": "選択は、指定した条件に合う行を取り出します。",
+      "エ": "和は共通の形式をもつ二つの表に含まれる行をまとめます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=6",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問11」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q12",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "ディジタル証明書",
+      "公開鍵暗号"
+    ],
+    "difficulty": 3,
+    "question": "SSLによるクライアントとWebサーバ間の通信手順 (1)〜(5) において，a，bに入る適切な語句の組合せはどれか。ここで，記述した手順は，一部簡略化している。\n\n(1) クライアントからのSSLによる接続要求に対し，Webサーバはサーバ証明書をクライアントに送付する。\n\n(2) クライアントは，保持している a によってこのサーバ証明書の正当性を確認する。\n\n(3) クライアントは，共通鍵生成用のデータを作成し，サーバ証明書に添付された b によってこの共通鍵生成用データを暗号化し，Webサーバに送付する。\n\n(4) 受け取ったWebサーバは，自らの秘密鍵によって暗号化された共通鍵生成用データを復号する。\n\n(5) クライアントとWebサーバの両者は，同一の共通鍵生成用データによって共通鍵を作成し，これ以降の両者間の通信は，この共通鍵による暗号化通信を行う。",
+    "choices": {
+      "ア": "a：クライアントの公開鍵 ／ b：Webサーバの秘密鍵",
+      "イ": "a：クライアントの秘密鍵 ／ b：Webサーバの公開鍵",
+      "ウ": "a：認証局の公開鍵 ／ b：Webサーバの公開鍵",
+      "エ": "a：認証局の公開鍵 ／ b：Webサーバの秘密鍵"
+    },
+    "answer": "ウ",
+    "explanation": "この手順では、クライアントは認証局の公開鍵で証明書に付いた認証局の署名を検証し、証明書で確認したサーバの公開鍵で共通鍵生成用データを暗号化します。サーバは対応する秘密鍵で復号します。",
+    "choiceExplanations": {
+      "ア": "クライアントの公開鍵では認証局の署名を検証できません。サーバの秘密鍵はサーバ内に保管します。",
+      "イ": "サーバの公開鍵で暗号化する点は合っていますが、認証局の署名を確認するのに使うのは認証局の公開鍵です。",
+      "ウ": "認証局の公開鍵で署名を検証し、サーバの公開鍵で暗号化する組合せです。",
+      "エ": "署名検証に使う鍵は合っていますが、証明書に含まれるのはサーバの公開鍵です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=6",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問12」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q13",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "情報セキュリティ上の脅威"
+    ],
+    "difficulty": 3,
+    "question": "緊急事態を装って組織内部の人間からパスワードや機密情報を入手する不正な行為は，どれに分類されるか。",
+    "choices": {
+      "ア": "ソーシャルエンジニアリング",
+      "イ": "トロイの木馬",
+      "ウ": "パスワードクラッキング",
+      "エ": "踏み台攻撃"
+    },
+    "answer": "ア",
+    "explanation": "相手の信用や焦りといった心理につけ込み、本人から機密を聞き出す行為をソーシャルエンジニアリングと呼びます。",
+    "choiceExplanations": {
+      "ア": "緊急事態を装い、人の判断に働き掛けて情報を得る行為です。",
+      "イ": "トロイの木馬は、正当なソフトウェアなどを装って不正な機能を実行するプログラムです。",
+      "ウ": "パスワードクラッキングでは、候補の試行などでパスワードを推定します。設問は本人が情報を話す状況です。",
+      "エ": "踏み台攻撃は、別の機器やシステムを経由する点が特徴です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問13」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q14",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "ゼロデイ"
+    ],
+    "difficulty": 3,
+    "question": "ゼロデイ攻撃の特徴はどれか。",
+    "choices": {
+      "ア": "セキュリティパッチが提供される前に攻撃する。",
+      "イ": "特定のサイトに対し，日時を決めて，複数台のPCから同時に攻撃する。",
+      "ウ": "特定のターゲットに対し，フィッシングメールを送信して不正サイトへ誘導する。",
+      "エ": "不正中継が可能なメールサーバを見つけた後，それを踏み台にチェーンメールを大量に送信する。"
+    },
+    "answer": "ア",
+    "explanation": "ゼロデイ攻撃を区別する基準は、悪用に使われた脆弱性の修正パッチが、その時点で提供されているかどうかです。",
+    "choiceExplanations": {
+      "ア": "修正パッチの提供前という、設問が問うタイミングを示しています。",
+      "イ": "複数台のPCで日時を合わせて攻撃する方法です。修正パッチの提供前に攻撃するかどうかは示されていません。",
+      "ウ": "特定の相手を不正サイトに誘導する方法の説明です。パッチの提供前かどうかは分かりません。",
+      "エ": "メールサーバの不正中継を利用した大量送信です。パッチの提供時期を条件としていません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=7",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問14」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q15",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "ソフトウェア開発",
+    "topicTags": [
+      "UML",
+      "クラス図",
+      "多重度"
+    ],
+    "difficulty": 3,
+    "question": "図は「顧客が商品を注文する」を表現したUMLのクラス図である。「顧客が複数の商品をまとめて注文する」を表現したクラス図はどれか。ここで，「注文明細」は一つの注文に含まれる1種類の商品に対応し，「注文ヘッダ」は複数の「注文明細」を束ねた一つの注文に対応する。\n\n顧客(1) ─ (0..*)注文(0..*) ─ (1)商品\n\n「─」は関連，「◆」はコンポジションの全体側を示す。多重度の1は必ず1，0..*は0以上，1..*は1以上を表す。",
+    "choices": {
+      "ア": "顧客(1) ─ (0..*)注文ヘッダ　／　注文ヘッダ(1) ◆─ (1..*)注文明細　／　注文明細(0..*) ─ (1)商品",
+      "イ": "顧客(1) ─ (0..*)注文ヘッダ　／　注文ヘッダ(1..*) ─◆ (1)注文明細　／　注文明細(0..*) ─ (1)商品",
+      "ウ": "顧客(1) ─ (0..*)注文明細　／　注文ヘッダ(1) ◆─ (1..*)注文明細　／　注文ヘッダ(0..*) ─ (1)商品",
+      "エ": "顧客(1) ─ (0..*)注文明細　／　注文ヘッダ(1..*) ─◆ (1)注文明細　／　注文ヘッダ(0..*) ─ (1)商品"
+    },
+    "answer": "ア",
+    "explanation": "1人の顧客は0件以上の注文を行い，各注文ヘッダは1人の顧客に属します。注文ヘッダが全体で，その中に1件以上の注文明細が入ります。商品は注文明細1件につき1種類なので，商品への関連は注文明細に結び付きます。",
+    "choiceExplanations": {
+      "ア": "ひし形が注文ヘッダ側にあり，1件の注文ヘッダに1件以上の明細が対応します。顧客と商品への関連もそれぞれ注文ヘッダと明細に付いています。",
+      "イ": "ひし形が注文明細側にあるため，明細が全体として扱われます。多重度も明細1件に注文ヘッダが1件以上対応する表現です。",
+      "ウ": "商品への関連が注文ヘッダに付いており，注文ヘッダ1件に1種類の商品しか対応できません。顧客も注文ヘッダではなく明細に対応しています。",
+      "エ": "明細側のひし形は全体と部分を逆にしています。また，商品への関連が注文ヘッダについているため，明細ごとに商品を対応させられません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=8",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問15」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q16",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "単体テスト"
+    ],
+    "difficulty": 3,
+    "question": "テストで使用されるドライバ又はスタブの機能のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "スタブは，テスト対象モジュールからの戻り値を表示・印刷する。",
+      "イ": "スタブは，テスト対象モジュールを呼び出すモジュールである。",
+      "ウ": "ドライバは，テスト対象モジュールから呼び出されるモジュールである。",
+      "エ": "ドライバは，テスト対象モジュールに引数を渡して呼び出す。"
+    },
+    "answer": "エ",
+    "explanation": "テスト対象の上位に置いて入力を渡す代役がドライバ、テスト対象から呼び出されて応答を返す下位の代役がスタブです。",
+    "choiceExplanations": {
+      "ア": "対象から戻った結果の表示や記録は、対象を呼び出したドライバ側で行えます。",
+      "イ": "対象を呼び出す役割はドライバです。",
+      "ウ": "テスト対象から呼び出される代役はスタブです。",
+      "エ": "ドライバはテストしたい入力を渡して対象を起動し、出力を確認できるようにします。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=9",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問16」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q17",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "共通フレーム2007"
+    ],
+    "difficulty": 3,
+    "question": "共通フレーム2007をソフトウェア産業界に導入する目的として，適切なものはどれか。",
+    "choices": {
+      "ア": "ソフトウェア産業界において，ソフトウェア開発の生産性の尺度を統一する。",
+      "イ": "ソフトウェアの開発及び取引における契約書や設計書など，文書の種類や書式を規定する。",
+      "ウ": "ソフトウェアの開発及び取引の内容を明確にし，市場の透明性を高め，取引の更なる可視化を実現する。",
+      "エ": "電子商取引を行う際に必要な国際会計基準への対応方法を標準化する。"
+    },
+    "answer": "ウ",
+    "explanation": "共通フレームは、発注者と受注者が開発・取引の作業や責任の範囲を共通の言葉で確認できるよう、ライフサイクルのプロセスを整理した枠組みです。",
+    "choiceExplanations": {
+      "ア": "開発生産性を測る尺度の統一は、共通フレームの導入目的ではありません。",
+      "イ": "プロセスや役割の共有が目的です。設計書や契約書の書式を一律に指定するものではありません。",
+      "ウ": "取引当事者の作業と責任を見えるようにし、取引内容の認識のずれを減らせます。",
+      "エ": "国際会計基準への対応は会計の領域です。共通フレームはシステムに関する作業や取引を扱います。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=9",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問17」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q18",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "工数と要員配置"
+    ],
+    "difficulty": 3,
+    "question": "あるプログラムの設計から結合テストまでの開発工程ごとの見積工数を表1に示す。また、この間の開発工程ごとの上級SEと初級SEの要員割当てを表2に示す。上級SEは、初級SEに比べて、プログラム作成・単体テストについて2倍の生産性を有する。表1の見積工数は、上級SEの生産性を基に算出している。\n\nすべての開発工程で、上級SEを1人追加して割り当てると、この間の開発工程の期間を何か月短縮できるか。ここで、開発工程の期間は重複させないものとし，要員全員が1か月当たり1人月の工数を投入するものとする。\n\n**表1**\n\n| 開発工程 | 見積工数（人月） |\n|---|---:|\n| 設計 | 6 |\n| プログラム作成・単体テスト | 12 |\n| 結合テスト | 12 |\n| 合計 | 30 |\n\n**表2**\n\n| 開発工程 | 上級SE（人） | 初級SE（人） |\n|---|---:|---:|\n| 設計 | 2 | 0 |\n| プログラム作成・単体テスト | 2 | 2 |\n| 結合テスト | 2 | 0 |",
+    "choices": {
+      "ア": "1",
+      "イ": "2",
+      "ウ": "3",
+      "エ": "4"
+    },
+    "answer": "エ",
+    "explanation": "作成・単体テストだけ初級SE2人を上級SE1人分に換算します。追加前は 6÷2＋12÷3＋12÷2＝13か月、追加後は 6÷3＋12÷4＋12÷3＝9か月です。各工程は重ならないので、差は4か月です。",
+    "choiceExplanations": {
+      "ア": "1か月は設計だけの短縮分です。作成・単体テストと結合テストにも追加要員が入ります。",
+      "イ": "2か月は結合テストだけの短縮分です。設計と作成・単体テストも1か月ずつ短縮します。",
+      "ウ": "設計1か月と結合テスト2か月に加え、作成・単体テストも4か月から3か月になります。",
+      "エ": "設計1か月、作成・単体テスト1か月、結合テスト2か月の短縮を合計すると4か月です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=10",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問18」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q19",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "パレート図"
+    ],
+    "difficulty": 3,
+    "question": "パレート図の用途として，適切なものはどれか。",
+    "choices": {
+      "ア": "工程の状態や品質を時系列に表した図であり，工程が安定した状態にあるかどうかを判断するために用いる。",
+      "イ": "項目別に層別して出現度数の大きさの順に並べるとともに累積和を示した図であり，主要な原因を識別するために用いる。",
+      "ウ": "二つの特性を横軸と縦軸にとり測定値を打点した図であり，それらの相関を判断するために用いる。",
+      "エ": "矢印付き大枝の先端に特性を，中枝，小枝に要因を表した図であり，どれがどれに影響しているかを分析するために用いる。"
+    },
+    "answer": "イ",
+    "explanation": "パレート図では、件数などを項目ごとに降順の棒で示し、累積値を折れ線で示します。対策すべき上位の少数項目が全体に占める割合を把握できます。",
+    "choiceExplanations": {
+      "ア": "測定値を時系列で追って工程の安定性を判断するのは管理図です。",
+      "イ": "件数の多い項目から並べ、累積を見て重点的に対策する項目を選べます。",
+      "ウ": "二つの量を座標上に打点し、その関係を見るのは散布図です。",
+      "エ": "結果と要因を枝分かれで結び付けるのは特性要因図です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=10",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問19」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q20",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "SLA"
+    ],
+    "difficulty": 3,
+    "question": "SLAに記載する内容として，適切なものはどれか。",
+    "choices": {
+      "ア": "顧客とサービスプロバイダの間で合意されたサービスの目標及び責任範囲",
+      "イ": "サービスデスクと IT サポート部門の役割分担",
+      "ウ": "サービスプロバイダが提供するすべてのサービスの特徴，構成要素，料金",
+      "エ": "利用者から出された IT サービスに対する業務要件"
+    },
+    "answer": "ア",
+    "explanation": "SLA はサービスの提供者と顧客が、稼働率や応答時間などの目標と、それぞれが担う責任を合意する文書です。",
+    "choiceExplanations": {
+      "ア": "サービスの提供条件を両者で合意し、実績を評価する基準を定めています。",
+      "イ": "提供組織内部の役割分担に限るなら、内部の運用合意や手順に当たります。",
+      "ウ": "提供可能なサービスや価格の一覧は、サービスカタログなどにまとめます。",
+      "エ": "利用者の要求は合意の入力です。SLA に記載するのは提供側と調整して合意した水準です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=11",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問20」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q21",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "データ管理者"
+    ],
+    "difficulty": 3,
+    "question": "データ管理者（DA）とデータベース管理者（DBA）を別々に任命した場合の DA の役割として，適切なものはどれか。",
+    "choices": {
+      "ア": "業務データ量の増加傾向を把握し，ディスク装置の増設などを計画して実施する。",
+      "イ": "システム開発の設計工程では，主に論理データベース設計を行い，データ項目を管理して標準化する。",
+      "ウ": "システム開発のテスト工程では，主にパフォーマンスチューニングを担当する。",
+      "エ": "システム障害が発生した場合には，データの復旧や整合性のチェックなどを行う。"
+    },
+    "answer": "イ",
+    "explanation": "DA は組織のデータ項目の意味や関係を整理し、複数のシステムで使う定義を標準化します。DBA は具体的なデータベースの運用や性能、障害対応を担います。",
+    "choiceExplanations": {
+      "ア": "記憶装置の容量計画と増設は運用基盤に関する仕事で、設問の役割分担ではDBA側です。",
+      "イ": "論理設計におけるデータ項目の定義や標準化はDAの役割です。",
+      "ウ": "実装されたデータベースの性能を計測し調整するのはDBA側の作業です。",
+      "エ": "障害時のデータ復旧や整合性確認はDBA側の運用作業です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=11",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問21」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q22",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "システム監査基準"
+    ],
+    "difficulty": 3,
+    "question": "“システム監査基準”における，組織体がシステム監査を実施する目的はどれか。",
+    "choices": {
+      "ア": "外部の専門企業によるテストによって，社内ネットワーク環境の脆弱性を知り，ネットワーク環境を整備する。",
+      "イ": "自社の強み・弱み，自社を取り巻く機会・脅威を整理し，新たな経営戦略・事業分野を設定する。",
+      "ウ": "情報システムにまつわるリスクに対するコントロールの整備・運用状況を評価し，改善につなげることによって，IT ガバナンスの実現に寄与する。",
+      "エ": "ソフトウェア開発の生産性のレベルを客観的に知り，開発組織の能力を向上させるために，より高い生産性レベルを目指して取り組む。"
+    },
+    "answer": "ウ",
+    "explanation": "システム監査は、情報システムのリスクに対するコントロールが整備され、実際に機能しているかを独立の立場で評価します。評価を改善に結び付けることでITガバナンスを支えます。",
+    "choiceExplanations": {
+      "ア": "ネットワークの脆弱性検査は監査で使える個別の手続ですが、組織がシステム監査を行う目的はさらに広い範囲を含みます。",
+      "イ": "強み・弱みと機会・脅威を整理するのはSWOT分析で、経営戦略を検討するときの手法です。",
+      "ウ": "リスクへのコントロールを評価し、評価を改善へつなげるという監査の目的を示しています。",
+      "エ": "開発生産性の測定は開発工程の改善に役立ちますが、監査の目的を生産性向上に限定しています。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=11",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問22」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q23",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "システム管理基準"
+    ],
+    "difficulty": 3,
+    "question": "“システム管理基準”によれば，情報システムの全体最適化を実現するために設置する情報システム化委員会の役割はどれか。",
+    "choices": {
+      "ア": "外部委託先を選定し，適切な業務遂行のための管理，監督を行う。",
+      "イ": "業務活動に即した，物理的，論理的及び環境のセキュリティを確保する。",
+      "ウ": "情報技術の動向に対応するため，技術採用に関する指針を明確にする。",
+      "エ": "情報システムに係る法制度や社内規定に準拠する仕組みを確立する。"
+    },
+    "answer": "ウ",
+    "explanation": "全体最適化では、各部門が個別に技術を選ぶと重複投資や連携の難しさが生じます。情報システム化委員会は技術動向を踏まえ、組織横断で使う採用の指針を明確にします。",
+    "choiceExplanations": {
+      "ア": "委託先の選定と実施状況の監督は、外部委託管理に当たります。",
+      "イ": "物理面・論理面などのセキュリティの確保は、情報システムを守る日常の管理に当たります。",
+      "ウ": "組織として技術をどう採用するかの指針を定めることは、部門間の全体最適化につながります。",
+      "エ": "規程や法令に準拠する仕組みの確立はコンプライアンス管理の課題です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=12",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問23」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q24",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "情報システムの計画"
+    ],
+    "difficulty": 3,
+    "question": "“システム管理基準”によれば，組織全体の情報システムのあるべき姿を明確にする計画はどれか。",
+    "choices": {
+      "ア": "開発計画",
+      "イ": "事業継続計画",
+      "ウ": "全体最適化計画",
+      "エ": "年間運用計画"
+    },
+    "answer": "ウ",
+    "explanation": "全体最適化計画は、組織の経営目標を受けて、今後の情報システムの構成や部門を横断する整備の方向を定めます。",
+    "choiceExplanations": {
+      "ア": "個々のシステムの開発の進め方や期間を定める計画です。",
+      "イ": "災害などの発生時に重要業務を継続・復旧する方策を定めます。",
+      "ウ": "組織単位での情報システムの将来像と整備の方向を定める計画です。",
+      "エ": "特定年度のシステム運用の予定や体制を定める計画です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=12",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問24」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q25",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "非機能要件"
+    ],
+    "difficulty": 3,
+    "question": "受注管理システムにおける要件のうち，非機能要件に該当するものはどれか。",
+    "choices": {
+      "ア": "顧客から注文を受け付けるとき，与信残金額を計算し，結果がマイナスになった場合は，入力画面に警告メッセージを表示すること",
+      "イ": "受注管理システムの稼働率を決められた水準に維持するために，障害発生時は半日以内に回復できること",
+      "ウ": "受注を処理するとき，倉庫に在庫がある商品はリアルタイムで自動的に在庫引当を行うこと",
+      "エ": "出荷できる商品は，顧客から受注した情報を受注担当者がシステムに入力し，営業管理者が受注承認入力を行ったものに限ること"
+    },
+    "answer": "イ",
+    "explanation": "非機能要件は、業務処理の内容を前提に、可用性や性能、復旧時間といった品質水準を定めます。半日以内という制約は障害復旧の目標です。",
+    "choiceExplanations": {
+      "ア": "与信残高を計算し条件に応じて警告を表示する、受注処理の機能を示しています。",
+      "イ": "障害後の復旧時間というサービス品質の水準を定めています。",
+      "ウ": "在庫を自動で引き当てる機能とその処理のタイミングを定めています。",
+      "エ": "入力と承認を終えたものだけ出荷するという業務ルールと処理条件を定めています。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=12",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問25」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q26",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 26,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "コアコンピタンス"
+    ],
+    "difficulty": 3,
+    "question": "コアコンピタンスを説明したものはどれか。",
+    "choices": {
+      "ア": "経営活動における基本精神や行動指針",
+      "イ": "事業戦略の遂行によって達成すべき到達目標",
+      "ウ": "自社を取り巻く環境に関するビジネス上の機会と脅威",
+      "エ": "他社との差別化の源泉となる経営資源"
+    },
+    "answer": "エ",
+    "explanation": "コアコンピタンスは、技術、技能、ノウハウの組合せなど、競合が容易にまねできず、顧客に独自の価値を提供する中核的な能力です。",
+    "choiceExplanations": {
+      "ア": "活動の基本精神や行動指針は経営理念などに当たります。",
+      "イ": "戦略で達成したい到達点は戦略目標です。",
+      "ウ": "機会と脅威は、SWOT分析で外部環境を評価する区分です。",
+      "エ": "他社との差別化を支える中核的な経営資源を示しています。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=13",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問26」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q27",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 27,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "技術のライフサイクル"
+    ],
+    "difficulty": 3,
+    "question": "技術は，理想とする技術を目指す過程において，導入期，成長期，成熟期，衰退期，そして次の技術フェーズに移行するという進化の過程をたどる。この技術進化過程を表すものとして，適切なものはどれか。",
+    "choices": {
+      "ア": "技術のSカーブ",
+      "イ": "需要曲線",
+      "ウ": "バスタブ曲線",
+      "エ": "ラーニングカーブ"
+    },
+    "answer": "ア",
+    "explanation": "技術性能は、導入時には向上が緩やかで、成長期に急伸し、成熟期に技術の限界へ近づくと再び伸びが緩やかになります。この推移を技術のSカーブで表します。",
+    "choiceExplanations": {
+      "ア": "技術性能の向上速度が、緩やか、急速、緩やかと変わる曲線です。",
+      "イ": "需要曲線は、価格と需要量の関係を表します。",
+      "ウ": "バスタブ曲線は、機器などの故障率が使用期間とともにどう変わるかを表します。",
+      "エ": "ラーニングカーブは経験の蓄積に伴う習熟や作業時間の低下を表します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=13",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問27」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q28",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 28,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "セル生産方式"
+    ],
+    "difficulty": 3,
+    "question": "セル生産方式の利点が生かせる対象はどれか。",
+    "choices": {
+      "ア": "生産性を上げるために，大量生産が必要なもの",
+      "イ": "製品の仕様が長期間変わらないもの",
+      "ウ": "多種類かつフレキシブルな生産が求められるもの",
+      "エ": "標準化，単純化，専門化による分業が必要なもの"
+    },
+    "answer": "ウ",
+    "explanation": "一人または少人数で組み立ての複数工程を担当するセル生産は、品種ごとに作業を組み替えやすく、数量や品種の変動に対応できます。",
+    "choiceExplanations": {
+      "ア": "同一品の大量生産では、工程を専用化したライン生産で量産効果を得やすくなります。",
+      "イ": "仕様が安定している製品は、専用ラインを整備しやすい対象です。セル方式の柔軟性が特に必要な条件ではありません。",
+      "ウ": "品種の切替えや生産量の変更に対応しやすく、セル生産の利点が生きます。",
+      "エ": "単一作業の専門化と分業を進めるのは、工程を細かく分けるライン生産に適した考え方です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=13",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問28」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q29",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 29,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "キャッシュフロー計算書"
+    ],
+    "difficulty": 3,
+    "question": "キャッシュフロー計算書において，営業活動によるキャッシュフローに該当するものはどれか。",
+    "choices": {
+      "ア": "株式の発行による収入",
+      "イ": "商品の仕入による支出",
+      "ウ": "短期借入金の返済による支出",
+      "エ": "有形固定資産の売却による収入"
+    },
+    "answer": "イ",
+    "explanation": "営業活動によるキャッシュフローには、商品の販売による収入や、販売する商品の仕入による支出など、本業の取引から生じる資金の増減を計上します。",
+    "choiceExplanations": {
+      "ア": "株式発行による調達は財務活動です。",
+      "イ": "販売する商品の仕入代金の支払は、本業に関わる営業活動の支出です。",
+      "ウ": "借入金の元本の返済は財務活動です。",
+      "エ": "有形固定資産の処分による収入は投資活動です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=13",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問29」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  },
+  {
+    "id": "db-2011h-am1-q30",
+    "exam": "db",
+    "year": 2011,
+    "season": "spring",
+    "session": "am1",
+    "qNumber": 30,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "請負と労働者派遣"
+    ],
+    "difficulty": 3,
+    "question": "偽装請負となるものはどれか。",
+    "choices": {
+      "ア": "請負契約の要員が業務で使用するコンピュータや開発ツールなどは請負業者側で調達し管理する。",
+      "イ": "請負契約の要員が発注先の事務所で業務を行う場合の規律，服装などの管理は，請負業者側で行う。",
+      "ウ": "請負契約の要員と発注者の社員が混在しているチームで，発注者側の責任者が業務の割振り，指示を行う。",
+      "エ": "請負契約の要員の時間外労働，休日労働は，業務の進捗状況などをみて請負業者の責任者が決める。"
+    },
+    "answer": "ウ",
+    "explanation": "請負では、作業方法や要員への業務指示を請負業者が管理します。契約名が請負でも、発注者が請負要員に直接仕事を割り振り指揮していれば、実態は労働者派遣に当たります。",
+    "choiceExplanations": {
+      "ア": "請負業者が機材を調達・管理しており、業務を独立して遂行する関係に沿っています。",
+      "イ": "規律や服装に関する労務管理を請負業者自身が行っているため、請負の実態と整合します。",
+      "ウ": "発注者が請負要員に直接指示しており、契約の名称と指揮命令の実態が一致していません。",
+      "エ": "時間外や休日の勤務を請負業者が自ら決めるのは、請負側が労務を管理している例です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_qs.pdf#page=14",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ya2-att/2011h23tokubetsu_koudo_am1_ans.pdf#page=1",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html"
+    ],
+    "sourceAttribution": "出典：IPA「平成23年度特別試験 高度試験共通 午前I 問30」（表示用に体裁を調整）。",
+    "license": "IPA-public",
+    "lastUpdated": "2026-12-14"
+  }
+]
