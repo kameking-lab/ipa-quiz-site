@@ -54,6 +54,20 @@ import { questionPagePath } from "@/lib/seo/question-url";
 import { buildQuestionJsonLd } from "@/lib/seo/question-jsonld";
 
 describe("kenki2 complete common and six species papers", () => {
+  it("令和6年度の種別問題を両方のローダーで出題し、図が未確認の問5を除外する", async () => {
+    const staticQuestions = QUESTIONS_BY_EXAM.kenki2?.filter(q => q.year === 2024);
+    const lazyQuestions = (await getQuestionsForExam("kenki2")).filter(q => q.year === 2024);
+    expect(lazyQuestions).toEqual(staticQuestions);
+    expect(lazyQuestions.filter(q => q.session === "kyotsu")).toHaveLength(32);
+    for (const { session } of EXAM_CONFIGS.kenki2.sessions.slice(1)) {
+      const questions = lazyQuestions.filter(q => q.session === session);
+      const expectedNumbers = Array.from({ length: 20 }, (_, i) => i + 1)
+        .filter(number => session !== "kenki-type1" || number !== 5);
+      expect(questions.map(q => q.qNumber)).toEqual(expectedNumbers);
+    }
+    expect(new Set(lazyQuestions.map(questionPagePath)).size).toBe(lazyQuestions.length);
+  });
+
   it("retains all 304 official questions, answers and four explanations", () => {
     expect(KENKI2_QUESTIONS).toHaveLength(304);
     expect(new Set(KENKI2_QUESTIONS.map(q => q.id)).size).toBe(304);
