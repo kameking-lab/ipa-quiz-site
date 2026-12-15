@@ -6,6 +6,10 @@ import archiveDuplicates from "@/docs/question-sources/ipa-archive-duplicates.js
 
 const existingTargets = new Set([BILLING_SAMPLE_ID, ...Object.values(archiveDuplicates)]);
 
+// This published 301 can be cached. Keep its destination when a newly
+// registered exam view makes the 2019 sitting a shared-paper representative.
+const publishedMorningRepeat = { from: "sc-2019a-am1-q1", to: "sc-2012a-am1-q1" };
+
 function bookletSlot(q: Question) {
   return [q.sourcePdfUrl, q.year, q.season, q.session, q.qNumber].join("|");
 }
@@ -87,12 +91,18 @@ export function repeatedQuestions(questions: readonly Question[], representative
       if (matches.length < 2) continue;
       const papers = new Set(matches.map(q => [q.exam, q.year, q.season, q.session, q.subject].join("/")));
       if (papers.size !== matches.length) continue;
+      const publishedTarget = matches.some(q => q.id === publishedMorningRepeat.from)
+        ? matches.find(q => q.id === publishedMorningRepeat.to)
+        : undefined;
       // Keep the fixed public sample and prefer earlier appearances, so a new
       // edition does not normally move an already indexed URL.
-      const first = matches.sort((a, b) =>
+      const first = publishedTarget ?? matches.sort((a, b) =>
         priority(b) - priority(a) ||
         a.year - b.year || a.id.localeCompare(b.id, "en"))[0];
-      for (const q of matches) if (q !== first && priority(q) < 2) repeats.set(q.id, first);
+      for (const q of matches) {
+        const publishedSource = publishedTarget && q.id === publishedMorningRepeat.from;
+        if (q !== first && (publishedSource || priority(q) < 2)) repeats.set(q.id, first);
+      }
     }
   }
   return repeats;
