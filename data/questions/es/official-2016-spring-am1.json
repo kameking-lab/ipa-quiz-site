@@ -1,0 +1,1032 @@
+[
+  {
+    "id": "es-2016h-am1-q1",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "基数変換"
+    ],
+    "difficulty": 3,
+    "question": "10進数 123を、英字 A~Zを用いた 26 進数で表したものはどれか。ここで、A = 0, B = 1, …, Z = 25とする。",
+    "choices": {
+      "ア": "BCD",
+      "イ": "DCB",
+      "ウ": "ET",
+      "エ": "TE"
+    },
+    "answer": "ウ",
+    "explanation": "123を26で割ると商4、余り19です。26進数では上位桁が4、下位桁が19になり、Aを0と数えるとそれぞれEとTに対応します。ETを戻すと4×26＋19＝123です。",
+    "choiceExplanations": {
+      "ア": "ＢＣＤは１×２６の２乗＋２×２６＋３＝７３１で、指定された１２３より大きくなります。",
+      "イ": "ＤＣＢは３×２６の２乗＋２×２６＋１＝２０８１で、１２３を表す文字列ではありません。",
+      "ウ": "１２３＝４×２６＋１９なので、４に当たるＥと１９に当たるＴを並べたＥＴになります。",
+      "エ": "ＴＥは１９×２６＋４＝４９８で、ＥＴとは桁の重みが逆になり、１２３とは異なります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q2",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "基礎理論",
+    "topicTags": [
+      "符号化"
+    ],
+    "difficulty": 3,
+    "question": "a, b, c, dの4文字から成るメッセージをビット列に符号化する。各選択肢は、a, b, c, dの各1文字に割り当てるビット列を示している。メッセージ中でのa, b, c, dの出現頻度は、それぞれ50%, 30%, 10%, 10%である。符号化されたビット列から元のメッセージが一意に復号可能であって、ビット列の長さが最も短くなるものはどれか。",
+    "choices": {
+      "ア": "a＝0、b＝1、c＝00、d＝11",
+      "イ": "a＝0、b＝01、c＝10、d＝11",
+      "ウ": "a＝0、b＝10、c＝110、d＝111",
+      "エ": "a＝00、b＝01、c＝10、d＝11"
+    },
+    "answer": "ウ",
+    "explanation": "符号0、10、110、111は、どの符号も別の符号の先頭に現れないので一意に区切れます。平均符号長は0.5×1＋0.3×2＋0.1×3＋0.1×3＝1.7ビットで、全て2ビットにする案より短くなります。",
+    "choiceExplanations": {
+      "ア": "a=0、b=1、c=00、d=11です。00をcの1文字にも、aaの2文字にも読めるので、元に戻す方法が一つに決まりません。",
+      "イ": "a=0、b=01、c=10、d=11です。010は01と0に分ければba、0と10に分ければacです。同じ並びに2つの読み方があります。",
+      "ウ": "a=0、b=10、c=110、d=111です。どの符号も他の先頭に来ないので区切りが分かります。頻度を掛けた平均は1.7ビットです。",
+      "エ": "a=00、b=01、c=10、d=11です。2桁ずつ読めば一つに決まりますが、平均も2ビットで、ウの1.7ビットより長くなります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "isCalculation": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q3",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "並列処理"
+    ],
+    "difficulty": 3,
+    "question": "流れ図に示す処理の動作の記述として、適切なものはどれか。ここで、二重線は並列処理の同期を表す。",
+    "choices": {
+      "ア": "ABC 又は ACB を実行してデッドロックになる。",
+      "イ": "AB 又は ACを実行してデッドロックになる。",
+      "ウ": "Aの後にBC又はCB, BC又はCB,･･･と繰り返して実行する。",
+      "エ": "Aの後にBの無限ループ又はCの無限ループになる。"
+    },
+    "answer": "ウ",
+    "explanation": "Aの後、上の二重線でBとCに分岐します。下の二重線でBとCの両方が終わるまで待ち、同期した後、矢印に沿ってそれぞれBとCの直前に戻ります。各回でどちらが先に終わるかは決まっていませんが、BとCは毎回どちらも実行されます。",
+    "choiceExplanations": {
+      "ア": "BとCの両方が終われば、下の二重線の条件を満たします。その先に両方へ戻る矢印があるので、そこで止まりません。",
+      "イ": "上の二重線ではBかCのどちらか一方を選ぶのではありません。両方を開始し、下で両方が終わるのを待ちます。",
+      "ウ": "Aの後でBとCを両方動かし、先に終わった方が待ちます。両方が終わるごとに同じ組の作業を繰り返します。",
+      "エ": "先に終わったBだけ、またはCだけを繰り返す形ではありません。下の二重線はもう片方の完了も待つ条件です。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "imageUrls": [
+      "/questions/ipa-20261119/sc-2016h-am1-q3.png"
+    ],
+    "imageAltTexts": [
+      "処理A、B、Cと並列処理の同期を表す二重線の流れ図"
+    ],
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q4",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "並列処理"
+    ],
+    "difficulty": 3,
+    "question": "並列処理方式である SIMDの説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "単一命令ストリームで単一データストリームを処理する方式",
+      "イ": "単一命令ストリームで複数のデータストリームを処理する方式",
+      "ウ": "複数の命令ストリームで単一データストリームを処理する方式",
+      "エ": "複数の命令ストリームで複数のデータストリームを処理する方式"
+    },
+    "answer": "イ",
+    "explanation": "SIMDはSingle Instruction, Multiple Dataの略です。例えば複数の画素を同時に明るくするとき、一つの加算命令をそれぞれの画素データに並行して適用します。",
+    "choiceExplanations": {
+      "ア": "単一命令と単一データの組合せはＳＩＳＤで、ＳＩＭＤの複数データという条件を満たしません。",
+      "イ": "一つの命令の指示で複数のデータ列へ同じ演算を並列に行うため、ＳＩＭＤの定義に一致します。",
+      "ウ": "複数命令と単一データの組合せはＭＩＳＤであり、命令とデータの多重性がＳＩＭＤとは逆です。",
+      "エ": "複数命令と複数データの組合せはＭＩＭＤであり、共通の単一命令で処理する方式とは異なります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q5",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "サーバの仮想化"
+    ],
+    "difficulty": 3,
+    "question": "仮想サーバの運用サービスで使用するライブマイグレーションの概念を説明したものはどれか。",
+    "choices": {
+      "ア": "仮想サーバで稼働している OS やソフトウェアを停止することなく、他の物理サーバへ移し替える技術である。",
+      "イ": "データの利用目的や頻度などに応じて、データを格納するのに適したストレージへ自動的に配置することによって、情報活用とストレージ活用を高める技術である。",
+      "ウ": "複数の利用者でサーバやデータベースを共有しながら、利用者ごとにデータベースの内容を明確に分離する技術である。",
+      "エ": "利用者の要求に応じてリソースを動的に割り当てたり、不要になったリソースを回収して別の利用者のために移し替えたりする技術である。"
+    },
+    "answer": "ア",
+    "explanation": "ライブマイグレーションでは、稼働中の仮想サーバの状態を別の物理サーバに引き継ぎます。例えばホストの保守時に、仮想サーバのOSやアプリケーションを終了させずに、別ホストへ移せます。",
+    "choiceExplanations": {
+      "ア": "ＯＳやアプリケーションの稼働を保ちながら実行状態を転送し、別の物理サーバへ処理を引き継ぎます。",
+      "イ": "利用頻度に応じてデータの格納先を変えるストレージの階層化で、仮想サーバの移動ではありません。",
+      "ウ": "共通の基盤を使いながら利用者を分離するマルチテナントの説明で、実行中の仮想マシンの移動とは違います。",
+      "エ": "需要に応じた資源の割当てと回収の説明であり、稼働中の仮想サーバを別の物理機へ移すことを示していません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q6",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "仮想記憶"
+    ],
+    "difficulty": 3,
+    "question": "仮想記憶方式に関する記述のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "LRU アルゴリズムは、使用後の経過時間が最長のページを置換対象とするページ置換アルゴリズムである。",
+      "イ": "アドレス変換をインデックス方式で行う場合は,主記憶に存在する全ページ分のページテーブルが必要になる。",
+      "ウ": "ページフォールトが発生した場合は、ガーベジコレクションが必要である。",
+      "エ": "ページングが繰り返されるうちに多数の小さな空きメモリ領域が発生することを、 フラグメンテーションという。"
+    },
+    "answer": "ア",
+    "explanation": "LRUは各ページが最後に参照された時点を比べ、最も以前に参照されたものを入替え対象にします。参照回数やページのロード順を基準とする方式とは、選ぶための情報が異なります。",
+    "choiceExplanations": {
+      "ア": "ＬＲＵは最後の参照から最も時間がたったページを選び、最近使われたページを残す方式です。",
+      "イ": "ページテーブルには仮想ページと実ページの対応を表す情報が必要で、主記憶にあるページ数だけで一般化できません。",
+      "ウ": "ページフォールトでは必要なページを補助記憶から読み込み、不要オブジェクトの回収を必須とはしません。",
+      "エ": "固定長のページングで、可変区画の割当てに伴う小さな空き領域の散在が同じ形で発生するわけではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q7",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "コンピュータシステム",
+    "topicTags": [
+      "半導体メモリ"
+    ],
+    "difficulty": 3,
+    "question": "DRAMの説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "1 バイト単位でデータの消去及び書込みが可能な不揮発性のメモリであり、電源遮断時もデータ保持が必要な用途に用いられる。",
+      "イ": "不揮発性のメモリで NAND 型又は NOR 型があり,SSDに用いられる。",
+      "ウ": "メモリセルはフリップフロップで構成され、キャッシュメモリに用いられる。",
+      "エ": "リフレッシュ動作が必要なメモリであり、PCの主記憶として用いられる。"
+    },
+    "answer": "エ",
+    "explanation": "DRAMのセルは電荷でビットを記憶します。電荷は時間とともに漏れるため、通電中も一定間隔で読み直して書き戻すリフレッシュが必要です。集積度が高く、PCの主記憶に使われます。",
+    "choiceExplanations": {
+      "ア": "バイト単位で書換え可能な不揮発性メモリの説明で、電源が切れると失われるＤＲＡＭとは異なります。",
+      "イ": "ＮＡＮＤ型やＮＯＲ型を持ちＳＳＤに使うのはフラッシュメモリで、ＤＲＡＭとは保持方式が違います。",
+      "ウ": "フリップフロップを用いてキャッシュに使うのはＳＲＡＭで、コンデンサの電荷を用いるＤＲＡＭではありません。",
+      "エ": "電荷の減少を補うリフレッシュ動作が必要で、大容量化しやすいため主記憶として使われます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q8",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "利用者の評価"
+    ],
+    "difficulty": 3,
+    "question": "使用性(ユーザビリティ)の規格(JIS Z 8521:1999) では、使用性を、“ある製品が、指定された利用者によって、指定された利用の状況下で、指定された目的を達成するために用いられる際の、有効さ、効率及び利用者の満足度の度合い”と定義している。この定義中の“利用者の満足度”を評価するのに適した方法はどれか。",
+    "choices": {
+      "ア": "インタビュー法",
+      "イ": "ヒューリスティック評価",
+      "ウ": "ユーザビリティテスト",
+      "エ": "ログデータ分析法"
+    },
+    "answer": "ア",
+    "explanation": "満足度は利用者本人の感じ方に関する指標です。実際に使った利用者にインタビューすれば、満足の程度に加え、どのような操作や状況が評価につながったかも確認できます。",
+    "choiceExplanations": {
+      "ア": "利用者本人に感想や不満を尋ねることで、主観的な満足度を直接把握することができます。",
+      "イ": "専門家が経験則に照らして使いにくさを点検する方法で、利用者本人の満足感を直接聞く方法ではありません。",
+      "ウ": "課題の達成率や作業時間などを測るのに向きますが、満足度そのものを調べるなら本人への質問が適しています。",
+      "エ": "操作履歴から利用状況は分かりますが、利用者が快適だったかなどの主観的評価は直接得られません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q9",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "参照制約",
+      "外部キー"
+    ],
+    "difficulty": 2,
+    "question": "次の表において，“在庫”表の製品番号に定義された参照制約によって拒否される可能性がある操作はどれか。\n\n| 表 | 列 | 主キー | 外部キー |\n|---|---|---|---|\n| 在庫 | 在庫管理番号，製品番号，在庫量 | 在庫管理番号 | 製品番号 |\n| 製品 | 製品番号，製品名，型，単価 | 製品番号 | ― |",
+    "choices": {
+      "ア": "“在庫”表の行削除",
+      "イ": "“在庫”表の表削除",
+      "ウ": "“在庫”表への行追加",
+      "エ": "“製品”表への行追加"
+    },
+    "answer": "ウ",
+    "explanation": "在庫表の製品番号は、製品表の主キーを参照する外部キーです。例えば製品表に製品番号P100が存在しないとき、P100を指定して在庫行を追加すると参照先が見つからず、参照制約によって追加が拒否されます。",
+    "choiceExplanations": {
+      "ア": "在庫表は参照する側なので、行を削除しても製品表の参照先は消えず、ほかの在庫行の参照も有効なままです。",
+      "イ": "在庫表を削除すると、その表の製品番号が持つ外部キー制約もなくなります。この操作で有効な参照先を失う在庫行は残りません。",
+      "ウ": "追加する在庫行の製品番号に対応する製品行が存在しなければ、外部キーの参照先がないため追加は拒否されます。",
+      "エ": "参照される側の製品表に行を追加しても、在庫表の既存の参照先は消えません。製品番号の重複で拒否される場合は主キー制約によるものです。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q10",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "データベース",
+    "topicTags": [
+      "障害復旧"
+    ],
+    "difficulty": 3,
+    "question": "媒体障害の回復において、最新のデータベースのバックアップをリストアした後に、トランザクションログを用いて行う操作はどれか。",
+    "choices": {
+      "ア": "バックアップ取得後でコミット前に中断した全てのトランザクションをロールバックする。",
+      "イ": "バックアップ取得後でコミット前に中断した全てのトランザクションをロールフォワードする。",
+      "ウ": "バックアップ取得後にコミットした全てのトランザクションをロールバックする。",
+      "エ": "バックアップ取得後にコミットした全てのトランザクションをロールフォワードする。"
+    },
+    "answer": "エ",
+    "explanation": "バックアップを復元した直後のデータは、取得時点の状態です。そこから障害までにコミットしていた更新をログから再適用するロールフォワードによって、消失した確定済みの更新を復元します。",
+    "choiceExplanations": {
+      "ア": "バックアップ以降の未確定処理の取消しだけでは、その後に確定した更新を復元できません。",
+      "イ": "未コミットの処理をやり直して確定させると、本来確定していない更新まで復元することになります。",
+      "ウ": "確定済みの更新を取り消すのは復元の目的と逆で、バックアップ後の有効なデータを失わせます。",
+      "エ": "バックアップ取得後に確定したトランザクションの更新をログから再実行し、障害前の確定状態へ戻します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q11",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "ネットワーク",
+    "topicTags": [
+      "ネットワーク機器"
+    ],
+    "difficulty": 3,
+    "question": "CSMA/CD方式の LAN で使用されるスイッチングハブ(レイヤ2スイッチ)は、フレームの蓄積機能,速度変換機能や交換機能をもっている。このようなスイッチングハブと同等の機能をもち、同じプロトコル階層で動作する装置はどれか。",
+    "choices": {
+      "ア": "ゲートウェイ",
+      "イ": "ブリッジ",
+      "ウ": "リピータ",
+      "エ": "ルータ"
+    },
+    "answer": "イ",
+    "explanation": "レイヤ2スイッチは、宛先MACアドレスに従ってイーサネットフレームを適切なポートに転送します。同じデータリンク層でフレームの転送を制御する装置がブリッジです。",
+    "choiceExplanations": {
+      "ア": "ゲートウェイは異なる体系のプロトコル変換などを担い、設問のレイヤ２での交換装置とは異なります。",
+      "イ": "ブリッジはＭＡＣアドレスに基づいてフレームを中継するため、レイヤ２スイッチと同じ層で動作します。",
+      "ウ": "リピータは物理層で信号を再生する装置で、フレームの蓄積や宛先に応じた交換を行いません。",
+      "エ": "ルータはＩＰアドレスでパケットを転送するネットワーク層の装置であり、レイヤ２とは層が違います。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q12",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "暗号方式"
+    ],
+    "difficulty": 3,
+    "question": "暗号方式のうち,共通鍵暗号方式はどれか。",
+    "choices": {
+      "ア": "AES",
+      "イ": "ElGamal 暗号",
+      "ウ": "RSA",
+      "エ": "楕円曲線暗号"
+    },
+    "answer": "ア",
+    "explanation": "AESは、送る側と受け取る側で同じ秘密の鍵を共有し、その鍵で暗号化と復号を行う共通鍵暗号です。RSA、ElGamal、楕円曲線暗号は公開鍵と秘密鍵を組み合わせます。",
+    "choiceExplanations": {
+      "ア": "ＡＥＳはブロック暗号の共通鍵方式であり、送受信者で秘密の鍵を共有してデータを暗号化します。",
+      "イ": "ＥｌＧａｍａｌ暗号は公開鍵暗号の方式であり、同一の秘密鍵を共有する共通鍵暗号ではありません。",
+      "ウ": "ＲＳＡは公開鍵と秘密鍵を対にして用いる公開鍵暗号で、共通鍵暗号に分類されません。",
+      "エ": "楕円曲線暗号は楕円曲線の性質を使う公開鍵暗号技術であり、ＡＥＳのような共通鍵方式ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q13",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "Webの保護"
+    ],
+    "difficulty": 3,
+    "question": "WAFの説明として,適切なものはどれか。",
+    "choices": {
+      "ア": "DMZに設置されている Web サーバへ外部から実際に侵入を試みる。",
+      "イ": "Web サーバの CPU 負荷を軽減するために、TLSによる暗号化と復号の処理をWeb サーバではなく専用のハードウェアで行う。",
+      "ウ": "システム管理者が質問に答える形式で、自組織の情報セキュリティ対策のレベルを診断する。",
+      "エ": "特徴的なパターンが含まれるかなど Web アプリケーションへの通信内容を検査して、不正な操作を遮断する。"
+    },
+    "answer": "エ",
+    "explanation": "WAFはWebアプリケーションに届く通信の内容を調べます。HTTPリクエストなどを検査し、不正な操作と判断した通信をアプリケーションに届く前に遮断する役割を持ちます。",
+    "choiceExplanations": {
+      "ア": "実際に侵入を試して弱点を確かめるのはペネトレーションテストで、通信を常時遮断する装置ではありません。",
+      "イ": "ＴＬＳの暗号処理を専用装置へ移すのはオフロードの説明で、不正な要求内容を検査する機能とは異なります。",
+      "ウ": "質問への回答から対策状況を把握する自己診断の説明で、Ｗｅｂへの通信を検査して遮断する機能ではありません。",
+      "エ": "要求に攻撃特有の文字列やパターンがないかを調べ、不正な操作をＷｅｂアプリケーションに届く前に遮断します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q14",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "セキュリティ",
+    "topicTags": [
+      "アクセス制御"
+    ],
+    "difficulty": 3,
+    "question": "Web アプリケーションのセッションが攻撃者に乗っ取られ、攻撃者が乗っ取ったセッションを利用してアクセスした場合でも、個人情報の漏えいなどの被害が拡大しないようにするために、Web アプリケーションが重要な情報を Web ブラウザに送信する直前に行う対策として、最も適切なものはどれか。",
+    "choices": {
+      "ア": "Web ブラウザとの間の通信を暗号化する。",
+      "イ": "発行済セッションIDをCookie に格納する。",
+      "ウ": "発行済セッションIDをURLに設定する。",
+      "エ": "パスワードによる利用者認証を行う。"
+    },
+    "answer": "エ",
+    "explanation": "この設問では、第三者が既に有効なセッションを使える状態です。機密情報を送る直前にパスワードで再認証すれば、セッションの所持だけではその情報を受け取れなくなります。",
+    "choiceExplanations": {
+      "ア": "暗号化は盗聴による情報取得を防ぎますが、既に盗んだセッションでアクセスする攻撃者を排除できません。",
+      "イ": "ＩＤの保存先をＣｏｏｋｉｅにしても、攻撃者がそのＩＤを使えるという前提は変わりません。",
+      "ウ": "ＵＲＬへの設定では乗っ取りを防げず、履歴などにＩＤが残ることによる漏えいのおそれもあります。",
+      "エ": "重要情報を渡す直前にパスワードを再確認すれば、セッションＩＤだけを盗んだ攻撃者への開示を防げます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q15",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "クラウドの責任分担"
+    ],
+    "difficulty": 3,
+    "question": "クラウドのサービスモデルを NIST の定義に従って IaaS, PaaS, SaaS に分類したとき、パブリッククラウドサービスの利用企業が行うシステム管理作業において,PaaS と SaaS では実施できないが, IaaS では実施できるものはどれか。",
+    "choices": {
+      "ア": "アプリケーションの利用者ID 管理",
+      "イ": "アプリケーションログの取得と分析",
+      "ウ": "仮想サーバのゲストOSに係るセキュリティの設定",
+      "エ": "ハイパバイザに係るセキュリティの設定"
+    },
+    "answer": "ウ",
+    "explanation": "IaaSでは仮想マシンが提供され、その上のゲストOSは利用企業が管理します。ゲストOSのアクセス制御などを自社で設定できます。PaaSやSaaSでは、その層はサービス提供者が管理します。",
+    "choiceExplanations": {
+      "ア": "アプリケーションの利用者管理は他のモデルでも利用企業が行う場合があり、ＩａａＳだけの作業ではありません。",
+      "イ": "アプリケーションログの取得や分析はＰａａＳなどでも行い得るため、ＩａａＳだけに限られる作業ではありません。",
+      "ウ": "ＩａａＳでは利用者がゲストＯＳを管理しますが、ＰａａＳやＳａａＳでは基盤側のＯＳは提供者が管理します。",
+      "エ": "ハイパバイザはＩａａＳでも通常は提供者側の管理範囲であり、利用企業が設定するゲストＯＳとは違います。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q16",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "ソフトウェア品質"
+    ],
+    "difficulty": 3,
+    "question": "ソフトウェアの品質特性のうちの保守性に影響するものはどれか。",
+    "choices": {
+      "ア": "ソフトウェアが、特定の作業に特定の利用条件でどのように利用できるかを利用者が理解しやすいかどうか。",
+      "イ": "ソフトウェアにある欠陥の診断又は故障原因の追究,及びソフトウェアの修正箇所を識別しやすいかどうか。",
+      "ウ": "ソフトウェアに潜在する障害の結果として生じる故障が発生しやすいかどうか。",
+      "エ": "ソフトウェアの機能を実行する際に、資源の量及び資源の種類を適切に使用するかどうか。"
+    },
+    "answer": "イ",
+    "explanation": "故障の原因と修正する箇所を特定しやすければ、必要な変更を少ない手間で実施できます。この診断や変更のしやすさは、製品を修正・改善する能力である保守性に関係します。",
+    "choiceExplanations": {
+      "ア": "使う人が、操作や用途を理解しやすいかを述べています。これは利用するときの使いやすさで、修正のしやすさとは違います。",
+      "イ": "原因を調べ、変更すべき場所を識別しやすいかは、問題を直す作業のしやすさに関係します。保守性に当たります。",
+      "ウ": "故障が発生しやすいかは、必要な条件で正常に動き続ける信頼性に関わります。故障後に直しやすいこととは別です。",
+      "エ": "時間、メモリなどの資源を上手に使うことは性能効率性に関わります。原因の特定や修正作業のしやすさは表しません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q17",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "モジュール設計"
+    ],
+    "difficulty": 3,
+    "question": "モジュールの結合度が最も低い、データの受渡し方法はどれか。",
+    "choices": {
+      "ア": "単一のデータ項目を大域的データで受け渡す。",
+      "イ": "単一のデータ項目を引数で受け渡す。",
+      "ウ": "データ構造を大域的データで受け渡す。",
+      "エ": "データ構造を引数で受け渡す。"
+    },
+    "answer": "イ",
+    "explanation": "必要なデータ項目だけを引数で渡す方法なら、呼出し側との取決めはその項目に限られます。共有の大域データや複数項目を含むデータ構造を使う場合より、相手の内部構造に依存しません。",
+    "choiceExplanations": {
+      "ア": "単一項目でも大域変数の共有は共通の状態への依存を生み、他の処理の影響を受けやすくなります。",
+      "イ": "必要な単一項目だけを引数で渡すデータ結合であり、共有領域や構造の内部に依存しない最も弱い結合です。",
+      "ウ": "大域的なデータ構造を共有すると、構造の定義と共有状態の両方へ依存し、結合が強くなります。",
+      "エ": "構造全体を引数で渡すスタンプ結合は、単一項目だけを渡すデータ結合より構造定義への依存が大きくなります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q18",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "開発工数"
+    ],
+    "difficulty": 3,
+    "question": "システム開発における工数の見積りに関する記述のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "COCOMOの使用には、自社における生産性に関する、蓄積されたデータが必要である。",
+      "イ": "開発要員の技量は異なるので工数は参考にならないが、過去に開発したプログラムの規模は見積りの参考になる。",
+      "ウ": "工数の見積りは、作業の進捗管理に有効であるが、ソフトウェアの品質管理には関係しない。",
+      "エ": "ファンクションポイント法による見積りでは、プログラムステップ数を把握する必要がある。"
+    },
+    "answer": "ア",
+    "explanation": "COCOMOは規模から工数を推定するモデルです。実際に掛かった工数と開発規模を自社で蓄積し、係数を自社の生産性に合わせて調整することで、同じ規模でも現場ごとに異なる工数を反映できます。",
+    "choiceExplanations": {
+      "ア": "ＣＯＣＯＭＯのモデルを自社の条件で活用するには、生産性などの実績データで精度を確認、調整することが重要です。",
+      "イ": "要員の技量が異なっても条件を補正すれば過去の工数は有用であり、参考にならないと断定できません。",
+      "ウ": "工数にはレビューやテストの計画も含まれ、必要な品質活動の資源配分を通じて品質管理にも関係します。",
+      "エ": "ファンクションポイント法は外部から見た機能量を基にし、プログラムのステップ数の把握を前提としません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q19",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "サービス品質"
+    ],
+    "difficulty": 3,
+    "question": "ITサービスマネジメントにおけるサービスレベル管理の説明はどれか。",
+    "choices": {
+      "ア": "あらかじめ定めた間隔で,サービス目標に照らしてサービスの傾向及びパフォーマンスを監視する。",
+      "イ": "計画が発動された場合の可用性の目標,平常業務の状態に復帰するための取組みなどを含めた計画を作成し、導入し、維持する。",
+      "ウ": "サービスの品質を阻害する事象に対して、合意したサービス目標及び時間枠内に回復させる。",
+      "エ": "予算に照らして、費用を監視及び報告し、財務予測をレビューし、費用を管理する。"
+    },
+    "answer": "ア",
+    "explanation": "サービスレベル管理では、例えば応答時間や稼働率を定期的に測定し、合意した目標値と比べます。推移を監視すれば、サービスが求められた水準に達しているか継続的に把握できます。",
+    "choiceExplanations": {
+      "ア": "定期的に目標に対する実績や傾向を測定することで、サービス水準の維持や改善を進められます。",
+      "イ": "非常時の復旧や平常状態への復帰を計画するのは継続性管理の説明で、目標と実績の評価が中心ではありません。",
+      "ウ": "阻害事象から合意時間内に回復するのはインシデント管理の説明で、サービス水準の継続的な測定とは異なります。",
+      "エ": "予算や実費を管理するのはサービスの財務面の管理で、合意した水準を監視する説明ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q20",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "サービスマネジメント",
+    "topicTags": [
+      "サービスの構成"
+    ],
+    "difficulty": 3,
+    "question": "IT サービスマネジメントのプロセスの一つである構成管理を導入することによって得られるメリットはどれか。",
+    "choices": {
+      "ア": "IT リソースに対する、現在の需要の把握と将来の需要の予測ができる。",
+      "イ": "緊急事態においても最低限のITサービス基盤を提供することによって、事業の継続が可能になる。",
+      "ウ": "構成品目の情報を正確に把握することによって、他のプロセスの確実な実施を支援できる。",
+      "エ": "適正な費用で常に一定した品質でのITサービスが提供されるようになる。"
+    },
+    "answer": "ウ",
+    "explanation": "ハードウェアやソフトウェアなどの構成品目について、版や依存関係を正確に記録します。変更時の影響範囲の特定や、障害時に影響を受けるサービスの確認に、他の管理プロセスがその記録を活用できます。",
+    "choiceExplanations": {
+      "ア": "現在や将来の資源需要の把握はキャパシティ管理の役割であり、構成品目の情報管理とは異なります。",
+      "イ": "緊急時に業務を継続できる基盤を準備するのは継続性管理の役割で、構成管理の直接的な効果ではありません。",
+      "ウ": "正確な構成情報があれば、変更の影響や障害の関係先を判断でき、他のプロセスの実施を支援できます。",
+      "エ": "適正な費用や一定品質はサービス管理全体の目標であり、構成管理の導入だけで一律に保証されるものではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q21",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "クラウドの監査"
+    ],
+    "difficulty": 3,
+    "question": "クラウドサービスの導入検討プロセスに対するシステム監査において、クラウドサービス上に保存されている情報の消失の予防に関するチェックポイントとして、適切なものはどれか。",
+    "choices": {
+      "ア": "既存の社内情報システムとのIDの一元管理の可否が検討されているか。",
+      "イ": "クラウドサービスの障害時における最大許容停止時間が検討されているか。",
+      "ウ": "クラウドサービスを提供する事業者に信頼が置け,かつ,事業やサービスが継続して提供されるかどうかが検討されているか。",
+      "エ": "クラウドサービスを提供する事業者の施設内のネットワークに、暗号化通信が採用されているかどうかが検討されているか。"
+    },
+    "answer": "ウ",
+    "explanation": "提供事業者が事業を続けられなければ、預けたデータを取得できなくなるおそれがあります。導入時に事業者の信頼性とサービスの継続性を評価することは、情報消失の予防に直接関係します。",
+    "choiceExplanations": {
+      "ア": "ＩＤの一元管理は認証運用の効率や権限制御の観点で、保存情報の消失を予防する検討とは焦点が違います。",
+      "イ": "最大許容停止時間は利用できない時間の許容範囲であり、保存した情報を失わないための条件とは別です。",
+      "ウ": "事業者の信頼性とサービスの継続可能性を確認することは、突然の停止や撤退による情報消失への備えになります。",
+      "エ": "通信の暗号化は盗聴から情報を守る機密性の対策であり、保存情報の消失を直接防ぐ確認ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q22",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "監査計画"
+    ],
+    "difficulty": 3,
+    "question": "システム監査人が予備調査で実施する監査手続はどれか。",
+    "choices": {
+      "ア": "監査対象に関する手順書や実施記録,及び被監査部門から入手した監査証拠に基づいて,指摘事項をまとめる。",
+      "イ": "監査対象に対する被監査部門の管理者及び担当者のリスクの認識について、アンケート調査によって情報を収集する。",
+      "ウ": "被監査部門の管理者の説明を受けながら,被監査部門が業務を行っている現場を実際に見て、改善提案の実現可能性を確かめる。",
+      "エ": "被監査部門の担当者に対して、監査手続書に従ってヒアリングを行い,監査対象の実態を詳細に調査する。"
+    },
+    "answer": "イ",
+    "explanation": "予備調査では監査対象の概要をつかみ、詳しく確認するべきリスクを絞ります。管理者や担当者にアンケートを行えば、現場が認識しているリスクを本調査の計画に反映できます。",
+    "choiceExplanations": {
+      "ア": "証拠を基に指摘事項をまとめるのは詳細な調査後の評価に当たり、初期の実態把握ではありません。",
+      "イ": "管理者や担当者がどのようなリスクを認識しているかを広く収集し、監査の重点の検討に役立てます。",
+      "ウ": "改善提案の実現可能性を確認するのは指摘や提案を具体化した後の活動で、予備調査の目的と異なります。",
+      "エ": "監査手続書に従って詳細に調査するのは本調査であり、その手続を検討するための予備調査とは異なります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q23",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "プロジェクトマネジメント",
+    "topicTags": [
+      "投資評価"
+    ],
+    "difficulty": 3,
+    "question": "IT 投資評価を,個別プロジェクトの計画、実施,完了に応じて、事前評価,中間評価,事後評価として実施する。事前評価について説明したものはどれか。",
+    "choices": {
+      "ア": "事前に設定した効果目標の達成状況を評価し、必要に応じて目標を達成するための改善策を検討する。",
+      "イ": "実施計画と実績との差異及び原因を詳細に分析し、投資額や効果目標の変更が必要かどうかを判断する。",
+      "ウ": "投資効果の実現時期と評価に必要なデータ収集方法を事前に計画し,その時期に合わせて評価を行う。",
+      "エ": "投資目的に基づいた効果目標を設定し,実施可否判断に必要な情報を上位マネジメントに提供する。"
+    },
+    "answer": "エ",
+    "explanation": "投資を始める前に、投資目的に沿って期待する効果を具体化します。費用と期待効果の情報を上位マネジメントに提供することで、投資を実施するかどうかの判断に使えます。",
+    "choiceExplanations": {
+      "ア": "実施後の効果の達成状況と改善策の評価であり、これから投資するかを決める事前評価ではありません。",
+      "イ": "計画と実績の差異を分析するのは実施中などの評価で、まだ実績がない事前評価とは異なります。",
+      "ウ": "効果が現れる時期に合わせて実績を評価する説明で、投資の実施可否を判断する段階とは違います。",
+      "エ": "目的に対応する効果目標を定め、投資に見合うかを判断するための情報を意思決定者に提示します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q24",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "システム戦略",
+    "topicTags": [
+      "システム設計"
+    ],
+    "difficulty": 3,
+    "question": "SOAを説明したものはどれか。",
+    "choices": {
+      "ア": "企業改革において既存の組織やビジネスルールを抜本的に見直し、業務フロー,管理機構,情報システムを再構築する手法のこと",
+      "イ": "企業の経営資源を有効に活用して経営の効率を向上させるために、基幹業務を部門ごとではなく統合的に管理するための業務システムのこと",
+      "ウ": "発注者とIT アウトソーシングサービス提供者との間で、サービスの品質について合意した文書のこと",
+      "エ": "ビジネスプロセスの構成要素とそれを支援する IT 基盤を、ソフトウェア部品であるサービスとして提供するシステムアーキテクチャのこと"
+    },
+    "answer": "エ",
+    "explanation": "SOAでは、例えば在庫照会や受注登録を、それぞれ決まったインタフェースで呼び出せるサービスとして提供します。これらを業務に応じて組み合わせることで、機能を別の業務からも使えます。",
+    "choiceExplanations": {
+      "ア": "業務や組織を抜本的に再設計するＢＰＲの説明であり、サービスとしての機能提供ではありません。",
+      "イ": "企業の基幹業務を統合的に管理するＥＲＰの説明で、サービス指向の構成方式とは異なります。",
+      "ウ": "提供者と顧客がサービスの品質を合意するＳＬＡの説明で、システムの構成方式ではありません。",
+      "エ": "業務機能を独立したサービスとして提供し、再利用や連携によって業務プロセスを実現します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q25",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "開発技術",
+    "topicTags": [
+      "UML"
+    ],
+    "difficulty": 3,
+    "question": "表は、ビジネスプロセスを UML で記述する際に使用される図法とその用途を示している。表中のbに相当する図法はどれか。ここで、ア〜エは、a~d のいずれかに該当する。\n\n| 図法 | 記述用途 |\n| --- | --- |\n| a | モデル要素の型、内部構造、他のモデル要素との関連を記述する。 |\n| b | システムが提供する機能単位と利用者との関連を記述する。 |\n| c | イベントの反応としてオブジェクトの状態遷移を記述する。 |\n| d | オブジェクト間のメッセージの交信と相互作用を記述する。 |",
+    "choices": {
+      "ア": "クラス図",
+      "イ": "コラボレーション図",
+      "ウ": "ステートチャート図",
+      "エ": "ユースケース図"
+    },
+    "answer": "エ",
+    "explanation": "表のbで示すのは、利用者や外部システムと、その相手に提供する機能との関係です。ユースケース図では、例えば利用者というアクターを「貸出を申し込む」というユースケースに結び付けて表します。",
+    "choiceExplanations": {
+      "ア": "クラス図は、データや働きの種類、その内部の項目や、種類同士の関係を表します。bではなくaの説明に合います。",
+      "イ": "コラボレーション図は、対象同士でどんなメッセージを送るかを示します。利用者が使う機能の一覧を表すbではなくdです。",
+      "ウ": "ステートチャート図は、例えば開始の指示で待機から実行中になるような、状態の変化を描きます。表ではcです。",
+      "エ": "利用者や外部システムと、システムが提供する機能の関係を示す図です。表のbにある説明と一致します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q26",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 26,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "競争戦略"
+    ],
+    "difficulty": 3,
+    "question": "企業の競争戦略におけるチャレンジャ戦略はどれか。",
+    "choices": {
+      "ア": "上位企業の市場シェアを奪うことを目標に、製品、サービス、販売促進,流通チャネルなどのあらゆる面での差別化戦略をとる。",
+      "イ": "潜在的な需要がありながら、大手企業が参入してこないような専門特化した市場に、限られた経営資源を集中する。",
+      "ウ": "目標とする企業の戦略を観察し、迅速に模倣することで、開発や広告のコストを抑制し、市場での存続を図る。",
+      "エ": "利潤,名声の維持・向上と最適市場シェアの確保を目標として,市場内の全ての顧客をターゲットにした全方位戦略をとる。"
+    },
+    "answer": "ア",
+    "explanation": "チャレンジャは、市場で先行する上位企業からシェアを獲得することを狙います。製品の特徴、販促や販売経路に違いを作り、上位企業を選んでいた顧客に乗り換える理由をつくります。",
+    "choiceExplanations": {
+      "ア": "製品や販売方法などで上位企業と差別化し、そのシェアを奪う積極的な戦略が対応します。",
+      "イ": "大手が進出しない特定の狭い市場に資源を集中するのはニッチャ戦略で、上位への挑戦とは異なります。",
+      "ウ": "他社の戦略を模倣して存続を図るのはフォロワ戦略で、差別化でシェアを奪う立場ではありません。",
+      "エ": "全顧客を対象に幅広く対応して地位を保つのはリーダ戦略で、上位企業へ挑む戦略ではありません。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q27",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 27,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "マーケティング"
+    ],
+    "difficulty": 3,
+    "question": "売り手側でのマーケティング要素 4Pは、買い手側での要素 4C に対応するという考え方がある。4Pの一つであるプロモーションに対応する 4C の構成要素はどれか。",
+    "choices": {
+      "ア": "顧客価値(Customer Value)",
+      "イ": "顧客コスト (Customer Cost)",
+      "ウ": "コミュニケーション (Communication)",
+      "エ": "利便性(Convenience)"
+    },
+    "answer": "ウ",
+    "explanation": "売り手のPromotionは、製品の認知や理解を促す働き掛けです。これを買い手から見た4Cで表すと、情報を受け取り、売り手とやり取りするCommunicationに対応します。",
+    "choiceExplanations": {
+      "ア": "顧客価値は製品が顧客へ何を提供するかという観点で、４Ｐのプロダクトに対応する要素です。",
+      "イ": "顧客コストは購入や利用で顧客が負う負担の観点であり、４Ｐのプライスに対応します。",
+      "ウ": "販促を一方的な宣伝としてだけでなく顧客との双方向の対話と捉えたものがコミュニケーションです。",
+      "エ": "利便性は入手しやすさや利用しやすさという観点で、４Ｐのプレイスに対応し、販促とは異なります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q28",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 28,
+    "type": "multiple-choice",
+    "category": "経営戦略",
+    "topicTags": [
+      "製品開発",
+      "開発期間短縮"
+    ],
+    "difficulty": 2,
+    "question": "製品開発のスピードアップ手法を次のa～dに分類した場合，bに相当するものはどれか。ここで，ア～エは，a～dのいずれかに該当する。\n\n| 経営資源の確保 ＼ 実現方法 | 技術的アプローチ | 組織的アプローチ |\n|---|---|---|\n| 組織内から | a | b |\n| 組織外から | c | d |",
+    "choices": {
+      "ア": "CAD，CAM，CAEなど既に一部利用しているツールの積極的な活用",
+      "イ": "消費者ニーズを調査し，製品開発につなげるための市場調査会社の活用",
+      "ウ": "設計部門と生産部門の作業を並列に進めるコンカレントエンジニアリング",
+      "エ": "大学との共同研究開発や，同業他社からの技術導入"
+    },
+    "answer": "ウ",
+    "explanation": "bは組織内の経営資源を使う組織的アプローチです。コンカレントエンジニアリングでは、自社の設計部門と生産部門が並行して作業を進めます。生産側の制約を設計の早い段階で反映でき、後工程での手戻りを抑えられます。",
+    "choiceExplanations": {
+      "ア": "組織内で既に使っている設計・製造・解析のツールを活用する技術的アプローチなので、aに当たります。",
+      "イ": "外部の市場調査会社を活用し、消費者ニーズを開発へ反映する仕組みを作るので、dに当たります。",
+      "ウ": "組織内の部門が作業を進める順序や連携を変え、開発期間を短縮するので、bに当たります。",
+      "エ": "大学や同業他社から技術や知見を取り込む技術的アプローチなので、cに当たります。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q29",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 29,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "仕事と生活"
+    ],
+    "difficulty": 3,
+    "question": "内閣府によって取りまとめられた“仕事と生活の調和(ワーク・ライフ・バランス)憲章”及び“仕事と生活の調和推進のための行動指針”では、目指すべき社会の姿ごとに、その実現に向けた指標を設けている。次の表の cに当てはまるものはどれか。\n\n目指すべき社会の姿ごとの実現に向けた指標の例\n\n| 目指すべき社会の姿 | 実現に向けた指標の例 |\n| --- | --- |\n| a | 就業率、時間当たり労働生産性の伸び率、フリータの数 |\n| b | 労働時間等の課題について労使が話合いの機会を設けていると回答した企業の割合、週労働時間60時間以上の雇用者の割合、メンタルヘルスケアに取り組んでいる事業所の割合 |\n| c | 在宅型テレワーカの数、短時間勤務を選択できる事業所の割合、男性の育児休業取得率 |",
+    "choices": {
+      "ア": "健康で豊かな生活のための時間が確保できる社会",
+      "イ": "個々の社員のキャリア形成を企業が支援可能な社会",
+      "ウ": "就労による経済的自立が可能な社会",
+      "エ": "多様な働き方・生き方が選択できる社会"
+    },
+    "answer": "エ",
+    "explanation": "cの三つの指標は、働く場所を選べるか、時間を短くできるか、男性も育児休業を取れるかを捉えています。いずれも事情に合わせて働き方や生き方を選べる社会に関わる指標です。",
+    "choiceExplanations": {
+      "ア": "長く働き過ぎず生活の時間を持てるかは、長時間働く人の割合などで測ります。表のcは働き方や育児の選択肢を見るものです。",
+      "イ": "社員が仕事の能力を身に付ける支援なら、教育の機会などを測ります。表のcには在宅、短時間勤務、育児休業が並んでいます。",
+      "ウ": "仕事によって収入を得て生活を支えられるかは、就業状況などで分かります。cの値は、働き方を選べるかの指標です。",
+      "エ": "在宅で働くこと、時間を短くすること、男性も育児休業を取ることは、働き方や生活の選択の幅を示します。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2016h-am1-q30",
+    "exam": "es",
+    "session": "am1",
+    "year": 2016,
+    "season": "spring",
+    "qNumber": 30,
+    "type": "multiple-choice",
+    "category": "企業と法務",
+    "topicTags": [
+      "個人に関する情報"
+    ],
+    "difficulty": 3,
+    "question": "個人情報保護法で保護される個人情報の条件はどれか。",
+    "choices": {
+      "ア": "企業が管理している顧客に関する情報に限られる。",
+      "イ": "個人が秘密にしているプライバシに関する情報に限られる。",
+      "ウ": "生存している個人に関する情報に限られる。",
+      "エ": "日本国籍を有する個人に関する情報に限られる。"
+    },
+    "answer": "ウ",
+    "explanation": "設問は、情報が誰に関するものかを問うています。法律上の個人情報は生存する個人に関する情報が対象です。死者の記録に遺族など生存者を識別できる情報が含まれる場合、その情報は生存者の個人情報になり得ます。",
+    "choiceExplanations": {
+      "ア": "企業の顧客情報に限らず、従業員や取引先などの個人に関する情報も対象になり得ます。",
+      "イ": "本人が秘密にしたいかどうかは定義の条件ではなく、公開されている個人に関する情報も対象になり得ます。",
+      "ウ": "生存する個人に関する情報という条件があり、個人を識別できるかなどの条件と合わせて判断します。",
+      "エ": "日本国籍であることは定義の条件ではなく、外国籍の個人に関する情報も対象になり得ます。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_koudo_am1_ans.pdf",
+    "license": "IPA-public"
+  }
+]
