@@ -28,6 +28,10 @@ function duplicateGroupKey(q: Question): string {
   return [q.year, q.season, q.session, q.qNumber, sourceQuestionFingerprint(q)].join("|");
 }
 
+// The 2011–2019 spring booklet URLs were already published under these
+// exams before the AU, DB, ES and PM copies were added.
+const originalSpringExams = new Set(["nw", "sa", "sm", "st"]);
+
 function compareRepresentativeCandidates(a: Question, b: Question): number {
   // A canonical URL advertised in the sitemap must resolve to a playable page.
   const readiness = Number(isPracticeReadyQuestion(b)) - Number(isPracticeReadyQuestion(a));
@@ -40,6 +44,10 @@ function compareRepresentativeCandidates(a: Question, b: Question): number {
   // corpus, making it the most stable shared home when it belongs to a group.
   const scPreference = Number(b.exam === "sc") - Number(a.exam === "sc");
   if (scPreference !== 0) return scPreference;
+  if (a.session === "am1" && a.season === "spring" && a.year >= 2011 && a.year <= 2019) {
+    const published = Number(originalSpringExams.has(b.exam)) - Number(originalSpringExams.has(a.exam));
+    if (published !== 0) return published;
+  }
 
   // The welfare common subjects are the 社会福祉士 morning paper; the
   // 精神保健福祉士 exam page links to the same PDFs.

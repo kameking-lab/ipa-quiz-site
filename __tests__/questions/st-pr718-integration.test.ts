@@ -14,10 +14,10 @@ const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(valu
 describe("PR718 gap-only adoption on current main", () => {
   it("preserves every original and all previously reviewed explanations", () => {
     const morningQuestions = ST_QUESTIONS.filter(q => q.session === "am1" || q.session === "am2");
-    // PR #1065 で旧年度の午前Ⅰ90問を追加。
-    expect(morningQuestions).toHaveLength(969);
+    // The original receipt predates the 2012–2014 and 2015–2019 autumn papers.
+    expect(morningQuestions).toHaveLength(1119);
     const addedIds = new Set(ST_SHARED_AUTUMN_AM1_QUESTIONS.map(q => q.id));
-    const receiptQuestions = morningQuestions.filter(q => !addedIds.has(q.id));
+    const receiptQuestions = morningQuestions.filter(q => !addedIds.has(q.id) && !/^st-201[5-9]a-am1-q/.test(q.id));
     expect(receiptQuestions).toHaveLength(879);
     expect(new Set(ST_QUESTIONS.map(q => q.id)).size).toBe(ST_QUESTIONS.length);
     const residual = new Set(ST_PR757_ADOPTED_IDS);

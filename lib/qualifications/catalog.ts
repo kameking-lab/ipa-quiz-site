@@ -1289,9 +1289,9 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.shiken.or.jp/chief/second/qa/",
     officialReuseTermsUrl: "https://www.shiken.or.jp/shiken/faq/faq08/000082.html",
     status: "live",
-    reuseSummary: "2026年度一次試験は理論・電力・機械・法規の30原問・155回答欄、2025年度は理論・機械16原問・80回答欄と電力・法規11原問・55回答欄を収録。計57原問・290回答欄です。公式問題の図・数式・解答群と、各欄の正答・解説を確認できます。",
+    reuseSummary: "一次試験は理論・電力・機械・法規の2026年度30原問・155回答欄、2025年度30原問・150回答欄を収録。計60原問・305回答欄です。公式問題の図・数式・解答群と、各欄の正答・解説を確認できます。",
     attributionTemplate: "出典：令和○年度第二種電気主任技術者一次試験○○科目○問題問○",
-    remainingWork: ["2024年度以前の一次試験の未収録原問の追加", "2025年度法規の未収録3原問、2024年度の電力・機械・法規、2023年度以前の一次試験の追加", "2023年度以前の二次試験の追加", "2025年度法規の未収録3原問と2024年度以前の未収録科目の追加", "2025年度法規の未収録3原問と、2024年度以前の未収録原問の追加", "2025・2024年度以外の二次試験の追加", "2025年度法規の未収録3原問と2024年度以前の未収録原問の追加", "2021年度機械・制御以外の二次試験の追加"],
+    remainingWork: ["2024年度以前の一次試験の未収録原問の追加", "2025・2024年度以外の二次試験の未収録原問の追加"],
 },
   {
 
@@ -2021,7 +2021,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     fullName: "診療放射線技師国家試験",
     domain: "welfare",
     administrator: "厚生労働省",
-    officialQuestionsUrl: "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_01.pdf",
+    officialQuestionsUrl: "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-06.html",
     officialReuseTermsUrl: "https://www.mhlw.go.jp/chosakuken/index.html",
     status: "live",
     reuseSummary: "第77・78回（2025・2026年実施）の午前・午後から398原問を全五肢解説・必要図版付きで収録。第77回は午前100・午後100問、第78回は午前98・午後100問です。第76回（2024年）の午前100問、第75・74回（2023・2022年）の午前各10問も収録しています。第78回午前23は公式に採点除外、午前15は公式別冊図が省略されているため出題対象に含めていません。解説は独自作成です。",

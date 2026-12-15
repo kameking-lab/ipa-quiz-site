@@ -36,7 +36,8 @@ describe("PR757 source corrections on current main", () => {
         expect(q?.choiceExplanations).toBeUndefined();
       }
     }
-    // PR #1065 で選択肢別解説付きの旧年度午前Ⅰ90問を追加。
-    expect(ST_QUESTIONS.filter(q => q.choiceExplanations)).toHaveLength(967);
+    const explained = ST_QUESTIONS.filter(q => q.choiceExplanations);
+    expect(explained.filter(q => !/^st-201[5-9]a-am1-q/.test(q.id))).toHaveLength(967);
+    expect(explained).toHaveLength(1117);
   });
 });

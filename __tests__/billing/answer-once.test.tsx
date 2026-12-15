@@ -41,8 +41,9 @@ const access: PracticeAccess = {
 const todayQuizWait = { timeout: 30_000 };
 
 function mockPractice(...questions: { id: string }[]) {
-  const grant = vi.fn<(id: string) => Response | Promise<Response>>(id =>
-    Response.json({ question: questions.find(q => q.id === id), access }));
+  const responses = questions.map(() => Promise.withResolvers<Response>());
+  const grant = vi.fn<(id: string) => Promise<Response>>();
+  for (const response of responses) grant.mockReturnValueOnce(response.promise);
   vi.stubGlobal("fetch", vi.fn(async (url: string, options?: RequestInit) => {
     if (url === "/api/billing/question") return grant(JSON.parse(options!.body as string).id);
     if (url === "/api/billing/status") return Response.json({ entitled: false });
@@ -55,7 +56,13 @@ function mockPractice(...questions: { id: string }[]) {
     if (url === "/api/auth/session") return Response.json({});
     return new Response(null, { status: 204 });
   }));
-  return grant;
+  async function resolveGrant(index = 0) {
+    const expected = questions.slice(0, index + 1).map(q => [q.id]);
+    await waitFor(() => expect(grant.mock.calls).toEqual(expected), todayQuizWait);
+    // Flush the granted question's activity effect before the first answer.
+    await act(async () => responses[index].resolve(Response.json({ question: questions[index], access })));
+  }
+  return { grant, resolveGrant };
 }
 
 function openInline(question: Question) {
@@ -95,9 +102,9 @@ afterEach(() => {
 describe("one graded answer per question visit", () => {
   it("records one answer and one quota grant on /q when a click and shortcut overlap", async () => {
     window.history.replaceState({}, "", "/q/ip/2026-spring/am/q1");
-    const grant = mockPractice(single);
+    const { grant, resolveGrant } = mockPractice(single);
     openInline(single);
-    await waitFor(() => expect(grant.mock.calls).toEqual([[single.id]]));
+    await resolveGrant();
     const [first, second] = screen.getAllByRole("radio");
     answerBeforeRender(first, second, "2");
     expectHistory(single, "ア");
@@ -107,10 +114,11 @@ describe("one graded answer per question visit", () => {
 
   it("records history, reward and quota once in continuous practice and accepts the next question", async () => {
     const next = { ...single, id: "answer-once-next", qNumber: 2 };
-    const grant = mockPractice(single, next);
+    const { grant, resolveGrant } = mockPractice(single, next);
     const reward = vi.spyOn(studyReward, "recordStudyReward");
     render(<StrictMode><QuizClient billingGateEnabled poolIds={[single.id, next.id]} mode="year" exam="ip" backHref="/ip" /></StrictMode>);
-    const [first, second] = await screen.findAllByRole("radio");
+    await resolveGrant();
+    const [first, second] = screen.getAllByRole("radio");
     answerBeforeRender(first, second, "2");
     expectHistory(single, "ア");
     expect(first).toBeChecked();
@@ -119,8 +127,8 @@ describe("one graded answer per question visit", () => {
     expect(grant.mock.calls).toEqual([[single.id]]);
 
     fireEvent.click(screen.getByRole("button", { name: "次の問題へ" }));
-    await waitFor(() => expect(grant.mock.calls).toEqual([[single.id], [next.id]]));
-    const [nextChoice] = await screen.findAllByRole("radio");
+    await resolveGrant(1);
+    const [nextChoice] = screen.getAllByRole("radio");
     await waitFor(() => expect(nextChoice).toBeEnabled());
     fireEvent.click(nextChoice);
     expect(createHistoryStore().getAllEntries().map(entry => entry.id)).toEqual([single.id, next.id]);
@@ -133,10 +141,11 @@ describe("one graded answer per question visit", () => {
     vi.setSystemTime(new Date("2026-11-17T12:00:00+09:00"));
     window.history.replaceState({}, "", "/quiz/today?plan=answer-once");
     savePacePlan(createPacePlan({ id: "answer-once", exam: "ip", sessionId: null, examDate: "2026-11-20", startDate: "2026-11-01" }, [single], "2026-11-01T00:00:00+09:00"));
-    const grant = mockPractice(single);
+    const { grant, resolveGrant } = mockPractice(single);
     render(<StrictMode><TodayQuiz planId="answer-once" billingGateEnabled /></StrictMode>);
-    expect(await screen.findByRole("heading", { name: "計画の問題 · 1問" }, todayQuizWait)).toBeInTheDocument();
-    const [first, second] = await screen.findAllByRole("radio", {}, todayQuizWait);
+    await resolveGrant();
+    expect(screen.getByRole("heading", { name: "計画の問題 · 1問" })).toBeInTheDocument();
+    const [first, second] = screen.getAllByRole("radio");
     answerBeforeRender(first, second, "2");
     await waitFor(() => {
       expectHistory(single, "ア");
@@ -146,7 +155,7 @@ describe("one graded answer per question visit", () => {
   });
 
   it("records one history entry in the stream when the practice gate is off", () => {
-    const grant = mockPractice(single);
+    const { grant } = mockPractice(single);
     render(<StrictMode><StreamQuizPlayer questions={[single]} /></StrictMode>);
     const first = screen.getByRole("button", { name: /^ア A/ });
     answerBeforeRender(first, first, "2");
@@ -162,17 +171,19 @@ describe("one graded answer per question visit", () => {
     const catalog = [single, next];
     savePacePlan(createPacePlan({ id: "resume", exam: "ip", sessionId: null, examDate: "2026-11-18", startDate: "2026-11-17" }, catalog, new Date().toISOString()));
     window.history.replaceState({}, "", "/quiz/today?plan=resume");
-    const grants = mockPractice(...catalog);
+    const { grant, resolveGrant } = mockPractice(...catalog);
     const open = () => render(<TodayQuiz planId="resume" billingGateEnabled />);
     const first = open();
-    fireEvent.click((await screen.findAllByRole("radio", {}, todayQuizWait))[0]);
+    await resolveGrant(0);
+    fireEvent.click(screen.getAllByRole("radio")[0]);
     first.unmount();
     const second = open();
-    fireEvent.click((await screen.findAllByRole("radio", {}, todayQuizWait))[1]);
+    await resolveGrant(1);
+    fireEvent.click(screen.getAllByRole("radio")[1]);
     second.unmount();
     open();
     expect(await screen.findByRole("heading", { name: "2問中1問正解" }, todayQuizWait)).toBeVisible();
-    expect(grants.mock.calls).toEqual([[single.id], [next.id]]);
+    expect(grant.mock.calls).toEqual([[single.id], [next.id]]);
     expect(createHistoryStore().getAllEntries().map(entry => entry.id)).toEqual([single.id, next.id]);
   });
 
@@ -187,14 +198,10 @@ describe("one graded answer per question visit", () => {
       pdfUrl: "https://example.test/questions.pdf", indexUrl: "https://example.test/index",
     };
     savePacePlan(createPacePlan({ id: "library-once", exam: paperQuestion.exam, sessionId: null, examDate: "2026-11-20", startDate: "2026-11-01" }, [paperQuestion], "2026-11-01T00:00:00+09:00"));
-    const grant = mockPractice(paperQuestion);
-    const paperResponse = Promise.withResolvers<Response>();
-    grant.mockReturnValueOnce(paperResponse.promise);
+    const { grant, resolveGrant } = mockPractice(paperQuestion);
     const reward = vi.spyOn(studyReward, "recordStudyReward");
     render(<StrictMode><TodayQuiz planId="library-once" billingGateEnabled /></StrictMode>);
-    await waitFor(() => expect(grant.mock.calls).toEqual([[paperQuestion.id]]), todayQuizWait);
-    // Flush the activity effect for the granted question before answering it.
-    await act(async () => paperResponse.resolve(Response.json({ question: paperQuestion, access })));
+    await resolveGrant();
     expect(screen.getByText(paperQuestion.text)).toBeVisible();
     const [first, second] = screen.getAllByRole("radio");
     answerBeforeRender(first, second, "2");
@@ -207,9 +214,9 @@ describe("one graded answer per question visit", () => {
   });
 
   it("records one history entry and quota grant only when both choices are selected", async () => {
-    const grant = mockPractice(multiple);
+    const { grant, resolveGrant } = mockPractice(multiple);
     openInline(multiple);
-    await waitFor(() => expect(grant.mock.calls).toEqual([[multiple.id]]));
+    await resolveGrant();
     const [first, second, third] = screen.getAllByRole("checkbox");
     fireEvent.click(first);
     expect(createHistoryStore().getAllEntries()).toHaveLength(0);
@@ -221,9 +228,10 @@ describe("one graded answer per question visit", () => {
   });
 
   it("records one history entry and quota grant when an ordering form submits twice", async () => {
-    const grant = mockPractice(ordering);
+    const { grant, resolveGrant } = mockPractice(ordering);
     render(<StrictMode><QuizClient billingGateEnabled poolIds={[ordering.id]} mode="year" exam="ip" backHref="/ip" /></StrictMode>);
-    const form = await screen.findByRole("form", { name: "順序を並べる" });
+    await resolveGrant();
+    const form = screen.getByRole("form", { name: "順序を並べる" });
     const slots = screen.getAllByRole("combobox");
     ["ウ", "ア", "イ"].forEach((value, i) => fireEvent.change(slots[i], { target: { value } }));
     act(() => {

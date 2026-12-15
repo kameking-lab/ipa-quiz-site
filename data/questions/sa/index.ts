@@ -52,6 +52,12 @@ import official2019AutumnPm1 from "./official-2019-autumn-pm1.json";
 
 import official2017AutumnPm1 from "./official-2017-autumn-pm1.json";
 
+import official2015AutumnAm1 from "./official-2015-autumn-am1.json";
+import official2016AutumnAm1 from "./official-2016-autumn-am1.json";
+import official2017AutumnAm1 from "./official-2017-autumn-am1.json";
+import official2018AutumnAm1 from "./official-2018-autumn-am1.json";
+import official2019AutumnAm1 from "./official-2019-autumn-am1.json";
+
 const RAW_SA_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQuestions as Question[])];
 
 const CHOICE_EXPLANATION_OVERLAYS = [laneChoiceExplanations, am1ChoiceExplanations];
@@ -76,4 +82,9 @@ export const SA_QUESTIONS: Question[] = appendReplenishedQuestions([...questions
   official2017AutumnPm2,
   official2019AutumnPm1,
   official2017AutumnPm1,
+  official2015AutumnAm1,
+  official2016AutumnAm1,
+  official2017AutumnAm1,
+  official2018AutumnAm1,
+  official2019AutumnAm1,
 ]);

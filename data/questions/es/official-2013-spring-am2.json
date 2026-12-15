@@ -1,0 +1,963 @@
+[
+  {
+    "id": "es-2013h-am2-q1",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 1,
+    "type": "multiple-choice",
+    "category": "プロセッサ",
+    "topicTags": [
+      "フォンノイマンボトルネック"
+    ],
+    "difficulty": 3,
+    "question": "ストアドプログラム方式のコンピュータの性能向上を妨げる要因のうち，“フォンノイマン ボトルネック”と呼ばれているものはどれか。",
+    "choices": {
+      "ア": "記憶装置の容量",
+      "イ": "入出力装置のデータ転送能力",
+      "ウ": "プロセッサと記憶装置との間のデータ転送能力",
+      "エ": "プロセッサの命令処理能力"
+    },
+    "answer": "ウ",
+    "explanation": "プログラム内蔵方式では、プロセッサが命令やオペランドを記憶装置から取り込みながら処理する。両者の間のデータ転送能力が足りなければ、演算器に余力があってもデータ待ちが生じる。",
+    "choiceExplanations": {
+      "ア": "容量が小さいと格納できるプログラムやデータが限られるが、ボトルネックとして問われているのは格納量より転送速度である。",
+      "イ": "入出力装置が遅い場合も全体性能は落ちるが、フォンノイマンボトルネックは CPU と主記憶の間に生じる。",
+      "ウ": "命令とデータを運ぶ経路の帯域が、プロセッサが処理を進められる速さを制約する。",
+      "エ": "演算処理能力を上げても転送帯域が限られると性能は伸びない。名称はプロセッサ内部の演算器が遅いことを指していない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問1",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q2",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 2,
+    "type": "multiple-choice",
+    "category": "プロセッサ",
+    "topicTags": [
+      "共有メモリ"
+    ],
+    "difficulty": 3,
+    "question": "全てのプロセッサから共有メモリへのメモリアクセス時間が同等なマルチプロセッサアーキテクチャはどれか。",
+    "choices": {
+      "ア": "COMA",
+      "イ": "NORA",
+      "ウ": "NUMA",
+      "エ": "UMA"
+    },
+    "answer": "エ",
+    "explanation": "UMA は Uniform Memory Access の略で、どのプロセッサから共有メモリへアクセスしても、メモリの配置によってアクセス時間が変わらない構成である。",
+    "choiceExplanations": {
+      "ア": "COMA では各ノードのメモリを大きなキャッシュとして利用し、データの所在を固定しない。全ノードのアクセス時間が一様という意味ではない。",
+      "イ": "NORA はリモートメモリへの直接アクセスを許さない構成で、各 CPU が同じ時間で共有主記憶へ直接アクセスする構成とは異なる。",
+      "ウ": "NUMA は非一様なアクセス時間をもつ。自ノードのメモリと他ノードのメモリでは到達経路が異なる。",
+      "エ": "Uniform が示すとおり、共有主記憶へのアクセス時間がプロセッサに依存しない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問2",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q3",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 3,
+    "type": "multiple-choice",
+    "category": "プロセッサ",
+    "topicTags": [
+      "命令実行サイクル"
+    ],
+    "difficulty": 3,
+    "question": "主記憶へのアクセスを伴う演算命令を実行するとき，命令解読とオペランド読出しの間に行われる動作はどれか。",
+    "choices": {
+      "ア": "実効アドレス計算",
+      "イ": "入出力装置起動",
+      "ウ": "分岐アドレス計算",
+      "エ": "割込み発生"
+    },
+    "answer": "ア",
+    "explanation": "命令を解読すると、アドレッシング方式やどのレジスタを使うかが分かる。それを基に実効アドレスを計算し、得られたアドレスから演算対象のデータを読む。",
+    "choiceExplanations": {
+      "ア": "実効アドレスが確定しないと、主記憶のどこからオペランドを読むか決められない。",
+      "イ": "入出力装置を起動するのは入出力の制御であり、主記憶を参照する演算命令で一般に行う段階ではない。",
+      "ウ": "分岐アドレスは次に実行する命令を指定する。ここで必要なのは演算対象データのアドレスである。",
+      "エ": "割込みは別の処理への切替え要求で、通常の演算命令でオペランド読出し前に必ず発生するものではない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問3",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q4",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 4,
+    "type": "multiple-choice",
+    "category": "プロセッサ",
+    "topicTags": [
+      "キャッシュコヒーレンシ"
+    ],
+    "difficulty": 3,
+    "question": "マルチコアプロセッサで用いられるスヌープキャッシュの説明として、適切なものはどれか。",
+    "choices": {
+      "ア": "各コアがそれぞれ独立のメモリ空間とキャッシュをもつことによって、コヒーレンシを保つ。",
+      "イ": "各コアが一つのキャッシュを共有することによって、コヒーレンシを保つ。",
+      "ウ": "共有バスを介して、各コアのキャッシュが他コアのキャッシュの更新状態を管理し、コヒーレンシを保つ。",
+      "エ": "全てのキャッシュブロックを一元管理するディレクトリを用いて、キャッシュのコヒーレンシを保つ。"
+    },
+    "answer": "ウ",
+    "explanation": "スヌープ方式では、各コアのキャッシュ制御部が共有バス上の他コアのメモリ取引を監視する。同じアドレスへの書込みを検出したときは、自分のコピーを無効化又は更新して整合を取る。",
+    "choiceExplanations": {
+      "ア": "独立したメモリ空間の説明では、共有データに対する各キャッシュのコピーをどう整合させるか示されていない。",
+      "イ": "全コアで単一のキャッシュを共有するなら、各コアの独立したキャッシュを監視するスヌープの説明には当たらない。",
+      "ウ": "共有バスで他コアの操作を観測し、同じブロックのコピーの状態を調整する。",
+      "エ": "ブロックの保有者を一元的に記録して管理するのはディレクトリ方式である。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問4",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q5",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 5,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "多重割込み"
+    ],
+    "difficulty": 3,
+    "question": "多重にハードウェア割込みが発生する組込みシステムにおける ISR（Interrupt Service Routine）の処理の説明のうち、適切なものはどれか。",
+    "choices": {
+      "ア": "ISR 処理時間が長い順に高い割込み優先度を与えると、システム全体のリアルタイム応答性が向上する。",
+      "イ": "ISR 処理中に、他の割込み要求を抑止する場合は、セマフォを用いる。",
+      "ウ": "最大割込み処理時間は、全ての ISR 処理時間の合計であり、最も優先度の高い割込みが発生してから、その ISR 処理の完了までの時間に相当する。",
+      "エ": "低い優先度の割込みによる ISR 処理中に割込み禁止を行うと、その間に発生した高い優先度の割込みに対する ISR 応答時間は長くなる。"
+    },
+    "answer": "エ",
+    "explanation": "割込みをマスクすると、優先度が高い要求でもマスク解除までは ISR が開始されない。低優先度 ISR 内でマスクする場合、その区間の残り時間が高優先度 ISR の応答に加わる。",
+    "choiceExplanations": {
+      "ア": "長い ISR を先に実行すれば、期限の短い別の ISR が開始できず応答性を落とす場合がある。",
+      "イ": "セマフォは資源の取得・解放を協調させる。割込み要求の受付を抑える操作は割込みマスクで行う。",
+      "ウ": "最高優先度の割込みは、マスクされていなければ低優先度処理を中断できる。全 ISR の処理時間を機械的に足す計算にはならない。",
+      "エ": "低優先度 ISR が割込みを禁止している間は、高優先度でも処理を始められず応答が遅くなる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問5",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q6",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 6,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "ページフォールト"
+    ],
+    "difficulty": 4,
+    "question": "ページング方式の仮想記憶において、ページフォールト発生時の動作状況が次の場合に、主記憶の平均アクセス時間が最も改善される対策はどれか。\n［ページフォールト発生時の動作状況］\n(1) 主記憶アクセス1回の時間は200ナノ秒である。\n(2) 主記憶アクセス200万回に1回の割合でページフォールトが発生する。\n(3) ページフォールト1回当たり600ミリ秒のオーバヘッドを伴う。",
+    "choices": {
+      "ア": "主記憶アクセス1回の時間を1/5に改善する。",
+      "イ": "主記憶アクセス1回の時間を1/8に改善する。ただし、ページフォールトの発生率は1.1倍となる。",
+      "ウ": "ページフォールト1回当たりのオーバヘッドを1/3に改善する。",
+      "エ": "ページフォールトの発生率を1/2に改善する。"
+    },
+    "answer": "ウ",
+    "explanation": "ページフォールトによる1アクセス当たりの平均追加時間は 600 ms ÷ 2,000,000 = 300 ns であり、改善前の平均は 500 ns となる。主記憶アクセス時間を 1/5 にすると 40 + 300 = 340 ns、1/8 にする一方で発生率が 1.1 倍になると 25 + 330 = 355 ns になる。フォールト発生時のオーバヘッドを 1/3 にすると 200 + 100 = 300 ns、発生率を 1/2 にすると 200 + 150 = 350 ns になる。最も短くなる対策はオーバヘッドを 1/3 にする方法である。",
+    "choiceExplanations": {
+      "ア": "通常アクセスは 40 ns になるが、フォールト分の 300 ns が残り 340 ns となる。",
+      "イ": "25 ns の通常アクセスに、フォールト分 300 × 1.1 = 330 ns が加わって 355 ns となる。",
+      "ウ": "追加時間は 300 ÷ 3 = 100 ns で、200 ns の通常アクセスと足して 300 ns になる。",
+      "エ": "発生率を半分にすると追加時間は 150 ns になり、通常アクセスと合わせて 350 ns となる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問6",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2013h-am2-q7",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 7,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "ページ置換え"
+    ],
+    "difficulty": 3,
+    "question": "仮想記憶システムにおいて，ページ置換えアルゴリズムとして FIFO を採用して，仮想ページ参照列 1, 4, 2, 4, 1, 3 を 3 ページ枠の実記憶に割り当てて処理を行った。表の割当てステップ “3” までは，仮想ページ参照列中の最初の 1, 4, 2 をそれぞれ実記憶に割り当てた直後の実記憶ページの状態を示している。残りを全て参照した直後の実記憶ページの状態を示す太枠部分に該当するものはどれか。\n\n| 割当てステップ | 参照する仮想ページ番号 | 実記憶ページの状態（3枠） |\n| --- | --- | --- |\n| 1 | 1 | 1 ｜ － ｜ － |\n| 2 | 4 | 1 ｜ 4 ｜ － |\n| 3 | 2 | 1 ｜ 4 ｜ 2 |\n| 4 | 4 | |\n| 5 | 1 | |\n| 6 | 3 | **解答欄** |",
+    "choices": {
+      "ア": "1 3 4",
+      "イ": "1 4 3",
+      "ウ": "3 4 2",
+      "エ": "4 1 3"
+    },
+    "answer": "ウ",
+    "explanation": "FIFO は実記憶に入った時刻が最も古いページを追い出す。参照4と1はいずれもヒットし、格納順は変わらない。最後に3が必要になった時点で最古の1を置き換えるので、左から 3、4、2 になる。",
+    "choiceExplanations": {
+      "ア": "ページ1が残っており、最初に入った1を追い出す FIFO の規則と合わない。",
+      "イ": "ページ2を捨てているが、格納順は1、4、2であり、2は最も新しい。",
+      "ウ": "初めに1を入れた枠が3に置き換わり、4と2の枠はそのままである。",
+      "エ": "ページ1を残し、ページ2を除いている。参照ヒットでは格納順は更新されない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問7",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q8",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 8,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "周期タスクのスケジューリング"
+    ],
+    "difficulty": 4,
+    "question": "リアルタイムOSで用いられる，タスクがデッドラインを必ず守るデッドラインスケジューリングでは，周期タスクを次の四つのパラメタ r, C, D, T（0＜r＋C≦D≦T）の組で表現することができる。\n\n| パラメタ | 意味 |\n| --- | --- |\n| T | 周期の開始から次の周期の開始まで |\n| D | 周期の開始からデッドラインまで |\n| r | 周期の開始からタスクが実行可能になるまで |\n| C | 周期タスクの実行時間 |\n\n二つのタスク X，Y を r＝0，D＝T という条件下で生成した場合，スケジュールが可能となる C，D の組合せはどれか。ここで，タスクは X，Y の順に起動され，優先度は X の方が高い。また，スケジューリングはプリエンプティブ方式であり，OS のオーバヘッドは考慮しない。",
+    "choices": {
+      "ア": "タスクX：C＝1、D＝2／タスクY：C＝2、D＝3",
+      "イ": "タスクX：C＝1、D＝2／タスクY：C＝2、D＝4",
+      "ウ": "タスクX：C＝2、D＝3／タスクY：C＝2、D＝3",
+      "エ": "タスクX：C＝2、D＝4／タスクY：C＝3、D＝4"
+    },
+    "answer": "イ",
+    "explanation": "イでは r＝0 なので、X と Y はそれぞれの周期の開始時点で実行可能になる。時刻0では優先度が高い X が先に実行し、Y は実行可能な状態で待つ。X は時刻0〜1と2〜3、Y は時刻1〜2と3〜4に実行し、Y は期限4までに必要な実行時間2を確保できる。以降も4ごとに同じ実行順を繰り返せる。",
+    "choiceExplanations": {
+      "ア": "Y の期限は3だが、0〜1と2〜3を X が使うので Y は1しか実行できず、必要な2に届かない。",
+      "イ": "X を先に実行する区間の間で Y が1ずつ処理を進め、各周期4の期限にちょうど間に合う。",
+      "ウ": "X が自分の周期3のうち2を使う。時刻3までに Y が使えるのは1だけなので、期限3に必要な2を満たせない。",
+      "エ": "時刻0〜2をXが使い、Yの最初の期限である時刻4までには2しか残らない。Yに必要な実行時間3を確保できない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf#page=8",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問8",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2013h-am2-q9",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 9,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "Java EE"
+    ],
+    "difficulty": 3,
+    "question": "JavaEE（Java Platform, Enterprise Edition）の構成要素の一つはどれか。",
+    "choices": {
+      "ア": "EAI",
+      "イ": "JavaScript",
+      "ウ": "Servlet",
+      "エ": "UDDI"
+    },
+    "answer": "ウ",
+    "explanation": "Java EE は Java による企業向けサーバアプリケーションの仕様群である。HTTP リクエストなどをサーバ側で受け取る Servlet の仕様を含む。",
+    "choiceExplanations": {
+      "ア": "EAI は企業内のアプリケーションを連携させる考え方で、Java EE の API の一つではない。",
+      "イ": "JavaScript は Java とは別の言語である。Java EE の構成要素の名称ではない。",
+      "ウ": "Servlet はサーバコンテナ上でリクエストを処理する仕様で、Java EE に含まれる。",
+      "エ": "UDDI はウェブサービスを登録・検索するための仕様の名称で、Servlet のような Java EE の構成要素ではない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問9",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q10",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 10,
+    "type": "multiple-choice",
+    "category": "OS",
+    "topicTags": [
+      "ファイル割当て"
+    ],
+    "difficulty": 3,
+    "question": "ディスク領域の管理法のうち，索引方式に関する説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "1ブロックを1ビットに対応させ，そのブロックが空きか使用中かを0か1で示す方式である。",
+      "イ": "ファイル名と先頭クラスタ番号をディレクトリで対応させ，各クラスタには次のクラスタの番号を格納する方式である。",
+      "ウ": "ファイルを構成するブロックの位置情報を記録した表をもつ方式である。",
+      "エ": "ファイルを構成するブロックを先頭から順にポインタでつなぐ方式である。"
+    },
+    "answer": "ウ",
+    "explanation": "索引方式では、1ファイルに属する複数のブロックの位置を索引表にまとめて保持する。必要なブロックの位置を表から得られるので、先頭ブロックから順番にたどる必要がない。",
+    "choiceExplanations": {
+      "ア": "各ブロックの利用状態を記録するビットマップの説明であり、ファイルを構成するブロックの順番は分からない。",
+      "イ": "先頭クラスタから次クラスタをたどる構成であり、ファイルの各ブロック位置を索引から直接引く方式ではない。",
+      "ウ": "ファイルを構成するブロックの位置をまとめた表が、直接参照に使える索引になる。",
+      "エ": "ブロックをポインタで順につなぐのは連結方式であり、任意の位置へ移動するにはリンクをたどる必要がある。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問10",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q11",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 11,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "デバッグ支援"
+    ],
+    "difficulty": 3,
+    "question": "開発ツールの機能の説明のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "インスペクタは，プログラム実行時にデータの内容を表示する。",
+      "イ": "シミュレータは，プログラム内又はプログラム間の実行経路を表示する。",
+      "ウ": "トレーサは，プログラム単位の機能説明やデータ定義の探索を容易にする。",
+      "エ": "ブラウザは，文字の挿入，削除，置換などの機能によってプログラムのソースコードを編集する。"
+    },
+    "answer": "ア",
+    "explanation": "インスペクタは、停止したプログラムや動作中の対象が保持する変数・オブジェクトの内容を調べるツールである。観測した値を期待した状態と比較できる。",
+    "choiceExplanations": {
+      "ア": "実行時の変数やデータ構造の値を表示し、意図どおりの状態か確認できる。",
+      "イ": "実行経路の追跡はトレーサの役割である。シミュレータは対象機器などの挙動を模擬する。",
+      "ウ": "定義や参照先の探索はコードブラウザの役割である。トレーサは実行中の経路やイベントを観測する。",
+      "エ": "文字の挿入・削除などでソースを変更するのはエディタの機能である。コードブラウザは閲覧や探索を支援する。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問11",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q12",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 12,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "PLL"
+    ],
+    "difficulty": 4,
+    "question": "図に示すPLLがロック状態の場合，出力周波数 f_out を基準周波数 f_ref で表したものはどれか。ここで，分周器の分周比は N とする。\n\n| 経路 | 接続 |\n| --- | --- |\n| 入力から出力 | f_ref → 位相比較器 → ループフィルタ → 電圧制御発振器 → f_out |\n| 帰還 | f_out から分岐 → 1/N 分周器 → 位相比較器のもう一方の入力 |",
+    "choices": {
+      "ア": "f_ref / N",
+      "イ": "N / f_ref",
+      "ウ": "1 / (N × f_ref)",
+      "エ": "N × f_ref"
+    },
+    "answer": "エ",
+    "explanation": "ロック中は位相比較器に入る二つの信号の周波数が等しい。帰還側は発振出力を N 分の1にしているので、f_out ÷ N = f_ref から f_out = N × f_ref となる。",
+    "choiceExplanations": {
+      "ア": "分周した f_out ÷ N が f_ref に一致するのであり、出力自体が基準周波数の N 分の1になるのではない。",
+      "イ": "N ÷ f_ref の次元は時間で、周波数にならない。",
+      "ウ": "1 ÷ (N × f_ref) も時間の次元で、出力周波数の式として成り立たない。",
+      "エ": "帰還で N 分の1にした信号を基準に一致させるには、元の出力は基準の N 倍になる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問12",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2013h-am2-q13",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 13,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "TSV"
+    ],
+    "difficulty": 3,
+    "question": "TSV（Through-Silicon Via）を用いた半導体チップの3次元実装技術の説明として，適切なものはどれか。",
+    "choices": {
+      "ア": "積層した半導体チップ同士を貫通電極で接続する。",
+      "イ": "積層した半導体チップ同士をボンディングワイヤで接続する。",
+      "ウ": "絶縁膜上に形成した単結晶シリコンを基板とする。",
+      "エ": "チップと同程度のサイズでパッケージに封入する。"
+    },
+    "answer": "ア",
+    "explanation": "TSVはシリコンを貫通する導電性の経路である。チップの厚さ方向に電極を通すことで、上下に積層したチップを短い経路で接続できる。",
+    "choiceExplanations": {
+      "ア": "シリコン基板を貫通する電極で積層チップの上下を接続する。",
+      "イ": "ボンディングワイヤはチップ表面の端子間をチップ外側から結ぶ。基板を貫通しない。",
+      "ウ": "絶縁膜上の単結晶シリコンを用いるのは SOI 構造の説明で、積層チップ間の接続方法ではない。",
+      "エ": "チップと同程度の大きさに収めるのはチップサイズパッケージの説明で、配線を貫通させることまでは含まない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問13",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q14",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 14,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "エンコーダによる位置検出"
+    ],
+    "difficulty": 3,
+    "question": "位置決めセンサに用いるインクリメンタルエンコーダの特徴はどれか。",
+    "choices": {
+      "ア": "回転方向を知るために出力信号が2相になっている。",
+      "イ": "機械的位置の絶対値をアナログ値で出力する。",
+      "ウ": "機械的位置の変化量をアナログ値で出力する。",
+      "エ": "内部に機械的位置の絶対値を保持する機能を備えている。"
+    },
+    "answer": "ア",
+    "explanation": "インクリメンタル方式の位置検出では、回転量に応じたパルスを数える。位相のずれた A 相と B 相のどちらが先に切り替わるかを見れば回転方向が分かる。",
+    "choiceExplanations": {
+      "ア": "2相のパルスの先行関係を比較して正転と逆転を区別する。",
+      "イ": "原点からの絶対位置を出すことは前提でなく、パルスの増減から相対的な変化を求める。",
+      "ウ": "変位はパルス数で求める。変化量を連続的なアナログ値で出力する方式ではない。",
+      "エ": "インクリメンタル方式は外部でパルスを数えるため、起動後は原点合わせなどが必要になる。内部に絶対位置を保持することは特徴ではない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問14",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q15",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 15,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "ダイオード論理"
+    ],
+    "difficulty": 3,
+    "question": "TTLレベルの2入力AND回路を3入力AND回路にするために入力部に回路を追加した。3入力AND回路として適切なものはどれか。\n\n各図で、二つの入力をそれぞれダイオードで共通の接続点につなぎ、この接続点を2入力AND回路の一方の入力に接続する。残る一つの入力は2入力AND回路のもう一方の入力に直接接続する。",
+    "choices": {
+      "ア": "図ア：共通の接続点を抵抗でGNDへ接続。各ダイオードのアノードは接続点側、カソードは入力側。",
+      "イ": "図イ：共通の接続点を抵抗でGNDへ接続。各ダイオードのアノードは入力側、カソードは接続点側。",
+      "ウ": "図ウ：共通の接続点を抵抗でVccへ接続。各ダイオードのアノードは接続点側、カソードは入力側。",
+      "エ": "図エ：共通の接続点を抵抗でVccへ接続。各ダイオードのアノードは入力側、カソードは接続点側。"
+    },
+    "answer": "ウ",
+    "explanation": "二つの入力を合成する点を抵抗で Vcc に引き上げ、ダイオードのアノードを合成点、カソードを各入力に接続する。どちらかが Low なら合成点が Low に引かれ、両方が High のときだけ合成点が High になる。これを残りの入力と AND に取る。",
+    "choiceExplanations": {
+      "ア": "接続点をプルダウンしており、ダイオードは入力側から接続点に電流を流さない配置である。両入力が High でも接続点を High にできない。",
+      "イ": "プルダウンと、入力側から接続点へ導通するダイオードの組合せなので、片方が High でも接続点が上がる。二つとも High という条件にならない。",
+      "ウ": "プルアップされた接続点が、どちらかの入力が Low のときダイオードを通じて Low 側に引かれるので、二つとも High のときだけ接続点が High になる。",
+      "エ": "接続点をプルアップしているが、Low 入力に向けて電流を逃す向きにダイオードが接続されておらず、Low を反映できない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": true,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf#page=10",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問15",
+    "license": "IPA-public",
+    "imageUrls": [
+      "/questions/ipa/es/2013-spring-am2/q15.webp"
+    ],
+    "imageAltTexts": [
+      "二つのダイオードと抵抗を使い、2入力 AND 回路を3入力相当にする回路案、ア〜エ。"
+    ]
+  },
+  {
+    "id": "es-2013h-am2-q16",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 16,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "クロック分周"
+    ],
+    "difficulty": 4,
+    "question": "マイコンに供給するクロックとシリアル通信ポートに使用するクロックを共用するマイコンシステムがある。クロックを2^n分の1に分周するだけで57.6 kビット/秒の通信速度を得るためには、マイコンに供給するクロックを何 MHz にするのが最も適切か。ここで、シリアル通信ポートのクロックの精度は5%以内に収まればよいものとする。\n\n- クロック発生器 → マイコン\n- クロック発生器から分岐 → 分周器 → シリアル通信ポート ↔ 伝送線路",
+    "choices": {
+      "ア": "52",
+      "イ": "60",
+      "ウ": "66",
+      "エ": "72"
+    },
+    "answer": "イ",
+    "explanation": "2の累乗で分周する。60 MHz を 1,024 分周すると約 58.59 kHz となり、57.6 kHz に対する誤差は約＋1.73% で、許される 5% 以内に収まる。",
+    "choiceExplanations": {
+      "ア": "1,024 分周で約 50.78 kHz であり、約 −11.8% となる。512 分周では約 101.56 kHz とさらに目標から離れる。",
+      "イ": "1,024 分周で約 58.59 kHz になり、許容範囲の 54.72〜60.48 kHz に入る。",
+      "ウ": "1,024 分周で約 64.45 kHz と上限を超え、2,048 分周では約 32.23 kHz と下限を下回る。",
+      "エ": "1,024 分周で約 70.31 kHz、2,048 分周で約 35.16 kHz となり、どちらも許容範囲外である。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問16",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2013h-am2-q17",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 17,
+    "type": "multiple-choice",
+    "category": "ハードウェア設計",
+    "topicTags": [
+      "論理ハザード"
+    ],
+    "difficulty": 3,
+    "question": "論理回路の出力にハザードが発生する原因として，適切なものはどれか。",
+    "choices": {
+      "ア": "インピーダンスの不整合による反射",
+      "イ": "接点のオン，オフで発生する機械振動",
+      "ウ": "素子及び配線の遅延時間のばらつき",
+      "エ": "並行する信号間で起こる静電誘導"
+    },
+    "answer": "ウ",
+    "explanation": "同じ入力の変化が異なる経路を通って合流すると、各経路の伝搬遅延が異なるため到着時刻がずれる。その間に、本来は安定しているはずの論理出力が一瞬だけ反転することがある。",
+    "choiceExplanations": {
+      "ア": "不整合による反射は伝送線路上の信号品質の問題であり、論理経路が異なる時間で到達するハザードの原因とは区別される。",
+      "イ": "接点の機械振動で発生する短いオン・オフの連続はチャタリングである。",
+      "ウ": "論理素子や配線ごとの伝搬遅延差によって、中間の入力組合せが一時的に物理回路に現れる。",
+      "エ": "静電誘導による他回路への信号の混入はクロストークであり、論理経路の到達時間差とは異なる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問17",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q18",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 18,
+    "type": "multiple-choice",
+    "category": "通信方式",
+    "topicTags": [
+      "サブネットマスクの計算"
+    ],
+    "difficulty": 4,
+    "question": "IPアドレスが172.20.100.52/26のときのサブネットマスクはどれか。",
+    "choices": {
+      "ア": "255.255.255.0",
+      "イ": "255.255.255.64",
+      "ウ": "255.255.255.128",
+      "エ": "255.255.255.192"
+    },
+    "answer": "エ",
+    "explanation": "/26 は先頭 26 ビットをネットワーク部とする。先頭 3 オクテットはすべて1で、末尾は上位2ビットが1の 11000000₂ = 192 となる。",
+    "choiceExplanations": {
+      "ア": "255.255.255.0 のマスクは上位24ビットが1なので /24 に相当する。",
+      "イ": "末尾 64 は 01000000₂ であり、マスクの1が上位から連続しない。",
+      "ウ": "末尾 128 は 10000000₂ で、1が合計25個の /25 になる。",
+      "エ": "255 が三つで24ビット、192の上位2ビットを加えると26ビットになる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問18",
+    "license": "IPA-public",
+    "isCalculation": true
+  },
+  {
+    "id": "es-2013h-am2-q19",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 19,
+    "type": "multiple-choice",
+    "category": "情報セキュリティ",
+    "topicTags": [
+      "共通鍵暗号"
+    ],
+    "difficulty": 3,
+    "question": "暗号方式のうち，共通鍵暗号方式はどれか。",
+    "choices": {
+      "ア": "AES",
+      "イ": "ElGamal暗号",
+      "ウ": "RSA",
+      "エ": "楕円曲線暗号"
+    },
+    "answer": "ア",
+    "explanation": "AES は送信側の暗号化と受信側の復号に同じ共有鍵を用いるブロック暗号である。公開鍵方式では暗号化と復号に異なる鍵の組を使う。",
+    "choiceExplanations": {
+      "ア": "AES は同じ秘密鍵を双方が共有して暗号化・復号を行う。",
+      "イ": "ElGamal暗号は離散対数問題に基づく公開鍵暗号であり、公開鍵と秘密鍵を組にして使う。",
+      "ウ": "RSA は公開鍵と秘密鍵を使い分ける公開鍵暗号方式である。",
+      "エ": "楕円曲線暗号は楕円曲線上の離散対数問題などに基づく公開鍵方式である。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問19",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q20",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 20,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "論理データモデル"
+    ],
+    "difficulty": 3,
+    "question": "論理データモデル作成におけるトップダウンアプローチ，ボトムアップアプローチに関する記述のうち，適切なものはどれか。",
+    "choices": {
+      "ア": "トップダウンアプローチでは，新規システムの利用者要求だけに基づいて論理データモデルを作成するので，現状業務の分析は行えない。",
+      "イ": "トップダウンアプローチでもボトムアップアプローチでも，最終的な論理データモデルは正規化され，かつ，業務上の属性は全て備えていなければならない。",
+      "ウ": "トップダウンアプローチでもボトムアップアプローチでも，利用者が使用する現状の画面や帳票を素材として分析を行うのは同じである。",
+      "エ": "ボトムアップアプローチは現状業務の分析に限定して用いるものであり，新規システムの設計ではトップダウンアプローチを使用しなければならない。"
+    },
+    "answer": "イ",
+    "explanation": "トップダウンは業務の全体像や主要概念から、ボトムアップは帳票や画面の具体項目からモデルを組み立てる。開始点にかかわらず、業務に必要な属性を収め、冗長性や更新時の矛盾を抑える正規化が必要である。",
+    "choiceExplanations": {
+      "ア": "要求を起点とする場合でも、業務要件を知るため現状業務を分析できる。",
+      "イ": "どちらの進め方でも、最終的なモデルには必要な属性がそろい、正規化されていることが求められる。",
+      "ウ": "現行の画面や帳票はボトムアップで典型的に使う材料である。トップダウンは業務の概念や要求から構造を具体化する。",
+      "エ": "新システムでも具体的な入出力やデータ項目から論理構造を導ける。ボトムアップを現行分析に限定する根拠はない。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問20",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q21",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 21,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "テストケース設計"
+    ],
+    "difficulty": 3,
+    "question": "プログラムの誤りの一つに，繰返し処理の終了条件として A ≧ a とすべきところを A > a とコーディングすることがある。このような誤りを見つけ出すために有効なテストケース設計技法はどれか。ここで，A は変数，a は定数とする。",
+    "choices": {
+      "ア": "限界値分析",
+      "イ": "条件網羅",
+      "ウ": "同値分割",
+      "エ": "分岐網羅"
+    },
+    "answer": "ア",
+    "explanation": "終了条件に等号が含まれるかどうかで、A＝a のときだけ判定結果が変わる。限界値分析で a とその前後の入力を選ぶと、同じ境界付近で比較結果の違いを検出できる。",
+    "choiceExplanations": {
+      "ア": "境界 a を入力すれば、A ≧ a が真で A > a が偽になる差を直接確かめられる。",
+      "イ": "条件の真と偽を観測するだけなら a より小さい値と大きい値で足りるため、a と等しい入力を検査できるとは限らない。",
+      "ウ": "同値クラスの代表値を選ぶだけでは、a ちょうどの判定を選べないことがある。",
+      "エ": "全ての分岐を通るテストでも、境界から離れた入力で真偽を網羅できてしまう。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問21",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q22",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 22,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "JIS X 0180"
+    ],
+    "difficulty": 3,
+    "question": "JIS X 0180 では、組込みシステムのソフトウェアコード品質を信頼性，保守性，移植性及び効率性の四つの品質特性に分類して作法を定めている。作法に基づいて作成した組込みシステム開発プロジェクトのコーディング規約のうち，信頼性を意識したものとして適切なものはどれか。ここで，信頼性とは “ソフトウェアとしての誤った動作をしない，誤動作をしてもソフトウェア全体及びシステム全体の機能動作に影響を及ぼさない，誤動作が発生しても正常動作に速やかに復帰できる性質” を指す。",
+    "choices": {
+      "ア": "1か所だけから呼び出されるサブルーチンは，インライン展開されるサブルーチンとして記述すること",
+      "イ": "ハードウェアレジスタから読み出した値を除数として除算を行う前に，値が0でないことを必ず確認すること",
+      "ウ": "ハードウェアレジスタのビット位置を，言語処理系に依存した記法を用いて定義しないこと",
+      "エ": "ハードウェアレジスタへの設定値のうち，ハードウェアの仕様変更によって値の変更が予想される数値は，コード上に直接数値を記述せずに必ずマクロ表記を用いること"
+    },
+    "answer": "イ",
+    "explanation": "レジスタの値は実行中に変化し得る。除算の直前に値が 0 でないか確認すれば、ゼロ除算による例外や意図しない動作を防ぎ、問題文のいう信頼性を高められる。",
+    "choiceExplanations": {
+      "ア": "関数のインライン展開は呼出しの負荷を減らすための工夫であり、ここでの目的は主に効率性である。",
+      "イ": "実行時データの妥当性を確認して、異常値からゼロ除算が起きるのを防ぐ。",
+      "ウ": "処理系依存の表記を避けることで、異なる環境へ移しやすくなる。主に移植性に関係する。",
+      "エ": "変更箇所をマクロ定義に集めると、仕様変更で探す範囲が狭くなる。主に保守性のための規約である。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問22",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q23",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 23,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "結合テスト"
+    ],
+    "difficulty": 3,
+    "question": "図のような階層構造で設計及び実装した組込みシステムがある。このシステムの開発プロジェクトにおいて，ハードウェア及びデバイスドライバ層の単体テスト工程が遅延し，アプリケーション層とミドルウェア層の単体テストが先に終了した。このとき，ソフトウェア結合のテスト方法として適切なものはどれか。\n\n| 位置 | 構成 |\n| --- | --- |\n| 最上位 | アプリケーション層 |\n| ↓ | ミドルウェア層 |\n| ↓ | デバイスドライバ層 |\n| 最下位 | ハードウェア |",
+    "choices": {
+      "ア": "サンドイッチテスト",
+      "イ": "トップダウンテスト",
+      "ウ": "ビッグバンテスト",
+      "エ": "ボトムアップテスト"
+    },
+    "answer": "イ",
+    "explanation": "上位のアプリケーションとミドルウェアを先に結合し、遅れているデバイスドライバの応答はスタブで代用できる。準備が整い次第、下位側を実装済みのものに置き換える。",
+    "choiceExplanations": {
+      "ア": "上下から並行して結合する方法で、下位側の単体テストが終わっていないという条件を活かせない。",
+      "イ": "上位が先に使えるので、スタブで下位を代用して上位から結合を進められる。",
+      "ウ": "すべての準備を待って一度に結合するため、先に完成した層の結合を始められない。",
+      "エ": "下位から結合を開始するので、ハードウェアやドライバの単体テストが終わるまで待つことになる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問23",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q24",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 24,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "妥当性確認"
+    ],
+    "difficulty": 3,
+    "question": "共通フレーム2007における妥当性確認プロセスの活動はどれか。",
+    "choices": {
+      "ア": "コードが，設計及び要求事項に対して追跡可能であり，要求事項に適合していることを確認する。",
+      "イ": "代表利用者がソフトウェア製品を使用し，意図した業務が達成できることを確認する。",
+      "ウ": "ハードウェア品目，ソフトウェア品目，手作業が完全かつ正確にシステムとして結合されていることを確認する。",
+      "エ": "プロジェクトに対して選択されたプロセスが適切で，契約に整合していることを確認する。"
+    },
+    "answer": "イ",
+    "explanation": "妥当性確認は、作った製品が実際の利用目的を満たすかを確認する。代表利用者が現実に近い状況で操作し、意図した業務を完了できるかを見る活動が該当する。",
+    "choiceExplanations": {
+      "ア": "コードが設計や仕様に従うかを調べるのは検証であり、利用者の業務目的を達成できるかという観点とは異なる。",
+      "イ": "利用者が実際に製品を使って意図した業務を完了できるか確認するので、利用目的への適合を評価できる。",
+      "ウ": "システムの構成要素を正しく結合できているかの確認であり、実際の利用目的の達成を直接評価するものではない。",
+      "エ": "プロセスや契約との整合の確認は、業務に製品を適用して成果を確認する活動とは異なる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問24",
+    "license": "IPA-public"
+  },
+  {
+    "id": "es-2013h-am2-q25",
+    "exam": "es",
+    "year": 2013,
+    "season": "spring",
+    "session": "am2",
+    "qNumber": 25,
+    "type": "multiple-choice",
+    "category": "ソフトウェア設計",
+    "topicTags": [
+      "開発チームの作業手法"
+    ],
+    "difficulty": 3,
+    "question": "アジャイルソフトウェア開発などで導入されている“ペアプログラミング”の説明はどれか。",
+    "choices": {
+      "ア": "開発工程の初期段階に要求仕様を確認するために，プログラマと利用者がペアとなり，試作した画面や帳票を見て，相談しながらプログラムの開発を行う。",
+      "イ": "効率よく開発するために，2人のプログラマがペアとなり，メインプログラムとサブプログラムを分担して開発を行う。",
+      "ウ": "短期間で開発するために，2人のプログラマがペアとなり，作業と休憩を交代しながら長時間にわたって連続でプログラムの開発を行う。",
+      "エ": "品質の向上や知識の共有を図るために，2人のプログラマがペアとなり，その場で相談したりレビューしたりしながら，一つのプログラムの開発を行う。"
+    },
+    "answer": "エ",
+    "explanation": "二人のプログラマが同じコードを一緒に作る。一人が入力し、もう一人がその場で確認・提案するなど、設計や不具合の発見を共有しながら実装する。",
+    "choiceExplanations": {
+      "ア": "利用者と試作画面を確認するのは要件把握やプロトタイピングの進め方で、二人のプログラマによる共同実装ではない。",
+      "イ": "別々の部分を分担して作ると同じコードをその場でレビューできず、並行作業に当たる。",
+      "ウ": "交代制で作業を長時間続けることは、一緒に設計やコードを検討するペア作業を意味しない。",
+      "エ": "二人が同じプログラムを扱い、実装中に相談とレビューを繰り返すため、品質や知識共有の向上につながる。"
+    },
+    "explanationCoverage": "full",
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_qs.pdf",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/2013h25h_es_am2_ans.pdf",
+    "officialReferenceUrls": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html"
+    ],
+    "sourceAttribution": "出典：IPA エンベデッドシステムスペシャリスト試験 2013年度春期 午前II 問25",
+    "license": "IPA-public"
+  }
+]

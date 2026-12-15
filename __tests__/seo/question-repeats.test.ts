@@ -26,6 +26,103 @@ const original: Question = {
 const repeat: Question = { ...original, id: "fe-2021h-am-q6", exam: "fe", year: 2021, season: "spring", qNumber: 6 };
 
 describe("repeated printed questions", () => {
+  it.each([
+    ["/q/ap/2013-autumn/am/q7", "/q/nw/2015-spring/am1/q3"],
+    ["/q/ap/2015-spring/am/q54", "/q/sm/2015-spring/am1/q19"],
+    ["/q/sc/2017-spring/am1/q9", "/q/nw/2017-spring/am1/q9"],
+    ["/q/ap/2018-spring/am/q8", "/q/sa/2018-spring/am1/q3"],
+  ])("keeps the spring booklet destination for %s when later exam views are added", (from, to) => {
+    const redirects = questionRedirects(ALL_QUESTIONS);
+    expect(redirects[from]).toBe(to);
+    expect(redirects[to]).toBeUndefined();
+    const target = findQuestionByRoute(ALL_QUESTIONS, paramsFor(to))!;
+    expect(getQuestionCanonicalRepresentative(ALL_QUESTIONS, target).id).toBe(target.id);
+  });
+
+  it("keeps both redirects to 2012 when SM shares the 2019 autumn morning-I booklet", () => {
+    const target = "/q/sc/2012-autumn/am1/q1";
+    const sm = findQuestionByRoute(ALL_QUESTIONS, paramsFor("/q/sm/2019-autumn/am1/q1"))!;
+    const redirects = questionRedirects(ALL_QUESTIONS);
+    expect(redirects["/q/ap/2012-autumn/am/q1"]).toBe(target);
+    expect(redirects["/q/sc/2019-autumn/am1/q1"]).toBe(target);
+    expect(redirects[target]).toBeUndefined();
+    expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, sm))).toBe(target);
+  });
+
+  it("keeps the 2019 autumn AP archive destination separate from the shared SC booklet", () => {
+    const base = "https://example.org";
+    const ap = "/q/ap/2019-autumn/am/q78";
+    const archive = "/ap/q/2019-autumn-am/q78";
+    expect(questionRedirects(ALL_QUESTIONS)[ap]).toBeUndefined();
+    for (const path of [archive, archive + "/", ap + "/"]) {
+      const response = middleware(new NextRequest(base + path));
+      expect(response.status, path).toBe(301);
+      expect(response.headers.get("location"), path).toBe(base + ap);
+    }
+    expect(middleware(new NextRequest(base + ap)).status).toBe(200);
+
+    const target = "/q/sc/2019-autumn/am1/q30";
+    for (const exam of ["db", "pm", "sm"]) {
+      const question = findQuestionByRoute(ALL_QUESTIONS, paramsFor(`/q/${exam}/2019-autumn/am1/q30`))!;
+      expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, question)), exam).toBe(target);
+    }
+  });
+
+  it.each([
+    ["/q/ap/2013-autumn/am/q35", "/q/sa/2013-autumn/am1/q12", "/q/ap/2009-autumn/am/q36"],
+    ["/q/sa/2017-autumn/am2/q13", "/q/sa/2013-autumn/am2/q13", "/q/sa/2015-autumn/am2/q13"],
+  ])("keeps the published destination of %s when %s is added", (published, added, destination) => {
+    const redirects = questionRedirects(ALL_QUESTIONS);
+    expect(redirects[published]).toBe(destination);
+    expect(redirects[added]).toBe(destination);
+    expect(redirects[destination]).toBeUndefined();
+  });
+
+  it.each([
+    ["/q/st/2017-autumn/am1/q6", "/q/ap/2021-spring/am/q17", ["/q/ap/2025-spring/am/q14"]],
+    ["/q/st/2017-autumn/am1/q25", "/q/ap/2012-autumn/am/q66", ["/q/ap/2017-autumn/am/q66"]],
+    ["/q/st/2019-autumn/am1/q1", "/q/sc/2012-autumn/am1/q1", ["/q/sc/2019-autumn/am1/q1", "/q/ap/2012-autumn/am/q1"]],
+  ] as const)("canonicalizes %s to %s and preserves its published redirects", (added, target, sources) => {
+    const question = findQuestionByRoute(ALL_QUESTIONS, paramsFor(added))!;
+    expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, question))).toBe(target);
+    const redirects = questionRedirects(ALL_QUESTIONS);
+    for (const source of sources) expect(redirects[source]).toBe(target);
+    expect(redirects[target]).toBeUndefined();
+  });
+
+  it.each([
+    ["/q/st/2015-autumn/am1/q13", "/q/ap/2015-autumn/am/q42"],
+    ["/q/st/2015-autumn/am1/q16", "/q/ap/2015-autumn/am/q46"],
+    ["/q/st/2015-autumn/am1/q24", "/q/ap/2013-spring/am/q66"],
+    ["/q/st/2015-autumn/am1/q26", "/q/ap/2017-spring/am/q66"],
+    ["/q/st/2016-autumn/am1/q17", "/q/ap/2016-autumn/am/q50"],
+    ["/q/st/2017-autumn/am1/q8", "/q/ap/2017-autumn/am/q24"],
+    ["/q/st/2017-autumn/am1/q22", "/q/ap/2014-autumn/am/q60"],
+    ["/q/st/2018-autumn/am1/q21", "/q/ap/2018-autumn/am/q58"],
+    ["/q/st/2019-autumn/am1/q4", "/q/ap/2010-autumn/am/q5"],
+    ["/q/st/2019-autumn/am1/q30", "/q/ap/2023-autumn/am/q78"],
+  ])("redirects %s to %s and keeps the AP archive redirect", (added, target) => {
+    const base = "https://example.org";
+    for (const path of [added, target + "/"]) {
+      const response = middleware(new NextRequest(base + path));
+      expect(response.status, path).toBe(301);
+      expect(response.headers.get("location"), path).toBe(base + target);
+    }
+    expect(middleware(new NextRequest(base + target)).status).toBe(200);
+  });
+
+  it.each([
+    ["/q/ap/2017-autumn/am/q66", "/q/ap/2012-autumn/am/q66", "/q/sa/2017-autumn/am1/q25"],
+    ["/q/ap/2025-spring/am/q14", "/q/ap/2021-spring/am/q17", "/q/sa/2017-autumn/am1/q6"],
+    ["/q/sc/2019-autumn/am1/q1", "/q/sc/2012-autumn/am1/q1", "/q/sa/2019-autumn/am1/q1"],
+  ])("keeps the published redirect from %s to %s after adding %s", (from, to, added) => {
+    const redirects = questionRedirects(ALL_QUESTIONS);
+    expect(redirects[from]).toBe(to);
+    expect(redirects[to]).toBeUndefined();
+    const question = findQuestionByRoute(ALL_QUESTIONS, paramsFor(added))!;
+    expect(questionPagePath(getQuestionCanonicalRepresentative(ALL_QUESTIONS, question))).toBe(to);
+  });
+
   it("retains the question ID and AP sitting across history and resume", async () => {
     const id = "ap-2025a-am-q4";
     const path = "/q/ap/2025-autumn/am/q4?paper=1";

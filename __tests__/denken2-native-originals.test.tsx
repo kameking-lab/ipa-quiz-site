@@ -20,15 +20,17 @@ describe("Denken2 native original boundary", () => {
     expect(hub).toHaveLength(70);
     expect(new Set(hub.map(q => q.session))).toEqual(new Set(["denryoku", "houki"]));
     expect(NATIVE_EDITIONS.map(item => item.year)).toEqual([2026, 2025]);
-    expect(NATIVE_QUESTIONS).toHaveLength(156);
+    expect(NATIVE_QUESTIONS).toHaveLength(159);
     expect(NATIVE_EDITIONS.map(item => item.questions.reduce(
       (sum, q) => sum + (q.year === 2026 && q.subject === "machine" && q.number === 7 ? 10 : 5), 0,
     ))).toEqual([85, 80]);
-    expect(new Set(NATIVE_QUESTIONS.map(q => q.id)).size).toBe(156);
-    expect(NATIVE_QUESTIONS.reduce((sum, q) => sum + (q.year === 2026 && q.subject === "machine" && q.number === 7 ? 10 : 5), 0)).toBe(785);
+    expect(new Set(NATIVE_QUESTIONS.map(q => q.id)).size).toBe(159);
+    expect(NATIVE_QUESTIONS.reduce((sum, q) => sum + (q.year === 2026 && q.subject === "machine" && q.number === 7 ? 10 : 5), 0)).toBe(800);
     expect(NATIVE_QUESTIONS.filter(q => q.year === 2025 && q.subject === "power")).toHaveLength(7);
-    expect(NATIVE_QUESTIONS.filter(q => q.year === 2025 && q.subject === "law").map(q => q.number)).toEqual([1, 2, 4, 7]);
-    for (const number of [3, 5, 6]) expect(getNativeQuestion(2025, "law", number)).toBeUndefined();
+    expect(NATIVE_QUESTIONS.filter(q => q.year === 2025 && q.subject === "law").map(q => q.number)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    for (const [number, key] of [[3, "ニワチリカ"], [5, "ホルカヲチ"], [6, "カヨトハニ"]] as const) {
+      expect(getNativeQuestion(2025, "law", number)?.slots.map(slot => "officialAnswer" in slot && slot.officialAnswer)).toEqual([...key]);
+    }
     expect(getNativeQuestion(2025, "power", 7)?.questionText).toContain("文中の□に");
   });
 
@@ -56,7 +58,7 @@ describe("Denken2 native original boundary", () => {
 
   it("has every source image byte-identical, decodable, and linked from native question routes", async () => {
     const pages = new Map(NATIVE_QUESTIONS.flatMap(q => q.sourcePages.map(page => [page.url, page] as const)));
-    expect(pages.size).toBe(257);
+    expect(pages.size).toBe(261);
     for (const page of pages.values()) {
       const data = readFileSync(join(process.cwd(), "public", page.url.slice(1)));
       expect(createHash("sha256").update(data).digest("hex")).toBe(page.sha256);
@@ -66,7 +68,7 @@ describe("Denken2 native original boundary", () => {
       expect(image.height).toBeGreaterThan(300);
     }
     const routes = nativeQuestionPaths();
-    expect(routes).toHaveLength(156);
+    expect(routes).toHaveLength(159);
     const sitemap = renderExamsSitemapXml();
     for (const route of routes) expect(sitemap).toContain(route);
   });
