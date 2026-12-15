@@ -43,9 +43,17 @@
 | 2026（令和9） | 長野県・専門教科（小学校） | 26解答単位 | [問題](https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/00_shougakkou_2.pdf)・[解答例](https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/r9shougakkoukaitou.pdf)。選択式と整数の記入式を小問・空欄ごとに収録。問1は解答例が空欄、問2(1)①・問4(1)・問4(3)は図表が非掲載。語句・式・分数の記入式は未収録。 |
 | 2022（2023） | 神戸市・一般選考 教職・一般教養 | 44問（演習43問） | [問題・正誤表](https://www.city.kobe.lg.jp/documents/55384/r5kyosyokumondai.pdf)・[正答](https://www.city.kobe.lg.jp/documents/55384/r5kyoyo.pdf)。問23・29・30・47・49・50は必要な図・楽譜・本文・選択肢が公式PDFで非掲載。問16は全員正答として保存し、問16・37に原本図を掲載。 |
 | 2026（2027） | 神戸市・一般選考 専門（小学校） | 57問 | [問題](https://www.city.kobe.lg.jp/documents/85876/03_shogakkou.pdf)・[正答](https://www.city.kobe.lg.jp/documents/85876/03shougakkou_kaitou.pdf)。解答番号7～11・19・22～24・28・45・46・70～76は必要な本文・図・選択肢が公式PDFで非掲載。20・21・55は掲載本文で解答できる。 |
-| 2026（2027） | 神戸市・一般選考 専門（小学校・英語コース） | 独自2問 | [問題](https://www.city.kobe.lg.jp/documents/85876/04_shoei.pdf)・[正答](https://www.city.kobe.lg.jp/documents/85876/04shoei_kaitou.pdf)。解答番号1～65は小学校の冊子と共通（1～49、51、53～67に対応）。独自問題66・67を収録。68～73の会話・長文は公式PDFで非掲載。 |
+| 2026（2027） | 神戸市・一般選考 専門（小学校・英語コース） | 55枠（共通53枠、独自2枠） | [問題](https://www.city.kobe.lg.jp/documents/85876/04_shoei.pdf)・[正答](https://www.city.kobe.lg.jp/documents/85876/04shoei_kaitou.pdf)。冊子全体で73枠。解答番号1～65は小学校の冊子と共通（1～49、51、53～67に対応）し、うち53枠を収録。独自8枠のうち66・67を収録。68～73の会話・長文は公式PDFで非掲載。 |
 | 2026（令和9） | 長野県・専門教科（中学校・社会） | 19解答単位 | [問題](https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/02_shakai.pdf)・[解答例](https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/02_shakai_k.pdf)。選択・並べ替え・整数の記入式を収録。地図、人口資料、歴史史料が非掲載の設問と語句・文章の記述式は未収録。問2(4)③は掲載されている年次と設問文で解答できる。 |
 | 2026（令和9） | 長野県・専門教科（中学校・数学） | 14解答単位 | [問題](https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/03_suugaku.pdf)・[解答](https://www.pref.nagano.lg.jp/kyoiku/gimukyo/jukense/documents/03_suugaku_k.pdf)。選択式、非負整数・小数の記入式を収録。式・集合・根号・負数・複数の座標・証明・語句の記入は未収録。問2(2)②は記号選択を収録し、公式解答例の記述を解説に反映。 |
+
+### 神戸市の未収録解答欄の再照合（L55）
+
+2026年度実施の教職・一般教養は、問40の説明文、問46の英文メール、問49・50の共通本文が省略されていることを公式問題の該当ページで確認した。この4枠は追加対象外。[問40](https://www.city.kobe.lg.jp/documents/85876/01_kyoushoku.pdf#page=18)・[問46](https://www.city.kobe.lg.jp/documents/85876/01_kyoushoku.pdf#page=22)・[問49・50の共通本文](https://www.city.kobe.lg.jp/documents/85876/01_kyoushoku.pdf#page=24)
+
+残り49枠は、上表に記載した非掲載箇所と収録データの欠番が一致した。今回は公式問題PDFの該当ページを読み取れなかったため、小学校専門19枠、英語コース18枠、教職・一般教養の2022年度6枠・2025年度4枠・2024年度2枠は保留とした。英語コースの欠番18枠のうち12枠は小学校専門と共通するため、6区分の欠番53枠は重複を除くと41枠に当たる。
+
+取得できた公式正答表5区分では、収録済み241枠の正答・採点扱いが一致し、欠番35枠も解答番号を確認できた。2022年度の問16は全員正答扱いで、収録44枠のうち演習対象は43枠。小学校専門の解答番号73・74は完答で1点。英語コースの公式正答表はリンクまで確認し、正答欄の再照合は未了。今回の追加・訂正は0件。
 
 ## 未収録の公式資料
 
