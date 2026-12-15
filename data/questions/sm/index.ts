@@ -53,6 +53,14 @@ import official2016AutumnPm1 from "./official-2016-autumn-pm1.json";
 
 
 import official2016AutumnPm2 from "./official-2016-autumn-pm2.json";
+import official2009AutumnPm1 from "./official-2009-autumn-pm1.json";
+import official2009AutumnPm2 from "./official-2009-autumn-pm2.json";
+import official2010AutumnPm1 from "./official-2010-autumn-pm1.json";
+import official2011AutumnPm2 from "./official-2011-autumn-pm2.json";
+import official2012AutumnAm2 from "./official-2012-autumn-am2.json";
+import official2012AutumnPm2 from "./official-2012-autumn-pm2.json";
+import official2013AutumnPm2 from "./official-2013-autumn-pm2.json";
+import official2014AutumnPm2 from "./official-2014-autumn-pm2.json";
 
 
 const RAW_SM_QUESTIONS: Question[] = [...BY_YEAR_QUESTIONS, ...(officialWrittenQuestions as Question[])];
@@ -82,6 +90,14 @@ const REPLENISHED_SM_QUESTIONS = appendReplenishedQuestions([...QB13_OFFICIAL_QU
   plan7_125,
   official2016AutumnPm1,
   official2016AutumnPm2,
+  official2009AutumnPm1,
+  official2009AutumnPm2,
+  official2010AutumnPm1,
+  official2011AutumnPm2,
+  official2012AutumnAm2,
+  official2012AutumnPm2,
+  official2013AutumnPm2,
+  official2014AutumnPm2,
 ]);
 
 const BASE_SM_QUESTIONS = [
