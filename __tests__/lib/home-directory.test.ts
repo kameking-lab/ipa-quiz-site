@@ -105,7 +105,7 @@ describe("home directory", () => {
   it("links the Riyoshi papers with the published question and paper counts", () => {
     const item = all.find((entry) => entry.key === "riyoshi");
     expect(item?.href).toBe("/riyoshi");
-    expect(item?.questionCount).toBe(195);
+    expect(item?.questionCount).toBe(340);
     expect(item?.periodLabel).toBe(`${groupByYearSeason(getQuestionsByExamStrict("riyoshi")).length}期分`);
   });
 
