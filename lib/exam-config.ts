@@ -846,7 +846,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     code: "apef3", nameFull: "実用フランス語技能検定試験3級", urlSlug: "apef3", level: "basic",
 
-    sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 41, label: "筆記（問題3・4・6の12設問）", categories: ["文法", "会話"] }],
+    sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 41, label: "筆記", categories: ["文法", "会話", "読解"] }],
 
     seasons: ["autumn"], yearRange: { start: 2015, end: 2015 },
 
