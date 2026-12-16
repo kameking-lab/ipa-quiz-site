@@ -8,15 +8,17 @@ import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
-import { DENKEN1_PRIMARY_QUESTIONS } from "@/data/questions/denken1";
+import { ALL_DENKEN1_QUESTIONS, DENKEN1_PRIMARY_QUESTIONS } from "@/data/questions/denken1";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { examCoverageYears, examYearCoverageLabel } from "@/lib/seo/exam-year-coverage";
 import { ExamYearArchiveLinks } from "@/components/seo/ExamYearArchiveLinks";
 import type { Session } from "@/lib/questions/types";
 import { DENKEN1_PUBLISHED_ORIGINAL_COUNT, DENKEN1_NATIVE_FIELD_COUNT, DENKEN1_NATIVE_PARTS, DENKEN1_NATIVE_QUESTIONS, denken1NativeSubjectPath } from "@/lib/denken1/native";
 
-const searchMetadata = formatExamSearchMetadata(
-  "電験一種", DENKEN1_PUBLISHED_ORIGINAL_COUNT,
-  [...DENKEN1_PRIMARY_QUESTIONS.map(q => q.year), ...DENKEN1_NATIVE_QUESTIONS.map(q => q.year)],
+const years = examCoverageYears(
+  ALL_DENKEN1_QUESTIONS.filter(isPracticeReadyQuestion), DENKEN1_NATIVE_QUESTIONS.map(q => q.year),
 );
+const searchMetadata = formatExamSearchMetadata("電験一種", DENKEN1_PUBLISHED_ORIGINAL_COUNT, years);
 export const metadata: Metadata = {
   ...withCanonicalSocialMetadata({ ...searchMetadata, alternates: { canonical: "/denken1" } }),
   title: { absolute: searchMetadata.title },
@@ -37,6 +39,7 @@ export default function Denken1Page() {
       <TsuginoWelcome href={referralPracticeHref(DENKEN1_PRIMARY_QUESTIONS, "/denken1")} qualification="電験一種" />
       <div className="mb-6"><Link href="/qualifications" className="text-sm font-medium text-primary hover:underline">← 資格一覧へ戻る</Link></div>
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">電験一種 一次試験の過去問</h1>
+      <p className="mt-2 font-medium">{examYearCoverageLabel(years)}</p>
       <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
         令和8年度（2026/08/30実施）の一次試験から、理論2原問と電力・機械・法規の各1原問を収録しています。
         原問の空欄(1)〜(5)を1問ずつ、公式の解答群(イ)〜(ヨ)の15肢から選ぶ形式で、全{total}空欄に全肢の解説があります。

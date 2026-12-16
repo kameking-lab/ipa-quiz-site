@@ -17,6 +17,7 @@ export interface PracticePeriod {
 interface Props {
   periods: readonly [PracticePeriod, ...PracticePeriod[]];
   originalCount: number;
+  yearCoverage?: string;
   schedule?: ReactNode;
 }
 
@@ -37,7 +38,7 @@ function landingPath(year: number, season: string) {
   return `/denken3?year=${year}&season=${season}`;
 }
 
-export function Denken3Practice({ periods, originalCount, selected, schedule }: Props & { selected: PracticePeriod }) {
+export function Denken3Practice({ periods, originalCount, yearCoverage, selected, schedule }: Props & { selected: PracticePeriod }) {
   const { year, season, examDate, referralPractice, subjects } = selected;
   const period = `${year}年度 ${season === "first" ? "上期" : "下期"}`;
 
@@ -47,6 +48,7 @@ export function Denken3Practice({ periods, originalCount, selected, schedule }: 
       <Link href="/qualifications" className="text-sm font-medium text-primary hover:underline">← 資格一覧へ戻る</Link>
     </div>
     <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">電験三種の過去問</h1>
+    {yearCoverage && <p className="mt-2 font-medium">{yearCoverage}</p>}
     <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
       理論・電力・機械・法規の過去問を{originalCount}原問収録しています。
     </p>

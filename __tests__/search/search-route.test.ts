@@ -41,6 +41,20 @@ describe("GET /api/search/questions — バリデーション (400)", () => {
 });
 
 describe("GET /api/search/questions — 正常系 (200) とレスポンス形状", () => {
+  it("5,000件目より後へのページ移動も受け付ける", async () => {
+    const res = await GET(get("?exam=ap&offset=5040&limit=60"));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ offset: 5040 });
+  });
+
+  it("英検5級の2025年度第3回を検索できる", async () => {
+    const res = await GET(get("?exam=eiken5&year=2025&season=round3&limit=1"));
+    expect(res.status).toBe(200);
+    const body: SearchResponse = await res.json();
+    expect(body.total).toBeGreaterThan(0);
+    expect(body.hits[0]).toMatchObject({ exam: "eiken5", year: 2025, season: "round3" });
+  });
+
   it("第一種衛生管理者の4月公表分の件数を3年分集計する", async () => {
     const unfiltered = await GET(get("?exam=eisei1&limit=1"));
     const all: SearchResponse = await unfiltered.json();

@@ -59,6 +59,7 @@ import { ExamPastQuestionGuide } from "@/components/exam/ExamPastQuestionGuide";
 import { ExamCbtFaq } from "@/components/exam/ExamCbtGuide";
 import { isExamEntryCode } from "@/lib/seo/exam-entry";
 import { examSearchMetadata } from "@/lib/seo/exam-search-metadata";
+import { examCoverageYears, examYearCoverageLabel } from "@/lib/seo/exam-year-coverage";
 import { EXAM_TOP_GUIDES, getExamTopGuide } from "@/lib/seo/exam-top-guide";
 import { KanriCoverageNote } from "@/components/exam/KanriCoverageNote";
 import { Tsushin1CoverageNote } from "@/components/exam/Tsushin1CoverageNote";
@@ -147,6 +148,7 @@ export default async function ExamTopPage({
   if (!getAvailableExams().includes(exam as ExamCode)) notFound();
   const code = exam as ExamCode;
   const questions = code === "ip" ? getIpPracticeQuestions() : getQuestionsByExamStrict(code);
+  const yearCoverage = examYearCoverageLabel(examCoverageYears(questions));
   const hasStudyGuide = Boolean(EXAM_TOP_GUIDES[code]);
   const showPractice = !getExamTopGuide(code) || questions.length > 0;
   const videos = [
@@ -267,6 +269,7 @@ export default async function ExamTopPage({
                 <span className="block text-balance break-keep">{name}{code === "junkango-kansai" && "（関西広域連合）"}</span>{" "}
                 <span className="mt-1 block text-lg">{!showPractice ? "試験ガイド" : code === "literas" ? "公式例題・解説" : "過去問・解説"}</span>
               </h1>
+              {yearCoverage && <p className="mt-2 text-[13px] font-medium">{yearCoverage}</p>}
               <p className="mt-2 text-[13px] leading-relaxed">{showPractice
                 ? `${years[0]?.label ?? ""} ／ 収録${publishedOriginalCount.toLocaleString("ja-JP")}問。${hasStudyGuide ? "演習は" : "登録なしで"}1日${PLAN_OFFER.freeDaily}問まで無料。`
                 : "現在、このページで公開している演習問題はありません。"}</p>
@@ -351,7 +354,7 @@ export default async function ExamTopPage({
             <Badge variant="outline">{categories.length} 分野</Badge>
           </div>}
           {code === "fp1" && <p className="mt-3 text-sm">
-            <Link href="/fp1/applied/202605" className="inline-flex min-h-[44px] items-center text-primary underline">2026年5月 学科応用編の問題一覧を見る（問51〜65・15原問・62回答欄）</Link>
+            <Link href="/fp1/applied" className="inline-flex min-h-[44px] items-center text-primary underline">学科応用編の問題と模範解答を見る</Link>
           </p>}
           {code === "sharoushi" && <p className="mt-3 text-sm"><Link href="/sharoushi/sentaku" className="inline-flex min-h-[44px] items-center text-primary underline">選択式の問題一覧（{PUBLISHED_SENTAKU.length}原問・{PUBLISHED_SENTAKU.length * 5}空欄）</Link></p>}
         </header>

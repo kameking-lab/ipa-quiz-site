@@ -7,15 +7,22 @@ import { referralPracticeHref } from "@/lib/questions/referral-practice";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
-import { SECONDARY_QUESTIONS } from "@/lib/denken2/secondary";
+import { SECONDARY_QUESTIONS, SECONDARY_YEARS } from "@/lib/denken2/secondary";
 import { DENKEN2_QUESTIONS } from "@/data/questions/denken2";
 import { ExamYearArchiveLinks } from "@/components/seo/ExamYearArchiveLinks";
 import type { Session } from "@/lib/questions/types";
 import { NATIVE_QUESTIONS, getNativeEdition, getNativeSubjectQuestions, nativeSubjectPath } from "@/lib/denken2/native";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { examCoverageYears, examYearCoverageLabel } from "@/lib/seo/exam-year-coverage";
+
+const years = examCoverageYears(
+  DENKEN2_QUESTIONS.filter(isPracticeReadyQuestion),
+  [...NATIVE_QUESTIONS, ...SECONDARY_QUESTIONS].map(q => q.year),
+);
 
 const searchMetadata = {
   title: "電験二種（第二種電気主任技術者）過去問｜一次・二次の問題と解説",
-  description: `電験二種の令和8年度一次試験は理論・電力・機械・法規の30原問。科目ごとに問題と図を開き、空欄の正答と解説を確認できます。二次試験は${SECONDARY_QUESTIONS.length}原問の公式標準解答と記述の解説を掲載しています。`,
+  description: `電験二種の過去問を${years.length}年度分収録。一次は理論・電力・機械・法規の正答と解説、二次は${SECONDARY_QUESTIONS.length}原問の公式標準解答と記述の解説を掲載しています。問題の図や数式も確認できます。`,
 };
 const socialMetadata = withCanonicalSocialMetadata({
   ...searchMetadata,
@@ -27,7 +34,7 @@ export const metadata: Metadata = { ...socialMetadata, title: { absolute: search
 const YEAR = 2026;
 const SEASON = "primary";
 const RETURN_TO = "/denken2";
-const HISTORICAL_NATIVE_YEARS = [...new Set(NATIVE_QUESTIONS.filter(q => q.year < 2025).map(q => q.year))]
+const OTHER_NATIVE_YEARS = [...new Set(NATIVE_QUESTIONS.filter(q => q.year !== 2025 && q.year !== YEAR).map(q => q.year))]
   .sort((a, b) => b - a);
 const NATIVE_SUBJECT_NAMES = { theory: "理論", power: "電力", machine: "機械", law: "法規" } as const;
 
@@ -53,6 +60,7 @@ export default function Denken2Page() {
         <Link href="/qualifications" className="text-sm font-medium text-primary hover:underline">← 資格一覧へ戻る</Link>
       </div>
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">電験二種 一次・二次試験の過去問</h1>
+      <p className="mt-2 font-medium">{examYearCoverageLabel(years)}</p>
       <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
         令和8年度（{examDate ? examDate.replaceAll("-", "/") : "2026/08/30"}実施）の一次試験から、電力・法規の14原問・70空欄と、理論・機械の16原問・85回答欄を収録しています。計{originalCount2026}原問です。
         電力・法規は空欄ごとの演習、理論・機械は原問単位の演習で、公式問題の図・数式・正答を確認できます。
@@ -96,7 +104,7 @@ export default function Denken2Page() {
         </div>
       </section>
       <section aria-labelledby="denken2-secondary" className="mt-8 rounded-2xl border border-primary/30 bg-card p-5 sm:p-6">
-        <h2 id="denken2-secondary" className="text-xl font-bold">二次試験 2025・2024年度</h2>
+        <h2 id="denken2-secondary" className="text-xl font-bold">二次試験 {SECONDARY_YEARS.join("・")}年度</h2>
         <p className="mt-3 leading-7 text-muted-foreground">電力・管理各6問、機械・制御各4問、計{SECONDARY_QUESTIONS.length}原問。図・波形を含む公式標準解答と全小問の解説を読み、記述式の解答を練習できます。</p>
         <Link href="/denken2/secondary" className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40">二次試験の全{SECONDARY_QUESTIONS.length}問を見る<ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
       </section>
@@ -135,9 +143,9 @@ export default function Denken2Page() {
         </div>
       </section>
       <section aria-labelledby="denken2-native-history" className="mt-9">
-        <h2 id="denken2-native-history" className="text-xl font-bold">2021〜2024年度 一次試験の原問を解く</h2>
+        <h2 id="denken2-native-history" className="text-xl font-bold">一次試験の原問を年度・科目から選ぶ</h2>
         <ul className="mt-4 space-y-3">
-          {HISTORICAL_NATIVE_YEARS.map(year => (
+          {OTHER_NATIVE_YEARS.map(year => (
             <li key={year} className="flex flex-wrap items-center gap-x-4">
               <span className="font-bold">{year}年度</span>
               {(Object.keys(NATIVE_SUBJECT_NAMES) as Array<keyof typeof NATIVE_SUBJECT_NAMES>).map(subject => {

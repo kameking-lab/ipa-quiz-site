@@ -44,6 +44,7 @@ import type { ExamCode } from "@/lib/questions/types";
 
 
 import { getQuestionsByExamStrict, groupByYearSeason } from "@/lib/seo/exam-meta";
+import { kishoQuestionCounts } from "@/lib/seo/kisho-practical";
 
 /**
  * トップページの「分野から選ぶ」ディレクトリ。
@@ -406,7 +407,7 @@ const OTHER_CARDS: readonly OtherCardDef[] = [
   {"code": "kenchikushi2", "name": "二級建築士", "sub": "2024年の建築計画と2025・2026年の全学科", "domain": "construction"},
   {"code": "mokuzo-kenchikushi", "name": "木造建築士（学科）", "sub": "2025・2026年各100問、2024年建築計画25問", "domain": "construction"},
   { code: "kenchikushi1", name: "一級建築士", sub: "学科・設計製図", domain: "construction" },
-  { code: "kisho", name: "気象予報士", sub: "第65・66回 学科60問・実技18問", domain: "safety" },
+  { code: "kisho", name: "気象予報士", sub: "学科の過去問と解説・実技の公式解答例", domain: "safety" },
   { code: "jken-katsuyo3", name: "J検 情報活用3級", sub: "令和8年度前期・令和7年度後期", domain: "it" },
   { code: "jken-katsuyo2", name: "J検 情報活用2級", sub: "令和8年度前期・令和7年度後期", domain: "it" },
   { code: "jken-katsuyo1", name: "J検 情報活用1級", sub: "令和8年度前期・令和7年度後期", domain: "it" },
@@ -573,16 +574,18 @@ const OTHER_CARDS: readonly OtherCardDef[] = [
 ];
 
 function otherItem(def: OtherCardDef): HomeDirectoryItem {
-  const practical = def.code === "fp2" ? fp2PracticalCount() : def.code === "fp3" ? fp3PracticalCount() : 0;
+  const kisho = def.code === "kisho" ? kishoQuestionCounts(getQuestionsByExamStrict(def.code)) : undefined;
+  const regular = kisho?.academic ?? examQuestionCount(def.code);
+  const practical = kisho?.practical ?? (def.code === "fp2" ? fp2PracticalCount() : def.code === "fp3" ? fp3PracticalCount() : 0);
   return {
     key: def.code,
     historyPrefixes: historyPrefixes(def.code),
     href: `/${def.code}`,
     name: def.name,
     sub: def.sub,
-    questionCount: examQuestionCount(def.code) + practical + (def.code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0),
+    questionCount: regular + practical + (def.code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0),
     periodLabel: `${examPeriodCount(def.code)}期分`,
-    extra: def.code === "chusho-kigyo-shindanshi" ? "465原問・504設問" : def.code === "sharoushi" ? `択一式${examQuestionCount(def.code)}原問・選択式${PUBLISHED_SENTAKU.length}原問` : practical > 0 ? `学科${examQuestionCount(def.code)}問・実技${practical}問` : undefined,
+    extra: def.code === "chusho-kigyo-shindanshi" ? "465原問・504設問" : def.code === "sharoushi" ? `択一式${regular}原問・選択式${PUBLISHED_SENTAKU.length}原問` : practical > 0 ? `学科${regular}問・実技${practical}問` : undefined,
   };
 }
 
