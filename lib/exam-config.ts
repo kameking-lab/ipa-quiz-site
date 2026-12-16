@@ -3532,7 +3532,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         "annual"
 
     ],
-    "yearRange": { start: 2024, end: 2025 }
+    "yearRange": { start: 2021, end: 2025 }
 },
   "keiryoshi-nodo": {
     "code": "keiryoshi-nodo",
@@ -3619,7 +3619,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         "annual"
 
     ],
-    "yearRange": { start: 2024, end: 2025 }
+    "yearRange": { start: 2021, end: 2025 }
 },
   "keiryoshi-soon": {
     "code": "keiryoshi-soon",
@@ -3706,7 +3706,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         "annual"
 
     ],
-    "yearRange": { start: 2024, end: 2025 }
+    "yearRange": { start: 2021, end: 2025 }
 },
   kenki2: {
 
@@ -4165,7 +4165,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     { session: "shokumotsu-old2", urlSlug: "shokumotsu-old2", expectedQuestions: 11, label: "旧2級・筆記", categories: ["食品と栄養", "調理", "食品衛生", "食事計画"] },
     ],
     seasons: ["early", "late", "annual",],
-    yearRange: { start: 2024, end: 2025 },
+    yearRange: { start: 2021, end: 2025 },
   },
   "zenkou-pc": {
     code: "zenkou-pc",
@@ -4675,7 +4675,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
       categories: ["畜産・育種", "飼養管理", "畜産行政・統計", "飼料・栄養", "食品・加工", "家畜生理・繁殖", "衛生・防疫"],
     }],
     seasons: ["annual"],
-    yearRange: { start: 2025, end: 2026 },
+    yearRange: { start: 2022, end: 2026 },
   },
   "shokuhin-eisei-kanshiin": {
     code: "shokuhin-eisei-kanshiin", nameFull: "食品衛生監視員採用試験", urlSlug: "shokuhin-eisei-kanshiin", level: "advanced",

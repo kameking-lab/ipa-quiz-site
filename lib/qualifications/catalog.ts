@@ -72,9 +72,9 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.maff.go.jp/j/joinus/recruit/2tikusan/zooexam.html",
     officialReuseTermsUrl: "https://www.maff.go.jp/j/use/link.html",
     status: "live",
-    reuseSummary: "農林水産省の公共データ利用規約に基づき、2025・2026年度の専門試験（多肢選択式）96問を出典・改題の表示と全肢解説付きで収録。",
+    reuseSummary: "2022〜2026年度の専門試験（多肢選択式）246問を全肢解説付きで収録。",
     attributionTemplate: "出典：農林水産省「畜産系技術職員採用試験 専門試験（多肢選択式）」をWeb演習用に改題。解説は過去問AIが作成。",
-    remainingWork: ["2025年度 No.5・49、2026年度 No.22・36の正答根拠の確認", "過年度分の照合と全肢解説"],
+    remainingWork: ["2025年度 No.5・49、2026年度 No.22・36の正答根拠の確認"],
   },
   {"slug": "eikenp2", "examCode": "eikenp2", "shortName": "英検準2級", "fullName": "実用英語技能検定 準2級", "domain": "personal-services", "administrator": "公益財団法人日本英語検定協会", "officialQuestionsUrl": "https://www.eiken.or.jp/eiken/exam/grade_p2/", "officialReuseTermsUrl": "https://www.eiken.or.jp/eiken/exam/grade_p2/", "status": "live", "reuseSummary": "英検準2級の2026年度第2回・第1回と2025年度第3回、計183問を収録。各回の読解29問・記述2問・リスニング30問を公式問題・正答・音源と独自解説で学べます。", "attributionTemplate": "出典：公益財団法人日本英語検定協会。解説は過去問AIの独自作成。", "remainingWork": []},
   {"slug": "zensho-calc-1", "examCode": "zensho-calc-1", "shortName": "全商ビジネス計算実務検定 1級", "fullName": "全商ビジネス計算実務検定 1級", "domain": "accounting", "administrator": "全国商業高等学校協会", "officialQuestionsUrl": "https://zensho.or.jp/examination/pastexams/calculating/", "officialReuseTermsUrl": "https://zensho.or.jp/examination/pastexams/calculating/", "status": "live", "reuseSummary": "第153回の1級普通計算部門から乗算・除算・見取算30問と公式解答を収録。", "remainingWork": []},
@@ -763,9 +763,9 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     remainingWork: [],
 
 },
-  {"slug":"keiryoshi","examCode":"keiryoshi","shortName":"一般計量士","fullName":"一般計量士","domain":"construction","administrator":"経済産業省","officialQuestionsUrl":"https://www.meti.go.jp/policy/economy/hyojun/techno_infra/23_kakomon.html","officialReuseTermsUrl":"https://www.meti.go.jp/main/rules.html","status":"live","reuseSummary":"第76回（令和7年実施）100問、第75回（令和6年実施）97問を演習できます。第75回の3問は確認中です。出題時点の法令・基準に基づく全肢解説付き。","remainingWork":["第75回の3問は確認中"]},
-  {"slug":"keiryoshi-nodo","examCode":"keiryoshi-nodo","shortName":"環境計量士（濃度関係）","fullName":"環境計量士（濃度関係）","domain":"construction","administrator":"経済産業省","officialQuestionsUrl":"https://www.meti.go.jp/policy/economy/hyojun/techno_infra/23_kakomon.html","officialReuseTermsUrl":"https://www.meti.go.jp/main/rules.html","status":"live","reuseSummary":"第76回（令和7年実施）100問、第75回（令和6年実施）98問を演習できます。第75回の2問は確認中です。出題時点の法令・基準に基づく全肢解説付き。","remainingWork":["第75回の2問は確認中"]},
-  {"slug":"keiryoshi-soon","examCode":"keiryoshi-soon","shortName":"環境計量士（騒音・振動関係）","fullName":"環境計量士（騒音・振動関係）","domain":"construction","administrator":"経済産業省","officialQuestionsUrl":"https://www.meti.go.jp/policy/economy/hyojun/techno_infra/23_kakomon.html","officialReuseTermsUrl":"https://www.meti.go.jp/main/rules.html","status":"live","reuseSummary":"第76回（令和7年実施）100問、第75回（令和6年実施）98問を演習できます。第75回の2問は確認中です。出題時点の法令・基準に基づく全肢解説付き。","remainingWork":["第75回の2問は確認中"]},
+  {"slug":"keiryoshi","examCode":"keiryoshi","shortName":"一般計量士","fullName":"一般計量士","domain":"construction","administrator":"経済産業省","officialQuestionsUrl":"https://www.meti.go.jp/policy/economy/hyojun/techno_infra/23_kakomon.html","officialReuseTermsUrl":"https://www.meti.go.jp/main/rules.html","status":"live","reuseSummary":"第76回（令和7年実施）100問、第75回（令和6年実施）97問を演習できます。第75回の3問は確認中です。出題時点の法令・基準に基づく全肢解説付き。第72・74回の計量関係法規と第73回の計量管理概論も収録。","remainingWork":["第75回の3問は確認中"]},
+  {"slug":"keiryoshi-nodo","examCode":"keiryoshi-nodo","shortName":"環境計量士（濃度関係）","fullName":"環境計量士（濃度関係）","domain":"construction","administrator":"経済産業省","officialQuestionsUrl":"https://www.meti.go.jp/policy/economy/hyojun/techno_infra/23_kakomon.html","officialReuseTermsUrl":"https://www.meti.go.jp/main/rules.html","status":"live","reuseSummary":"第76回（令和7年実施）100問、第75回（令和6年実施）98問を演習できます。第75回の2問は確認中です。出題時点の法令・基準に基づく全肢解説付き。第72・74回の計量関係法規と第73回の計量管理概論も収録。","remainingWork":["第75回の2問は確認中"]},
+  {"slug":"keiryoshi-soon","examCode":"keiryoshi-soon","shortName":"環境計量士（騒音・振動関係）","fullName":"環境計量士（騒音・振動関係）","domain":"construction","administrator":"経済産業省","officialQuestionsUrl":"https://www.meti.go.jp/policy/economy/hyojun/techno_infra/23_kakomon.html","officialReuseTermsUrl":"https://www.meti.go.jp/main/rules.html","status":"live","reuseSummary":"第76回（令和7年実施）100問、第75回（令和6年実施）98問を演習できます。第75回の2問は確認中です。出題時点の法令・基準に基づく全肢解説付き。第72・74回の計量関係法規、第73回の計量管理概論と騒音・振動関係の専門科目も収録。","remainingWork":["第75回の2問は確認中"]},
   {
 
     slug: "kanteishi", examCode: "kanteishi", shortName: "不動産鑑定士", fullName: "不動産鑑定士試験（短答式）",
@@ -2129,7 +2129,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.katei-ed.or.jp/past.html",
     officialReuseTermsUrl: "https://www.katei-ed.or.jp/past.html",
     status: "live",
-    reuseSummary: "第61・62回の2級・準1級と第60回の旧3級・旧2級の筆記68大問を収録。公式の問題・正答と独自解説で学べます。",
+    reuseSummary: "第61・62回の2級・準1級、第59・60回の旧3級・旧2級、第53〜58回の旧2級の筆記問題を収録。公式の問題・正答と独自解説で学べます。",
     remainingWork: [],
   },
   {
