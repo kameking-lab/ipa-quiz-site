@@ -18,18 +18,18 @@ import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { LS_KEYS } from "@/lib/storage/keys";
 import { extractRecentlyViewedIds } from "@/lib/search/recently-viewed";
 import { MAX_EXPLICIT_POOL_IDS } from "@/lib/questions/explicit-pool";
-import type {
-  ExamCode,
-  QuestionPart,
-  Season,
-  Session,
-  Difficulty,
+import {
+  QUESTION_SEASONS,
+  type ExamCode,
+  type QuestionPart,
+  type Season,
+  type Session,
+  type Difficulty,
 } from "@/lib/questions/types";
 
 type SearchSort = "relevance" | "year_desc" | "category" | "random";
 
 const EXAM_OPTIONS = ALL_QUIZ_EXAM_CODES;
-const SEASON_OPTIONS: Season[] = ["spring", "autumn", "cbt", "published", "first", "second", "early", "may", "september", "january", "october", "late", "annual", "july", "primary", "kansai", "february", "june", "august", "march", "april", "round1", "round2"];
 const DIFFICULTY_OPTIONS: Difficulty[] = [1, 2, 3, 4, 5];
 const DEBOUNCE_MS = 300;
 
@@ -43,10 +43,11 @@ interface SearchHit {
   officialQuestionLabel?: string;
   displayQuestionLabel?: string;
   sourceEdition?: string;
+  href?: string;
   part?: QuestionPart;
   category: string;
   topicTags: string[];
-  difficulty: Difficulty;
+  difficulty?: Difficulty;
   snippet: string;
   score: number;
 }
@@ -76,6 +77,7 @@ interface ActiveQuery {
   difficulty: string;
   calculationOnly: boolean;
   sort: SearchSort;
+  offset: number;
 }
 
 export interface SearchHistoryEntry {
@@ -93,6 +95,7 @@ export interface SavedSearch {
 }
 
 function readFromParams(sp: Pick<URLSearchParams, "get">): ActiveQuery {
+  const offset = Number(sp.get("offset"));
   return {
     q: sp.get("q") ?? "",
     exam: (sp.get("exam") as ExamCode) ?? "",
@@ -102,6 +105,7 @@ function readFromParams(sp: Pick<URLSearchParams, "get">): ActiveQuery {
     difficulty: sp.get("difficulty") ?? "",
     calculationOnly: sp.get("calc") === "1",
     sort: (sp.get("sort") as SearchSort) ?? "relevance",
+    offset: Number.isSafeInteger(offset) && offset > 0 ? offset : 0,
   };
 }
 
@@ -115,6 +119,7 @@ function toParams(q: ActiveQuery): URLSearchParams {
   if (q.difficulty) sp.set("difficulty", q.difficulty);
   if (q.calculationOnly) sp.set("calc", "1");
   if (q.sort && q.sort !== "relevance") sp.set("sort", q.sort);
+  if (q.offset) sp.set("offset", String(q.offset));
   return sp;
 }
 
@@ -219,7 +224,7 @@ export function SearchClient() {
 
   const updateQuery = useCallback(
     (patch: Partial<ActiveQuery>) => {
-      const next: ActiveQuery = { ...query, ...patch };
+      const next: ActiveQuery = { ...query, offset: 0, ...patch };
       const sp = toParams(next);
       if (recentOnly) sp.set("recent", "1");
       const qs = sp.toString();
@@ -270,7 +275,10 @@ export function SearchClient() {
         <summary className="study-focus min-h-11 cursor-pointer py-3 text-sm font-medium">絞り込み</summary>
         <FacetPanel facets={result?.facets} query={query} onChange={updateQuery} />
       </details>
-      {showResults && <ResultsPanel loading={loading || (!resultIsCurrent && !error)} error={error} result={filteredHits} tokens={tokens} />}
+      {showResults && <ResultsPanel
+        loading={loading || (!resultIsCurrent && !error)} error={error} result={filteredHits} tokens={tokens}
+        onPageChange={recentOnly || query.sort === "random" ? undefined : offset => updateQuery({ offset })}
+      />}
     </div>
   );
 }
@@ -326,7 +334,7 @@ function FacetPanel({ facets, query, onChange }: FacetPanelProps) {
     .map(code => ({ key: code, name: examLabel(code), count: facets?.exam[code] ?? 0 }));
   const fields = [
     {key: "year", label: "年度", options: Object.entries(facets?.year ?? {}).sort((a,b) => Number(b[0])-Number(a[0])).map(([v,n]) => [v, v+"年", n])},
-    {key: "season", label: "実施回", options: SEASON_OPTIONS.filter(v => (facets?.season[v] ?? 0) > 0 || query.season === v).map(v => [v, v === "april" ? "4月公表" : seasonLabel(v), facets?.season[v] ?? 0])},
+    {key: "season", label: "実施回", options: QUESTION_SEASONS.filter(v => (facets?.season[v] ?? 0) > 0 || query.season === v).map(v => [v, v === "april" ? "4月公表" : seasonLabel(v), facets?.season[v] ?? 0])},
     {key: "category", label: "分野", options: Object.entries(facets?.category ?? {}).sort((a,b) => b[1]-a[1]).map(([v,n]) => [v,questionFormatCopy(v),n])},
     {key: "difficulty", label: "難度", options: DIFFICULTY_OPTIONS.filter(v => (facets?.difficulty[String(v)] ?? 0) > 0 || query.difficulty === String(v)).map(v => [String(v), "★".repeat(v), facets?.difficulty[String(v)] ?? 0])},
   ] as const;
@@ -354,9 +362,10 @@ interface ResultsPanelProps {
   error: string | null;
   result: SearchResponse | null;
   tokens: string[];
+  onPageChange?: (offset: number) => void;
 }
 
-function ResultsPanel({ loading, error, result, tokens }: ResultsPanelProps) {
+function ResultsPanel({ loading, error, result, tokens, onPageChange }: ResultsPanelProps) {
   if (error) {
     return (
       <section
@@ -426,17 +435,26 @@ function ResultsPanel({ loading, error, result, tokens }: ResultsPanelProps) {
         ))}
       </ul>
 
-      {result.total > result.hits.length && (
-        <p className="pt-2 text-center text-xs text-muted-foreground">
-          上位 {result.hits.length} 件を表示しています。条件を絞り込んでさらに精度を上げてください。
-        </p>
+      {onPageChange && (result.offset > 0 || result.total > result.limit) && (
+        <nav aria-label="検索結果のページ" className="flex justify-center gap-4">
+          {result.offset > 0 && (
+            <button type="button" className="study-link min-h-11" onClick={() => onPageChange(Math.max(0, result.offset - result.limit))}>
+              前の結果
+            </button>
+          )}
+          {result.offset + result.limit < result.total && (
+            <button type="button" className="study-link min-h-11" onClick={() => onPageChange(result.offset + result.limit)}>
+              次の結果
+            </button>
+          )}
+        </nav>
       )}
     </section>
   );
 }
 
 function ResultItem({ hit, tokens }: { hit: SearchHit; tokens: string[] }) {
-  const href = paperQuestionPath(hit);
+  const href = hit.href ?? paperQuestionPath(hit);
   return (
     <Link
       href={href}
@@ -451,7 +469,7 @@ function ResultItem({ hit, tokens }: { hit: SearchHit; tokens: string[] }) {
             <span className="text-[11px] font-medium text-muted-foreground">
               {hit.sourceEdition ?? formatYearSeason(hit.year, hit.season, hit.exam)} {hit.displayQuestionLabel ?? questionFormatCopy(hit.officialQuestionLabel ?? `問${hit.qNumber}`, { skillTestQuestionNumber: true })}
             </span>
-            <span className="text-[10px] text-muted-foreground">★{hit.difficulty}</span>
+            {hit.difficulty !== undefined && <span className="text-[10px] text-muted-foreground">★{hit.difficulty}</span>}
           </div>
           <p className="mt-2 text-sm text-foreground line-clamp-2">
             <HighlightedSnippet text={hit.snippet} tokens={tokens} />
