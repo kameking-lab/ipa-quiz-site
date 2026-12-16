@@ -5,6 +5,11 @@ import { KANRI_EIYOSHI_QUESTIONS } from "@/data/questions/kanri-eiyoshi";
 import eikenQuestions from "@/data/questions/eiken2/2026-session2.json";
 import naganoQuestions from "@/data/questions/kyoin-nagano/release-papers.json";
 import publicServicePapers from "@/data/questions/kokka-ippan-dai/additional-papers.json";
+import academicVeterinaryQuestions from "@/data/questions/juishi/2023-academic-selected.json";
+import firstClassAutoQuestions from "@/data/questions/jidosha-1-small-written/additional-papers.json";
+import chassisQuestions from "@/data/questions/jidosha-2-chassis/additional-papers.json";
+import motorcycleQuestions from "@/data/questions/jidosha-3-motorcycle/additional-papers.json";
+import electricalAutoQuestions from "@/data/questions/jidosha-electrical/additional-papers.json";
 import { isAcceptedAnswer } from "@/lib/questions/answers";
 import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionChoiceLabels } from "@/lib/questions/display";
 import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
@@ -16,6 +21,39 @@ import { buildQuestionJsonLd } from "@/lib/seo/question-jsonld";
 
 describe("printed choice labels", () => {
   const takken = TAKKEN_2025_QUESTIONS[0];
+
+  it("uses the printed 1–5 labels in both 75th veterinary academic booklets", () => {
+    const questions = academicVeterinaryQuestions as Question[];
+    expect(new Set(questions.map(q => q.session))).toEqual(new Set(["mondai-a", "mondai-b"]));
+    for (const question of questions) {
+      expect(questionChoiceLabels(question), question.id)
+        .toEqual({ ア: "1", イ: "2", ウ: "3", エ: "4", オ: "5" });
+    }
+  });
+
+  it.each([
+    ["一級小型（筆記）", firstClassAutoQuestions, 50],
+    ["二級シャシ", chassisQuestions, 30],
+    ["三級二輪", motorcycleQuestions, 30],
+    ["電気装置", electricalAutoQuestions, 40],
+  ] as const)("shows the printed numbers once in the March 2022 %s booklet", (_, paper, count) => {
+    const questions = (paper as Question[]).filter(q => q.year === 2021 && q.season === "second");
+    expect(questions).toHaveLength(count);
+    for (const question of questions) {
+      expect(questionChoiceLabels(question), question.id)
+        .toEqual({ ア: "(1)", イ: "(2)", ウ: "(3)", エ: "(4)" });
+      for (const text of Object.values(question.choices ?? {})) {
+        expect(text, question.id).not.toMatch(/^\([1-4]\) /);
+      }
+    }
+  });
+
+  it("keeps the gate name out of the clues displayed before electrical question 6", () => {
+    const q = electricalAutoQuestions.find(question => question.id === "jidosha-2021-second-electrical-q06")!;
+    expect(q.topicTags).toEqual(["論理回路の図記号"]);
+    expect(q.imageAltTexts).toHaveLength(1);
+    expect(q.imageAltTexts?.[0]).not.toMatch(/OR|論理和/);
+  });
 
   it("uses the verified booklet while keeping grades and saved choice keys", () => {
     expect(questionChoiceLabels(takken)).toEqual({ ア: "1", イ: "2", ウ: "3", エ: "4" });

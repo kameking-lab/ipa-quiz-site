@@ -333,7 +333,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
   {"slug": "gijutsushi1-kensetsu", "examCode": "gijutsushi1-kensetsu", "shortName": "技術士第一次試験（建設部門）", "fullName": "技術士第一次試験（建設部門）", "domain": "construction", "administrator": "日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "2021～2025年度の建設部門・専門科目を収録。", "remainingWork": []},
   {"slug": "building-cleaning-1", "examCode": "building-cleaning-1", "shortName": "ビルクリーニング技能検定1級", "fullName": "ビルクリーニング技能検定1級", "domain": "personal-services", "administrator": "全国ビルメンテナンス協会", "officialQuestionsUrl": "https://www.j-bma.or.jp/qualification-training/building-cleaning", "officialReuseTermsUrl": "https://www.j-bma.or.jp/qualification-training/building-cleaning", "status": "live", "reuseSummary": "2024・2025年度の学科試験を計100問収録。", "remainingWork": []},
   {"slug": "gijutsushi1-tekisei", "examCode": "gijutsushi1-tekisei", "shortName": "技術士第一次試験（適性科目）", "fullName": "技術士第一次試験（適性科目）", "domain": "construction", "administrator": "日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "令和3～7年度の適性科目を各15問、計75問収録。", "remainingWork": []},
-  {"slug": "juishi", "examCode": "juishi", "shortName": "獣医師国家試験", "fullName": "獣医師国家試験", "domain": "welfare", "administrator": "農林水産省", "officialQuestionsUrl": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/shiken.html", "officialReuseTermsUrl": "https://www.maff.go.jp/j/use/", "status": "live", "reuseSummary": "第73～75回の必須問題を各10問、第76・77回の必須問題と学説試験 問題A・Bを収録。", "remainingWork": []},
+  {"slug": "juishi", "examCode": "juishi", "shortName": "獣医師国家試験", "fullName": "獣医師国家試験", "domain": "welfare", "administrator": "農林水産省", "officialQuestionsUrl": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/shiken.html", "officialReuseTermsUrl": "https://www.maff.go.jp/j/use/", "status": "live", "reuseSummary": "第73〜77回の必須問題、第75〜77回の学説試験 問題A・Bを解説付きで収録。", "remainingWork": []},
   {
     slug: "dekyo-charge-3",
     examCode: "dekyo-charge-3",
@@ -2212,7 +2212,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.jaspa.or.jp/mechanic/past/", officialReuseTermsUrl: "", status: "live",
 
-    reuseSummary: "令和7年度第2回・令和6年度第2回の2回分、100原問を収録。公式問題・正答と全選択肢の解説、必要な原図を確認できます。法令は各試験日時点です。解説は独自作成です。",
+    reuseSummary: "令和3〜7年度の公式過去問を収録。令和3年度第2回は全50問を、公式正答・解説・必要な図版付きで演習できます。",
 
     attributionTemplate: "出典：日本自動車整備振興会連合会 自動車整備技能登録試験（問題・正答）。解説は過去問AI独自作成。",
 
@@ -2257,7 +2257,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.jaspa.or.jp/mechanic/past/", officialReuseTermsUrl: "", status: "live",
 
-    reuseSummary: "令和7年度第2回・令和6年度第2回の2回分、60原問を収録。公式問題・正答と全選択肢の解説、必要な原図を確認できます。法令は各試験日時点です。解説は独自作成です。",
+    reuseSummary: "令和3〜7年度の公式過去問を収録。令和3年度第2回は全30問を、公式正答・解説・必要な図版付きで演習できます。",
 
     attributionTemplate: "出典：日本自動車整備振興会連合会 自動車整備技能登録試験（問題・正答）。解説は過去問AI独自作成。",
 
@@ -2332,7 +2332,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.jaspa.or.jp/mechanic/past/", officialReuseTermsUrl: "", status: "live",
 
-    reuseSummary: "令和7年度第2回・令和6年度第2回の2回分、60原問を収録。公式問題・正答と全選択肢の解説、必要な原図を確認できます。法令は各試験日時点です。解説は独自作成です。",
+    reuseSummary: "令和3〜7年度の公式過去問を収録。令和3年度第2回は全30問を、公式正答・解説・必要な図版付きで演習できます。",
 
     attributionTemplate: "出典：日本自動車整備振興会連合会 自動車整備技能登録試験（問題・正答）。解説は過去問AI独自作成。",
 
@@ -2362,7 +2362,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.jaspa.or.jp/mechanic/past/", officialReuseTermsUrl: "", status: "live",
 
-    reuseSummary: "令和7年度第2回・令和6年度第2回の2回分、80原問を収録。公式問題・正答と全選択肢の解説、必要な原図を確認できます。法令は各試験日時点です。解説は独自作成です。",
+    reuseSummary: "令和3〜7年度の公式過去問を収録。令和3年度第2回は全40問を、公式正答・解説・必要な図版付きで演習できます。",
 
     attributionTemplate: "出典：日本自動車整備振興会連合会 自動車整備技能登録試験（問題・正答）。解説は過去問AI独自作成。",
 
@@ -3321,7 +3321,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
   {"slug":"hoshasen-2","examCode":"hoshasen-2","shortName":"第二種放射線取扱主任者","fullName":"第二種放射線取扱主任者","domain":"safety","administrator":"原子力安全技術センター","officialQuestionsUrl":"https://www.nustec.or.jp/syunin/syunin05.html","officialReuseTermsUrl":"https://www.nustec.or.jp/syunin/syunin05.html","status":"live","reuseSummary":"2025・2026年の原問を解答欄単位で演習。","remainingWork":[]},
   {"slug":"khk-kikai-kou","examCode":"khk-kikai-kou","shortName":"高圧ガス製造保安責任者 甲種機械","fullName":"高圧ガス製造保安責任者 甲種機械","domain":"safety","administrator":"高圧ガス保安協会","officialQuestionsUrl":"https://shiken.khk.or.jp/shiken.html","officialReuseTermsUrl":"https://shiken.khk.or.jp/shiken.html","status":"live","reuseSummary":"2024・2025年度80問。法令・保安管理技術は選択式、学識10問は公式解答例と見比べて自己採点します。記述答案は自動採点しません。","remainingWork":[]},
   {"slug":"khk-kikai-otsu","examCode":"khk-kikai-otsu","shortName":"高圧ガス製造保安責任者 乙種機械","fullName":"高圧ガス製造保安責任者 乙種機械","domain":"safety","administrator":"高圧ガス保安協会","officialQuestionsUrl":"https://shiken.khk.or.jp/shiken.html","officialReuseTermsUrl":"https://shiken.khk.or.jp/shiken.html","status":"live","reuseSummary":"2024・2025年度100問。公式正答・全肢解説・必要図を収録。","remainingWork":[]},
-  {"slug":"energy-kanri","examCode":"energy-kanri","shortName":"エネルギー管理士","fullName":"エネルギー管理士","domain":"electrical","administrator":"省エネルギーセンター","officialQuestionsUrl":"https://www.eccj.or.jp/mgr1/test_past/","officialReuseTermsUrl":"https://www.eccj.or.jp/mgr1/test_past/","status":"live","reuseSummary":"第46回の共通科目の一部と、第47・48回の問題を収録。","remainingWork":[]},
+  {"slug":"energy-kanri","examCode":"energy-kanri","shortName":"エネルギー管理士","fullName":"エネルギー管理士","domain":"electrical","administrator":"省エネルギーセンター","officialQuestionsUrl":"https://www.eccj.or.jp/mgr1/test_past/","officialReuseTermsUrl":"https://www.eccj.or.jp/mgr1/test_past/","status":"live","reuseSummary":"第44〜46回の共通科目と熱・電気分野の専門科目を部分収録。第47・48回の問題も解説付きで演習できます。","remainingWork":[]},
   {"slug":"reform-mgr","examCode":"reform-mgr","shortName":"マンションリフォームマネジャー","fullName":"マンションリフォームマネジャー","domain":"construction","administrator":"住宅リフォーム・紛争処理支援センター","officialQuestionsUrl":"https://www.chord.or.jp/","officialReuseTermsUrl":"https://www.chord.or.jp/","status":"live","reuseSummary":"2025・2026年度の学科100問を収録。設計製図試験は対象外。","remainingWork":[]},
   {"slug":"shohi-sodan","examCode":"shohi-sodan","shortName":"消費生活相談員","fullName":"消費生活相談員","domain":"legal","administrator":"国民生活センター","officialQuestionsUrl":"https://www.kokusen.go.jp/","officialReuseTermsUrl":"https://www.kokusen.go.jp/","status":"live","reuseSummary":"2021年度（一部）と2022〜2025年度のマークシートを収録。原問番号・小問番号は出典に表示します。","remainingWork":[]},
   {"slug":"biyoshi","examCode":"biyoshi","shortName":"美容師","fullName":"美容師","domain":"personal-services","administrator":"理容師美容師試験研修センター","officialQuestionsUrl":"https://www.rbc.or.jp/exam/past_question/","officialReuseTermsUrl":"https://www.rbc.or.jp/exam/past_question/","status":"live","reuseSummary":"2026年の第53回53問・第54回55問の計108問を収録し、過年度分を含めて全547問を演習できます。","remainingWork":[]},

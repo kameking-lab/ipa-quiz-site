@@ -2,8 +2,42 @@ import { describe, expect, it } from "vitest";
 import { ENERGY_KANRI_REGISTRATION as registration, scoreEnergyKanriItem } from "@/data/qualification-staging/energy-kanri";
 import official from "@/data/qualification-staging/energy-kanri/official-answers.json";
 import { QUESTIONS_BY_EXAM } from "@/data/questions";
+import additionalPapers from "@/data/questions/energy-kanri/additional-papers.json";
+import { questionPagePath } from "@/lib/seo/question-url";
 
 describe("エネルギー管理士の全件未公開登録と公式採点", () => {
+  it("年度補充分の解答欄をそれぞれ個別に演習できる", () => {
+    const published = QUESTIONS_BY_EXAM["energy-kanri"]!;
+    const addedIds = new Set(additionalPapers.map(q => q.id));
+    const added = published.filter(q => addedIds.has(q.id));
+    expect(added).toHaveLength(addedIds.size);
+    expect(new Set(added.map(questionPagePath)).size).toBe(addedIds.size);
+  });
+
+  it.each([
+    ["energy-kanri-2022-1-q01-s04", "エネルギーの使用の合理化等に関する基本方針を『基本方針』"],
+    ["energy-kanri-2023-1-q01-s03", "令和5年4月1日時点"],
+    ["energy-kanri-2024-1-q01-s04", "令和6年4月1日時点"],
+  ])("法規の単独出題に原問の共通指示を付ける (%s)", (id, definition) => {
+    const question = QUESTIONS_BY_EXAM["energy-kanri"]!.find(q => q.id === id);
+    const instructions = question?.originalContent?.sharedPassages?.[0];
+    expect(instructions?.label).toBe("問題1 共通指示");
+    expect(instructions?.text).toContain(definition);
+    expect(instructions?.text).toMatch(/施行規則.*『?則/);
+  });
+
+  it("2024年度問題4の抵抗記号を回路図と一致させる", () => {
+    const paper = QUESTIONS_BY_EXAM["energy-kanri"]!.filter(q => q.id.startsWith("energy-kanri-2024-5-q04-"));
+    expect(paper).toHaveLength(10);
+    const firstTwo = paper.filter(q => q.officialAnswerNumber === "1" || q.officialAnswerNumber === "2");
+    for (const question of firstTwo) {
+      expect(question.question).toContain("R_C");
+      expect(question.question).toContain("R_L");
+      expect(question.choices?.["ウ"]).toBe("R_C/(1＋jωCR_C)");
+      expect(question.explanation).not.toMatch(/꜀|ₗ/);
+    }
+  });
+
   it("batch1公開後: 全62原問842公式欄を重複なく登録し、各欄の公式配点を保持する", () => {
     expect(registration.publicAllowed).toBe(false);
     expect(registration.status).toBe("ready-to-ingest");

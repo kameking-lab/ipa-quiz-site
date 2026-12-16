@@ -9,7 +9,7 @@ describe("question source identity", () => {
   it("distinguishes every electrical/thermal answer slot in titles and headings", () => {
     const questions = ALL_QUESTIONS.filter(q => q.exam === "energy-kanri");
     expect(questions.filter(q => q.year === 2025 || q.year === 2026)).toHaveLength(837);
-    expect(questions.filter(q => q.year === 2024 && q.session === "kyotsu")).toHaveLength(40);
+    expect(questions.filter(q => q.year === 2024 && q.session === "kyotsu")).toHaveLength(41);
     for (const q of questions) {
       const field = q.topicTags.find(tag => tag === "電気分野" || tag === "熱分野");
       if (field) {
