@@ -40,7 +40,8 @@ describe("batch 1 complete public registry", () => {
         for (const question of (QUESTIONS_BY_EXAM[code as ExamCode] ?? []).filter(isPracticeReadyQuestion)) {
           if (question.type === "multiple-choice") expect(getChoiceKeys(question.choices).length, question.id).toBe(Object.keys(question.choices ?? {}).length);
           if (question.officialAnswerNumber !== undefined) expect(shuffleChoices(question), question.id).toBe(question);
-          if (code.startsWith("keiryoshi")) expect([2024, 2025]).toContain(question.year);
+          // 年度の補充で2021〜2023年度の公表問題を追加した。
+          if (code.startsWith("keiryoshi")) expect([2021, 2022, 2023, 2024, 2025]).toContain(question.year);
         }
       }
     }
