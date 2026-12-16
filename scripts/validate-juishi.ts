@@ -23,7 +23,7 @@ const schema = z
     examDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     publicationStatus: z.literal("staging"),
     publicAllowed: z.literal(false),
-    needsReview: z.literal(true),
+    needsReview: z.boolean(),
     type: z.literal("multiple-choice"),
     question: text,
     choices: five,
@@ -56,7 +56,7 @@ export const JUISHI_STAGING = [...y2025, ...y2024];
 const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 const SECTION_COUNTS = { hissu: 50, a: 80, b: 80 } as const;
 
-/** Kept out of the public registry: official answers include multi-answer and excluded items. */
+/** Validate the original transcription and review status independently of the public registry. */
 export function validateJuishiStaging(exams: readonly string[] = []): number {
   if (exams.length && !exams.includes("juishi")) return 0;
   if (manifest.publicAllowed !== false || manifest.publicationStatus !== "staging") {
@@ -69,6 +69,9 @@ export function validateJuishiStaging(exams: readonly string[] = []): number {
   const excludedIds = new Set(audit.excluded.map((item) => item.id));
   const seen = new Set<string>();
   for (const q of rows) {
+    if (!q.needsReview && (q.reviewNotes.uncertain.length || q.reviewNotes.concerns.length)) {
+      throw new Error(`${q.id}: unresolved review notes`);
+    }
     if (q.id !== `juishi-${q.round}-${q.section}-q${q.qNumber}`) throw new Error(`${q.id}: invalid id`);
     if (seen.has(q.id)) throw new Error(`${q.id}: duplicate id`);
     seen.add(q.id);
