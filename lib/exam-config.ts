@@ -599,7 +599,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 50, label: "2級 学科試験", categories: ["キャリア理論と能力開発", "相談実践と心理検査", "職業情報・職業倫理", "雇用・労働法令"] }],
     seasons: ["early", "late"], yearRange: { start: 2025, end: 2026 },
 },
-  "gijutsushi1-kensetsu": {"code": "gijutsushi1-kensetsu", "nameFull": "技術士第一次試験・建設部門", "urlSlug": "gijutsushi1-kensetsu", "level": "specialist", "sessions": [{"session": "senmon", "urlSlug": "senmon", "expectedQuestions": 35, "label": "専門科目（建設部門）", "categories": ["土質及び基礎", "鋼構造", "コンクリート", "河川・水理"]}], "seasons": ["annual"], "yearRange": { start: 2025, end: 2025 }},
+  "gijutsushi1-kensetsu": {"code": "gijutsushi1-kensetsu", "nameFull": "技術士第一次試験・建設部門", "urlSlug": "gijutsushi1-kensetsu", "level": "specialist", "sessions": [{"session": "senmon", "urlSlug": "senmon", "expectedQuestions": 35, "label": "専門科目（建設部門）", "categories": ["土質及び基礎", "鋼構造", "コンクリート", "河川・水理"]}], "seasons": ["annual"], "yearRange": { start: 2021, end: 2025 }},
   eikenp2: {"code": "eikenp2", "nameFull": "実用英語技能検定 準2級", "urlSlug": "eikenp2", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 61, "label": "一次試験（リーディング・ライティング・リスニング）", "categories": ["語句空所補充", "会話文空所補充", "長文空所補充", "長文内容一致", "Eメール", "英作文", "リスニング第1部", "リスニング第2部", "リスニング第3部"]}], "seasons": ["round1", "round2", "round3"], "yearRange": {"start": 2025, "end": 2026}},
   "zensho-calc-1": {
   "code": "zensho-calc-1",
@@ -918,7 +918,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
       {"session": "mondai-a", "urlSlug": "mondai-a", "expectedQuestions": 80, "label": "学説試験 問題A", "categories": ["免疫学", "公衆衛生学・食品衛生", "内科学", "動物衛生学", "外科学・麻酔", "家禽疾病学", "寄生虫学", "微生物学", "毒性学", "獣医事・法規", "生化学", "生理学", "産業動物臨床", "画像診断", "病理学", "発生学", "繁殖学・産科", "薬理学", "解剖学", "馬臨床"]},
       {"session": "mondai-b", "urlSlug": "mondai-b", "expectedQuestions": 80, "label": "学説試験 問題B", "categories": ["人獣共通感染症", "公衆衛生学・食品衛生", "内科学", "動物行動学", "動物衛生学", "外科学・麻酔", "実験動物学", "家禽疾病学", "寄生虫学", "毒性学", "獣医事・法規", "環境衛生", "産業動物臨床", "画像診断", "疫学", "病理学", "繁殖学・産科", "薬理学", "馬臨床", "魚病学"]},
     ],
-    seasons: ["annual"], yearRange: { start: 2025, end: 2025 },
+    seasons: ["annual"], yearRange: { start: 2021, end: 2025 },
   },
   "dekyo-charge-3": {
     code: "dekyo-charge-3",
@@ -2599,7 +2599,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     ],
 
-    seasons: ["annual"], yearRange: { start: 2025, end: 2026 },
+    seasons: ["annual"], yearRange: { start: 2023, end: 2026 },
 
 },
   "gas-hei": {
