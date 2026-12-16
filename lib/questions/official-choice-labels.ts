@@ -112,6 +112,13 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.jafp.or.jp/exam/mohan/files/g3_202505_qa.pdf": "fp3-academic",
   "https://www.jafp.or.jp/exam/mohan/files/g3_202605_qa.pdf": "fp3-academic",
 
+  // gijutsushi1-kensetsu
+  "https://www.engineer.or.jp/c_topics/009/attached/attach_9126_11.pdf": "circled-number",
+  "https://www.engineer.or.jp/c_topics/009/attached/attach_9917_11.pdf": "circled-number",
+
+  // gas-otsu
+  "https://www.jia-page.or.jp/files/user/doc/exam/q_otsu_r5.pdf": "parenthesized-number",
+
   // gijutsushi1-kiso
   "https://www.engineer.or.jp/c_topics/010/attached/attach_10606_1.pdf": "circled-number",
   "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf": "circled-number",
@@ -223,6 +230,12 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf": "parenthesized-number",
 
   // juishi
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-4.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-12.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-36.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-126.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-127.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-128.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-140.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-141.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-142.pdf": "number",
