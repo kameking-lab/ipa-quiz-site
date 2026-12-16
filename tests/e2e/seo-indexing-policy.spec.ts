@@ -93,8 +93,8 @@ test("every indexed Kisho practical URL serves its own question and search metad
     titles.add(metadata.title);
     descriptions.add(metadata.description);
   }
-  expect(titles.size).toBe(18);
-  expect(descriptions.size).toBe(18);
+  expect(titles.size).toBe(practical.size);
+  expect(descriptions.size).toBe(practical.size);
 });
 
 test("Kisho practical reader changes question URLs and restores drafts on return", async ({ page }) => {
