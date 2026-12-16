@@ -253,6 +253,7 @@ processedParts: string[];
 export type QuestionImageSizes = Record<string, { width: number; height: number }>;
 
 export interface Question {
+  frequency?: import("@/lib/frequency/display").FrequencyDisplay;
   answerImageUrls?: string[];
   answerImageAltTexts?: string[];
   id: string;
@@ -362,7 +363,7 @@ export interface Question {
 }
 
 
-export type QuizMode = "random" | "year" | "topic" | "review" | "unanswered" | "weakness";
+export type QuizMode = "random" | "year" | "topic" | "review" | "unanswered" | "weakness" | "frequent";
 
 
 export interface QuizFilter {

@@ -16,6 +16,8 @@ import type { PetLearningSubmission } from "@/lib/pet/client/learning-submission
 import type { NativeBGrade } from "@/lib/questions/types";
 import { gradeNativeB, serializeNativeBSelections, type NativeBSelections } from "@/lib/questions/native-b";
 import { NativeBAnswerInput, NativeBFeedback } from "./NativeBAnswer";
+import { FrequencyEvidence } from "@/components/frequency/QuestionFrequency";
+import { choiceFrequency } from "@/lib/frequency/display";
 import { QuestionChoiceExplanations } from "./QuestionChoiceExplanations";
 import { WhyWrongButton } from "./WhyWrongButton";
 import { QuestionAiFollowup } from "./QuestionAiFollowup";
@@ -290,6 +292,7 @@ function ScoredQuestionAnswerCard({
 
   const answered = native ? nativeBResult !== undefined : ordering ? orderedSelected !== undefined : numeric ? numericSelected !== undefined : multiSelect ? revealed && picked.length > 0 : selected !== undefined;
   const isCorrect = native ? nativeBResult?.isCorrect === true : ordering ? isOrderingAnswerCorrect(question!, orderedSelected ?? []) : numeric ? isNumericAnswerCorrect(question!, numericSelected ?? "") : multiSelect ? isCompleteSelectionCorrect(answerKey, picked, requiredSelections, question?.acceptedAnswerCombinations) : isAcceptedAnswer(answerKey, selected);
+  const frequency = answered && revealed ? question?.frequency : undefined;
   const selectionLabel = !answered ? undefined
     : ordering ? orderedSelected?.join("→")
     : numeric ? numericSelected
@@ -324,30 +327,35 @@ function ScoredQuestionAnswerCard({
         aria-label={multiSelect ? `選択肢（${requiredSelections}つ選ぶ。数字キー1〜9・0・Enter/スペースで選択・解除）` : "選択肢（矢印キーで移動、数字キー1〜9・0・Enter/スペースで選択）"}
         className="flex flex-col gap-2"
       >
-        {keys.map((key, idx) => (
-          <ChoiceButton
-            key={key}
-            choiceKey={key}
-            displayLabel={choiceDisplayLabel(question ?? exam, key)}
-            text={choices![key]!}
-            imageUrl={choiceImageUrls?.[key]}
-            imageInAnswer
-            imageAlt={choiceImageAlt(question ?? exam, key)}
-            imageExam={exam}
-            imageDimensions={imageSizes?.[choiceImageUrls?.[key] ?? ""]}
-            revealed={revealed}
-            selected={multiSelect ? picked.includes(key) : selected === key}
-            correct={isAcceptedAnswer(answerKey, key)}
-            disabled={revealed}
-            onClick={() => onSelect(key)}
-            shortcutIndex={idx < 10 ? (idx + 1) % 10 : null}
-            multiSelect={multiSelect}
-            paper
-            {...roving.getRadioProps(idx)}
-          />
-        ))}
+        {keys.map((key, idx) => {
+          const evidence = (!destinations || !question?.choiceExplanations?.[key]?.trim()) ? choiceFrequency(frequency, key) : undefined;
+          return (
+            <ChoiceButton
+              key={key}
+              choiceKey={key}
+              displayLabel={choiceDisplayLabel(question ?? exam, key)}
+              text={choices![key]!}
+              imageUrl={choiceImageUrls?.[key]}
+              imageInAnswer
+              imageAlt={choiceImageAlt(question ?? exam, key)}
+              imageExam={exam}
+              imageDimensions={imageSizes?.[choiceImageUrls?.[key] ?? ""]}
+              frequency={frequency && evidence ? { choice: evidence, years: frequency.years } : undefined}
+              revealed={revealed}
+              selected={multiSelect ? picked.includes(key) : selected === key}
+              correct={isAcceptedAnswer(answerKey, key)}
+              disabled={revealed}
+              onClick={() => onSelect(key)}
+              shortcutIndex={idx < 10 ? (idx + 1) % 10 : null}
+              multiSelect={multiSelect}
+              paper
+              {...roving.getRadioProps(idx)}
+            />
+          );
+        })}
       </div>}
 
+      {frequency && question && <FrequencyEvidence frequency={frequency} prompt={question.question} />}
       {!destinations && (!question || (question.type !== "descriptive" && question.type !== "essay")) && <QuestionWeakMark id={questionId} exam={exam} />}
       {native && revealed && !destinations && <NativeBFeedback data={question!.nativeB!} result={nativeBResult} />}
 
@@ -404,7 +412,7 @@ function ScoredQuestionAnswerCard({
         <QuestionPageExplanation destinations={destinations} questionId={questionId} exam={exam} answered={answered}
           reason={revealed ? undefined : reason} supplement={explanationSupplement}>
           {native && revealed && <NativeBFeedback data={question!.nativeB!} result={nativeBResult} />}
-          {question && <QuestionChoiceExplanations question={question} showChoiceText
+          {question && <QuestionChoiceExplanations question={question} showChoiceText frequency={frequency}
             incorrectSelections={answered && !isCorrect ? (multiSelect ? picked : selected ? [selected] : []) : undefined} />}
           {explanation}
           {revealed && <RikuTech2CylinderGuide questionId={questionId} revealed />}

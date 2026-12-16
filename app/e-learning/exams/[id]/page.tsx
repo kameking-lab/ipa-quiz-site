@@ -6,6 +6,7 @@ import Link from "@/components/navigation/SiteLink";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ExamStructuredData } from "@/components/exam-library/exam-structured-data";
+import { getLibraryQuestionFrequency } from "@/lib/frequency/library";
 import { ExamQuestionPlayer } from "@/components/exam-library/exam-question-player";
 import { ExamSourceNotes } from "@/components/exam-library/exam-source-notes";
 import { findExamEntry } from "@/lib/exam-library-catalog";
@@ -197,7 +198,11 @@ export default async function ExamPage({ params, searchParams }: ExamPageProps) 
         pdfUrl={examSourcePdfUrl(entry)}
         sourceMode={entry.sourceMode}
         indexUrl={entry.indexUrl}
-        questions={questions.map(questionForPlayer)}
+        questions={questions.map(question => {
+          const playerQuestion = questionForPlayer(question);
+          const frequency = getLibraryQuestionFrequency(entry.id, playerQuestion);
+          return frequency ? { ...playerQuestion, frequency } : playerQuestion;
+        })}
       />
 
       {videos.length > 0 && <div className="mt-6"><VideoExplanations videos={videos} /></div>}

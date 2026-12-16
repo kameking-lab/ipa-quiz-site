@@ -1,3 +1,6 @@
+import { frequencyRankingPath, frequentPracticePath } from "@/lib/frequency/config";
+import { getOrdinaryFrequencyMode } from "@/lib/frequency/pool";
+import { hasFrequencyRankingPage } from "@/lib/frequency/ranking";
 import { ExamQuestionLinks } from "@/components/seo/ExamQuestionLinks";
 import { getIpPracticeQuestions, IpYearPractice } from "@/components/exam/IpYearPractice";
 import { languageExamGuides, languageReviewTopics } from "@/lib/seo/language-exam-guides";
@@ -382,6 +385,22 @@ export default async function ExamTopPage({
         )}
 
         {code === "ip" && <IpYearPractice pool={questions} />}
+
+        {showPractice && getOrdinaryFrequencyMode(code) && (
+          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link href={frequentPracticePath(code)} prefetch={false}
+              className="study-focus inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 font-semibold text-primary-foreground">
+              頻出順に解く <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+            <p className="text-sm text-muted-foreground">収録した過去問で繰り返し問われた論点や記述をもとに並べます。</p>
+          </div>
+        )}
+        {showPractice && hasFrequencyRankingPage(code) && (
+          <Link href={frequencyRankingPath(code)} prefetch={false}
+            className="mb-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">
+            頻出論点・問題ランキング <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        )}
 
         {/* Browse tabs */}
         {showPractice && (isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={topicPages} /> : <section aria-label="問題を探す" className="mb-8">

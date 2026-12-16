@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { PracticeLoading } from "@/components/quiz/PracticeTransition";
 import { PracticeSessionTabs } from "@/components/quiz/PracticeSessionTabs";
@@ -8,8 +9,14 @@ import Link from "@/components/navigation/IntentLink";
 import { PACKED_POOL_SUFFIX, parseQuizPoolQuery, QUIZ_POOL_PATH, QUIZ_POOL_YEARS, quizPoolSources, quizPoolVariant, selectQuizPool, type QuizPoolIndex } from "@/lib/questions/quiz-pool-index";
 import { canonicalExamCode } from "@/lib/questions/exam-aliases";
 import { indexedTopicContinuation } from "@/lib/questions/question-topic-practice";
+import { requestedFrequentExam, SAFETY_FREQUENCY_EXAM } from "@/lib/frequency/config";
+import { safetyFrequencyHub, type LibraryFrequencyItem } from "@/lib/frequency/library-session";
 import type { Question } from "@/lib/questions/types";
 import { QuizSession } from "./QuizSession";
+
+const FrequentLibrary = dynamic(() => import("./FrequentLibrary").then(module => module.FrequentLibrary), {
+  loading: () => <PracticeLoading showSkeleton={false} />,
+});
 
 type QuizRenderer = typeof import("@/components/quiz/QuizPlayer").QuizPlayer;
 let loadedRenderer: QuizRenderer | undefined;
@@ -32,7 +39,8 @@ function PendingQuizRenderer() {
   return <PracticeLoading showSkeleton={false} />;
 }
 
-type Index = QuizPoolIndex | string[];
+type OrdinaryIndex = QuizPoolIndex | string[];
+type Index = OrdinaryIndex | { libraryItems: LibraryFrequencyItem[] };
 type IndexRequest = { promise: Promise<Index>; value?: Index };
 declare global {
   interface Window {
@@ -42,9 +50,9 @@ declare global {
 
 const poolUrl = (revision: string, pool: string) => `${QUIZ_POOL_PATH}/${revision}/${pool}`;
 
-function readIndex(revision: string, pool: string) {
+function readIndex(revision: string, pool: string): Promise<Index> {
   const url = poolUrl(revision, pool);
-  const requests = window.__quizPoolRequests ??= new Map();
+  const requests = window.__quizPoolRequests ??= new Map<string, IndexRequest>();
   const existing = requests.get(url);
   if (existing) return existing.promise;
   const compressed = typeof DecompressionStream === "function";
@@ -65,10 +73,10 @@ function readIndex(revision: string, pool: string) {
 }
 
 function readReadyIndexes(revision: string, pools: string[], variant: string) {
-  const ready = new Map<string, Index>();
+  const ready = new Map<string, OrdinaryIndex>();
   for (const pool of pools) {
     const value = window.__quizPoolRequests?.get(poolUrl(revision, pool + variant))?.value;
-    if (!value) return null;
+    if (!value || "libraryItems" in value) return null;
     ready.set(pool, value);
   }
   return ready;
@@ -80,7 +88,9 @@ function ObserveQuizUrl({ onChange }: { onChange: (search: string) => void }) {
   return null;
 }
 
-export function QuizFromUrl({ revision, billingGateEnabled }: { revision: string; billingGateEnabled: boolean }) {
+export function QuizFromUrl({ revision, billingGateEnabled, frequencyModes, strictContentGate = false }: {
+  revision: string; billingGateEnabled: boolean; frequencyModes: Readonly<Record<string, string>>; strictContentGate?: boolean;
+}) {
   const [search, setSearch] = useState<string | null>(null);
   const [renderer, setRenderer] = useState<QuizRenderer | null>(() => loadedRenderer ?? null);
   const [rendererError, setRendererError] = useState(false);
@@ -98,7 +108,10 @@ export function QuizFromUrl({ revision, billingGateEnabled }: { revision: string
   }, []);
   const query = new URLSearchParams(search ?? "");
   const question = query.get("question") ?? undefined;
-  query.delete("question");
+  const validFrequent = query.get("mode") === "frequent" ? requestedFrequentExam(query) : null;
+  const library = query.get("mode") === "frequent" && query.get("exam") === SAFETY_FREQUENCY_EXAM;
+  if (query.get("mode") !== "frequent" || validFrequent) query.delete("question");
+  else if (query.getAll("question").length > 1) query.set("invalid", "1");
   // Question-to-question movement updates the address bar without rebuilding the pool.
   const selection = query.toString();
   return (
@@ -107,25 +120,29 @@ export function QuizFromUrl({ revision, billingGateEnabled }: { revision: string
       {search === null ? <>
         <h1 className="sr-only">過去問演習</h1>
         <PracticeLoading showSkeleton={false} />
-      </> : <QuizSelection key={selection} selection={selection} question={question}
+      </> : library ? <LibrarySelection
+        key={selection} question={question} revision={revision} allowFeedback={!strictContentGate}
+        frequencyRevision={validFrequent ? frequencyModes[SAFETY_FREQUENCY_EXAM] : undefined} />
+      : <QuizSelection key={selection} selection={selection} question={question}
         Player={renderer ?? PendingQuizRenderer} rendererError={rendererError}
-        revision={revision} billingGateEnabled={billingGateEnabled} />}
+        revision={revision} billingGateEnabled={billingGateEnabled} frequencyModes={frequencyModes}
+        strictContentGate={strictContentGate} />}
     </>
   );
 }
 
-function QuizSelection({ selection, question, revision, billingGateEnabled, Player, rendererError }: {
-  selection: string; question?: string; revision: string; billingGateEnabled: boolean;
-  Player: QuizRenderer; rendererError: boolean;
+function QuizSelection({ selection, question, revision, billingGateEnabled, Player, rendererError, frequencyModes, strictContentGate }: {
+  selection: string; question?: string; revision: string; billingGateEnabled: boolean; strictContentGate: boolean;
+  Player: QuizRenderer; rendererError: boolean; frequencyModes: Readonly<Record<string, string>>;
 }) {
   const router = useRouter();
-  const query = useMemo(() => parseQuizPoolQuery(new URLSearchParams(selection)), [selection]);
+  const query = useMemo(() => parseQuizPoolQuery(new URLSearchParams(selection), frequencyModes), [selection, frequencyModes]);
   const pools = useMemo(() => quizPoolSources(query), [query]);
   const variant = useMemo(() => quizPoolVariant(new URLSearchParams(selection), query.exam, QUIZ_POOL_YEARS), [selection, query.exam]);
   const resolveTopic = useCallback(async (question: Question) => {
     // Reuse the cache from quiz selection; filtered indexes may omit other sittings.
     const index = await readIndex(revision, canonicalExamCode(question.exam));
-    return indexedTopicContinuation(question, Array.isArray(index) ? [] : index.rows);
+    return indexedTopicContinuation(question, Array.isArray(index) || "libraryItems" in index ? [] : index.rows);
   }, [revision]);
   const [result, setResult] = useState(() => {
     if (query.redirectHref || typeof window === "undefined") return null;
@@ -142,7 +159,11 @@ function QuizSelection({ selection, question, revision, billingGateEnabled, Play
     }
     if (result) return;
     let active = true;
-    void Promise.all(pools.map(async pool => [pool, await readIndex(revision, pool + variant)] as const)).then(entries => {
+    void Promise.all(pools.map(async pool => {
+      const index = await readIndex(revision, pool + variant);
+      if ("libraryItems" in index) throw new Error("404");
+      return [pool, index] as const;
+    })).then(entries => {
       if (active) setResult(selectQuizPool(query, new Map(entries)));
     }).catch((error: unknown) => {
       if (active) setFailed(error instanceof Error && error.message === "404" ? "reload" : "retry");
@@ -176,7 +197,9 @@ function QuizSelection({ selection, question, revision, billingGateEnabled, Play
           <QuizSession
             Player={Player}
             billingGateEnabled={billingGateEnabled}
+            strictContentGate={query.filter.mode === "frequent" && strictContentGate}
             poolIds={result.poolIds}
+            frequencyRevision={query.filter.mode === "frequent" ? frequencyModes[query.exam] : undefined}
             initialQuestionId={question}
             followQuestionUrl
             mode={query.filter.mode}
@@ -186,10 +209,36 @@ function QuizSelection({ selection, question, revision, billingGateEnabled, Play
             categoryById={result.categoryById}
             wrongOnly={query.wrongOnly}
             mockResultId={query.mockResultId}
-            resolveTopic={resolveTopic}
+            resolveTopic={query.filter.mode === "frequent" ? undefined : resolveTopic}
           />
         </>
       ) : <PracticeLoading showSkeleton={false} />}
     </>
   );
+}
+
+function LibrarySelection({ revision, question, frequencyRevision, allowFeedback }: {
+  revision: string; question?: string; frequencyRevision?: string; allowFeedback: boolean;
+}) {
+  const router = useRouter();
+  const [items, setItems] = useState<LibraryFrequencyItem[]>();
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!frequencyRevision) {
+      router.replace(safetyFrequencyHub);
+      return;
+    }
+    let active = true;
+    void readIndex(revision, SAFETY_FREQUENCY_EXAM + ".frequent").then(index => {
+      if (!("libraryItems" in index)) throw new Error("404");
+      if (active) setItems(index.libraryItems);
+    }).catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [frequencyRevision, revision, router]);
+
+  if (failed) return <p role="alert" className="p-6 text-center">
+    問題を読み込めませんでした。 <Link href={safetyFrequencyHub} className="study-link">資格トップに戻る</Link>
+  </p>;
+  return items && frequencyRevision ? <FrequentLibrary items={items} question={question}
+    revision={frequencyRevision} allowFeedback={allowFeedback} /> : <PracticeLoading showSkeleton={false} />;
 }

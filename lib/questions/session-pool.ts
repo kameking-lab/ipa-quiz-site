@@ -70,6 +70,6 @@ export function deriveSessionPool(
   if (mode === "random" || mode === "unanswered" || mode === "weakness") {
     shuffleInPlace(ids);
   }
-  // An annual sitting must include every available original in source order.
-  return mode === "year" ? ids : ids.slice(0, MAX_POOL);
+  // Annual sittings and frequency rankings retain every question in source order.
+  return mode === "year" || mode === "frequent" ? ids : ids.slice(0, MAX_POOL);
 }

@@ -1,3 +1,5 @@
+import { ChoiceFrequency } from "@/components/frequency/QuestionFrequency";
+import { choiceFrequency, type FrequencyDisplay } from "@/lib/frequency/display";
 import { getChoiceKeys, isAcceptedAnswer } from "@/lib/questions/answers";
 import { choiceDisplayLabel } from "@/lib/questions/display";
 import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
@@ -6,11 +8,12 @@ import { cn } from "@/lib/utils";
 import { QuestionBody } from "./QuestionBody";
 
 export function QuestionChoiceExplanations({
-  question, showChoiceText = false, incorrectSelections,
+  question, showChoiceText = false, incorrectSelections, frequency,
 }: {
   question: Question;
   showChoiceText?: boolean;
   incorrectSelections?: readonly string[];
+  frequency?: FrequencyDisplay;
 }) {
   const keys = getChoiceKeys(question.choices).filter(key => question.choiceExplanations?.[key]?.trim());
   if (keys.length === 0) return null;
@@ -22,6 +25,7 @@ export function QuestionChoiceExplanations({
         {keys.map(key => {
           const correct = isAcceptedAnswer(question.answer, key);
           const selected = !correct && !question.acceptedAnswerCombinations && incorrectSelections?.includes(key);
+          const evidence = choiceFrequency(frequency, key);
           const label = choiceDisplayLabel(question, key);
           return (
             <div key={key} data-selected-choice={selected || undefined} data-correct-choice={correct || undefined}
@@ -37,6 +41,7 @@ export function QuestionChoiceExplanations({
                   </h4>
                 )}
                 <QuestionBody text={displayQuestionExplanation(question, question.choiceExplanations?.[key])} linkReferences />
+                {frequency && evidence && <ChoiceFrequency choice={evidence} years={frequency.years} />}
               </dd>
             </div>
           );

@@ -8,9 +8,11 @@ vi.mock("@/app/billing/QuizResumeLinks", () => ({ QuizResumeLinks: () => null })
 vi.mock("@/app/billing/ManageSubscriptionButton", () => ({ ManageSubscriptionButton: () => null }));
 const capture = vi.fn().mockReturnValue({});
 const track = vi.hoisted(() => vi.fn());
+const trackDaily = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/analytics/events", () => ({ trackEvent: track }));
+vi.mock("@vercel/analytics", () => ({ track: trackDaily }));
 beforeEach(() => {
-  localStorage.clear(); sessionStorage.clear(); capture.mockClear(); track.mockClear();
+  localStorage.clear(); sessionStorage.clear(); capture.mockClear(); track.mockClear(); trackDaily.mockClear();
   history.replaceState({}, "", "/billing?utm_source=tsugino_shikaku&utm_content=fp3.hero");
   setPostHogClient({ capture } as unknown as PostHog);
 });
@@ -112,4 +114,65 @@ it("records the exam default when the learner switches back to the exam date", a
   expect(capture).toHaveBeenCalledWith("checkout_started", expect.objectContaining({
     default_plan: "exam", selected_renewal: "exam",
   }), expect.objectContaining({ send_instantly: true }));
+});
+
+vi.mock("@/lib/frequency/config", async original => ({
+  ...await original<typeof import("@/lib/frequency/config")>(),
+  FREQUENCY_PUBLIC: true,
+}));
+
+it("attributes the frequent-mode Checkout and confirmed purchase on both analytics services", async () => {
+  const returnTo = "/quiz?mode=frequent&exam=ap&question=ap-2025a-am-q1";
+  const fetcher = vi.fn(async (url: string) => url === "/api/billing/checkout"
+    ? Response.json({ url: "https://checkout.stripe.com/c/pay/fixture", orderId: "frequent-order" })
+    : Response.json({ billingModel: "subscription", entitled: true, expiresAt: null,
+      purchase: { id: "frequent-order", status: "paid", expiresAt: null, returnTo } }));
+  vi.stubGlobal("fetch", fetcher);
+  vi.stubGlobal("location", { ...window.location, replace: vi.fn() });
+  const form = render(<AutoCheckout terms="terms" today="2026-12-11" returnTo={returnTo} fallback="/billing"
+    examSignupsOpen={false} limitSource="trial_first_v1" />);
+  fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
+  fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+  await waitFor(() => expect(capture).toHaveBeenCalledWith("checkout_started",
+    expect.objectContaining({ source: "frequent", checkout_trigger: "plan_button" }), expect.anything()));
+  expect(track).toHaveBeenCalledWith({ name: "checkout_started", source: "frequent", plan: "monthly" });
+  expect(track).toHaveBeenCalledWith(expect.objectContaining({ name: "practice_paywall", step: "checkout", mode: "frequent" }));
+  expect(trackDaily).not.toHaveBeenCalledWith("checkout_started");
+  form.unmount();
+
+  const confirmation = render(<PurchaseStatus order="frequent-order" testMode={false} />);
+  await screen.findByText("購入が完了しました");
+  confirmation.unmount();
+  render(<PurchaseStatus order="frequent-order" testMode={false} />);
+  await screen.findByText("購入が完了しました");
+  const completed = { name: "checkout_completed", source: "frequent", plan: "monthly" };
+  expect(track.mock.calls.filter(([event]) => event.name === "checkout_completed")).toEqual([[completed]]);
+  expect(capture.mock.calls.filter(([name]) => name === "checkout_completed")).toEqual([[
+    "checkout_completed", expect.objectContaining({ source: "frequent", plan: "monthly" }), expect.anything(),
+  ]]);
+});
+
+it.each([false, true])("shares the daily analytics marker with a previous checkout (frequent=%s)", async firstFrequent => {
+  const returnTo = "/quiz?mode=frequent&exam=ap&question=ap-2025h-am-q1";
+  let checkout = 0;
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({
+    url: "https://checkout.stripe.com/c/pay/fixture", orderId: `order-${++checkout}`,
+  })));
+  const replace = vi.fn();
+  vi.stubGlobal("location", { ...window.location, replace });
+  const firstPath = firstFrequent ? returnTo : returnTo.replace("mode=frequent", "mode=random");
+  for (const [index, path] of [firstPath, returnTo].entries()) {
+    const view = render(<AutoCheckout terms="terms" today="2026-12-11" returnTo={path} fallback="/billing"
+      examSignupsOpen={false} />);
+    fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
+    fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+    await waitFor(() => expect(replace).toHaveBeenCalledTimes(index + 1));
+    view.unmount();
+  }
+  expect(trackDaily.mock.calls.filter(([name]) => name === "checkout_started"))
+    .toEqual(firstFrequent ? [] : [["checkout_started"]]);
+  expect(track.mock.calls.filter(([event]) => event.name === "checkout_started"))
+    .toEqual(firstFrequent ? [[{ name: "checkout_started", plan: "monthly", source: "frequent" }]] : []);
+  expect(capture.mock.calls.filter(([name]) => name === "checkout_started").map(([, event]) => event.source))
+    .toEqual([firstFrequent ? "frequent" : "plan_button", "frequent"]);
 });

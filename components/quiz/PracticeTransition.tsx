@@ -7,6 +7,7 @@ import { billingCard, billingSurface, billingTitle } from "@/components/billing/
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { QuestionSkeleton } from "./QuestionSkeleton";
 import { planStartHref, saveQuizReturn } from "@/lib/billing/quiz-return";
+import { trackEvent } from "@/lib/analytics/events";
 import { createTrialCheckoutHref } from "@/lib/billing/trial-checkout-client";
 import { SiteAnchor } from "@/components/navigation/SiteLink";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
@@ -58,6 +59,7 @@ interface DailyLimitProps {
   exam?: string | null;
   freeDaily?: number;
   sessionRemaining?: number;
+  mode?: "frequent";
   onUnlocked?: () => void;
   reserveViewport?: boolean;
   allowFeedback?: boolean;
@@ -69,7 +71,7 @@ export function PracticeDailyLimit(props: DailyLimitProps) {
   return <DailyLimitOffer key={props.exam} {...props} />;
 }
 
-function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, onUnlocked, sessionRemaining, allowFeedback = true, feedbackResumeHref, children }: DailyLimitProps) {
+function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, onUnlocked, sessionRemaining, mode, allowFeedback = true, feedbackResumeHref, children }: DailyLimitProps) {
   const free = Number.isFinite(freeDaily) && freeDaily > 0 ? freeDaily : PLAN_OFFER.freeDaily;
   const [snapshot] = useState(() => {
     const now = new Date();
@@ -176,24 +178,26 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
     measured.current = true;
     sendFunnelEvent("free_limit_reached", cohort);
     sendConversion("offer_viewed");
-    trackPaywall("view", native, exam);
+    trackPaywall("view", native, exam, mode);
+    if (mode) trackEvent({ name: "practice_limit_viewed", exam: exam ?? undefined, mode });
     posthogCapture("practice_limit_viewed", {
       freeDaily: free, platform: native ? "ios" : "web", exam_date_known: !!checkoutPlanDate, paywall_version: PRACTICE_PAYWALL_VERSION,
+      ...(mode ? { mode, exam } : {}),
       ...(!native ? { default_plan: LIMIT_DEFAULT_PLAN } : {}),
     });
-  }, [cohort, checkoutPlanDate, exam, free, native]);
+  }, [cohort, checkoutPlanDate, exam, free, mode, native]);
 
   function trackAction(event: MouseEvent<HTMLElement>) {
     const label = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-paywall-action]")?.dataset.paywallAction : null;
     const action = PAYWALL_ACTIONS.find(name => name === label);
     if (!action) return;
-    trackPaywall(action, native, exam);
+    trackPaywall(action, native, exam, mode);
   }
   const start = () => {
     if (!native) sendConversion("plan_clicked");
     sendFunnelEvent("paywall_plan_click", cohort);
     posthogCapture("practice_upgrade_clicked", {
-      source: "daily_limit", platform: native ? "ios" : "web", exam_date_known_at_view: !!checkoutPlanDate, exam_date_known: !!checkoutDate, paywall_version: PRACTICE_PAYWALL_VERSION,
+      source: "daily_limit", ...(mode ? { mode, exam } : {}), platform: native ? "ios" : "web", exam_date_known_at_view: !!checkoutPlanDate, exam_date_known: !!checkoutDate, paywall_version: PRACTICE_PAYWALL_VERSION,
       ...(!native ? { default_plan: LIMIT_DEFAULT_PLAN } : {}),
     });
     try { saveQuizReturn(window.sessionStorage, resumeHref); } catch { /* The link itself carries the return path. */ }

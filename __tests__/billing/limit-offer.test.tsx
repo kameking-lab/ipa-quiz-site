@@ -373,3 +373,11 @@ it("uses the published qualification for legacy question IDs and falls back to t
   expect(screen.getByText("受験日 1月12日")).toBeVisible();
   await act(async () => {});
 });
+
+it("counts the frequent-mode limit offer with its mode and keeps the return to the current question", () => {
+  const url = "/quiz?mode=frequent&exam=ap&question=ap-2025a-am-q1";
+  render(<PracticeDailyLimit exam="ap" resumeHref={url} mode="frequent" />);
+  expect(capture).toHaveBeenCalledWith("practice_limit_viewed", expect.objectContaining({ exam: "ap", mode: "frequent" }));
+  const link = screen.getByRole("link", { name: "月額プランで続きを解く" });
+  expect(new URL(link.getAttribute("href")!, window.location.origin).searchParams.get("returnTo")).toBe(url);
+});

@@ -109,5 +109,13 @@ export function shuffleChoices(q: Question): Question {
   const choiceImageUrls = q.choiceImageUrls
     ? Object.fromEntries(keys.map((key, index) => [key, q.choiceImageUrls![originalKeys[index]]]))
     : undefined;
-  return { ...q, choices: newChoices, answer: newAnswerKey, choiceExplanations, choiceImageUrls };
+  const frequency = q.frequency && !q.frequency.combination ? {
+    ...q.frequency,
+    choices: Object.fromEntries(keys.flatMap((key, index) => {
+      const evidence = q.frequency?.choices[originalKeys[index]];
+      return evidence ? [[key, evidence] as const] : [];
+    })),
+  } : q.frequency;
+  return { ...q, choices: newChoices, answer: newAnswerKey, choiceExplanations, choiceImageUrls,
+    ...(frequency ? { frequency } : {}) };
 }

@@ -15,6 +15,8 @@ import { createHash } from "node:crypto";
 import { feedbackStore, unlockIdentity, readFeedbackBrowser, feedbackBrowserHeader } from "@/lib/feedback/unlock-runtime";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { paperReviewProof } from "@/mobile/server/paper-review";
+import { getQuestionFrequency } from "@/lib/frequency/data";
+import { FREQUENCY_PUBLIC } from "@/lib/frequency/config";
 import { conversionChannel, recordConversion } from "@/lib/billing/conversion";
 export async function practiceQuestion(request: Request, retryIds?: Set<string>) {
   const now = Date.now();
@@ -117,7 +119,14 @@ export async function practiceQuestion(request: Request, retryIds?: Set<string>)
     }
     const cached = native && !libraryQuestion && !material && request.headers.get("X-Kakomon-Question-Hash") === createHash("sha256").update(JSON.stringify(question)).digest("hex");
     const reviewOwner = libraryQuestion ? sessionOwner === undefined ? await optionalBillingIdentity() : sessionOwner : null;
-    const response = json({ question: cached ? {id:question.id} : libraryQuestion ? {...libraryQuestion, reviewProof: reviewOwner ? paperReviewProof(reviewOwner, paper!, id) : undefined} : material ?? (shuffle ? shuffleChoices(question as import("@/lib/questions/types").Question) : question), access,...(cached?{cached:true}:{}) });
+    const frequency = FREQUENCY_PUBLIC && libraryQuestion && paper
+      ? (await import("@/lib/frequency/library")).getLibraryQuestionFrequency(paper, libraryQuestion)
+      : ordinaryQuestion ? getQuestionFrequency(ordinaryQuestion) : undefined;
+    const ordinaryPayload = ordinaryQuestion && frequency ? { ...ordinaryQuestion, frequency } : ordinaryQuestion;
+    const payload = cached ? { id, ...(frequency ? { frequency } : {}) }
+      : libraryQuestion ? { ...libraryQuestion, ...(frequency ? { frequency } : {}), reviewProof: reviewOwner ? paperReviewProof(reviewOwner, paper!, id) : undefined }
+      : material ?? (ordinaryPayload && shuffle ? shuffleChoices(ordinaryPayload) : ordinaryPayload);
+    const response = json({ question: payload, access, ...(cached ? { cached: true } : {}) });
     if (process.env.FEEDBACK_UNLOCK_ENABLED === "true") {
       try {
         const browser = readFeedbackBrowser(request);

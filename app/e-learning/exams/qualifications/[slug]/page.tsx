@@ -1,3 +1,8 @@
+import { FrequencyRankingList } from "@/components/frequency/FrequencyRankingList";
+import { frequentPracticePath, SAFETY_FREQUENCY_EXAM } from "@/lib/frequency/config";
+import { getLibraryFrequency } from "@/lib/frequency/library";
+import { rankFrequencyTopics } from "@/lib/frequency/ranking-model";
+import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { withCanonicalSocialMetadata } from "@/lib/seo/page-metadata";
 import { TsuginoWelcome } from "@/components/analytics/TsuginoWelcome";
 import { filterReferralPapers } from "@/lib/analytics/referral-query";
@@ -147,6 +152,10 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
     },
   ];
 
+  const frequency = hub.slug === SAFETY_FREQUENCY_EXAM ? getLibraryFrequency() : null;
+  const ranking = frequency?.entry.ranking && !strictContentGateEnabled()
+    ? rankFrequencyTopics(frequency.data, frequency.rows) : [];
+
   return (
     <div data-native-banner-page className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
       <JsonLd data={schemas} />
@@ -181,10 +190,22 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
             </Link>
           </Button>
         ) : null}
+        {frequency?.entry.frequentMode && frequency.rows.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Button asChild variant="outline" size="lg">
+              <Link href={frequentPracticePath(hub.slug)} prefetch={false}>頻出順に解く</Link>
+            </Button>
+            <p className="text-sm text-muted-foreground">収録した過去問で繰り返し問われた論点や記述をもとに並べます。</p>
+          </div>
+        )}
         {hub.scheduleUrl && <RegionalExamScheduleLink href={hub.scheduleUrl} />}
         <StudyListeningEntry key={hub.slug} exam={hub.slug} />
       </header>
 
+      {ranking.length > 0 && <section className="mb-8 space-y-4" aria-label="頻出論点・問題ランキング">
+        <h2 className="text-xl font-bold">頻出論点・問題ランキング</h2>
+        <FrequencyRankingList exam={hub.slug} rows={ranking} />
+      </section>}
       <section aria-labelledby="qualification-papers-heading">
         <h2 id="qualification-papers-heading" className="text-xl font-bold">
           科目・公表回を選ぶ

@@ -12,6 +12,7 @@ import { flushJourney, observeJourney } from "@/lib/billing/journey-client";
 import { PURCHASE_MESSAGES, purchaseNeedsSignIn } from "@/lib/billing/purchase-messages";
 import { Button } from "@/components/ui/button";
 import { billingPrimary, billingSurface, billingTitle } from "@/components/billing/billingStyles";
+import { frequencyCheckoutSource } from "@/lib/analytics/frequency";
 import { MonthlyLegalLinks, MonthlyPrice } from "@/components/billing/MonthlyOffer";
 import { ExamEndFields, type RenewalChoice, type PublishedExamDates } from "@/components/billing/ExamEndFields";
 import { stripeMinimumYenCharge } from "@/lib/billing/subscription/domain";
@@ -173,7 +174,8 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
 
   async function openCheckout(renewal: RenewalChoice, source: "plan_button" | "trial_auto") {
     if (started.current || leaving.current) return;
-    if (source === "plan_button" && fromCurrentOffer && !testMode) trackPaywall("checkout_click");
+    const frequencySource = frequencyCheckoutSource(returnTo);
+    if (source === "plan_button" && fromCurrentOffer && !testMode) trackPaywall("checkout_click", false, exam, frequencySource);
     const examDate = renewal === "exam" ? selectedDate : null;
     started.current = true;
     setPending(true);
@@ -222,11 +224,12 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
         return;
       }
       if (!testMode) {
-        if (fromCurrentOffer) trackPaywall("checkout");
-        await trackDailyFunnel("checkout_started");
+        if (fromCurrentOffer) trackPaywall("checkout", false, exam, frequencySource);
+        await trackDailyFunnel(frequencySource ? { name: "checkout_started", plan: "monthly", source: frequencySource } : "checkout_started");
       }
       if (leaving.current) return;
-      posthogCapture("checkout_started", { plan: "monthly", test_mode: testMode, source, from_limit: fromLimit, renewal,
+      posthogCapture("checkout_started", { plan: "monthly", test_mode: testMode, source: frequencySource ?? source, from_limit: fromLimit, renewal,
+        ...(frequencySource ? { checkout_trigger: source } : {}),
         ...(limitSource ? { default_plan: defaultPlan, selected_renewal: renewal } : {}),
         ...(fromCurrentOffer ? { platform: "web", paywall_version: PRACTICE_PAYWALL_VERSION } : {}) },
         typeof body.orderId === "string" ? body.orderId : undefined);

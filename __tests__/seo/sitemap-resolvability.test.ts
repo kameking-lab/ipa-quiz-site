@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 
 import { ALL_QUESTIONS } from "@/data/questions";
 import { generateMetadata as editionMetadata } from "@/app/[exam]/[yearSeason]/page";
+import { generateMetadata as frequencyMetadata } from "@/app/[exam]/frequent/page";
 import { generateMetadata as categoryMetadata } from "@/app/[exam]/topic/[topicSlug]/page";
 import { generateMetadata as questionMetadata } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
 import { generateMetadata as topicMetadata } from "@/app/topics/[slug]/page";
@@ -11,6 +12,7 @@ import { generateMetadata as denko2SkillMetadata, generateStaticParams as denko2
 import { DENKO2_SKILL_PROBLEMS } from "@/lib/denko2/skills";
 import { loadExamPaper } from "@/lib/exam-library-papers";
 import { getAllBlogSummaries } from "@/data/blog";
+import { hasFrequencyRankingPage } from "@/lib/frequency/ranking";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 import { ipaArchiveDestination } from "@/lib/seo/ipa-archive";
 import { legacyExamPath } from "@/lib/seo/legacy-exam-path";
@@ -99,6 +101,8 @@ function isResolvable(path: string): boolean {
     const category = decodeURIComponent(cat[2]);
     return getQuestionsByExamStrict(exam as ExamCode).some((x) => x.category === category);
   }
+  const frequency = /^\/([a-z0-9-]+)\/frequent$/.exec(path);
+  if (frequency) return hasFrequencyRankingPage(frequency[1]);
   // /{exam}
   const exam = /^\/([a-z]{2})$/.exec(path);
   if (exam) return getQuestionsByExamStrict(exam[1] as ExamCode).length > 0;
@@ -211,7 +215,7 @@ describe("sitemap data-driven URLs all resolve (no 404s emitted)", () => {
     expect(bad).toEqual([]);
   });
 
-  it("gives every published annual and topic collection unique metadata and a self canonical", async () => {
+  it("gives every published annual, topic, and frequency collection unique metadata and a self canonical", async () => {
     const titles = new Set<string>();
     const descriptions = new Set<string>();
     const paths = [...locs(renderExamsSitemapXml()), ...locs(renderTopicsSitemapXml()), ...priorityNonQuestionPaths];
@@ -222,6 +226,8 @@ describe("sitemap data-driven URLs all resolve (no 404s emitted)", () => {
         metadata = await topicMetadata({ params: Promise.resolve({ slug: decodeURIComponent(slug) }) });
       } else if (slug === "topic" && detail) {
         metadata = await categoryMetadata({ params: Promise.resolve({ exam: segment, topicSlug: decodeURIComponent(detail) }) });
+      } else if (slug === "frequent" && !detail) {
+        metadata = await frequencyMetadata({ params: Promise.resolve({ exam: segment }) });
       } else if (slug && !detail && parseQuestionYearSeason(slug)) {
         metadata = await editionMetadata({ params: Promise.resolve({ exam: segment, yearSeason: slug }) });
       } else {
