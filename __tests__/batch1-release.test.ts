@@ -50,6 +50,7 @@ describe("batch 1 complete public registry", () => {
       .filter(([period]) => /^(2025|2026)-/.test(period))
       .reduce((sum, [, count]) => sum + count, 0);
     expect(originalEnergyCount).toBe(837);
-    expect(energy.periodCounts["2024-annual/kyotsu"]).toBe(40);
+    // 年度の補充で2024年度の共通問題を1欄追加した。
+    expect(energy.periodCounts["2024-annual/kyotsu"]).toBe(41);
   });
 });
