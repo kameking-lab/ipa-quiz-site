@@ -331,6 +331,10 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.mext.go.jp/content/20260326-mxt_syogai02-mext_000045679_04.pdf": "circled-number",
 
   // kounin-geography
+  "https://www.mext.go.jp/content/20230602-mxt_syogai02-mext_1411255_04Bchiri.pdf": "circled-number",
+  "https://www.mext.go.jp/content/20230703-mxt_syogai02-mext_1411255_chiriA.pdf": "circled-number",
+  "https://www.mext.go.jp/content/20230703-mxt_syogai02-mext_1411255_chiri_A.pdf": "circled-number",
+  "https://www.mext.go.jp/content/20230703-mxt_syogai02-mext_1411255_chiri_B.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240513-mxt_syogai02-mext_00002452_04b_chiri.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240520-mxt_syogai02-mext_000026003_04a_chiri.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240520-mxt_syogai02-mext_000026003_04b_chiri.pdf": "circled-number",
@@ -344,6 +348,8 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.mext.go.jp/content/20260326-mxt_syogai02-mext_000045679_02.pdf": "circled-number",
 
   // kounin-physics
+  "https://www.mext.go.jp/content/20230426-mxt_syogai02-mext_1411255_10buturi.pdf": "circled-number",
+  "https://www.mext.go.jp/content/20230427-mxt_syogai02-mext_1411255_10buturi.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240513-mxt_syogai02-mext_00002452_10buturi.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240520-mxt_syogai02-mext_000026003_10buturi.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240523-mxt_syogai02-mext_000031286_10buturi.pdf": "circled-number",
@@ -353,6 +359,8 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.mext.go.jp/content/20260326-mxt_syogai02-mext_000044185_07.pdf": "circled-number",
 
   // kounin-science
+  "https://www.mext.go.jp/content/20230426-mxt_syogai02-mext_1411255_09kajin.pdf": "circled-number",
+  "https://www.mext.go.jp/content/20230703-mxt_syogai02-mext_1411255_kajin.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240513-mxt_syogai02-mext_00002452_09kajin.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240520-mxt_syogai02-mext_000026003_09kajin.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240523-mxt_syogai02-mext_000031286_09kajin.pdf": "circled-number",
