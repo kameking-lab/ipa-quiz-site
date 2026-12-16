@@ -1,5 +1,10 @@
-import { expect, test, type Page } from "./helpers/fixtures";
-import { questionAfterChoicesSlot, WEB_ADS_PAUSED, WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL } from "../../lib/ads/web-ads";
+import { expect, test as base, type Page } from "./helpers/fixtures";
+import { WEB_ADS_PAUSED, WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL } from "../../lib/ads/web-ads";
+import { SYNC_SESSION_CHANGED } from "../../lib/sync/session-observation";
+
+const test = base.extend<{ useBrowserWebdriver: boolean }>({
+  useBrowserWebdriver: [false, { option: true }],
+});
 
 test.use({ serviceWorkers: "block" });
 
@@ -7,9 +12,8 @@ const productionOrigin = "https://www.kakomon-ai.jp";
 const productionPage = (path: string) => `${productionOrigin}${path}`;
 const tag = (page: Page) => page.locator(`#${WEB_ADS_SCRIPT_ID}`);
 const fakeAd = (page: Page) => page.locator("[data-test-auto-ad]");
-const questionAd = (page: Page) => page.locator('[data-ad-placement="question_after_choices_v1"]');
 
-test.beforeEach(async ({ baseURL, context }) => {
+test.beforeEach(async ({ baseURL, context, useBrowserWebdriver }) => {
   if (!baseURL) throw new Error("The ad tests require a loopback web server");
   const upstreamOrigin = new URL(baseURL);
   test.skip(!["localhost", "127.0.0.1"].includes(upstreamOrigin.hostname), "Ad tests require a loopback web server");
@@ -30,11 +34,11 @@ test.beforeEach(async ({ baseURL, context }) => {
       }
     }
   });
-  await context.addInitScript(origin => {
-    if (window === window.top && location.origin === origin) {
-      localStorage.setItem("ipa-quiz:onboarded:v1", "1");
-    }
-  }, productionOrigin);
+  await context.addInitScript(({ origin, useBrowserWebdriver }) => {
+    if (window !== window.top) return;
+    if (!useBrowserWebdriver) Object.defineProperty(navigator, "webdriver", { get: () => false });
+    if (location.origin === origin) localStorage.setItem("ipa-quiz:onboarded:v1", "1");
+  }, { origin: productionOrigin, useBrowserWebdriver });
   await context.route(WEB_ADS_SCRIPT_URL, route => route.fulfill({
     contentType: "text/javascript",
     body: `const ad = document.createElement("div");
@@ -85,115 +89,116 @@ test("loads once after the free result, including after client navigation", asyn
   expect(scriptRequests).toBe(1);
 });
 
-for (const outcome of ["filled", "unfilled", "blocked", "paid"]) {
-  test(`the question ad keeps the next link stable when ${outcome}`, async ({ page }) => {
-    const slotId = questionAfterChoicesSlot();
-    const entitled = outcome === "paid";
-    await page.setViewportSize({ width: 390, height: 844 });
-    let releaseScript!: () => void;
-    const pendingScript = new Promise<void>(resolve => { releaseScript = resolve; });
-    await page.route(WEB_ADS_SCRIPT_URL, async route => {
-      await pendingScript;
-      if (outcome === "blocked") return route.abort();
-      await route.fulfill({ contentType: "text/javascript", body: `
-        window.adsbygoogle = { push() {
-          const unit = document.querySelector('ins.adsbygoogle');
-          unit.dataset.adStatus = ${JSON.stringify(outcome)};
-          if (unit.dataset.adStatus === 'filled') {
-            const creative = document.createElement('div');
-            creative.style.height = '100px';
-            creative.textContent = 'Test display ad';
-            unit.appendChild(creative);
-          } else {
-            unit.style.display = 'none';
-          }
-        } };`,
-      });
-    });
-    let releaseMembership!: () => void;
-    const pending = new Promise<void>(resolve => { releaseMembership = resolve; });
-    await page.route("**/api/billing/status", async route => {
-      await pending;
-      await route.fulfill({ json: { entitled } });
-    });
-    const checked = page.waitForResponse("**/api/billing/status");
-    await page.goto(productionPage("/q/kangoshi/2025-annual/am/q76"));
-    const host = questionAd(page);
-    const unit = host.locator("ins");
-    const next = page.getByRole("navigation", { name: "解説のあとに学ぶ" });
-    const related = page.locator("main summary").filter({ hasText: /^関連資料$/ });
-    const position = async () => ({
-      nextY: await next.evaluate(el => el.getBoundingClientRect().y),
-      ...await related.evaluate(el => ({ y: el.getBoundingClientRect().y, scrollY: window.scrollY })),
-    });
-    try {
-      await page.evaluate(() => document.fonts.ready);
-      await host.scrollIntoViewIfNeeded();
-      expect((await host.boundingBox())?.height).toBe(100);
-      const before = await position();
-      await expect(page.locator("ins.adsbygoogle")).toHaveCount(0);
-      releaseMembership();
-      await checked;
-      if (entitled) {
-        await page.evaluate(() => new Promise<void>(resolve => requestIdleCallback(() => resolve())));
-        await expect(tag(page)).toHaveCount(0);
-      } else {
-        await expect(tag(page)).toHaveCount(1);
-        await expect(unit).toHaveCount(0);
-        releaseScript();
-        if (outcome === "blocked") {
-          await expect(tag(page)).toHaveAttribute(WEB_ADS_SCRIPT_FAILED, "");
-          await expect(unit).toHaveCount(0);
-          expect(await page.evaluate(() => window.adsbygoogle)).toBeUndefined();
-        } else {
-          await expect(unit).toHaveAttribute("data-ad-slot", slotId);
-          await expect(unit).toHaveAttribute("data-ad-status", outcome);
-          if (outcome === "filled") await expect(unit.getByText("Test display ad")).toBeVisible();
-          else await expect(unit).toBeHidden();
-        }
-      }
-      expect((await host.boundingBox())?.height).toBe(100);
-      const after = await position();
-      expect(Math.abs(after.nextY - before.nextY)).toBeLessThanOrEqual(1);
-      expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(1);
-      expect(Math.abs(after.scrollY - before.scrollY)).toBeLessThanOrEqual(1);
-    } finally { releaseMembership(); releaseScript(); }
-  });
-}
+test("the question page uses auto ads and shows three related questions above the disclosure", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));
+  await page.goto(productionPage("/q/ap/2024-spring/am/q1"));
+  await expect(fakeAd(page)).toBeVisible();
+  await expect(page.locator("[data-ad-placement], ins.adsbygoogle")).toHaveCount(0);
+  const continuation = page.getByRole("navigation", { name: "解説のあとに学ぶ" });
+  const inlineLinks = continuation.getByRole("list", { name: "関連する問題" }).getByRole("link");
+  await expect(inlineLinks).toHaveCount(3);
+  for (const link of await inlineLinks.all()) await expect(link).toBeVisible();
 
-test("an unavailable membership check pauses ads without interrupting the next question", async ({ page }) => {
+  const related = page.locator("main details").filter({
+    has: page.locator("summary", { hasText: /^関連資料（似た問題・分野・学習ガイド）$/ }),
+  });
+  const link = related.locator('a[href^="/q/"]').first();
+  await expect(related).toHaveJSProperty("open", false);
+  await expect(link).toBeAttached();
+  await expect(link).toBeHidden();
+  await related.locator("summary").click();
+  await expect(link).toBeVisible();
+  const href = await link.getAttribute("href");
+  await link.click();
+  await expect(page).toHaveURL(productionPage(href!));
+});
+
+test("related links keep different editions of the same question number readable on narrow screens", async ({ page }) => {
+  await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));
+  await page.goto(productionPage("/q/kaijo-hoan-gakko/2023-annual/gakka-eigo/q5"));
+  const list = page.getByRole("list", { name: "関連する問題" });
+  const repeatedNumber = list.locator('a[href$="/q5"] > span:first-child');
+  await expect(list.getByRole("link")).toHaveCount(3);
+  await expect(repeatedNumber).toHaveCount(2);
+  const editions = await repeatedNumber.allTextContents();
+  expect(editions[0]).toMatch(/^.+ 問5$/u);
+  expect(editions[1]).toMatch(/^.+ 問5$/u);
+  expect(editions[0]).not.toBe(editions[1]);
+
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const layout = await list.evaluate(ul => {
+      const bounds = ul.getBoundingClientRect();
+      const heading = ul.previousElementSibling!.getBoundingClientRect();
+      const rows = [...ul.querySelectorAll("a")].map(link => {
+        const row = link.getBoundingClientRect();
+        const label = link.firstElementChild!.getBoundingClientRect();
+        const excerpt = getComputedStyle(link.lastElementChild!);
+        return {
+          singleLine: row.height === parseFloat(getComputedStyle(link).lineHeight),
+          aligned: row.left === heading.left,
+          labelFits: label.right <= bounds.right && label.right <= window.innerWidth,
+          excerptEllipsis: excerpt.textOverflow === "ellipsis",
+        };
+      });
+      return { height: bounds.bottom - heading.top, rows, fits: ul.scrollWidth <= ul.clientWidth };
+    });
+    expect(layout.rows).toEqual(Array.from({ length: 3 }, () => ({
+      singleLine: true, aligned: true, labelFits: true, excerptEllipsis: true,
+    })));
+    expect(layout.height).toBeLessThanOrEqual(96);
+    expect(layout.fits).toBe(true);
+  }
+});
+
+test("an unavailable membership check pauses ads while the next question still opens", async ({ page }) => {
   let checks = 0;
-  let unavailable = false;
-  await page.route("**/api/billing/status", route => {
+  let recover!: () => void;
+  const recovered = new Promise<void>(resolve => { recover = resolve; });
+  await page.route("**/api/billing/status", async route => {
     checks += 1;
-    return unavailable ? route.fulfill({ status: 503, json: { error: "billing_unavailable" } })
-      : route.fulfill({ json: { entitled: false } });
+    if (checks === 2) return route.fulfill({ status: 503, json: { error: "billing_unavailable" } });
+    if (checks > 2) await recovered;
+    await route.fulfill({ json: { entitled: false } });
   });
   await page.goto(productionPage("/q/fp3/2026-published/gakka/q11"));
-  await questionAd(page).scrollIntoViewIfNeeded();
-  await expect(questionAd(page).locator("ins")).toHaveCount(1);
   await expect(fakeAd(page)).toBeVisible();
-
-  unavailable = true;
-  const checked = page.waitForResponse(response => response.url().endsWith("/api/billing/status") && response.status() === 503);
-  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await checked;
-  await expect(page.locator("html")).toHaveAttribute(WEB_ADS_PAUSED, "");
-  await expect(fakeAd(page)).toBeHidden();
-  const beforeNavigation = checks;
   const documentRequests: string[] = [];
   page.on("request", request => { if (request.isNavigationRequest()) documentRequests.push(request.url()); });
-  await page.getByRole("navigation", { name: "解説のあとに学ぶ" }).getByRole("link", { name: "次の問題へ" }).click();
-  await expect(page).toHaveURL(/\/q\/fp3\/2026-published\/gakka\/q12$/);
-  await questionAd(page).scrollIntoViewIfNeeded();
-  await expect(questionAd(page).locator("ins")).toHaveCount(0);
-  expect(documentRequests).toEqual([]);
-  expect(checks).toBe(beforeNavigation);
+  try {
+    const checked = page.waitForResponse(response => response.url().endsWith("/api/billing/status") && response.status() === 503);
+    await page.evaluate(event => window.dispatchEvent(new Event(event)), SYNC_SESSION_CHANGED);
+    await checked;
+    await expect(page.locator("html")).toHaveAttribute(WEB_ADS_PAUSED, "");
+    await expect(fakeAd(page)).toBeHidden();
 
-  unavailable = false;
-  await page.evaluate(() => window.dispatchEvent(new Event("online")));
-  await expect(questionAd(page).locator("ins")).toHaveCount(1);
-  expect(documentRequests).toEqual([]);
+    await page.getByRole("navigation", { name: "解説のあとに学ぶ" }).getByRole("link", { name: "次の問題へ" }).click();
+    await expect(page).toHaveURL(/\/q\/fp3\/2026-published\/gakka\/q12$/);
+    recover();
+    await expect(fakeAd(page)).toBeVisible();
+    expect(documentRequests).toEqual([]);
+    expect(checks).toBe(3);
+  } finally {
+    recover();
+  }
+});
+
+test.describe("automated browser", () => {
+  test.use({ useBrowserWebdriver: true });
+
+  test("keeps ads out of an eligible question with webdriver enabled", async ({ page }) => {
+    let adRequests = 0;
+    page.on("request", request => { if (request.url() === WEB_ADS_SCRIPT_URL) adRequests += 1; });
+    await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));
+    await page.goto(productionPage("/q/kangoshi/2025-annual/am/q76"));
+    expect(await page.evaluate(() => navigator.webdriver)).toBe(true);
+    await expect(page.getByRole("radiogroup")).toHaveAttribute("data-shortcuts-ready", "true");
+    await page.evaluate(() => new Promise<void>(resolve => requestIdleCallback(() => resolve())));
+    await expect(tag(page)).toHaveCount(0);
+    await expect(page.locator("[data-ad-placement], ins.adsbygoogle")).toHaveCount(0);
+    expect(adRequests).toBe(0);
+  });
 });
 
 test("keeps the script out of a paid member's first page", async ({ page }) => {

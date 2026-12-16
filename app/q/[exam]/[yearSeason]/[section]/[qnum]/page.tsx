@@ -1,7 +1,5 @@
-import { questionAfterChoicesSlot } from "@/lib/ads/web-ads";
-import { QuestionAfterChoicesAd } from "@/components/ads/QuestionAfterChoicesAd";
 import { ViewTracker } from "@/components/analytics/ViewTracker";
-import { QuestionDiscoveryLinks } from "@/components/analytics/QuestionDiscoveryLinks";
+import { RelatedQuestionResources } from "@/components/analytics/QuestionDiscoveryLinks";
 import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { questionSearchGraph } from "@/lib/seo/search-breadcrumbs";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
@@ -18,7 +16,6 @@ import { questionSourceEdition, questionSourceExam } from "@/lib/questions/sourc
 import { QuestionWeakMark } from "@/components/quiz/WeakMark";
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
 import { hasUnrenderableContent } from "@/lib/questions/content-quality";
-import { getChoiceKeys } from "@/lib/questions/answers";
 import type { Metadata } from "next";
 import Link from "@/components/navigation/SiteLink";
 import { notFound, redirect } from "next/navigation";
@@ -259,9 +256,32 @@ export default async function QuestionPage({
   const gateEnabled = questionPracticeGate();
   const jsonLd = questionSearchGraph(breadcrumbItems, canonicalPageUrlAbs, gateEnabled === true && !hasPublicAnswer(q, gateEnabled));
   const hasAnswerCard = (q.type === "native-b" || q.type === "numeric" || q.choices) && !hasUnrenderableContent(q);
-  const hasChoices = (q.type === "multiple-choice" || q.type === "ordering") && getChoiceKeys(q.choices).length > 0;
 
-  const destinations = { nextHref, nextQuestionId: next?.id, topic: questionTopicContinuation(q, examPool) };
+  const topic = questionTopicContinuation(q, examPool);
+  const topicQuestion = examPool.find(question => question.id === topic.questionId);
+  const topicQuestionPath = topicQuestion ? questionPageCanonicalPath(topicQuestion) : undefined;
+  const inlineRelatedPaths = new Set<string>();
+  const relatedQuestions = [];
+  for (const question of [...related, ...otherYearsSameCategory]) {
+    const href = questionPagePath(question);
+    if (href === topicQuestionPath || inlineRelatedPaths.has(href)) continue;
+    inlineRelatedPaths.add(href);
+    const edition = questionSourceEdition(question).split("（", 1)[0];
+    const printedNumber = questionNumberForLearner(question);
+    // Some printed labels include the full subject name before the number.
+    const number = printedNumber.length <= 12 ? printedNumber :
+      printedNumber.match(/(?:第[0-9０-９]+問|大?問[0-9０-９]+)(?:\s*[(（][0-9０-９a-zａ-ｚぁ-んァ-ヶ]+[)）])?/iu)?.[0] ??
+      questionNumberForLearner({ qNumber: question.qNumber, part: question.part });
+    relatedQuestions.push({
+      href,
+      label: `${edition} ${number}`,
+      excerpt: searchExcerpt(questionFormatCopy(questionSearchText(question)), 40),
+    });
+    if (relatedQuestions.length === 3) break;
+  }
+  const destinations = {
+    nextHref, nextQuestionId: next?.id, topic, relatedQuestions,
+  };
   const showAnswerResult = hasAnswerCard && !isReferenceOnlyQuestionId(q.id);
   const { reason, body } = showAnswerResult
     ? questionExplanationParts(q)
@@ -445,54 +465,50 @@ export default async function QuestionPage({
         </QuestionPageExplanation>
         {source}
       </>}
-      {hasAnswerCard && hasChoices && (
-        <QuestionAfterChoicesAd key={q.id} slot={questionAfterChoicesSlot()} />
-      )}
       </QuestionPracticeGate>
 
-      <details open className="my-6 border-y border-hairline print:hidden">
-        <summary className="study-focus min-h-11 cursor-pointer py-3 font-semibold">関連資料</summary>
-        <QuestionDiscoveryLinks variant="related_resources_open" className="space-y-5 pb-4 text-sm">
-          <ul className="space-y-2">
-            {topicPageExists && <li><Link href={categoryHref} prefetch={false} className="underline">{categoryLabel}</Link></li>}
-            {[...topicLinks].map(([href, tag]) => (
-              <li key={href}><Link href={href} prefetch={false} className="underline">#{questionFormatCopy(tag, { question: q })}</Link></li>
-            ))}
-          </ul>
-          {categoryLabel && <CategoryStudyTip category={q.category} exam={q.exam} topicTags={visibleTags} hasTopicPage={topicPageExists} />}
-          <AfternoonEssayHint exam={q.exam} />
-          <KamokuBStudyHint exam={q.exam} session={q.session} />
-          {LearningLinks && <LearningLinks origin={learningOrigin} headingId="question-learning-links" />}
-          {[
-            { title: "関連する問題", questions: related },
-            { title: crossExamMode === "topic" ? "他試験の同テーマ問題" : "他試験区分の同分野問題", questions: crossExamByTopic },
-            { title: categoryLabel ? '他年度の「' + categoryLabel + '」問題' : '他年度の問題', questions: otherYearsSameCategory },
-          ].map(({ title, questions }) => questions.length > 0 && (
-            <section key={title}>
-              <h3 className="mb-2 font-semibold">{title}</h3>
-              <ul className="space-y-2">
-                {questions.map((r) => (
-                  <li key={r.id}>
-                    <Link href={questionPageCanonicalPath(r)} prefetch={false} className="underline underline-offset-4">
-                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionNumberForLearner(r)} {searchExcerpt(questionFormatCopy(questionSearchText(r)), 80)}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
+      <RelatedQuestionResources>
+        <ul className="space-y-2">
+          {topicPageExists && <li><Link href={categoryHref} prefetch={false} className="underline">{categoryLabel}</Link></li>}
+          {[...topicLinks].map(([href, tag]) => (
+            <li key={href}><Link href={href} prefetch={false} className="underline">#{questionFormatCopy(tag, { question: q })}</Link></li>
           ))}
-          {relatedBlogPosts.length > 0 && (
-            <section>
-              <h3 className="mb-2 font-semibold">{questionSourceExam(q)} の学習ガイド</h3>
-              <ul className="space-y-2">
-                {relatedBlogPosts.map((post) => (
-                  <li key={post.slug}><Link href={'/blog/' + post.slug} prefetch={false} className="underline underline-offset-4">{post.title}</Link></li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </QuestionDiscoveryLinks>
-      </details>
+        </ul>
+        {categoryLabel && <CategoryStudyTip category={q.category} exam={q.exam} topicTags={visibleTags} hasTopicPage={topicPageExists} />}
+        <AfternoonEssayHint exam={q.exam} />
+        <KamokuBStudyHint exam={q.exam} session={q.session} />
+        {LearningLinks && <LearningLinks origin={learningOrigin} headingId="question-learning-links" excludeHrefs={inlineRelatedPaths} />}
+        {[
+          { title: "関連する問題", questions: related },
+          { title: crossExamMode === "topic" ? "他試験の同テーマ問題" : "他試験区分の同分野問題", questions: crossExamByTopic },
+          { title: categoryLabel ? '他年度の「' + categoryLabel + '」問題' : '他年度の問題', questions: otherYearsSameCategory },
+        ].map(({ title, questions }) => ({
+          title, questions: questions.filter(question => !inlineRelatedPaths.has(questionPageCanonicalPath(question))),
+        })).map(({ title, questions }) => questions.length > 0 && (
+          <section key={title}>
+            <h3 className="mb-2 font-semibold">{title}</h3>
+            <ul className="space-y-2">
+              {questions.map((r) => (
+                <li key={r.id}>
+                  <Link href={questionPageCanonicalPath(r)} prefetch={false} className="underline underline-offset-4">
+                    {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionNumberForLearner(r)} {searchExcerpt(questionFormatCopy(questionSearchText(r)), 80)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        {relatedBlogPosts.length > 0 && (
+          <section>
+            <h3 className="mb-2 font-semibold">{questionSourceExam(q)} の学習ガイド</h3>
+            <ul className="space-y-2">
+              {relatedBlogPosts.map((post) => (
+                <li key={post.slug}><Link href={'/blog/' + post.slug} prefetch={false} className="underline underline-offset-4">{post.title}</Link></li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </RelatedQuestionResources>
 
       <nav aria-label="問題ナビ" className={`${styles.navigation} fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-card print:hidden`}>
         <div className="mx-auto flex w-full max-w-[44rem] items-center gap-2 px-4 py-2">
