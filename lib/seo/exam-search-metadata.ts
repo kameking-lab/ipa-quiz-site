@@ -6,18 +6,27 @@ import { questionSourceEdition } from "@/lib/questions/source-label";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { examMetaDescription, getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 import { EXAM_REVIEW_GUIDES, EXAM_TOP_GUIDES } from "./exam-top-guide";
+import { examCoverageYears } from "./exam-year-coverage";
+import { answerInputIssue } from "@/lib/questions/answer-input";
 
 export function examSearchMetadata(exam: ExamCode, count: number, coverageDescription = examMetaDescription(exam, count)) {
+  const questions = getQuestionsByExamStrict(exam);
+  const years = examCoverageYears(exam === "ip" ? questions.filter(q => !answerInputIssue(q)) : questions);
+  const coverageYearCount = years.length;
+  const yearCountText = coverageYearCount ? `${coverageYearCount}年度分・` : "";
   const languageGuide = languageExamGuides[exam];
   if (languageGuide && count > 0) {
     const size = count.toLocaleString("ja-JP");
+    const description = languageGuide.description(size);
+    const unit = exam.startsWith("jlpt") ? "大問" : "問";
+    const firstSentenceEnd = description.indexOf("。") + 1;
     return {
-      title: `${languageGuide.title}｜${size}${exam.startsWith("jlpt") ? "大問" : "問"}`,
-      description: `${languageGuide.description(size)}演習は1日${PLAN_OFFER.freeDaily}問まで無料です。`,
+      title: `${languageGuide.title}｜${size}${unit}`,
+      description: `${coverageYearCount
+        ? `${entryExamName(exam)}の過去問を${yearCountText}計${size}${unit}収録。${description.slice(firstSentenceEnd)}`
+        : description}演習は1日${PLAN_OFFER.freeDaily}問まで無料です。`,
     };
   }
-  const questions = getQuestionsByExamStrict(exam);
-  const years = questions.map(q => q.year);
   const reviewGuide = EXAM_REVIEW_GUIDES[exam];
   if (reviewGuide && questions.length > 0) {
     const questionCount = count.toLocaleString("ja-JP");
@@ -37,12 +46,12 @@ export function examSearchMetadata(exam: ExamCode, count: number, coverageDescri
       const currentCount = questions.filter(q => q.session === "kamoku-a" || q.session === "kamoku-b").length;
       return {
         title,
-        description: `${reviewGuide.coverage}を${questionCount}問収録。内訳は科目A・Bの公開問題${currentCount.toLocaleString("ja-JP")}問と旧午前・午後${(count - currentCount).toLocaleString("ja-JP")}問。${reviewGuide.snippet}演習は1日${PLAN_OFFER.freeDaily}問まで無料です。`,
+        description: `${reviewGuide.coverage}を${yearCountText}${questionCount}問収録。科目A・Bの公開問題${currentCount.toLocaleString("ja-JP")}問と旧午前・午後${(count - currentCount).toLocaleString("ja-JP")}問に解説が付きます。演習は1日${PLAN_OFFER.freeDaily}問まで無料です。`,
       };
     }
     return {
       title,
-      description: `${reviewGuide.coverage}を${new Set(years).size}年分${questionCount}問収録。答えと解説つき。1日${PLAN_OFFER.freeDaily}問まで無料です。${reviewGuide.snippet}`,
+      description: `${reviewGuide.coverage}を${yearCountText}${questionCount}問収録。1日${PLAN_OFFER.freeDaily}問まで無料です。${reviewGuide.snippet}`,
     };
   }
   const guide = EXAM_TOP_GUIDES[exam];
@@ -51,10 +60,9 @@ export function examSearchMetadata(exam: ExamCode, count: number, coverageDescri
       return { title: `${entryExamName(exam)}｜試験概要・出題分野`, description: guide.overview };
     }
     const questionCount = count.toLocaleString("ja-JP");
-    const yearCount = new Set(years).size;
     return {
-      title: `${guide.searchTitle}｜${yearCount}年分${questionCount}問 無料・解説`,
-      description: `${guide.coverage}を${yearCount}年分・${questionCount}問収録。年度別・分野別に正答と解説を確認でき、演習は1日${PLAN_OFFER.freeDaily}問まで無料。${guide.snippet}`,
+      title: `${guide.searchTitle}｜${coverageYearCount ? `${coverageYearCount}年分` : ""}${questionCount}問 無料・解説`,
+      description: `${guide.coverage}を${yearCountText}${questionCount}問収録。年度別・分野別に解説を確認できます。1日${PLAN_OFFER.freeDaily}問まで無料。${guide.snippet}`,
     };
   }
 
@@ -70,9 +78,13 @@ export function examSearchMetadata(exam: ExamCode, count: number, coverageDescri
   };
   if (exam.startsWith("keiryoshi")) {
     const metadata = formatExamSearchMetadata(name, count, years, { exam });
+    const description = (coverageYearCount
+      ? coverageDescription.replace("の過去問。", `の過去問を${coverageYearCount}年度分収録。`)
+      : coverageDescription)
+      .replace("を演習できます。", "を掲載。");
     return {
       ...metadata,
-      description: coverageDescription + "演習は1日" + PLAN_OFFER.freeDaily + "問まで無料です。",
+      description: `${description}1日${PLAN_OFFER.freeDaily}問まで無料。`,
     };
   }
   if ((exam.startsWith("kikenbutsu-") || exam.startsWith("shobo-setsubishi-")) &&
@@ -95,14 +107,14 @@ export function formatExamSearchMetadata(name: string, count: number, years: rea
   const { coverage = "", useCoverage = false, exam } = options;
   const subject = exam ? questionFormatCopy(entrySubjects[exam] ?? "") : "";
   const yearCount = new Set(years).size;
-  const size = (yearCount ? yearCount + "年分" : "") + count.toLocaleString("ja-JP") + "問";
+  const size = (yearCount ? `${yearCount}年度分・` : "") + count.toLocaleString("ja-JP") + "問";
   const first = Math.min(...years);
   const last = Math.max(...years);
   const period = yearCount > 1 ? first + "〜" + last + "年" : yearCount ? last + "年" : "年度別";
   const title = entryTitle(name, count, period, yearCount, subject);
   if (subject) {
     const scope = exam === "sc" && first < 2017 ? "旧情報セキュリティスペシャリストを含みます。" : "";
-    const lead = `${name}の${subject}を${period}から${count.toLocaleString("ja-JP")}問収録。${scope}年度別・分野別に問題を選び、正答と解説を確認できます。`;
+    const lead = `${name}の${subject}を${size}収録。${scope}年度別・分野別に問題を選び、正答と解説を確認できます。`;
     const free = `演習は1日${PLAN_OFFER.freeDaily}問まで無料です。`;
     return { title, description: lead + (lead.length + free.length < 80 ? "苦手な分野は繰り返し練習できます。" : "") + free };
   }

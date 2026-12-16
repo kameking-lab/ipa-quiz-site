@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { CHUSHO_SECONDARY_CASES, CHUSHO_SECONDARY_QUESTIONS, CHUSHO_SECONDARY_ORIGINAL_COUNT, CHUSHO_SECONDARY_SOLUTION_COUNT, chushoSitemapPaths, getChushoQuestion, INDEPENDENT_EXAMPLE_NOTICE } from "@/lib/chusho-secondary/data";
 import { getHomeDirectory } from "@/lib/home/home-directory";
 import { renderExamsSitemapXml } from "@/lib/seo/sitemap-xml";
-import Page from "@/app/chusho-secondary/page";
+import Page, { metadata } from "@/app/chusho-secondary/page";
 import QualificationsPage, { metadata as qualificationsMetadata } from "@/app/qualifications/page";
 
 describe("SME consultant secondary source and example contract", () => {
@@ -60,6 +60,15 @@ describe("SME consultant secondary source and example contract", () => {
     const html=renderToStaticMarkup(<Page />);
     expect(html).toContain("独自解答例");
     expect(html).toContain("公式の模範解答や採点基準ではありません");
+  });
+  it("links all published cases from the qualification hub, including the four 2023 cases", () => {
+    const doc = new DOMParser().parseFromString(renderToStaticMarkup(<Page />), "text/html");
+    const links = (year: number) => [...doc.querySelectorAll(`section[aria-labelledby="year-${year}"] a`)]
+      .map(link => link.getAttribute("href"));
+    expect(links(2023)).toEqual([1, 2, 3, 4].map(number => `/chusho-secondary/2023/case${number}`));
+    expect([2023, 2024, 2025].flatMap(links)).toHaveLength(12);
+    expect(doc.querySelector("h1 + p")?.textContent).toBe("2023〜2025年度の3年度分を収録");
+    expect(metadata.description).toContain("全12事例・50原問");
   });
   it("distinguishes editorial secondary examples from official answer material in the qualification directory", () => {
     const html = renderToStaticMarkup(<QualificationsPage />);

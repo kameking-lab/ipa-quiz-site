@@ -3,20 +3,19 @@ import { PRACTICE_SESSIONS } from "@/lib/questions/practice-session";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { searchQuestions } from "@/lib/search/question-index";
-import type { ExamCode, Season, Session, Difficulty } from "@/lib/questions/types";
+import { QUESTION_SEASONS, type ExamCode, type Session, type Difficulty } from "@/lib/questions/types";
 
 export const runtime = "nodejs";
 
 const EXAM_CODES = ALL_QUIZ_EXAM_CODES;
 
-const SEASONS = ["spring", "autumn", "cbt", "published", "first", "second", "early", "may", "september", "january", "october", "late", "annual", "july", "primary", "kansai", "february", "june", "august", "march", "april", "round1", "round2"] as const;
 const SESSIONS = [...PRACTICE_SESSIONS, "pm1", "pm2"] as const;
 
 const QuerySchema = z.object({
   q: z.string().trim().max(120).optional(),
   exam: z.enum(EXAM_CODES).optional(),
   year: z.coerce.number().int().min(1990).max(2100).optional(),
-  season: z.enum(SEASONS).optional(),
+  season: z.enum(QUESTION_SEASONS).optional(),
   session: z.enum(SESSIONS).optional(),
   category: z.string().max(80).optional(),
   topicTag: z.string().max(80).optional(),
@@ -34,7 +33,7 @@ const QuerySchema = z.object({
   calc: z.enum(["0", "1"]).transform((value) => value === "1").optional(),
   sort: z.enum(["relevance", "year_desc", "category", "random"]).optional(),
   limit: z.coerce.number().int().min(1).max(60).optional(),
-  offset: z.coerce.number().int().min(0).max(5000).optional(),
+  offset: z.coerce.number().int().min(0).optional(),
 });
 
 export async function GET(req: Request) {
@@ -56,7 +55,7 @@ export async function GET(req: Request) {
     q: data.q,
     exam: data.exam as ExamCode | undefined,
     year: data.year,
-    season: data.season as Season | undefined,
+    season: data.season,
     session: data.session as Session | undefined,
     category: data.category,
     topicTag: data.topicTag,
