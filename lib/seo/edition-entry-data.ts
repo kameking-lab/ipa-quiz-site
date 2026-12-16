@@ -76,6 +76,9 @@ export const editionEntries: Readonly<Partial<Record<ExamCode, Readonly<Record<s
   "junkango-b": { "2026-annual": { dates: "2026-02-10" }, "2025-annual": { dates: "2025-02-13" } },
   "junkango-saitama": { "2024-annual": { dates: "2024-02-04" } },
   hoikushi: { "2026-early": { sourceUrl: "https://www.hoyokyo.or.jp/exam/pasttest/08-1.html" } },
+  "gas-otsu": {
+    "2023-annual": { total: 58, coverage: "基礎13問を収録（全58問）" },
+  },
   "kikenbutsu-otsu4": {
     "2026-published": { sourceUrl: "https://www.shoubo-shiken.or.jp/kikenbutsu/exercise.html" },
     "2025-published": { sourceUrl: "https://www.shoubo-shiken.or.jp/news/pdf_files/20251114_kikennbutushiken.pdf#page=2" },
