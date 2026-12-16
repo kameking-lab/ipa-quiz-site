@@ -105,6 +105,18 @@ describe("ContentEndAd", () => {
     expect(container.querySelector("ins")).toBeNull();
   });
 
+  it("does not load native content-end ads in a webdriver browser even after consent", () => {
+    Object.defineProperty(navigator, "webdriver", { configurable: true, value: true });
+    try {
+      const { container } = render(<ContentEndAd />);
+      flushIdle();
+      expect(container).toBeEmptyDOMElement();
+      expect(window.adsbygoogle).toHaveLength(0);
+    } finally {
+      Reflect.deleteProperty(navigator, "webdriver");
+    }
+  });
+
   it("uses build-provided ad IDs only after native consent and registration are ready", () => {
     (window as unknown as { nativeTest?: boolean }).nativeTest = true;
     store.state = { ...store.state, available: true, ready: true };

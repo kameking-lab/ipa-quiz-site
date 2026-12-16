@@ -51,7 +51,7 @@ vi.mock("@/lib/billing/duplicate-purchase-runtime", () => ({ auditDuplicatePurch
 
 const now = Date.parse("2026-11-24T12:00:00+09:00");
 const statusRequest = new Request(`${monthlyFixtureConfig.origin}/api/billing/status`);
-const adAccess = () => webAdAccess(new AbortController().signal);
+const adAccess = async () => (await webAdAccess(new AbortController().signal)).access;
 const aiUsage = () => prepareAiUsage(statusRequest, "copilot");
 const store = new MonthlyMemoryStore();
 
