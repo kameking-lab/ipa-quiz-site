@@ -169,16 +169,15 @@ describe("第75回計量士・原典照合と出題", () => {
     }
   });
 
-  it("各資格は各回100問で、法規と管理の原問を共有し、全600候補のIDとURLが衝突しない", () => {
-    expect(KEIRYOSHI_SOURCE_QUESTIONS).toHaveLength(400);
-    expect(KEIRYOSHI_CANDIDATES).toHaveLength(600);
-    expect(new Set(KEIRYOSHI_CANDIDATES.map(q => q.id)).size).toBe(600);
-    expect(new Set(KEIRYOSHI_CANDIDATES.map(questionPagePath)).size).toBe(600);
-    expect(new Set(KEIRYOSHI_SOURCE_QUESTIONS.map(q => q.year))).toEqual(new Set([2025, 2024]));
+  it("第75・76回は各資格で各回100問あり、過年度を含む全候補のIDとURLが衝突しない", () => {
+    const latest = KEIRYOSHI_CANDIDATES.filter(q => q.year === 2024 || q.year === 2025);
+    expect(source75.length + source76.length).toBe(400);
+    expect(latest).toHaveLength(600);
+    expect(new Set(KEIRYOSHI_CANDIDATES.map(q => q.id)).size).toBe(KEIRYOSHI_CANDIDATES.length);
+    expect(new Set(KEIRYOSHI_CANDIDATES.map(questionPagePath)).size).toBe(KEIRYOSHI_CANDIDATES.length);
     for (const exam of exams) {
-      const candidates = getKeiryoshiCandidates(exam);
+      const candidates = latest.filter(q => q.exam === exam);
       expect(candidates).toHaveLength(200);
-      expect(EXAM_CONFIGS[exam].yearRange).toEqual({ start: 2024, end: 2025 });
       for (const year of [2024, 2025]) {
         const questions = candidates.filter(q => q.year === year);
         expect(questions).toHaveLength(100);
@@ -193,6 +192,27 @@ describe("第75回計量士・原典照合と出題", () => {
         const source = source75.find(s => s.subject === q.subject && s.qNumber === q.qNumber)!;
         expect(q.choices).toBe(source.choices);
         expect(q.choiceExplanations).toBe(source.choiceExplanations);
+      }
+    }
+  });
+});
+
+describe("第72〜74回計量士・過年度補充", () => {
+  it.each(exams)("%s の年度別演習に照合済みの問題を配信する", async exam => {
+    expect(EXAM_CONFIGS[exam].yearRange).toEqual({ start: 2021, end: 2025 });
+    const sync = getQuestionsByExam(exam);
+    const lazy = await getQuestionsForExam(exam);
+    for (const [year, count] of [[2021, 24], [2022, exam === "keiryoshi-soon" ? 73 : 25], [2023, 25]]) {
+      const filter = { mode: "year", exam, year } as const;
+      const published = filterQuestions(sync, filter);
+      expect(published).toHaveLength(count);
+      expect(filterQuestions(lazy, filter).map(q => q.id)).toEqual(published.map(q => q.id));
+      for (const q of published) {
+        expect(q.sourcePdfUrl).toMatch(/\/00_download\/.*\.pdf#page=\d+$/);
+        expect(q.sourceAnswerUrl).toMatch(/\/information\/license\/.*\.pdf$/);
+        expect(questionSourceEdition(q)).toBe(`第${year - 1949}回（令和${year - 2018}年12月実施）`);
+        expect(q.answer).toBe(keys[Number(q.officialAnswerNumber) - 1]);
+        expect(Object.keys(q.choiceExplanations ?? {})).toEqual([...keys]);
       }
     }
   });
