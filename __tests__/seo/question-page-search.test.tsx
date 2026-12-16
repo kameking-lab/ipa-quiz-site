@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import QuestionPage, { generateMetadata } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
 import YearModePage from "@/app/modes/year/page";
@@ -11,6 +11,7 @@ import { questionPagePath } from "@/lib/seo/question-url";
 import { getSitemapQuestions } from "@/lib/seo/sitemap-pagination";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import * as relatedQuestions from "@/lib/questions/related";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { topicTagToSlug } from "@/lib/seo/topic-names";
 import { parseQuizPoolQuery, selectQuizPool } from "@/lib/questions/quiz-pool-index";
@@ -25,6 +26,12 @@ function props(q: Question) {
   return { params: Promise.resolve({ exam, yearSeason, section, qnum }) };
 }
 
+function relatedMaterials(doc: Document) {
+  return [...doc.querySelectorAll("details")].find(
+    details => details.querySelector("summary")?.textContent === "関連資料（似た問題・分野・学習ガイド）",
+  );
+}
+
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
 it("renders the heading, printed text, choices and commentary before hydration", async () => {
@@ -36,18 +43,19 @@ it("renders the heading, printed text, choices and commentary before hydration",
     expect(document.querySelector('[aria-label="選択肢と解答"]')?.textContent).toContain(choice);
   }
   expect(document.querySelector("#explanation")?.textContent).toContain(q.explanation.split("。")[0]);
-  const resources = [...document.querySelectorAll("details")].find(
-    details => details.querySelector("summary")?.textContent === "関連資料",
-  );
-  expect(resources?.open).toBe(true);
-  expect(resources?.querySelector('a[href^="/q/"]')).not.toBeNull();
+  const resources = relatedMaterials(document);
+  expect(resources?.open).toBe(false);
+  expect(resources?.querySelector('a[href^="/q/"]')).toBeTruthy();
 });
 
 it("links a shared-paper reader to distinct canonical questions in related materials", async () => {
   const params = Promise.resolve({ exam: "nw", yearSeason: "2009-autumn", section: "am1", qnum: "q2" });
   const self = (await generateMetadata({ params })).alternates?.canonical;
   const doc = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage({ params })), "text/html");
-  const paths = [...doc.querySelectorAll('details[open] section li a[href^="/q/"]')].map(a => a.getAttribute("href")!);
+  const resources = relatedMaterials(doc);
+  expect(resources?.open).toBe(false);
+  const paths = Array.from(doc.querySelectorAll('ul[aria-label="関連する問題"] a[href^="/q/"]'), a => a.getAttribute("href")!);
+  paths.push(...Array.from(resources!.querySelectorAll('section li a[href^="/q/"]'), a => a.getAttribute("href")!));
   const published = new Set(getSitemapQuestions().map(questionPagePath));
   expect(paths.length).toBeGreaterThan(0);
   expect(new Set(paths).size).toBe(paths.length);
@@ -55,7 +63,7 @@ it("links a shared-paper reader to distinct canonical questions in related mater
   expect(paths.every(path => published.has(path))).toBe(true);
 });
 
-it("puts both continuation links immediately after the full explanation in the public question page", async () => {
+it("puts the continuation and three related questions immediately after the full explanation", async () => {
   const q = ALL_QUESTIONS.find(q => q.id === "ap-2024h-am-q1")!;
   const document = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage(props(q))), "text/html");
   const explanation = document.querySelector("#explanation");
@@ -69,6 +77,90 @@ it("puts both continuation links immediately after the full explanation in the p
   const target = new URL(topic!.href);
   expect(Object.fromEntries(target.searchParams)).toMatchObject({
     mode: "topic", exam: "ap", category: "基礎理論", session: "am", exclude: q.id,
+  });
+
+  const recommendations = nav?.querySelector('ul[aria-label="関連する問題"]');
+  const links = [...recommendations!.querySelectorAll('a[href^="/q/"]')];
+  expect(links).toHaveLength(3);
+  expect(recommendations?.closest(".paywalled-question")).toBeTruthy();
+  expect(recommendations?.closest("details")).toBeNull();
+  const resources = relatedMaterials(document)!;
+  expect(resources.closest(".paywalled-question")).toBeNull();
+  expect(resources.querySelectorAll('a[href^="/q/"]').length).toBeGreaterThan(0);
+  for (const link of links) {
+    expect(link.classList.contains("truncate")).toBe(false);
+    expect([...link.firstElementChild!.classList]).toEqual(expect.arrayContaining(["shrink-0", "whitespace-nowrap"]));
+    expect(link.lastElementChild?.classList.contains("truncate")).toBe(true);
+    expect(link.getAttribute("href")).not.toBe("/q/ap/2024-spring/am/q2");
+    expect(resources.querySelector(`a[href="${link.getAttribute("href")}"]`)).toBeNull();
+  }
+});
+
+it("fills the inline recommendations from other years without repeating those links or the topic question", async () => {
+  const params = Promise.resolve({ exam: "sokuryoshi", yearSeason: "2025-annual", section: "am", qnum: "q1" });
+  const doc = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage({ params })), "text/html");
+  const nav = doc.querySelector('nav[aria-label="解説のあとに学ぶ"]')!;
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>('ul[aria-label="関連する問題"] a')];
+  const paths = links.map(link => link.getAttribute("href")!);
+  expect(paths).toHaveLength(3);
+  expect(new Set(paths).size).toBe(3);
+  expect(paths.every(path => /^\/q\/sokuryoshi\/202[2-4]-annual\//u.test(path))).toBe(true);
+
+  const topicHref = nav.querySelector<HTMLAnchorElement>('a[href^="/quiz?"]')!.href;
+  const topicId = new URL(topicHref).searchParams.get("question");
+  const topicQuestion = ALL_QUESTIONS.find(q => q.id === topicId)!;
+  expect(paths).not.toContain(questionPagePath(topicQuestion));
+
+  const resources = relatedMaterials(doc)!;
+  expect(resources.open).toBe(false);
+  for (const path of paths) expect(resources.querySelector(`a[href="${path}"]`)).toBeNull();
+});
+
+it("distinguishes identical question numbers and excerpts by their leading edition labels", async () => {
+  const params = Promise.resolve({ exam: "kaijo-hoan-gakko", yearSeason: "2023-annual", section: "gakka-eigo", qnum: "q5" });
+  const doc = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage({ params })), "text/html");
+  const links = [...doc.querySelectorAll('ul[aria-label="関連する問題"] a[href$="/q5"]')];
+  expect(links).toHaveLength(2);
+  const [first, second] = links;
+  expect(first.firstElementChild?.textContent).toMatch(/^.+ 問5$/u);
+  expect(second.firstElementChild?.textContent).toMatch(/^.+ 問5$/u);
+  expect(first.firstElementChild?.textContent).not.toBe(second.firstElementChild?.textContent);
+  expect(first.lastElementChild?.textContent).toBe(second.lastElementChild?.textContent);
+});
+
+it("keeps the printed question number and subnumber when the official label includes a long subject name", async () => {
+  const q = ALL_QUESTIONS.find(q => q.id === "dekyo-charge-5-2024-round2-dekyo-analog1-q48")!;
+  vi.spyOn(relatedQuestions, "getSameExamRelatedQuestions").mockReturnValue([q]);
+  const params = Promise.resolve({ exam: "dekyo-charge-5", yearSeason: "2024-round2", section: "dekyo-analog1", qnum: "q52" });
+  const doc = new DOMParser().parseFromString(renderToStaticMarkup(await QuestionPage({ params })), "text/html");
+  const label = doc.querySelector(`ul[aria-label="関連する問題"] a[href="${questionPagePath(q)}"] > span:first-child`);
+  expect(label?.textContent).toMatch(/第1問 \(1\)$/u);
+  expect(label?.textContent).not.toContain("端末設備の接続に関する法規");
+});
+
+it("tracks opening related resources and distinguishes the two locations for clicks", async () => {
+  const capture = vi.spyOn(analytics, "posthogCapture").mockImplementation(() => {});
+  const q = ALL_QUESTIONS.find(q => q.id === "ap-2024h-am-q1")!;
+  render(await QuestionPage(props(q)));
+  const inline = within(screen.getByRole("list", { name: "関連する問題" })).getAllByRole("link")[0];
+  const resources = relatedMaterials(document)!;
+  const collapsed = resources.querySelector('a[href^="/q/"]')!;
+  expect(inline).toBeVisible();
+  expect(collapsed).not.toBeVisible();
+  inline.addEventListener("click", event => event.preventDefault(), { once: true });
+  fireEvent.click(inline);
+  expect(capture).toHaveBeenCalledWith("question_discovery_link_clicked", {
+    variant: "related_questions_inline", destination: inline.getAttribute("href"),
+  });
+
+  const summary = resources.querySelector("summary")!;
+  fireEvent.click(summary);
+  await waitFor(() => expect(capture).toHaveBeenCalledWith("question_discovery_resources_opened", { variant: "related_resources_collapsed" }));
+  expect(collapsed).toBeVisible();
+  collapsed.addEventListener("click", event => event.preventDefault(), { once: true });
+  fireEvent.click(collapsed);
+  expect(capture).toHaveBeenCalledWith("question_discovery_link_clicked", {
+    variant: "related_resources_collapsed", destination: collapsed.getAttribute("href"),
   });
 });
 
@@ -103,24 +195,16 @@ it("shows the keyed reason in the answer result before the ordered choice explan
   expect(choices.querySelector('[data-selected-choice="true"]')).toHaveTextContent("あなたが選んだ誤答の理由");
 });
 
-it.each([undefined, "1234567890"])("reserves one ad after the choices, commentary and continuation links with slot override %s", async slot => {
-  vi.stubEnv("NEXT_PUBLIC_ADSENSE_QUESTION_AFTER_CHOICES_SLOT", slot);
+it("keeps the choices, image dimensions and continuation without a manual ad reservation", async () => {
   const q = ALL_QUESTIONS.find(q => q.id === "fp2-202405-gakka-q53")!;
   const html = renderToStaticMarkup(await QuestionPage(props(q)));
   const document = new DOMParser().parseFromString(html, "text/html");
-  const choices = document.querySelector('[role="radiogroup"]')!;
-  const ad = document.querySelector('[data-ad-placement="question_after_choices_v1"]')!;
-  const explanation = document.querySelector("#explanation")!;
-  const next = document.querySelector('[aria-label="解説のあとに学ぶ"]')!;
-  expect(ad.querySelector("ins")).toBeNull(); // No inventory until membership is checked.
-  expect(ad.classList.contains("h-[100px]")).toBe(true);
+  expect(document.querySelector('[role="radiogroup"]')).not.toBeNull();
+  expect(document.querySelector('[data-ad-placement], ins.adsbygoogle')).toBeNull();
   expect(document.querySelector('[aria-label="問題文"] img')?.getAttribute("width")).toBe("1009");
   expect(document.querySelector('[aria-label="問題文"] img')?.getAttribute("height")).toBe("325");
-  expect(choices.compareDocumentPosition(ad)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-  expect(explanation.compareDocumentPosition(ad)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-  expect(explanation.nextElementSibling).toBe(next);
-  expect(document.querySelectorAll('[data-ad-placement="question_after_choices_v1"]')).toHaveLength(1);
-  expect(next.compareDocumentPosition(ad)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(document.querySelector("#explanation")?.nextElementSibling?.getAttribute("aria-label"))
+    .toBe("解説のあとに学ぶ");
 });
 
 it("omits the after-choices ad on a descriptive question", async () => {

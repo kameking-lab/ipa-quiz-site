@@ -2,6 +2,7 @@
 
 import { createContext, useContext, type MouseEvent } from "react";
 import { ArrowRight } from "lucide-react";
+import { QuestionDiscoveryLinks } from "@/components/analytics/QuestionDiscoveryLinks";
 import { OfflineStudyLink } from "@/components/offline/RememberOfflineQuestion";
 import Link from "@/components/navigation/SiteLink";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -16,6 +17,7 @@ export interface ExplanationDestinations {
   nextHref: string;
   nextQuestionId?: string;
   topic?: TopicContinuation;
+  relatedQuestions?: ReadonlyArray<{ href: string; label: string; excerpt: string }>;
 }
 
 function isSameTab(event: MouseEvent<HTMLAnchorElement>) {
@@ -87,6 +89,21 @@ export function ExplanationContinuation({
           </Link>
         )}
       </div>
+      {!!destinations?.relatedQuestions?.length && (
+        <QuestionDiscoveryLinks variant="related_questions_inline">
+          <p aria-hidden="true" className="text-xs font-semibold leading-6">関連する問題</p>
+          <ul aria-label="関連する問題" className="text-sm">
+            {destinations.relatedQuestions.map(({ href, label, excerpt }) => (
+              <li key={href}>
+                <Link href={href} prefetch={false} className="flex min-w-0 gap-2 leading-6 underline underline-offset-4">
+                  <span className="shrink-0 whitespace-nowrap">{label}</span>{" "}
+                  <span className="min-w-0 truncate">{excerpt}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </QuestionDiscoveryLinks>
+      )}
     </nav>
   );
 }

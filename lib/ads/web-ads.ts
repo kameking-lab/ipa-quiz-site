@@ -9,17 +9,16 @@ export const WEB_ADS_READY = "data-web-ads-ready";
 export const WEB_ADS_PAUSED = "data-web-ads-paused";
 export const WEB_ADS_RELOADING = "data-web-ads-reloading";
 
-// Reuse the kakomon-ai-content-end-responsive display unit.
-const DEFAULT_QUESTION_AFTER_CHOICES_SLOT = "3773902048";
-
-export function questionAfterChoicesSlot(): string {
-  const slot = process.env.NEXT_PUBLIC_ADSENSE_QUESTION_AFTER_CHOICES_SLOT?.trim();
-  return slot && /^\d{10}$/.test(slot) ? slot : DEFAULT_QUESTION_AFTER_CHOICES_SLOT;
-}
-export const QUESTION_AD_PLACEMENT = "question_after_choices_v1";
+// Allow the billing endpoint time to finish its 8-second RevenueCat lookup.
+const MEMBERSHIP_TIMEOUT_MS = 10_000;
+const MAX_RETRY_AFTER_MS = 60_000;
+const RETRY_AFTER_STORAGE_KEY = "kakomon:web-ads-retry-after";
+type WebAdAccess =
+  | { access: "free" | "paid" }
+  | { access: "unknown"; retryAfterMs?: number };
 
 export function isProductionAdBrowser(): boolean {
-  if (typeof window === "undefined") return false;
+  if (typeof window === "undefined" || window.navigator.webdriver === true) return false;
   const { hostname } = window.location;
   return hostname === "www.kakomon-ai.jp" || hostname === "kakomon-ai.jp";
 }
@@ -39,16 +38,56 @@ export function isWebAdPath(pathname: string): boolean {
   }
 }
 
-export async function webAdAccess(signal: AbortSignal): Promise<"free" | "paid" | "unknown"> {
-  const response = await fetch("/api/billing/status", {
-    cache: "no-store", credentials: "same-origin", signal,
-  });
-  if (!response.ok && response.status !== 401) return "unknown";
-  const value: { entitled?: unknown; error?: unknown } | null = await response.json();
-  // Only the billing API's explicit guest and free-member responses allow ads.
-  if (response.status === 401) return value?.error === "sign_in_required" ? "free" : "unknown";
-  if (value?.entitled === false) return "free";
-  return value?.entitled === true ? "paid" : "unknown";
+function retryAfterMs(header: string | null): number | undefined {
+  const value = header?.trim();
+  if (!value || /^[+-]/.test(value)) return;
+  const delay = /^\d+$/.test(value) ? Number(value) * 1000 : Date.parse(value) - Date.now();
+  if (delay > 0) return Math.min(delay, MAX_RETRY_AFTER_MS);
+}
+
+export function readWebAdRetryAfterAt(): number {
+  try {
+    const deadline = Number(sessionStorage.getItem(RETRY_AFTER_STORAGE_KEY));
+    if (Number.isFinite(deadline) && deadline > Date.now()) {
+      return Math.min(deadline, Date.now() + MAX_RETRY_AFTER_MS);
+    }
+  } catch { /* Storage can be unavailable in this browser. */ }
+  return 0;
+}
+
+export function rememberWebAdRetryAfterAt(deadline: number) {
+  try { sessionStorage.setItem(RETRY_AFTER_STORAGE_KEY, String(deadline)); }
+  catch { /* The current document still enforces the deadline. */ }
+}
+
+export async function webAdAccess(signal: AbortSignal): Promise<WebAdAccess> {
+  if (signal.aborted) return { access: "unknown" };
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  signal.addEventListener("abort", abort, { once: true });
+  const timeout = setTimeout(abort, MEMBERSHIP_TIMEOUT_MS);
+
+  try {
+    const response = await fetch("/api/billing/status", {
+      cache: "no-store", credentials: "same-origin", signal: controller.signal,
+    });
+    if (controller.signal.aborted) return { access: "unknown" };
+    if (response.status === 429) {
+      return { access: "unknown", retryAfterMs: retryAfterMs(response.headers.get("Retry-After")) };
+    }
+    if (!response.ok && response.status !== 401) return { access: "unknown" };
+    const value: { entitled?: unknown; error?: unknown } | null = await response.json();
+    if (controller.signal.aborted) return { access: "unknown" };
+    // Only the billing API's explicit guest and free-member responses allow ads.
+    if (response.status === 401) return { access: value?.error === "sign_in_required" ? "free" : "unknown" };
+    if (value?.entitled === false) return { access: "free" };
+    return { access: value?.entitled === true ? "paid" : "unknown" };
+  } catch {
+    return { access: "unknown" };
+  } finally {
+    clearTimeout(timeout);
+    signal.removeEventListener("abort", abort);
+  }
 }
 
 export const webAdsNavigation = { reload: () => window.location.reload() };
