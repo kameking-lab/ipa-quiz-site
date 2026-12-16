@@ -2163,7 +2163,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialReuseTermsUrl: "https://www.jmbsc.or.jp/jp/examination/examination-7.html", status: "live",
 
-    reuseSummary: "第65・66回の学科60問・全肢解説、実技18問・237回答欄を収録。実技は公式解答例・作図と見比べて自己採点します。",
+    reuseSummary: "学科は選択肢ごとに解説。実技は公式解答例・作図と見比べて自己採点できます。",
 
     attributionTemplate: "出典：一般財団法人 気象業務支援センター 気象予報士試験問題・解答例。画像化・表記整理、解説は過去問AI作成。",
 

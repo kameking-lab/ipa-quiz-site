@@ -59,7 +59,7 @@ describe("管理業務主任者 hub metadata matches the playable two-paper cove
     const metadata = await generateMetadata({ params: Promise.resolve({ exam: "kanri" }) });
     const description = String(metadata.description);
     const years = new Set(pool.map(q => q.year)).size;
-    expect(description).toContain(years + "年分" + pool.length + "問");
+    expect(description).toContain(years + "年度分・" + pool.length + "問");
     expect(description).toContain("各年度の法令基準日");
     expect(description).not.toContain("2025年度公式50問から");
     expect(metadata.openGraph?.description).toBe(description);
@@ -81,7 +81,7 @@ describe("zoen2 hub metadata describes both complete official papers", () => {
     const metadata = await generateMetadata({ params: Promise.resolve({ exam: "zoen2" }) });
     const description = String(metadata.description);
     const years = new Set(pool.map(q => q.year)).size;
-    expect(description).toContain(years + "年分" + pool.length + "問");
+    expect(description).toContain(years + "年度分・" + pool.length + "問");
     expect(description).toContain("第一次検定を各回40問");
     expect(description).not.toContain("未収録の設問");
     expect(description).not.toContain("令和8年度前期第一次検定から37問");

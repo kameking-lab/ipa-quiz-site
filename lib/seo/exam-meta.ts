@@ -16,6 +16,7 @@ import { questionSourceEdition } from "@/lib/questions/source-label";
 import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 
 import { isIpaTop, ipaTopDescription } from "@/lib/seo/ipa-top";
+import { kishoQuestionCounts } from "./kisho-practical";
 
 export const EXAM_DESCRIPTIONS: Partial<Record<ExamCode, string>> = {
   eikenp2: "英検準2級の2026年度第2回・第1回と2025年度第3回、計183問を収録。各回の読解29問・記述2問・リスニング30問を公式問題・正答・音源と独自解説で学べます。",
@@ -257,7 +258,7 @@ export const EXAM_DESCRIPTIONS: Partial<Record<ExamCode, string>> = {
   "rinsho-kensagishi": "第72回（2026年実施）・第71回（2025年実施）の午前・午後と、第70回（2024年実施）の午前全100問を収録。公式正答・必要な原図と独自解説を掲載。",
   "shinryo-hoshasengishi": "第77・78回（2025・2026年実施）の午前・午後から398原問を全五肢解説・必要図版付きで収録。第77回は午前100・午後100問、第78回は午前98・午後100問です。第76回（2024年）の午前100問と、第75・74回（2023・2022年）の午前各10問も全肢解説付きで収録しています。第78回午前23は公式に採点除外、午前15は公式別冊図が省略されているため出題対象に含めていません。解説は独自作成です。",
   "riyoshi": "第52回（2025年）・第53回・第54回（2026年）の筆記各55問、計165問・660肢解説と原図を保存。問題と正答は公式PDF、解説は独自作成。",
-  "kisho": "第65・66回の学科60問・全肢解説、実技18問・237回答欄を収録。実技は公式解答例・作図と見比べて自己採点します。",
+  "kisho": "学科は選択肢ごとに解説。実技は公式解答例・作図と見比べて自己採点できます。",
   "iji-shuzen": "第25回（2025年度）・第24回（2024年度）の各択一45問・記述2問、計94原問を収録。公式正答・全選択肢の独自解説・記述式の公式正解例を保持。法令は各年度4月1日時点。",
   "shuwa": "第37回（令和8年度）・第36回（令和7年度）の学科試験を収録。法令に関する設問は出題時点の法令に基づく。",
   "khk-reito-1": "令和7・6年度の公式公表問題・正答を出典に収録。解説は独自作成。",
@@ -477,9 +478,11 @@ export interface YearSeasonGroup {
 
     count: number;
 
+    examDate?: string;
+
 }
 
-export function groupByYearSeason(questions: Question[]): YearSeasonGroup[] {
+export function groupByYearSeason(questions: Question[], { includeExamDate = false } = {}): YearSeasonGroup[] {
 
     const map = new Map<string, YearSeasonGroup>();
     const latest = new Map<string, number>();
@@ -494,6 +497,7 @@ export function groupByYearSeason(questions: Question[]): YearSeasonGroup[] {
         if (existing) {
 
             existing.count += 1;
+            if (includeExamDate && q.examDate) existing.examDate ??= q.examDate;
 
         }
 
@@ -509,8 +513,9 @@ export function groupByYearSeason(questions: Question[]): YearSeasonGroup[] {
 
                 label: questionSourceEdition(q),
 
-                count: 1
+                count: 1,
 
+                ...(includeExamDate && q.examDate ? { examDate: q.examDate } : {}),
             });
 
         }
@@ -1402,7 +1407,10 @@ const EXAM_META_DESC_DIVERSE: Record<ExamCode, (c: string, y: number, k: number)
   "shika-ishi": (c) => `歯科医師国家試験を解説付きで計${c}問収録。第119回（2026年）・第118回（2025年）の問題A〜Dと、第117回（2024年）の問題A採点対象88問を収録。第117回Aの公式採点除外2問は演習対象外です。第116・115回（2023・2022年）の問題Aは各10問を部分収録。`,
   chizai2: (c) => `知的財産管理技能検定2級の第53・54回から${c}問を収録。学科・実技の原文、公式正答、全肢解説、数値記入と料金表を確認できます。法令は各試験回の基準日時点です。`,
   "kenchiku-setsubishi": (c) => `令和6〜8年の建築設備士第一次試験から、建築一般知識・建築法規・建築設備を計${c}問収録。図表と全選択肢の解説付きで、年度・科目別に演習できます。`,
-  kisho: (c) => `気象予報士 第65・66回の学科${c}問・全肢解説と、実技18問・237回答欄を学習できます。実技は公式解答例・作図と見比べて自己採点します。`,
+  kisho: () => {
+    const { academic, practical } = kishoQuestionCounts(getQuestionsByExamStrict("kisho"));
+    return `気象予報士の学科${academic}問と実技${practical}問を収録。学科は選択肢ごとに解説し、実技は解答例と見比べて復習できます。`;
+  },
   "jidosha-1-small-written": (c) => `一級小型自動車整備士（筆記）の公式過去問${c}問を部分収録。原文・公式正答・全肢解説と必要図で無料演習できます。対象は令和8年度第1回・令和7年度第2回の開催科目です。`,
   "jidosha-2-gasoline": (c) => `二級ガソリン自動車整備士の公式過去問${c}問を部分収録。原文・公式正答・全肢解説と必要図で無料演習できます。対象は令和8年度第1回・令和7年度第2回の開催科目です。`,
   "jidosha-2-diesel": (c) => `二級ジーゼル自動車整備士の公式過去問${c}問を部分収録。原文・公式正答・全肢解説と必要図で無料演習できます。対象は令和8年度第1回・令和7年度第2回の開催科目です。`,
@@ -1624,6 +1632,7 @@ export function examMetaDescription(exam: ExamCode, questionCount: number, mode?
     const yearCount = groupByYearSeason(questions).length;
     const categoryCount = groupByCategory(questions).length;
     const countFmt = questionCount.toLocaleString("ja-JP");
+    if (exam === "kisho" && mode === "year") return EXAM_META_DESC_DIVERSE.kisho(countFmt, yearCount, categoryCount);
     // 一部収録の資格は「全○期分」と読める汎用文言を使わない。
     if (exam === "kokka-ippan-dai" || exam === "kokka-sogo-in" || exam === "toukei1" || exam === "literas" || exam === "cfp" || exam === "boueki-c" || exam === "service2" || exam === "apef3" || exam === "ishi" || exam === "chosashi" || exam === "shika-ishi" || exam === "sharoushi" || exam === "rinsho-kensagishi" || exam === "shinryo-hoshasengishi" || exam === "gijutsushi1-kensetsu")
         return questionFormatCopy(EXAM_META_DESC_DIVERSE[exam](countFmt, yearCount, categoryCount));
