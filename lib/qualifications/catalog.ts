@@ -663,7 +663,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live", stagingDataPath: "data/qualification-staging/benrishi",
 
-    reuseSummary: "2025・2026年の公式問題・正答・独自解説と原本図表を収録。問題・正答は公式原本、解説は過去問AIの独自作成です。",
+    reuseSummary: "2022〜2024年度の一部と2025・2026年度の公式問題・正答・独自解説を収録。",
 
     attributionTemplate: "出典：特許庁 弁理士試験短答式筆記試験。過去問AIがテキスト化・整形。解説は過去問AI独自作成。",
 
@@ -1152,7 +1152,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "令和7・6年度の午前各11問・午後各22問、計66原問を収録。択一60問は法務省の公式正答と全選択肢の独自解説を掲載。記述6問は公式問題に基づく独自解答例であり、法務省の公式解答ではありません。",
+    reuseSummary: "2021〜2025年度の過去問を収録。2021年度は午後の択一の一部を学べます。択一は公式正答と全選択肢の解説、記述は独自解答例付きです。",
 
     attributionTemplate: "出典：法務省 令和○年度土地家屋調査士試験 午前・午後 第○問。解説・記述解答例は過去問AIが独自作成。",
 
@@ -3321,9 +3321,9 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
   {"slug":"hoshasen-2","examCode":"hoshasen-2","shortName":"第二種放射線取扱主任者","fullName":"第二種放射線取扱主任者","domain":"safety","administrator":"原子力安全技術センター","officialQuestionsUrl":"https://www.nustec.or.jp/syunin/syunin05.html","officialReuseTermsUrl":"https://www.nustec.or.jp/syunin/syunin05.html","status":"live","reuseSummary":"2025・2026年の原問を解答欄単位で演習。","remainingWork":[]},
   {"slug":"khk-kikai-kou","examCode":"khk-kikai-kou","shortName":"高圧ガス製造保安責任者 甲種機械","fullName":"高圧ガス製造保安責任者 甲種機械","domain":"safety","administrator":"高圧ガス保安協会","officialQuestionsUrl":"https://shiken.khk.or.jp/shiken.html","officialReuseTermsUrl":"https://shiken.khk.or.jp/shiken.html","status":"live","reuseSummary":"2024・2025年度80問。法令・保安管理技術は選択式、学識10問は公式解答例と見比べて自己採点します。記述答案は自動採点しません。","remainingWork":[]},
   {"slug":"khk-kikai-otsu","examCode":"khk-kikai-otsu","shortName":"高圧ガス製造保安責任者 乙種機械","fullName":"高圧ガス製造保安責任者 乙種機械","domain":"safety","administrator":"高圧ガス保安協会","officialQuestionsUrl":"https://shiken.khk.or.jp/shiken.html","officialReuseTermsUrl":"https://shiken.khk.or.jp/shiken.html","status":"live","reuseSummary":"2024・2025年度100問。公式正答・全肢解説・必要図を収録。","remainingWork":[]},
-  {"slug":"energy-kanri","examCode":"energy-kanri","shortName":"エネルギー管理士","fullName":"エネルギー管理士","domain":"electrical","administrator":"省エネルギーセンター","officialQuestionsUrl":"https://www.eccj.or.jp/mgr1/test_past/","officialReuseTermsUrl":"https://www.eccj.or.jp/mgr1/test_past/","status":"live","reuseSummary":"第47・48回62原問・842公式解答欄を保存し、837設問を演習できます。順序不問4ペアは各1設問、全員正解1欄は通常採点対象外。","remainingWork":[]},
+  {"slug":"energy-kanri","examCode":"energy-kanri","shortName":"エネルギー管理士","fullName":"エネルギー管理士","domain":"electrical","administrator":"省エネルギーセンター","officialQuestionsUrl":"https://www.eccj.or.jp/mgr1/test_past/","officialReuseTermsUrl":"https://www.eccj.or.jp/mgr1/test_past/","status":"live","reuseSummary":"第46回の共通科目の一部と、第47・48回の問題を収録。","remainingWork":[]},
   {"slug":"reform-mgr","examCode":"reform-mgr","shortName":"マンションリフォームマネジャー","fullName":"マンションリフォームマネジャー","domain":"construction","administrator":"住宅リフォーム・紛争処理支援センター","officialQuestionsUrl":"https://www.chord.or.jp/","officialReuseTermsUrl":"https://www.chord.or.jp/","status":"live","reuseSummary":"2025・2026年度の学科100問を収録。設計製図試験は対象外。","remainingWork":[]},
-  {"slug":"shohi-sodan","examCode":"shohi-sodan","shortName":"消費生活相談員","fullName":"消費生活相談員","domain":"legal","administrator":"国民生活センター","officialQuestionsUrl":"https://www.kokusen.go.jp/","officialReuseTermsUrl":"https://www.kokusen.go.jp/","status":"live","reuseSummary":"2022〜2025年度のマークシートを収録。原問番号・小問番号は出典に表示します。","remainingWork":[]},
+  {"slug":"shohi-sodan","examCode":"shohi-sodan","shortName":"消費生活相談員","fullName":"消費生活相談員","domain":"legal","administrator":"国民生活センター","officialQuestionsUrl":"https://www.kokusen.go.jp/","officialReuseTermsUrl":"https://www.kokusen.go.jp/","status":"live","reuseSummary":"2021年度（一部）と2022〜2025年度のマークシートを収録。原問番号・小問番号は出典に表示します。","remainingWork":[]},
   {"slug":"biyoshi","examCode":"biyoshi","shortName":"美容師","fullName":"美容師","domain":"personal-services","administrator":"理容師美容師試験研修センター","officialQuestionsUrl":"https://www.rbc.or.jp/exam/past_question/","officialReuseTermsUrl":"https://www.rbc.or.jp/exam/past_question/","status":"live","reuseSummary":"2026年の第53回53問・第54回55問の計108問を収録し、過年度分を含めて全547問を演習できます。","remainingWork":[]},
   {"slug":"kikenbutsu-otsu1","examCode":"kikenbutsu-otsu1","shortName":"危険物取扱者 乙種第1類","fullName":"危険物取扱者 乙種第1類","domain":"safety","administrator":"消防試験研究センター","officialQuestionsUrl":"https://www.shoubo-shiken.or.jp/","officialReuseTermsUrl":"https://www.shoubo-shiken.or.jp/","status":"live","reuseSummary":"2026年6月公表版の性質・消火10問と乙種共通の法令・物理化学25問、2025年6月公表版1問を収録。全36問を演習できます。","remainingWork":[]},
   {"slug":"kikenbutsu-otsu2","examCode":"kikenbutsu-otsu2","shortName":"危険物取扱者 乙種第2類","fullName":"危険物取扱者 乙種第2類","domain":"safety","administrator":"消防試験研究センター","officialQuestionsUrl":"https://www.shoubo-shiken.or.jp/","officialReuseTermsUrl":"https://www.shoubo-shiken.or.jp/","status":"live","reuseSummary":"2026年6月公表版の性質・消火10問に、乙種共通の法令・物理化学25問を加えて収録。全35問を演習できます。","remainingWork":[]},
@@ -3730,7 +3730,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.pref.gunma.jp/site/kyouiku/list70-400.html",
     officialReuseTermsUrl: "https://www.pref.gunma.jp/page/15257.html",
     status: "live",
-    reuseSummary: "群馬県教員採用試験の一般教養・教職と教科専門の択一式を、公式問題・正答と全選択肢の解説で収録。",
+    reuseSummary: "2021年実施分は中学校数学の一部を収録。一般教養・教職と教科専門を、公式正答・解答例と解説で学べます。",
     attributionTemplate: "出典：群馬県教育委員会 群馬県公立学校教員採用選考試験。解説は過去問AIの独自作成。",
     remainingWork: ["2026年度実施の公式問題と正答の確認", "収録済み以外の教科・年度の択一式の確認と追加"],
   },
@@ -3793,7 +3793,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.pref.okinawa.jp/kyoiku/edu/1008490/1008535/1008540/1037341/1040383.html",
     officialReuseTermsUrl: "https://www.pref.okinawa.lg.jp/about/index.html",
     status: "live",
-    reuseSummary: "公式問題・正答と全選択肢の独自解説を収録。",
+    reuseSummary: "2022〜2024年度の一部と2025・2026年度の過去問を収録。",
     attributionTemplate: "出典：沖縄県教育委員会 沖縄県公立学校教員候補者選考試験。解説は過去問AIの独自作成。",
     remainingWork: [],
   },

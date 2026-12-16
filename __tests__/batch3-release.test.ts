@@ -46,7 +46,7 @@ describe("INT7 batch3 public release integration", () => {
     expect(getHomeDirectory().flatMap(d => [...d.featured, ...d.compact]).find(q => q.key === code)?.questionCount).toBe(questions.filter(isPracticeReadyQuestion).length);
     expect(original.every(isPracticeReadyQuestion)).toBe(true);
     expect(new Set(questions.map(questionPagePath)).size).toBe(questions.length);
-    for (const q of original) {
+    for (const q of code === "benrishi" ? questions : original) {
       expect(EXAM_CONFIGS[code].sessions.find(s => s.session === q.session)?.categories).toContain(q.category);
       const [, , exam, yearSeason, section, qnum] = questionPagePath(q).split("/");
       expect(findQuestionByRoute(ALL_QUESTIONS, {exam, yearSeason, section, qnum})?.id).toBe(q.id);
@@ -63,6 +63,12 @@ describe("INT7 batch3 public release integration", () => {
     expect((await response.json()).id).toBe(sample.id);
     const graph = buildQuestionJsonLd({question: sample, pageUrlAbs: `https://www.kakomon-ai.jp${questionPagePath(sample)}`, title: scope[code].name, lastUpdatedISO: "2026-11-05"})["@graph"];
     expect(JSON.stringify(graph)).toContain(getQualificationByExamCode(code)!.administrator);
+  });
+  it("serves the additional Benrishi papers alongside the original projection", () => {
+    const questions = QUESTIONS_BY_EXAM.benrishi!;
+    expect(questions.filter(q => q.year === 2022)).toHaveLength(10);
+    expect(questions.filter(q => q.year === 2023)).toHaveLength(13);
+    expect(questions.filter(q => q.year === 2024)).toHaveLength(16);
   });
   it("keeps source asset mappings byte-identical in their public copies", () => {
     expect(Object.keys(receipt.assets).length).toBeGreaterThan(1200);

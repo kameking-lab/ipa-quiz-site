@@ -44,6 +44,11 @@ describe("batch 1 complete public registry", () => {
         }
       }
     }
-    expect(report.rows.find(row => row.code === "energy-kanri")?.practiceCount).toBe(837);
+    const energy = report.rows.find(row => row.code === "energy-kanri")!;
+    const originalEnergyCount = Object.entries(energy.periodCounts)
+      .filter(([period]) => /^(2025|2026)-/.test(period))
+      .reduce((sum, [, count]) => sum + count, 0);
+    expect(originalEnergyCount).toBe(837);
+    expect(energy.periodCounts["2024-annual/kyotsu"]).toBe(40);
   });
 });
