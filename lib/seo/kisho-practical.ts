@@ -116,14 +116,16 @@ export function kishoPracticalSitemapPaths(): string[] {
   return practicalQuestions.map(({ raw }) => kishoStudyPath(raw.id));
 }
 
+function toDifficulty(value: unknown): Difficulty | undefined {
+  return value === 1 || value === 2 || value === 3 || value === 4 || value === 5 ? value : undefined;
+}
+
 export function kishoPracticalSearchQuestions() {
   if (strictContentGateEnabled()) return [];
   return KISHO_STUDY_ROUNDS.flatMap(({ round, year, season, fiscalYear, examDate, questions }) =>
     questions.filter(isKishoPracticalQuestion).map(item => {
       const { raw, source } = item;
-      const difficulty = raw.difficulty === 1 || raw.difficulty === 2 || raw.difficulty === 3 ||
-        raw.difficulty === 4 || raw.difficulty === 5
-        ? raw.difficulty satisfies Difficulty : undefined;
+      const difficulty = toDifficulty(raw.difficulty);
       return {
         id: raw.id, exam: raw.exam, year, season, fiscalYear, examDate,
         session: raw.session, qNumber: raw.qNumber, type: raw.type,
