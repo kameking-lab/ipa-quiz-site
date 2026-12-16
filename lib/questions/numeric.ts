@@ -13,10 +13,13 @@ export function normalizeNumericAnswer(input: string, specification?: Question["
   }
   if (specification?.format === "decimal") {
     if (![1, 2].includes(specification.precision)) return undefined;
+    const negative = specification.allowNegative && /^[-−－△]/.test(digits);
+    if (negative) digits = digits.slice(1);
     digits = digits.replace(/．/g, ".");
     if (!new RegExp(`^[0-9]+(?:\\.[0-9]{1,${specification.precision}})?$`).test(digits)) return undefined;
     const [whole, fraction = ""] = digits.split(".");
-    return `${whole!.replace(/^0+(?=\d)/, "")}.${fraction.padEnd(specification.precision, "0")}`;
+    const magnitude = `${whole!.replace(/^0+(?=\d)/, "")}.${fraction.padEnd(specification.precision, "0")}`;
+    return negative && /[1-9]/.test(magnitude) ? `-${magnitude}` : magnitude;
   }
   if (specification && specification.format !== "integer") return undefined;
   if (!/^[0-9]+$/.test(digits)) return undefined;
@@ -37,9 +40,12 @@ export function numericQuestionIssue(question: Question): string | undefined {
   if (specification.format === "decimal" && ![1, 2].includes(specification.precision)) {
     return "decimal numeric requires precision 1 or 2";
   }
+  if (specification.format === "decimal" && specification.allowNegative && specification.fixedSign) {
+    return "decimal numeric must use either an input sign or a printed sign";
+  }
   if (specification.format === "scientific" && specification.precision !== 2) return "scientific numeric requires precision 2";
   if (typeof question.answer !== "string" || normalizeNumericAnswer(question.answer, specification) !== question.answer) {
-    return "numeric answer must be a canonical nonnegative string in the specified format";
+    return "numeric answer must be a canonical string in the specified format";
   }
   if (question.choices !== undefined || question.choiceExplanations !== undefined || question.choiceImageUrls !== undefined || question.requiredSelections !== undefined) {
     return "numeric must preserve the original entry format without choices or requiredSelections";

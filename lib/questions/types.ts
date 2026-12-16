@@ -287,6 +287,9 @@ export interface Question {
 
     unit: string;
 
+    /** 解答者が負号を入力する形式。 */
+    allowNegative?: true;
+
 } | {
 
     format: "scientific";
