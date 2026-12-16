@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 const { push } = vi.hoisted(() => ({ push: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push, replace: vi.fn(), prefetch: vi.fn(), back: vi.fn() }) }));
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
+import { loadAdditionalPapers } from "@/data/questions/additional-papers";
 import { nurseNumericQuestion as question } from "@/__tests__/fixtures/nurse-numeric-question";
 import { createHistoryStore } from "@/lib/storage/history";
 import { readLastQuestion } from "@/lib/storage/last-question";
@@ -19,6 +20,28 @@ beforeEach(() => {
 });
 
 describe("QuizPlayer numeric original", () => {
+  it.each([
+    ["△１２．０", true],
+    ["12.0", false],
+  ])("grades the signed 2021 financial statement answer %s", (value, correct) => {
+    const loss = loadAdditionalPapers("zensho-financial-statement-analysis")!
+      .find((row) => row.year === 2021 && row.qNumber === 27)!;
+    render(<QuizPlayer question={loss} index={0} total={2} mode="year" onNext={vi.fn()} />);
+    const input = screen.getByRole("textbox", { name: "解答（%）" });
+    fireEvent.change(input, { target: { value } });
+    fireEvent.click(screen.getByRole("button", { name: "採点する" }));
+    expect(createHistoryStore().getAllEntries()).toMatchObject([{ id: loss.id, correct }]);
+  });
+
+  it("grades a converted financial statement choice in normal practice", () => {
+    const comparison = loadAdditionalPapers("zensho-financial-statement-analysis")!
+      .find((row) => row.year === 2021 && row.qNumber === 21)!;
+    render(<QuizPlayer question={comparison} index={0} total={2} mode="year" onNext={vi.fn()} />);
+    fireEvent.click(screen.getByRole("radio", { name: /^選択肢 イ:/ }));
+    expect(createHistoryStore().getAllEntries())
+      .toMatchObject([{ id: comparison.id, selected: "イ", correct: true }]);
+  });
+
   it("keeps an unfilled original ungraded and blocks a partially numeric input", () => {
     render(<QuizPlayer question={question} index={0} total={2} mode="year" onNext={vi.fn()} />);
     expect(screen.queryByRole("radiogroup")).toBeNull();
