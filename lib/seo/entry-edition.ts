@@ -20,11 +20,22 @@ export function editionOrder(q: Question): number {
   return q.year * 10000 + (monthNumber[q.season] ?? 0) * 100;
 }
 
+export function editionLinkLabel(label: string, examDate?: string): string {
+  const date = /^(\d{4})-(0[1-9]|1[0-2])-\d{2}$/.exec(examDate ?? "");
+  if (!date) return label;
+  const month = `${date[1]}年${Number(date[2])}月`;
+  if (/^\d{4}年\d{1,2}月試験$/.test(label)) return `${month}試験`;
+  return label.includes(month) ? label : `${label}（${month}実施）`;
+}
+
 export function entryEditionLabel(pool: readonly Question[]): string {
   const q = pool[0];
   const entry = editionEntries[q.exam]?.[`${q.year}-${q.season}`];
   if (entry?.round && entry.calendarYear) return `第${entry.round}回（${entry.calendarYear}年実施）`;
   const label = questionSourceEdition(q);
+  if (/^\d{4}年\d{1,2}月試験$/.test(label)) {
+    return editionLinkLabel(label, pool.find(question => question.examDate)?.examDate);
+  }
   if (q.exam === "kikenbutsu-otsu4" && q.season === "published") return label.split("（")[0];
   if (entry?.dates && q.exam.startsWith("junkango-")) return `${entry.dates.slice(0, 4)}年実施`;
   if (isIpaTop(q.exam) && (q.season === "spring" || q.season === "autumn") && q.year <= 2019 && !label.includes("特別")) {

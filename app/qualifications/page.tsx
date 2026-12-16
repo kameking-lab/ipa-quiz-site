@@ -10,6 +10,7 @@ import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
+import { kishoQuestionCounts } from "@/lib/seo/kisho-practical";
 import { fp2May2026CoverageLabel } from "@/data/questions/fp2";
 import { FP2_PRACTICAL_EDITIONS, getPracticalEdition } from "@/lib/fp2/practical";
 import { FP3_PRACTICAL_EDITIONS, getPracticalEdition as getFp3PracticalEdition } from "@/lib/fp3/practical";
@@ -36,6 +37,7 @@ const fp2PracticalCount = FP2_PRACTICAL_EDITIONS.reduce(
 const fp3PracticalCount = FP3_PRACTICAL_EDITIONS.reduce(
   (sum, edition) => sum + (getFp3PracticalEdition(edition)?.questions.length ?? 0), 0,
 );
+const kisho = kishoQuestionCounts(getQuestionsByExamStrict("kisho"));
 
 export default function QualificationsPage() {
   const groups = new Map(getPublishedQualificationGroups().map(({ group, children }) => [group.slug, children.length]));
@@ -66,7 +68,7 @@ export default function QualificationsPage() {
               <h2 className="text-lg font-bold">{item.examCode && questionCounts[item.slug] > 0 && isPriorityQualification(item.examCode)
                 ? <Link href={`/${item.examCode}`} prefetch={false} className="hover:underline">{item.shortName}</Link>
                 : item.shortName}</h2>
-              <Badge variant="outline">{item.slug === "kisho" ? "学科60問・実技18問" : item.slug === "fp2" ? `学科 ${questionCounts.fp2}問・実技 ${fp2PracticalCount}問` : item.slug === "fp3" ? `学科 ${questionCounts.fp3}問・実技 ${fp3PracticalCount}問` : item.slug === "denken2" ? `収録 ${questionCounts.denken2 / 5 + NATIVE_QUESTIONS.length}原問` : item.slug === "denken1" ? `収録 ${DENKEN1_PUBLISHED_ORIGINAL_COUNT}原問` : `収録 ${questionCounts[item.slug]}問`}</Badge>
+              <Badge variant="outline">{item.slug === "kisho" ? `学科${kisho.academic}問・実技${kisho.practical}問` : item.slug === "fp2" ? `学科 ${questionCounts.fp2}問・実技 ${fp2PracticalCount}問` : item.slug === "fp3" ? `学科 ${questionCounts.fp3}問・実技 ${fp3PracticalCount}問` : item.slug === "denken2" ? `収録 ${questionCounts.denken2 / 5 + NATIVE_QUESTIONS.length}原問` : item.slug === "denken1" ? `収録 ${DENKEN1_PUBLISHED_ORIGINAL_COUNT}原問` : `収録 ${questionCounts[item.slug]}問`}</Badge>
             </div>
             <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{item.fullName}。{questionFormatCopy(item.reuseSummary)}</p>
             {item.slug === "fp2" && <><p className="text-sm text-muted-foreground">2024・2025年の学科240問と2026年5月公表の学科{fp2May2026CoverageLabel()}、実技は2024～2026年の{FP2_PRACTICAL_EDITIONS.length}セット{fp2PracticalCount}問を収録。</p></>}

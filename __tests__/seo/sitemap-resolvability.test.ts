@@ -211,6 +211,13 @@ describe("sitemap data-driven URLs all resolve (no 404s emitted)", () => {
     expect(bad).toEqual([]);
   });
 
+  it("lists every published year and sitting across the exam and priority sitemaps", () => {
+    const paths = new Set([...locs(renderExamsSitemapXml()), ...priorityNonQuestionPaths]);
+    const expected = new Set(ALL_QUESTIONS.filter(isPracticeReadyQuestion).map(q => `/${q.exam}/${q.year}-${q.season}`));
+    expect(expected.size).toBeGreaterThan(0);
+    expect([...expected].filter(path => !paths.has(path))).toEqual([]);
+  });
+
   it("gives every published annual and topic collection unique metadata and a self canonical", async () => {
     const titles = new Set<string>();
     const descriptions = new Set<string>();

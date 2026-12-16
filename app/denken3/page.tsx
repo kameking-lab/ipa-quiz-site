@@ -9,13 +9,16 @@ import { Denken3Practice, Denken3PracticeSelection, type PracticePeriod } from "
 import type { Metadata } from "next";
 import Link from "@/components/navigation/IntentLink";
 import { DENKEN3_QUESTIONS } from "@/data/questions/denken3";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { examCoverageYears, examYearCoverageLabel } from "@/lib/seo/exam-year-coverage";
 import { ExamYearArchiveLinks } from "@/components/seo/ExamYearArchiveLinks";
 import { DENKEN3_NATIVE_QUESTIONS, DENKEN3_NATIVE_SUBJECTS, DENKEN3_PUBLISHED_ORIGINAL_COUNT, denken3NativeSittingLabel, denken3NativeSubjectPath, getDenken3NativePart } from "@/lib/denken3/native";
 
-const searchMetadata = formatExamSearchMetadata(
-  "電験三種", DENKEN3_PUBLISHED_ORIGINAL_COUNT,
-  [...DENKEN3_QUESTIONS.map(q => q.year), ...DENKEN3_NATIVE_QUESTIONS.map(q => q.year)],
+const years = examCoverageYears(
+  DENKEN3_QUESTIONS.filter(isPracticeReadyQuestion), DENKEN3_NATIVE_QUESTIONS.map(q => q.year),
 );
+const yearCoverage = examYearCoverageLabel(years);
+const searchMetadata = formatExamSearchMetadata("電験三種", DENKEN3_PUBLISHED_ORIGINAL_COUNT, years);
 export const metadata: Metadata = {
   ...withCanonicalSocialMetadata({ ...searchMetadata, alternates: { canonical: "/denken3" } }),
   title: { absolute: searchMetadata.title },
@@ -56,12 +59,11 @@ const periods = [
 ] as const satisfies readonly [PracticePeriod, ...PracticePeriod[]];
 
 export default function Denken3Page() {
-  const originalCount = DENKEN3_PUBLISHED_ORIGINAL_COUNT;
-  const schedule = <NextExamSchedule exam="denken3" />;
+  const practiceProps = { periods, originalCount: DENKEN3_PUBLISHED_ORIGINAL_COUNT, yearCoverage, schedule: <NextExamSchedule exam="denken3" /> };
   return (
     <main data-native-banner-page className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
-      <Suspense fallback={<Denken3Practice periods={periods} originalCount={originalCount} selected={periods[0]} schedule={schedule} />}>
-        <Denken3PracticeSelection periods={periods} originalCount={originalCount} schedule={schedule} />
+      <Suspense fallback={<Denken3Practice {...practiceProps} selected={periods[0]} />}>
+        <Denken3PracticeSelection {...practiceProps} />
       </Suspense>
       <ExamListeningLink exam="denken3" />
       <section aria-labelledby="denken3-native" className="mt-9">
