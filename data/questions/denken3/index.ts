@@ -1,4 +1,5 @@
 import { appendReplenishedQuestions } from "../published";
+import { DENKEN3_2021_2023_PRACTICE } from "./2021-2023-practice";
 import official2017Power from "./official-2017-primary-power.json";
 
 
@@ -83,6 +84,7 @@ export const DENKEN3_YEAR_PAPERS = appendReplenishedQuestions([...DENKEN3_QUESTI
   DENKEN3_2020_KIKAI_QUESTIONS,
   official2018AnnualPower,
   official2018AnnualRiron,
+  DENKEN3_2021_2023_PRACTICE,
 ]);
 
 export const DENKEN3_ARCHIVE_QUESTIONS: Question[] = [...official2020Law, ...official2020Theory] as Question[];

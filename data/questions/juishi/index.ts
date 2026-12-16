@@ -1,7 +1,7 @@
-import manuscript from "@/data/qualification-staging/juishi/2025.json";
-
+import round76 from "@/data/qualification-staging/juishi/2024.json";
+import round77 from "@/data/qualification-staging/juishi/2025.json";
 import type { ChoiceKey, Question, Session } from "@/lib/questions/types";
-
+import selectedRequiredQuestions from "./2021-2023-required-selected.json";
 
 const CHOICES = [["1", "ア"], ["2", "イ"], ["3", "ウ"], ["4", "エ"], ["5", "オ"]] as const;
 
@@ -9,32 +9,11 @@ const CHOICE_KEYS: readonly ChoiceKey[] = CHOICES.map(([, key]) => key);
 
 const SESSIONS: Record<string, Session> = { hissu: "required", a: "mondai-a", b: "mondai-b" };
 
-import round76 from "@/data/qualification-staging/juishi/2024.json";
+const reviewedRound76 = round76.filter(({ needsReview, reviewNotes }) =>
+  !needsReview && !reviewNotes.uncertain.length && !reviewNotes.concerns.length,
+);
 
-
-const sessions: Record<string, Session> = {
-  hissu: "required",
-  a: "mondai-a",
-  b: "mondai-b",
-};
-
-
-const choiceKeys = ["ア", "イ", "ウ", "エ", "オ"] as const;
-
-
-function choiceKey(number: number): ChoiceKey {
-  const key = choiceKeys[number - 1];
-  if (!key) throw new Error(`Invalid veterinary exam choice: ${number}`);
-  return key;
-}
-
-
-function mapChoices(source: Record<string, string>): Partial<Record<ChoiceKey, string>> {
-  return Object.fromEntries(Object.entries(source).map(([number, text]) => [choiceKey(Number(number)), text]));
-}
-
-
-export const JUISHI_QUESTIONS = manuscript.map((row): Question => {
+const reviewedRounds = [...round77, ...reviewedRound76].map((row): Question => {
   const accepted = row.acceptedAnswerNumbers.map((number) => CHOICE_KEYS[number - 1]);
   return {
     id: row.id,
@@ -51,6 +30,7 @@ export const JUISHI_QUESTIONS = manuscript.map((row): Question => {
     question: row.question,
     choices: Object.fromEntries(CHOICES.map(([number, key]) => [key, row.choices[number]])),
     answer: accepted.length === 1 ? accepted[0] : accepted,
+    requiredSelections: row.round === 76 && accepted.length > 1 ? 1 : undefined,
     officialAnswerNumber: row.officialAnswerNumber,
     explanation: row.explanation,
     choiceExplanations: Object.fromEntries(CHOICES.map(([number, key]) => [key, row.choiceExplanations[number]])),
@@ -63,3 +43,5 @@ export const JUISHI_QUESTIONS = manuscript.map((row): Question => {
     lastUpdated: row.lastUpdated,
   };
 });
+
+export const JUISHI_QUESTIONS = [...reviewedRounds, ...(selectedRequiredQuestions as Question[])];

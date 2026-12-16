@@ -330,10 +330,10 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     reuseSummary: "2025年度前期・後期と2026年度前期の2級学科試験を計150問収録。",
     remainingWork: [],
   },
-  {"slug": "gijutsushi1-kensetsu", "examCode": "gijutsushi1-kensetsu", "shortName": "技術士第一次試験（建設部門）", "fullName": "技術士第一次試験（建設部門）", "domain": "construction", "administrator": "日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "2023年度の建設部門・専門科目を収録。", "remainingWork": []},
+  {"slug": "gijutsushi1-kensetsu", "examCode": "gijutsushi1-kensetsu", "shortName": "技術士第一次試験（建設部門）", "fullName": "技術士第一次試験（建設部門）", "domain": "construction", "administrator": "日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "2021～2025年度の建設部門・専門科目を収録。", "remainingWork": []},
   {"slug": "building-cleaning-1", "examCode": "building-cleaning-1", "shortName": "ビルクリーニング技能検定1級", "fullName": "ビルクリーニング技能検定1級", "domain": "personal-services", "administrator": "全国ビルメンテナンス協会", "officialQuestionsUrl": "https://www.j-bma.or.jp/qualification-training/building-cleaning", "officialReuseTermsUrl": "https://www.j-bma.or.jp/qualification-training/building-cleaning", "status": "live", "reuseSummary": "2024・2025年度の学科試験を計100問収録。", "remainingWork": []},
   {"slug": "gijutsushi1-tekisei", "examCode": "gijutsushi1-tekisei", "shortName": "技術士第一次試験（適性科目）", "fullName": "技術士第一次試験（適性科目）", "domain": "construction", "administrator": "日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "令和3～7年度の適性科目を各15問、計75問収録。", "remainingWork": []},
-  {"slug": "juishi", "examCode": "juishi", "shortName": "獣医師国家試験", "fullName": "獣医師国家試験", "domain": "welfare", "administrator": "農林水産省", "officialQuestionsUrl": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/shiken.html", "officialReuseTermsUrl": "https://www.maff.go.jp/j/use/", "status": "live", "reuseSummary": "第77回の必須問題と学説試験 問題A・Bを収録。", "remainingWork": []},
+  {"slug": "juishi", "examCode": "juishi", "shortName": "獣医師国家試験", "fullName": "獣医師国家試験", "domain": "welfare", "administrator": "農林水産省", "officialQuestionsUrl": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/shiken.html", "officialReuseTermsUrl": "https://www.maff.go.jp/j/use/", "status": "live", "reuseSummary": "第73～75回の必須問題を各10問、第76・77回の必須問題と学説試験 問題A・Bを収録。", "remainingWork": []},
   {
     slug: "dekyo-charge-3",
     examCode: "dekyo-charge-3",
@@ -1975,7 +1975,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "令和8・7年度の法令・基礎・ガス技術の問題を全肢解説付きで収録。問題と正答の出典は日本ガス機器検査協会、解説は独自作成。",
+    reuseSummary: "令和7・8年度の法令・基礎・ガス技術と、令和5年度の基礎13問を全肢解説付きで収録。",
 
     attributionTemplate: "出典：一般財団法人日本ガス機器検査協会 ガス主任技術者試験（乙種、年度・科目・問番号）",
 

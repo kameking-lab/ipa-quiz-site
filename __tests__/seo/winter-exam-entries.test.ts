@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import { generateMetadata as hubMetadata } from "@/app/e-learning/exams/qualifications/[slug]/page";
 import { getPoolIds } from "@/lib/questions/pool-server";
 import { allowsAnnualQuiz } from "@/lib/questions/annual-quiz";
+import { parseQuizPoolQuery } from "@/lib/questions/quiz-pool-index";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 import { entryEditionCoverage, entryEditionLabel, orderedEntrySessions } from "@/lib/seo/entry-edition";
 import { editionPracticeLinks, topicPracticeSessions } from "@/lib/seo/edition-practice";
 import { officialExamSchedules } from "@/lib/study-plan/official-exam-schedules";
 import { registrationTiming } from "@/lib/study-plan/countdown";
+import { searchQuestions } from "@/lib/search/question-index";
 import type { ExamCode, Season } from "@/lib/questions/types";
 
 const edition = (exam: ExamCode, year: number, season: Season) =>
@@ -44,7 +46,30 @@ describe("冬の資格の年度別入口", () => {
     expect(editionPracticeLinks(fire, "/shobo-setsubishi-otsu6").at(-1)?.href).toBe("/shobo-setsubishi-otsu6/2026-published#session-practical");
     expect(orderedEntrySessions("yakuzaishi", ["practical", "required", "theory"])).toEqual(["required", "theory", "practical"]);
     expect(allowsAnnualQuiz("denken3", "2025", "second", "riron")).toBe(true);
-    expect(allowsAnnualQuiz("denken3", "2023", "first", "riron")).toBe(false);
+    expect(allowsAnnualQuiz("denken3", "2023", "first", "riron")).toBe(true);
+    expect(allowsAnnualQuiz("denken3", "2021", "annual", "houki")).toBe(true);
+    expect(allowsAnnualQuiz("denken2", "2025", "primary", "riron")).toBe(true);
+  });
+
+  it.each([
+    { exam: "denken2", year: 2025, season: "primary", units: 150 },
+    { exam: "denken3", year: 2021, season: "annual", units: 80 },
+    { exam: "denken3", year: 2022, season: "first", units: 80 },
+    { exam: "denken3", year: 2022, season: "second", units: 80 },
+    { exam: "denken3", year: 2023, season: "first", units: 80 },
+    { exam: "denken3", year: 2023, season: "second", units: 80 },
+  ] as const)("$exam $year-$season を年度別演習と検索に収録する", async ({ exam, year, season, units }) => {
+    const paper = edition(exam, year, season);
+    const sessions = [...new Set(paper.map(q => q.session))];
+    expect(sessions).toHaveLength(4);
+    const ids = (await Promise.all(sessions.map(session => {
+      const params = new URLSearchParams({ exam, year: String(year), season, session, mode: "year" });
+      const quiz = parseQuizPoolQuery(params);
+      expect(quiz.redirectHref).toBeUndefined();
+      return getPoolIds(quiz.filter);
+    }))).flat();
+    expect(new Set(ids).size).toBe(units);
+    expect((await searchQuestions({ exam, year, season })).total).toBe(units);
   });
 
   it("医師第119・120回は全400問を冊子別にも通しでも解ける", async () => {

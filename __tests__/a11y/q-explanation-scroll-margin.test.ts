@@ -22,9 +22,9 @@ it("sticky header の下に解説アンカーを表示し、次問、原典、�
   expect(sourceDetails.querySelector('a[href*=".pdf"]')?.textContent).toContain("公式正答PDF");
   expect(next.compareDocumentPosition(source) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(next.getAttribute("href")).toBe("/q/ap/2025-autumn/am/q13");
-  const related = [...html.querySelectorAll("details")].find((element) => element.querySelector("summary")?.textContent === "関連資料")!;
+  const related = [...html.querySelectorAll("details")].find((element) => element.querySelector("summary")?.textContent === "関連資料（似た問題・分野・学習ガイド）")!;
   expect(source.compareDocumentPosition(related) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  expect(related.open).toBe(true);
+  expect(related.open).toBe(false);
   expect(related.querySelector('a[href^="/q/"]')).not.toBeNull();
   expect(related.querySelector('a[href^="/blog/"]')).not.toBeNull();
 });
