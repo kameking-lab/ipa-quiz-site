@@ -88,6 +88,8 @@ describe("応用情報の年度別出題の件数", () => {
     expect(links.find(link => link.getAttribute("href")?.includes("season=spring"))?.textContent).toContain("収録 1 問");
     expect(doc.querySelector("header")?.textContent).toContain("2 期分");
     expect(doc.querySelector("header")?.textContent).toContain("合計 3 問");
+    expect(doc.querySelector('details a[href="/ap/2023-autumn"]')).not.toBeNull();
+    expect(doc.querySelector('details a[href="/ap/2024-autumn"]')).toBeNull();
   });
 
   it("知財2級では従来どおり学科と実技を集計する", async () => {

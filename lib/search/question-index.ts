@@ -46,10 +46,11 @@ export interface SearchHit {
   officialQuestionLabel?: string;
   displayQuestionLabel?: string;
   sourceEdition?: string;
+  href?: string;
   part?: QuestionPart;
   category: string;
   topicTags: string[];
-  difficulty: Difficulty;
+  difficulty?: Difficulty;
   snippet: string;
   score: number;
 }
@@ -73,6 +74,15 @@ export interface SearchResponse {
 const SNIPPET_LEN = 160;
 const DEFAULT_LIMIT = 30;
 const MAX_LIMIT = 60;
+
+type SearchQuestion = Pick<Question, "id" | "exam" | "year" | "season" | "session" |
+  "qNumber" | "part" | "officialQuestionLabel" | "nativeB" | "type" | "choices" |
+  "requiredSelections" | "category" | "topicTags" | "question" | "explanation" |
+  "hasImage" | "isCalculation" | "sourcePdfUrl" | "fiscalYear"> & {
+  difficulty?: Difficulty;
+  sourceEdition?: string;
+  href?: string;
+};
 
 function tokenize(input: string): string[] {
   return input
@@ -109,10 +119,10 @@ function countOccurrences(text: string, token: string): number {
   return count;
 }
 
-function scoreQuestion(q: Question, tokens: string[]): number {
+function scoreQuestion(q: SearchQuestion, tokens: string[]): number {
   if (tokens.length === 0) return 1;
   const haystackBody = (q.question + " " + (q.explanation ?? "")).toLowerCase();
-  const haystackTags = (q.category + " " + q.topicTags.join(" ")).toLowerCase();
+  const haystackTags = (q.category + " " + q.topicTags.join(" ") + " " + (q.sourceEdition ?? "")).toLowerCase();
   let score = 0;
   for (const t of tokens) {
     const bodyHits = countOccurrences(haystackBody, t);
@@ -131,11 +141,7 @@ function scoreQuestion(q: Question, tokens: string[]): number {
   return score;
 }
 
-function passesBaseFilters(q: Question): boolean {
-  return isPracticeReadyQuestion(q);
-}
-
-function passesFacets(q: Question, query: SearchQuery, searchSeason: Season): boolean {
+function passesFacets(q: SearchQuestion, query: SearchQuery, searchSeason: Season): boolean {
   if (query.exam && q.exam !== query.exam) return false;
   if (query.year && q.year !== query.year) return false;
   if (query.season && query.season !== q.season && query.season !== searchSeason) return false;
@@ -148,9 +154,18 @@ function passesFacets(q: Question, query: SearchQuery, searchSeason: Season): bo
   return true;
 }
 
-async function loadPool(query: SearchQuery): Promise<Question[]> {
-  if (query.exam) return getQuestionsForExam(query.exam);
-  return getAllQuestionsLazy();
+async function loadPool(query: SearchQuery): Promise<SearchQuestion[]> {
+  const questions = query.exam ? await getQuestionsForExam(query.exam) : await getAllQuestionsLazy();
+  const pool: SearchQuestion[] = questions.filter(isPracticeReadyQuestion);
+  if (!query.exam || query.exam === "kisho") {
+    const { kishoPracticalSearchQuestions } = await import("@/lib/seo/kisho-practical");
+    const studyQuestions = kishoPracticalSearchQuestions();
+    if (studyQuestions.length) {
+      const studyIds = new Set(studyQuestions.map(q => q.id));
+      return [...pool.filter(q => !studyIds.has(q.id)), ...studyQuestions];
+    }
+  }
+  return pool;
 }
 
 export async function searchQuestions(query: SearchQuery): Promise<SearchResponse> {
@@ -168,11 +183,10 @@ export async function searchQuestions(query: SearchQuery): Promise<SearchRespons
     difficulty: {},
   };
 
-  type Scored = { q: Question; score: number };
+  type Scored = { q: SearchQuestion; score: number };
   const matched: Scored[] = [];
 
   for (const q of pool) {
-    if (!passesBaseFilters(q)) continue;
     // Older April papers keep their original season in question URLs and saved searches.
     const searchSeason = q.exam === "eisei1" && q.season === "published" &&
       questionSourceEdition(q) === `${q.year}年4月公表問題` ? "april" : q.season;
@@ -187,8 +201,9 @@ export async function searchQuestions(query: SearchQuery): Promise<SearchRespons
       facets.season[searchSeason] = (facets.season[searchSeason] ?? 0) + 1;
     }
     facets.category[q.category] = (facets.category[q.category] ?? 0) + 1;
-    facets.difficulty[String(q.difficulty)] =
-      (facets.difficulty[String(q.difficulty)] ?? 0) + 1;
+    if (q.difficulty !== undefined) {
+      facets.difficulty[String(q.difficulty)] = (facets.difficulty[String(q.difficulty)] ?? 0) + 1;
+    }
   }
 
   const sort = query.sort ?? "relevance";
@@ -230,7 +245,9 @@ export async function searchQuestions(query: SearchQuery): Promise<SearchRespons
       officialQuestionLabel: q.officialQuestionLabel,
       displayQuestionLabel: questionFormatCopy(q.officialQuestionLabel, { question: q, skillTestQuestionNumber: true }),
     } : {}),
-    ...(q.officialQuestionLabel || q.exam === "eisei1" ? { sourceEdition: questionSourceEdition(q) } : {}),
+    ...(q.sourceEdition || q.officialQuestionLabel || q.exam === "eisei1"
+      ? { sourceEdition: q.sourceEdition ?? questionSourceEdition(q) } : {}),
+    ...(q.href ? { href: q.href } : {}),
     ...(q.part ? { part: q.part } : {}),
     category: q.category,
     topicTags: q.topicTags,

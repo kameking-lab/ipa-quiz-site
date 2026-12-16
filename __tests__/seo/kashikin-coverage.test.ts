@@ -41,7 +41,7 @@ describe("貸金業務取扱主任者の収録案内", () => {
     expect(note).not.toMatch(/第20回（令和7年度）・第19回|各回50問/u);
 
     const meta = await generateMetadata({ params: Promise.resolve({ exam: "kashikin" }) });
-    expect(meta.description).toContain(`${years.length}年分${count}問`);
+    expect(meta.description).toContain(`${years.length}年度分・${count}問`);
     const description = examMetaDescription("kashikin", count);
     expect(description).toContain(`${years.length}回分・計${count}問`);
     expect(description).toContain("日本貸金業協会の公式正答");
@@ -82,16 +82,17 @@ describe("貸金業務取扱主任者の収録案内", () => {
     const original = QUESTIONS_BY_EXAM.kashikin;
     try {
       QUESTIONS_BY_EXAM.kashikin = original?.map((question) =>
-        question.year === 2016 || (question.year === 2026 && question.qNumber === 1)
+        question.year === 2018 || (question.year === 2026 && question.qNumber === 1)
           ? { ...question, needsReview: true }
           : question,
       );
       const reduced = await renderExam("kashikin");
       expect(yearLinks(reduced)).toHaveLength(10);
       expect(yearLinks(reduced)[0]).toEqual({ href: "/kashikin/2026-annual", count: 49 });
+      expect(reduced.querySelector('[data-auto-ad-keep-clear="exam-hero"]')?.textContent).toContain("2016〜2026年度のうち10年度分を収録");
       expect(coverageNote(reduced)).toContain("10回分・計499問");
       const meta = await generateMetadata({ params: Promise.resolve({ exam: "kashikin" }) });
-      expect(meta.description).toContain("10年分499問");
+      expect(meta.description).toContain("10年度分・499問");
       expect(examMetaDescription("kashikin", getQuestionsByExamStrict("kashikin").length))
         .toContain("10回分・計499問");
     } finally {

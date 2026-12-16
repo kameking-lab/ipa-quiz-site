@@ -2,9 +2,13 @@ import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { fireEvent, render, screen } from "@testing-library/react";
 import ExamTopPage, { generateMetadata } from "@/app/[exam]/page";
-import { metadata as denken1 } from "@/app/denken1/page";
-import { metadata as denken2 } from "@/app/denken2/page";
-import { metadata as denken3 } from "@/app/denken3/page";
+import ExamYearPage from "@/app/[exam]/[yearSeason]/page";
+import Fp1AppliedIndex from "@/app/fp1/applied/page";
+import YearModePage from "@/app/modes/year/page";
+import Denken1Page, { metadata as denken1 } from "@/app/denken1/page";
+import Denken2Page, { metadata as denken2 } from "@/app/denken2/page";
+import Denken2SecondaryPage from "@/app/denken2/secondary/page";
+import Denken3Page, { metadata as denken3 } from "@/app/denken3/page";
 import { metadata as ipa } from "@/app/ipa/page";
 import BlogArticlePage from "@/app/blog/[slug]/page";
 import MockExamPage from "@/app/mock-exam/page";
@@ -24,6 +28,9 @@ import { questionPagePath } from "@/lib/seo/question-url";
 import { getQuestionCanonicalRepresentative } from "@/lib/seo/question-canonical";
 import { questionSnippet, questionTitle } from "@/lib/seo/question-meta";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
+import { FP1_APPLIED_EDITIONS } from "@/lib/fp1/applied";
+import { examCoverageYears } from "@/lib/seo/exam-year-coverage";
+import { SECONDARY_QUESTIONS, secondaryQuestionPath } from "@/lib/denken2/secondary";
 
 const entries = ["fp3", "kankoji2", "nw", "sa", "ap", "kikai-hozen", "kai-toku2", "tsushin2", "sc", "st"] as const;
 const studyGuideExams = ["ap", "sc", "nw", "fp3", "kankoji2"] as const;
@@ -112,13 +119,13 @@ describe("search entry metadata", () => {
   ] as const)("shows a data-backed title and study guide on /%s", async (exam, name, coverage, href) => {
     const metadata = await generateMetadata({ params: Promise.resolve({ exam }) });
     const questions = getQuestionsByExamStrict(exam);
-    const years = new Set(questions.map(question => question.year));
+    const years = examCoverageYears(questions);
     const title = metadata.openGraph?.title;
     expect(title).toContain(name);
     expect(title).toContain("過去問");
-    expect(title).toContain(`${years.size}年分`);
+    if (years.length) expect(title).toContain(`${years.length}年分`);
     expect(title).toContain("無料");
-    expect(metadata.description).toContain(`${years.size}年分`);
+    if (years.length) expect(metadata.description).toContain(`${years.length}年度分`);
     expect(metadata.description).toContain(`${questions.length.toLocaleString("ja-JP")}問収録`);
     expect(metadata.description).toContain(coverage);
     expect(metadata.description).toContain(`1日${PLAN_OFFER.freeDaily}問まで無料`);
@@ -258,8 +265,84 @@ describe("search entry metadata", () => {
     const yearCount = new Set(questions.map(question => question.year)).size;
     const metadata = examSearchMetadata(exam, count);
     expect(metadata.title).toContain(`${count.toLocaleString("ja-JP")}問`);
-    expect(metadata.description).toContain(yearCount + "年分");
+    expect(metadata.description).toContain(yearCount + "年度分");
     expect(metadata.description).toContain("無料");
+  });
+
+  it("counts years once when several sittings are published and links every sitting", async () => {
+    const exam = "kikai-hozen-denki3";
+    const props = { params: Promise.resolve({ exam }) };
+    const doc = new DOMParser().parseFromString(renderToStaticMarkup(await ExamTopPage(props)), "text/html");
+    expect(doc.querySelector('[data-auto-ad-keep-clear="exam-hero"]')?.textContent).toContain("2023〜2026年度の4年度分を収録");
+    expect((await generateMetadata(props)).description).toContain("4年度分");
+    const expected = [...new Set(getQuestionsByExamStrict(exam).map(q => `/${exam}/${q.year}-${q.season}`))].sort();
+    const yearLinks = [...doc.querySelectorAll<HTMLAnchorElement>('#years a')].map(link => link.getAttribute("href")).sort();
+    expect(yearLinks).toEqual(expected);
+    const modePage = await YearModePage({ searchParams: Promise.resolve({ exam }) });
+    const modeDoc = new DOMParser().parseFromString(renderToStaticMarkup(modePage), "text/html");
+    expect([...modeDoc.querySelectorAll(`details a[href^="/${exam}/"]`)].map(link => link.getAttribute("href")).sort()).toEqual(expected);
+    const yearSeason = expected[0].split("/").at(-1)!;
+    const archive = await ExamYearPage({ params: Promise.resolve({ exam, yearSeason }) });
+    const archiveDoc = new DOMParser().parseFromString(renderToStaticMarkup(archive), "text/html");
+    expect(archiveDoc.querySelector(`nav a[href="/${exam}"]`)).not.toBeNull();
+  });
+
+  it.each([
+    ["ahaki-anma", [2021, 2022, 2023, 2024, 2025], "2021〜2025年度の5年度分を収録"],
+    ["aigan-kangoshi", [2022, 2023, 2024, 2025], "2022〜2025年度の4年度分を収録"],
+  ] as const)("counts the fiscal year of each annual sitting for %s", async (exam, years, label) => {
+    expect(examCoverageYears(getQuestionsByExamStrict(exam))).toEqual(years);
+    const props = { params: Promise.resolve({ exam }) };
+    const doc = new DOMParser().parseFromString(renderToStaticMarkup(await ExamTopPage(props)), "text/html");
+    expect(doc.querySelector('[data-auto-ad-keep-clear="exam-hero"]')?.textContent).toContain(label);
+    expect((await generateMetadata(props)).description).toContain(`${years.length}年度分`);
+  });
+
+  it.each(["suken", "kikenbutsu-otsu4", "fp3"] as const)("does not count publication years as sittings for %s", async (exam) => {
+    const questions = getQuestionsByExamStrict(exam);
+    expect(new Set(questions.map(q => q.year)).size).toBeGreaterThan(1);
+    expect(examCoverageYears(questions)).toEqual([]);
+    const props = { params: Promise.resolve({ exam }) };
+    const doc = new DOMParser().parseFromString(renderToStaticMarkup(await ExamTopPage(props)), "text/html");
+    expect(doc.querySelector('[data-auto-ad-keep-clear="exam-hero"]')?.textContent).not.toContain("年度分を収録");
+    expect((await generateMetadata(props)).description).not.toMatch(/\d+年度分/);
+  });
+
+  it.each([
+    ["denken1", Denken1Page, denken1, "2021〜2026年度の6年度分を収録", 6],
+    ["denken2", Denken2Page, denken2, "2016〜2026年度の11年度分を収録", 11],
+    ["denken3", Denken3Page, denken3, "2017〜2026年度のうち7年度分を収録", 7],
+  ] as const)("includes native papers and regular questions in the coverage for %s", (_exam, Page, metadata, label, count) => {
+    const doc = new DOMParser().parseFromString(renderToStaticMarkup(<Page />), "text/html");
+    expect(doc.querySelector("h1 + p")?.textContent).toBe(label);
+    expect(metadata.description).toContain(`${count}年度分`);
+  });
+
+  it("links to every published Denken 2 secondary original from its year list", () => {
+    const doc = new DOMParser().parseFromString(renderToStaticMarkup(<Denken2SecondaryPage />), "text/html");
+    const paths = [...doc.querySelectorAll('a[href^="/denken2/secondary/"]')].map(link => link.getAttribute("href"));
+    expect(paths.sort()).toEqual(SECONDARY_QUESTIONS.map(secondaryQuestionPath).sort());
+  });
+
+  it("labels the Kanji exam archive with its actual month and preserves the fiscal-year URL", async () => {
+    const exam = "kanken-4";
+    const yearSeason = "2024-february";
+    const mode = await YearModePage({ searchParams: Promise.resolve({ exam }) });
+    const hub = await ExamTopPage({ params: Promise.resolve({ exam }) });
+    const archive = await ExamYearPage({ params: Promise.resolve({ exam, yearSeason }) });
+    const doc = (page: React.ReactNode) => new DOMParser().parseFromString(renderToStaticMarkup(page), "text/html");
+    expect(doc(mode).querySelector(`details a[href="/${exam}/${yearSeason}"]`)?.textContent).toBe("2025年2月試験");
+    expect(doc(hub).querySelector(`#years a[href="/${exam}/${yearSeason}"]`)?.textContent).toContain("2025年2月試験");
+    expect(doc(archive).querySelector("h1")?.textContent).toContain("2025年2月試験");
+  });
+
+  it("links from FP1 to the index of every applied exam sitting", async () => {
+    const page = await ExamTopPage({ params: Promise.resolve({ exam: "fp1" }) });
+    const doc = new DOMParser().parseFromString(renderToStaticMarkup(page), "text/html");
+    expect(doc.querySelector('header a[href="/fp1/applied"]')).not.toBeNull();
+    const index = new DOMParser().parseFromString(renderToStaticMarkup(<Fp1AppliedIndex />), "text/html");
+    expect([...index.querySelectorAll('a[href^="/fp1/applied/"]')].map(link => link.getAttribute("href")))
+      .toEqual(FP1_APPLIED_EDITIONS.map(edition => `/fp1/applied/${edition}`));
   });
 
   it.each([
