@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { frequencyWindow } from "@/lib/frequency/display";
 import type { FrequencyRankingRow } from "@/lib/frequency/ranking-model";
 import { FrequencyRankingView } from "./FrequencyRankingView";

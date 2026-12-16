@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/navigation/SiteLink";
 import { notFound } from "next/navigation";
 import { FrequencyRankingList } from "@/components/frequency/FrequencyRankingList";
 import { Button } from "@/components/ui/button";
