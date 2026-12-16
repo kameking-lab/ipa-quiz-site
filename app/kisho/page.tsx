@@ -9,7 +9,7 @@ import { editionLinkLabel } from "@/lib/seo/entry-edition";
 import { isKishoPracticalQuestion, kishoPracticalRoundLinks, kishoQuestionCounts, KISHO_STUDY_ROUNDS, kishoStudyPath } from "@/lib/seo/kisho-practical";
 
 const questions = getQuestionsByExamStrict("kisho");
-const editions = groupByYearSeason(questions);
+const editions = groupByYearSeason(questions, { includeExamDate: true });
 const practicalLinks = kishoPracticalRoundLinks(questions);
 const { practical } = kishoQuestionCounts(questions);
 const studyEditions = KISHO_STUDY_ROUNDS.map(({ year, season, fiscalYear, examDate }) =>

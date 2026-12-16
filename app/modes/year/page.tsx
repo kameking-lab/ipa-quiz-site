@@ -62,16 +62,17 @@ export default async function YearModePage({
   const label = examLabel(exam);
   const annualOnly = requiresAnnualQuiz(exam);
 
-  const questions = exam === "ip" ? getIpPracticeQuestions() : ALL_QUESTIONS.filter(q => q.exam === exam);
-  const publicQuestions = getQuestionsByExamStrict(exam);
-  const editions = groupByYearSeason(publicQuestions);
+  const questions = exam === "ip" ? getIpPracticeQuestions() : ALL_QUESTIONS.filter(q =>
+    q.exam === exam && (exam !== "ap" || (q.session === "am" && isPracticeReadyQuestion(q))),
+  );
+  const publicQuestions = exam === "ap" || exam === "ip" ? questions : getQuestionsByExamStrict(exam);
+  const editions = exam === "ip" ? [] : groupByYearSeason(publicQuestions, { includeExamDate: true });
   const practicalRounds = exam === "kisho" ? kishoPracticalRoundLinks(publicQuestions) : [];
   const groups = new Map<string, YearGroup>();
   for (const q of questions) {
     if (annualOnly && (!allowsAnnualQuiz(exam, String(q.year), q.season, q.session) ||
         answerInputIssue(q) || !isPracticeReadyQuestion(q))) continue;
     if (q.session === "pm" || q.session === "pm1" || q.session === "pm2") continue;
-    if (exam === "ap" && (q.session !== "am" || !isPracticeReadyQuestion(q))) continue;
     const key = `${q.year}-${q.season}-${q.session}`;
     const existing = groups.get(key);
     if (existing) {

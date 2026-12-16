@@ -154,10 +154,11 @@ function passesFacets(q: SearchQuestion, query: SearchQuery, searchSeason: Seaso
   return true;
 }
 
-async function loadPool(query: SearchQuery): Promise<SearchQuestion[]> {
-  const questions = query.exam ? await getQuestionsForExam(query.exam) : await getAllQuestionsLazy();
+async function loadPool(exam: ExamCode | undefined, hasKeywords: boolean): Promise<SearchQuestion[]> {
+  const questions = exam ? await getQuestionsForExam(exam) : await getAllQuestionsLazy();
   const pool: SearchQuestion[] = questions.filter(isPracticeReadyQuestion);
-  if (!query.exam || query.exam === "kisho") {
+  // Keep cross-exam browsing on the standard pool. Keyword searches can also find study questions for a loaded exam.
+  if (exam === "kisho" || (!exam && hasKeywords && questions.some(q => q.exam === "kisho"))) {
     const { kishoPracticalSearchQuestions } = await import("@/lib/seo/kisho-practical");
     const studyQuestions = kishoPracticalSearchQuestions();
     if (studyQuestions.length) {
@@ -173,7 +174,7 @@ export async function searchQuestions(query: SearchQuery): Promise<SearchRespons
   const limit = Math.min(Math.max(1, query.limit ?? DEFAULT_LIMIT), MAX_LIMIT);
   const offset = Math.max(0, query.offset ?? 0);
 
-  const pool = await loadPool(query);
+  const pool = await loadPool(query.exam, tokens.length > 0);
 
   const facets: FacetCounts = {
     exam: {},

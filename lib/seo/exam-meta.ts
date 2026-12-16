@@ -483,7 +483,7 @@ export interface YearSeasonGroup {
 
 }
 
-export function groupByYearSeason(questions: Question[]): YearSeasonGroup[] {
+export function groupByYearSeason(questions: Question[], { includeExamDate = false } = {}): YearSeasonGroup[] {
 
     const map = new Map<string, YearSeasonGroup>();
     const latest = new Map<string, number>();
@@ -498,7 +498,7 @@ export function groupByYearSeason(questions: Question[]): YearSeasonGroup[] {
         if (existing) {
 
             existing.count += 1;
-            existing.examDate ??= q.examDate;
+            if (includeExamDate && q.examDate) existing.examDate ??= q.examDate;
 
         }
 
@@ -516,7 +516,7 @@ export function groupByYearSeason(questions: Question[]): YearSeasonGroup[] {
 
                 count: 1,
 
-                examDate: q.examDate,
+                ...(includeExamDate && q.examDate ? { examDate: q.examDate } : {}),
             });
 
         }

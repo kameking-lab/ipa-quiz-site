@@ -18,6 +18,8 @@ import { describe, it, expect, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 
 import { searchQuestions } from "@/lib/search/question-index";
+import { getAllQuestionsLazy } from "@/lib/questions/get-questions";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 
 describe("searchQuestions — limit / offset クランプ", () => {
   it("limit 未指定は DEFAULT_LIMIT=30・offset 未指定は 0", async () => {
@@ -212,10 +214,19 @@ describe("searchQuestions — snippet", () => {
 describe("searchQuestions — 全試験横断（exam 未指定）", () => {
   // This cold integration path transforms every public chunk in Vitest, unlike
   // the compiled production loader. Allow for the enlarged corpus on CI hosts.
-  it("exam 未指定は全チャンクを母集団に取り、非空で返す", async () => {
-    const res = await searchQuestions({ limit: 60 });
-    expect(res.total).toBeGreaterThan(0);
-    const sumExam = Object.values(res.facets.exam).reduce((a, b) => a + b, 0);
-    expect(sumExam).toBe(res.total);
+  it("全試験横断の空検索は従来の件数を保ち、キーワード検索では実技も見つかる", async () => {
+    vi.stubEnv("WEB_STRICT_CONTENT_GATE", "false");
+    try {
+      const res = await searchQuestions({ limit: 60 });
+      expect(res.total).toBeGreaterThan(0);
+      expect(res.total).toBe((await getAllQuestionsLazy()).filter(isPracticeReadyQuestion).length);
+      const sumExam = Object.values(res.facets.exam).reduce((a, b) => a + b, 0);
+      expect(sumExam).toBe(res.total);
+
+      const practical = await searchQuestions({ q: "第65回 実技1", limit: 60 });
+      expect(practical.hits.some(hit => hit.href?.startsWith("/kisho/study/kisho-65-pm1-"))).toBe(true);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   }, 120_000);
 });

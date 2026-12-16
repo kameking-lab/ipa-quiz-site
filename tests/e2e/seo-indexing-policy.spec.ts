@@ -49,16 +49,17 @@ test("the legacy question sitemap serves XML without a redirect", async ({ reque
   expect(xml).not.toContain("<sitemapindex");
 });
 
-test("all 18 indexed Kisho practical URLs serve their own question and search metadata", async ({ request, page }) => {
+test("every indexed Kisho practical URL serves its own question and search metadata", async ({ request, page }) => {
   const practical = new Map(KISHO_STUDY_QUESTIONS
-    .filter(({ raw, source }) => raw.type === "descriptive" && (source.round === 65 || source.round === 66))
+    .filter(({ raw }) => raw.type === "descriptive" && (raw.session === "pm1" || raw.session === "pm2") &&
+      raw.publicAllowed !== false && raw.needsReview !== true)
     .map(({ raw }) => [`/kisho/study/${raw.id}`, raw]));
   const sitemap = await request.get("/sitemap/exams.xml", { maxRedirects: 0 });
   expect(sitemap.status()).toBe(200);
   const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map(([, url]) => new URL(url))
     .filter(url => url.pathname.startsWith("/kisho/study/"));
-  expect(urls).toHaveLength(18);
+  expect(urls).toHaveLength(practical.size);
   expect(urls.map(url => url.pathname).sort()).toEqual([...practical.keys()].sort());
 
   const titles = new Set<string>();
