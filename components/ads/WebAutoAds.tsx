@@ -1,15 +1,19 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { nativeClient } from "@/mobile/shared/contracts";
 import { onBrowserIdle } from "@/lib/performance/browser-idle";
 import { SYNC_SESSION_CHANGED } from "@/lib/sync/session-observation";
 import {
-  discardWebAds, isProductionAdBrowser, isWebAdPath, webAdAccess, WEB_ADS_ERROR_PAGE_ID,
+  discardWebAds, isProductionAdBrowser, isWebAdPath, readWebAdRetryAfterAt, rememberWebAdRetryAfterAt,
+  webAdAccess, WEB_ADS_ERROR_PAGE_ID,
   WEB_ADS_MEMBERSHIP_CHANNEL, WEB_ADS_PAUSED, WEB_ADS_READY, WEB_ADS_RELOADING,
   WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_LOADED, WEB_ADS_SCRIPT_URL,
 } from "@/lib/ads/web-ads";
+
+const MEMBERSHIP_RETRY_DELAYS_MS = [1_000, 2_000];
+const FREE_RECHECK_INTERVAL_MS = 60_000;
 
 function afterHomeEventArt(load: () => void): () => void {
   const slot = document.querySelector(".p3-event-art-slot");
@@ -51,6 +55,8 @@ function afterHomeEventArt(load: () => void): () => void {
 export function WebAutoAds() {
   const pathname = usePathname();
   const excluded = !pathname || !isWebAdPath(pathname);
+  const recheckOnNavigation = useRef<(() => void) | null>(null);
+  const retryAfterAt = useRef(0);
 
   useEffect(() => {
     if (!isProductionAdBrowser()) return;
@@ -60,6 +66,7 @@ export function WebAutoAds() {
       discardWebAds();
       return;
     }
+    retryAfterAt.current = Math.max(retryAfterAt.current, readWebAdRetryAfterAt());
 
     const hasErrorPage = () => !!document.getElementById(WEB_ADS_ERROR_PAGE_ID);
     const eligible = () => !root.hasAttribute(WEB_ADS_RELOADING) && isWebAdPath(window.location.pathname) && !hasErrorPage();
@@ -74,23 +81,62 @@ export function WebAutoAds() {
     };
     let request: AbortController | undefined;
     let cancelLoad: (() => void) | undefined;
+    let access: Awaited<ReturnType<typeof webAdAccess>>["access"] | undefined;
+    let lastFreeCheckAt = 0;
+    let pendingCheck: { timer: number; attempt: number } | undefined;
 
-    function checkMembership() {
+    function cancelMembership() {
+      request?.abort();
+      request = undefined;
+      window.clearTimeout(pendingCheck?.timer);
+      pendingCheck = undefined;
+    }
+
+    function scheduleMembership(attempt: number, delay: number) {
+      const timer = window.setTimeout(() => {
+        pendingCheck = undefined;
+        checkMembership(attempt);
+      }, delay);
+      pendingCheck = { timer, attempt };
+    }
+
+    function checkMembership(attempt: number) {
       if (!eligible() || document.readyState !== "complete") return;
       cancelLoad?.();
-      request?.abort();
+      cancelMembership();
+      pauseAds();
+      const wait = retryAfterAt.current - Date.now();
+      if (wait > 0) {
+        scheduleMembership(attempt, wait);
+        return;
+      }
       const controller = new AbortController();
       request = controller;
-      pauseAds();
 
-      void webAdAccess(controller.signal).catch(() => "unknown" as const).then(access => {
+      void webAdAccess(controller.signal).then(result => {
         if (controller.signal.aborted) return;
         request = undefined;
+        access = result.access;
+        if (result.access !== "unknown") retryAfterAt.current = 0;
         if (access === "paid" || !eligible()) {
           discardWebAds();
           return;
         }
-        if (access !== "free") return;
+        if (result.access === "unknown") {
+          const now = Date.now();
+          if (result.retryAfterMs !== undefined) {
+            retryAfterAt.current = now + result.retryAfterMs;
+            rememberWebAdRetryAfterAt(retryAfterAt.current);
+          }
+          const delay = MEMBERSHIP_RETRY_DELAYS_MS[attempt];
+          if (delay === undefined) {
+            discardWebAds();
+            return;
+          }
+          scheduleMembership(attempt + 1, Math.max(delay, retryAfterAt.current - now));
+          return;
+        }
+        lastFreeCheckAt = Date.now();
         root.removeAttribute(WEB_ADS_PAUSED);
         const existing = document.getElementById(WEB_ADS_SCRIPT_ID);
         if (existing) {
@@ -115,18 +161,41 @@ export function WebAutoAds() {
       });
     }
 
-    const recheck = () => { if (!request) checkMembership(); };
+    const recheck = () => {
+      if (request || !eligible()) return;
+      checkMembership(pendingCheck?.attempt ?? 0);
+    };
+    const recheckOnFocusOrOnline = () => {
+      if (request || pendingCheck || !eligible()) return;
+      const freeCheckWait = lastFreeCheckAt + FREE_RECHECK_INTERVAL_MS - Date.now();
+      if (access === "free" && freeCheckWait > 0) {
+        // A purchase elsewhere may not send a notification to this tab.
+        scheduleMembership(0, freeCheckWait);
+        return;
+      }
+      recheck();
+    };
+    // A new page can recover from an unknown result without restarting a running
+    // check or bypassing the server's Retry-After.
+    recheckOnNavigation.current = () => {
+      if (access === "unknown" && !request) {
+        if (pendingCheck && Date.now() < retryAfterAt.current) return;
+        checkMembership(pendingCheck?.attempt ?? 0);
+      }
+    };
+    const forceRecheck = () => checkMembership(0);
     const visible = () => { if (!document.hidden) recheck(); };
-    const restored = (event: PageTransitionEvent) => { if (event.persisted) checkMembership(); };
-    const events = ["load", "focus", "online"];
-    for (const event of events) window.addEventListener(event, recheck);
+    const restored = (event: PageTransitionEvent) => { if (event.persisted) forceRecheck(); };
+    window.addEventListener("load", recheck);
+    window.addEventListener("focus", recheckOnFocusOrOnline);
+    window.addEventListener("online", recheckOnFocusOrOnline);
     window.addEventListener("pageshow", restored);
-    window.addEventListener(SYNC_SESSION_CHANGED, checkMembership);
+    window.addEventListener(SYNC_SESSION_CHANGED, forceRecheck);
     document.addEventListener("visibilitychange", visible);
 
     const channel = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel(WEB_ADS_MEMBERSHIP_CHANNEL);
     channel?.addEventListener("message", event => {
-      if (event.data === "paid") checkMembership();
+      if (event.data === "paid") forceRecheck();
     });
 
     // A streamed notFound() or a React error can replace the page without
@@ -137,10 +206,10 @@ export function WebAutoAds() {
       if (nextErrorPage === errorPage) return;
       errorPage = nextErrorPage;
       if (errorPage) {
+        access = undefined;
         pauseAds();
         cancelLoad?.();
-        request?.abort();
-        request = undefined;
+        cancelMembership();
         discardWebAds();
       } else {
         recheck();
@@ -153,16 +222,21 @@ export function WebAutoAds() {
 
     return () => {
       root.removeAttribute(WEB_ADS_READY);
-      request?.abort();
+      recheckOnNavigation.current = null;
+      cancelMembership();
       cancelLoad?.();
       observer.disconnect();
       channel?.close();
-      for (const event of events) window.removeEventListener(event, recheck);
+      window.removeEventListener("load", recheck);
+      window.removeEventListener("focus", recheckOnFocusOrOnline);
+      window.removeEventListener("online", recheckOnFocusOrOnline);
       window.removeEventListener("pageshow", restored);
-      window.removeEventListener(SYNC_SESSION_CHANGED, checkMembership);
+      window.removeEventListener(SYNC_SESSION_CHANGED, forceRecheck);
       document.removeEventListener("visibilitychange", visible);
     };
   }, [excluded]);
+
+  useEffect(() => { recheckOnNavigation.current?.(); }, [pathname]);
 
   return null;
 }
