@@ -4,7 +4,7 @@ import type { MouseEvent, ReactNode } from "react";
 import { posthogCapture } from "@/lib/posthog";
 
 interface Props {
-  variant: "qualification_top" | "exam_year" | "exam_topic" | "topic_tag" | "related_resources_open" | "kisho_study";
+  variant: "qualification_top" | "exam_year" | "exam_topic" | "topic_tag" | "related_resources_collapsed" | "related_questions_inline" | "kisho_study";
   children: ReactNode;
   className?: string;
 }
@@ -22,4 +22,19 @@ export function QuestionDiscoveryLinks({ variant, children, className }: Props) 
   }
 
   return <div className={className} onClickCapture={trackClick}>{children}</div>;
+}
+
+export function RelatedQuestionResources({ children }: { children: ReactNode }) {
+  const variant = "related_resources_collapsed";
+
+  return (
+    <details className="my-6 border-y border-hairline print:hidden" onToggle={event => {
+      if (event.target === event.currentTarget && event.currentTarget.open) {
+        posthogCapture("question_discovery_resources_opened", { variant });
+      }
+    }}>
+      <summary className="study-focus min-h-11 cursor-pointer py-3 font-semibold">関連資料（似た問題・分野・学習ガイド）</summary>
+      <QuestionDiscoveryLinks variant={variant} className="space-y-5 pb-4 text-sm">{children}</QuestionDiscoveryLinks>
+    </details>
+  );
 }
