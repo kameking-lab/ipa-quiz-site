@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import { JOBPASS3_QUESTIONS } from "@/data/questions/jobpass3";
 import { JOSANSHI_QUESTIONS } from "@/data/questions/josanshi";
+import review from "@/data/qualification-staging/juishi/2021-2023-academic-review.json";
 import { JUISHI_QUESTIONS } from "@/data/questions/juishi";
 import { choiceDisplayLabel } from "@/lib/questions/display";
 import type { Question } from "@/lib/questions/types";
@@ -59,17 +60,50 @@ it.each([
   expect(paper.filter(q => Array.isArray(q.answer)).every(q => q.requiredSelections === 1)).toBe(true);
 });
 
+it.each([
+  [2021, "mondai-a", `
+    4 1 4 1 3 4 4 2 5 4   5 5 5 1 2 2 4 1 5 3   4 1 3 2 3 5 3 2 2 2   2 3 2 4 3 1 2 5 1 4
+    5 2 4 1 3 1 3 5 5 1   5 3 5 - - 1 4 2 1 1   4 5 2 1 3 4 1 4 3 4   1 4 3 1 1 1 5 3 12 5
+  `],
+  [2021, "mondai-b", `
+    1 3 2 4 5 2 2 3 1 3   5 5 5 2 2 5 5 2 3 4   3 5 2 2 4 5 4 4 2 -   1 3 4 3 5 3 3 1 5 4
+    3 4 4 1 3 3 5 4 5 4   1 4 4 5 1 5 5 5 1 4   4 5 4 5 1 2 3 4 4 5   4 5 3 1 3 - 4 1 5 2
+  `],
+  [2022, "mondai-a", `
+    1 2 2 3 5 2 5 4 1 2   12 1 3 4 1 5 3 2 5 2   4 2 1 4 2 1 2 5 3 5   2 2 1 4 3 4 5 5 4 3
+    1 2 3 1 5 - 4 5 - 3   2 35 1 4 5 2 3 2 4 3   4 3 2 1 3 2 2 3 3 1   5 4 5 3 2 4 5 1 4 3
+  `],
+  [2022, "mondai-b", `
+    3 5 2 5 2 2 3 5 4 3   1 2 2 4 34 1 3 3 4 2   2 1 5 2 5 1 4 1 3 2   3 2 4 2 2 2 2 5 4 5
+    3 1 4 2 1 4 2 1 3 4   5 1 3 45 4 1 1 4 4 3   3 1 3 5 5 1 5 1 2 4   35 1 3 3 5 5 4 5 15 3
+  `],
+] as const)("%s年度の獣医師 %s は照合済みの公式正答値を保持する", (year, session, answers) => {
+  // 第73回 shiken-14.pdf、第74回 shiken-28.pdf の2ページ目。
+  const paper = JUISHI_QUESTIONS.filter(q => q.year === year && q.session === session);
+  checkPaper(paper, answers);
+  expect(paper.filter(q => Array.isArray(q.answer)).every(q => q.requiredSelections === 1)).toBe(true);
+  expect(choiceDisplayLabel(paper[0], "オ")).toBe("5");
+});
+
 it("第75回獣医師の学説A・Bは照合済みの設問を公式正答値のとおり収録する", () => {
   // https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-41.pdf#page=2
   const paper = JUISHI_QUESTIONS.filter(q => q.year === 2023);
   checkPaper(paper.filter(q => q.session === "mondai-a"), `
     4 1 2 1 2 2 4 1 4 3   3 3 4 1 5 2 4 5 3 4   1 4 5 4 3 2 5 5 4 1   3 3 4 1 1 5 2 5 5 2
-    2 - 1 1 3 5 - 1 4 3   - 4 5 5 2 1 2 2 1 5   4 3 4 5 3 3 2 4 5 5   1 4 2 4 2 5 1 1 2 3
+    2 - 1 1 3 5 3 1 4 3   12 4 5 5 2 1 2 2 1 5   4 3 4 5 3 3 2 4 5 5   1 4 2 4 2 5 1 1 2 3
   `);
   checkPaper(paper.filter(q => q.session === "mondai-b"), `
-    3 2 5 4 4 3 2 3 5 3   - 4 2 1 - 5 4 4 1 3   2 5 - 1 5 2 1 3 5 2   5 5 2 1 2 2 3 2 3 2
+    3 2 5 4 4 3 2 3 5 3   5 4 2 1 1 5 4 4 1 3   2 5 45 1 5 2 1 3 5 2   5 5 2 1 2 2 3 2 3 2
     1 4 3 5 4 2 3 3 4 4   5 1 3 4 1 2 2 1 1 5   4 1 5 5 1 4 5 1 2 1   4 3 4 3 3 5 5 3 2 4
   `);
+  expect(paper.filter(q => Array.isArray(q.answer)).every(q => q.requiredSelections === 1)).toBe(true);
+});
+
+it("第73〜75回の要確認7問を演習に表示しない", () => {
+  expect(review).toMatchObject({ publicationStatus: "staging", publicAllowed: false });
+  const published = new Set(JUISHI_QUESTIONS.map(q => q.id));
+  expect(review.questions).toHaveLength(7);
+  expect(review.questions.every(q => q.needsReview && !published.has(q.id))).toBe(true);
 });
 
 it("第76回獣医師は必須と学説A・Bを公式正答値のとおり収録する", () => {

@@ -3,6 +3,7 @@ import { ENERGY_KANRI_REGISTRATION as registration, scoreEnergyKanriItem } from 
 import official from "@/data/qualification-staging/energy-kanri/official-answers.json";
 import { QUESTIONS_BY_EXAM } from "@/data/questions";
 import additionalPapers from "@/data/questions/energy-kanri/additional-papers.json";
+import { normalizeNumericAnswer, numericQuestionIssue } from "@/lib/questions/numeric";
 import { questionPagePath } from "@/lib/seo/question-url";
 
 describe("エネルギー管理士の全件未公開登録と公式採点", () => {
@@ -36,6 +37,36 @@ describe("エネルギー管理士の全件未公開登録と公式採点", () =
       expect(question.choices?.["ウ"]).toBe("R_C/(1＋jωCR_C)");
       expect(question.explanation).not.toMatch(/꜀|ₗ/);
     }
+  });
+
+  it("2024年度熱分野のカルノーサイクルの全解答欄を演習できる", () => {
+    const paper = QUESTIONS_BY_EXAM["energy-kanri"]!.filter(q =>
+      q.id.startsWith("energy-kanri-2024-2-q04-"));
+    expect(paper).toHaveLength(18);
+    expect(Object.fromEntries(paper.map(q => [q.officialAnswerNumber, q.answer]))).toEqual({
+      1: "ア", 2: "ウ", 3: "ク", 4: "ク", 5: "エ", 6: "ウ", 7: "キ", 8: "キ", 9: "エ", 10: "ア", 11: "イ",
+      A: "6.25", B: "7.50", C: "1.50", D: "1.50", E: "5.56", F: "1.94", G: "4.38",
+    });
+    const signedSlot = paper.find(q => q.officialAnswerNumber === "D")!;
+    expect(signedSlot.numericAnswer).toMatchObject({ format: "decimal", precision: 2, fixedSign: "negative" });
+    expect(numericQuestionIssue(signedSlot)).toBeUndefined();
+    expect(normalizeNumericAnswer("1.50", signedSlot.numericAnswer)).toBe(signedSlot.answer);
+    expect(paper.every(q => q.imageUrls?.includes("/images/energy-kanri/2024/course-2-q04-p2.png"))).toBe(true);
+    expect(paper.every(q => !q.question.includes("高温側の等温線") && !q.question.includes("同じエントロピーを示す"))).toBe(true);
+    for (const slot of ["6", "7"]) {
+      expect(paper.find(q => q.officialAnswerNumber === slot)?.question).toContain("1サイクル中になされた仕事量を W とする");
+    }
+  });
+
+  it("2024年度熱分野の蒸気原動所の全解答欄と図表を演習できる", () => {
+    const paper = QUESTIONS_BY_EXAM["energy-kanri"]!.filter(q =>
+      q.id.startsWith("energy-kanri-2024-2-q05-"));
+    expect(paper).toHaveLength(10);
+    expect(Object.fromEntries(paper.map(q => [q.officialAnswerNumber, q.answer]))).toEqual({
+      1: "エ", 2: "ソ", 3: "キ", 4: "サ", 5: "ツ", 6: "イ", 7: "イ", 8: "エ", 9: "オ", 10: "エ",
+    });
+    expect(paper.find(q => q.officialAnswerNumber === "3")?.imageUrls).toContain("/images/energy-kanri/2024/course-2-q05-p9.png");
+    expect(paper.find(q => q.officialAnswerNumber === "10")?.imageUrls).toContain("/images/energy-kanri/2024/course-2-q05-p8.png");
   });
 
   it("batch1公開後: 全62原問842公式欄を重複なく登録し、各欄の公式配点を保持する", () => {

@@ -234,8 +234,12 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf": "parenthesized-number",
 
   // juishi
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-2.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-4.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-12.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-15.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-16.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-24.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-36.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-37.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-38.pdf": "number",
