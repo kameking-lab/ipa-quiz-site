@@ -61,6 +61,7 @@ export default async function YearModePage({
   const exam: ExamCode = isExamCode(params.exam) ? params.exam : DEFAULT_EXAM;
   const label = examLabel(exam);
   const annualOnly = requiresAnnualQuiz(exam);
+  const supportsAfternoonPractice = exam === "kyoin-okinawa" || exam === "chosashi";
 
   const questions = exam === "ip" ? getIpPracticeQuestions() : ALL_QUESTIONS.filter(q =>
     q.exam === exam && (exam !== "ap" || (q.session === "am" && isPracticeReadyQuestion(q))),
@@ -72,7 +73,8 @@ export default async function YearModePage({
   for (const q of questions) {
     if (annualOnly && (!allowsAnnualQuiz(exam, String(q.year), q.season, q.session) ||
         answerInputIssue(q) || !isPracticeReadyQuestion(q))) continue;
-    if (q.session === "pm" || q.session === "pm1" || q.session === "pm2") continue;
+    if (q.session === "pm1" || q.session === "pm2") continue;
+    if (q.session === "pm" && (!supportsAfternoonPractice || answerInputIssue(q) || !isPracticeReadyQuestion(q))) continue;
     const key = `${q.year}-${q.season}-${q.session}`;
     const existing = groups.get(key);
     if (existing) {
