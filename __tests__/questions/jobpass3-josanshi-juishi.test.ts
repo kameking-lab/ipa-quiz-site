@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import { JOBPASS3_QUESTIONS } from "@/data/questions/jobpass3";
 import { JOSANSHI_QUESTIONS } from "@/data/questions/josanshi";
 import { JUISHI_QUESTIONS } from "@/data/questions/juishi";
+import { choiceDisplayLabel } from "@/lib/questions/display";
 import type { Question } from "@/lib/questions/types";
 
 // One entry per printed question. A dash keeps an omitted slot from shifting later answers.
@@ -45,5 +46,31 @@ it("第77回獣医師の学説Aは採点除外の問37を除き、問63の両正
   checkPaper(paper, `
     5 1 4 1 2 3 2 1 5 3   5 4 2 4 5 4 4 3 1 2   3 2 3 3 4 2 1 1 2 2   2 4 4 3 2 3 - 5 4 2
     4 2 1 5 5 2 4 3 4 2   5 3 4 5 2 1 5 2 4 1   2 3 34 5 1 4 3 1 3 4   3 2 1 3 2 1 1 4 5 5
+  `);
+});
+
+it("第76回獣医師は必須と学説A・Bを公式正答値のとおり収録する", () => {
+  // https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-131.pdf
+  const paper = JUISHI_QUESTIONS.filter(q => q.year === 2024);
+  expect(paper).toHaveLength(206);
+  expect(choiceDisplayLabel(paper.find(q => q.id === "juishi-76-hissu-q2")!, "オ")).toBe("5");
+  expect(paper.find(q => q.id === "juishi-76-hissu-q39")?.explanation).toMatch(/^公式正答は1または2。/);
+  expect(paper.find(q => q.id === "juishi-76-a-q52")?.explanation).toMatch(/^公式正答は1または5。/);
+  checkPaper(paper.filter(q => q.session === "required"), `
+    1 5 4 3 5 4 1 4 1 4   3 2 3 4 3 4 2 5 3 1
+    4 4 1 3 4 5 3 5 2 2   2 2 1 4 2 2 5 1 12 1
+    5 2 1 2 3 3 2 2 1 2
+  `);
+  checkPaper(paper.filter(q => q.session === "mondai-a"), `
+    5 3 2 1 3 5 2 3 5 -   3 4 4 2 5 5 3 4 4 2
+    4 3 1 4 2 3 3 3 4 4   1 5 4 5 1 4 1 3 3 4
+    3 4 2 2 1 5 1 3 2 3   1 15 1 1 5 1 5 2 4 4
+    5 4 3 1 - 4 3 3 1 2   3 3 - 3 4 3 1 4 4 4
+  `);
+  checkPaper(paper.filter(q => q.session === "mondai-b"), `
+    5 2 1 4 5 3 3 4 2 3   3 1 1 4 4 2 3 4 1 5
+    4 3 5 1 5 4 1 3 5 3   1 3 4 4 4 5 2 3 4 3
+    3 1 2 4 3 4 5 1 2 4   4 3 5 4 2 3 3 5 1 2
+    1 4 2 2 2 3 1 4 2 4   5 - 3 3 4 5 2 3 1 2
   `);
 });

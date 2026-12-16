@@ -34,7 +34,8 @@ import followMachine2026 from "@/data/questions/denken3/native-2026-upper-machin
 import followTheory2025 from "@/data/questions/denken3/native-2025-lower-theory-follow.json";
 import followMachine2025 from "@/data/questions/denken3/native-2025-lower-machine-follow.json";
 import followPower2025 from "@/data/questions/denken3/native-2025-lower-power-follow.json";
-import { DENKEN3_QUESTIONS } from "@/data/questions/denken3";
+import legacyQuestions from "@/data/questions/denken3/launch.json";
+import historicalQuestions from "@/data/questions/denken3/official-2017-primary-power.json";
 
 const nonempty = z.string().trim().min(1);
 const hash = z.string().regex(/^[a-f0-9]{64}$/);
@@ -139,7 +140,7 @@ const subjectMap: Record<string, string> = { riron: "theory", denryoku: "power",
 const sittingMap: Record<string, string> = { first: "upper", second: "lower" };
 const identity = (year: number, sitting: string, subject: string, number: number) =>
   [year, sitting === "annual" ? "primary" : sitting, subject, number].join(":");
-const old = new Set(DENKEN3_QUESTIONS.map(q => identity(
+const old = new Set([...legacyQuestions, ...historicalQuestions].map(q => identity(
   q.year, sittingMap[q.season] ?? q.season, subjectMap[q.session] ?? q.session, q.qNumber,
 )));
 const combined = new Set(old);
