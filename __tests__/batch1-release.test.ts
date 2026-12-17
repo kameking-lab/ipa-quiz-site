@@ -40,10 +40,17 @@ describe("batch 1 complete public registry", () => {
         for (const question of (QUESTIONS_BY_EXAM[code as ExamCode] ?? []).filter(isPracticeReadyQuestion)) {
           if (question.type === "multiple-choice") expect(getChoiceKeys(question.choices).length, question.id).toBe(Object.keys(question.choices ?? {}).length);
           if (question.officialAnswerNumber !== undefined) expect(shuffleChoices(question), question.id).toBe(question);
-          if (code.startsWith("keiryoshi")) expect([2024, 2025]).toContain(question.year);
+          // 年度の補充で2021〜2023年度の公表問題を追加した。
+          if (code.startsWith("keiryoshi")) expect([2021, 2022, 2023, 2024, 2025]).toContain(question.year);
         }
       }
     }
-    expect(report.rows.find(row => row.code === "energy-kanri")?.practiceCount).toBe(837);
+    const energy = report.rows.find(row => row.code === "energy-kanri")!;
+    const originalEnergyCount = Object.entries(energy.periodCounts)
+      .filter(([period]) => /^(2025|2026)-/.test(period))
+      .reduce((sum, [, count]) => sum + count, 0);
+    expect(originalEnergyCount).toBe(837);
+    // 年度の補充で2024年度の共通問題を1欄追加した。
+    expect(energy.periodCounts["2024-annual/kyotsu"]).toBe(41);
   });
 });

@@ -1104,7 +1104,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "shobo-setsubishi-otsu6": {"code": "shobo-setsubishi-otsu6", "nameFull": "消防設備士 乙種第6類", "urlSlug": "shobo-setsubishi-otsu6", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 14, "label": "筆記公表問題", "categories": ["構造・機能・整備", "機械の基礎知識", "消防関係法令"]}, {"session": "practical", "urlSlug": "practical", "expectedQuestions": 2, "label": "実技公表問題", "categories": ["実技"]}], "seasons": ["published"], "yearRange": { start: 2026, end: 2026 }},
   "unko-kanrisha-kamotsu": {"code": "unko-kanrisha-kamotsu", "nameFull": "運行管理者（貨物）", "urlSlug": "unko-kanrisha-kamotsu", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 30, "label": "学科", "categories": ["労働基準法", "実務上の知識・能力", "貨物自動車運送事業法", "道路交通法", "道路運送車両法"]}], "seasons": ["cbt", "round2"], "yearRange": { start: 2020, end: 2025 }},
   "kikenbutsu-otsu4": {"code": "kikenbutsu-otsu4", "nameFull": "危険物取扱者 乙種第4類", "urlSlug": "kikenbutsu-otsu4", "level": "basic", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 35, "label": "筆記公表問題", "categories": ["危険物に関する法令", "危険物の性質・火災予防・消火", "基礎的な物理学・化学"]}], "seasons": ["published"], "yearRange": { start: 2025, end: 2026 }},
-  "benrishi": {"code": "benrishi", "nameFull": "弁理士（短答式）", "urlSlug": "benrishi", "level": "specialist", "sessions": [{"session": "patent", "urlSlug": "patent", "expectedQuestions": 20, "label": "特許・実用新案", "categories": ["特許・実用新案"]}, {"session": "design", "urlSlug": "design", "expectedQuestions": 10, "label": "意匠", "categories": ["意匠"]}, {"session": "trademark", "urlSlug": "trademark", "expectedQuestions": 10, "label": "商標", "categories": ["商標"]}, {"session": "treaty", "urlSlug": "treaty", "expectedQuestions": 10, "label": "条約", "categories": ["条約"]}, {"session": "copyright", "urlSlug": "copyright", "expectedQuestions": 10, "label": "著作権法・不正競争防止法", "categories": ["著作権法・不正競争防止法"]}], "seasons": ["annual"], "yearRange": { start: 2025, end: 2026 }},
+  "benrishi": {"code": "benrishi", "nameFull": "弁理士（短答式）", "urlSlug": "benrishi", "level": "specialist", "sessions": [{"session": "patent", "urlSlug": "patent", "expectedQuestions": 20, "label": "特許・実用新案", "categories": ["特許・実用新案"]}, {"session": "design", "urlSlug": "design", "expectedQuestions": 10, "label": "意匠", "categories": ["意匠"]}, {"session": "trademark", "urlSlug": "trademark", "expectedQuestions": 10, "label": "商標", "categories": ["商標"]}, {"session": "treaty", "urlSlug": "treaty", "expectedQuestions": 10, "label": "条約", "categories": ["条約"]}, {"session": "copyright", "urlSlug": "copyright", "expectedQuestions": 10, "label": "著作権法・不正競争防止法", "categories": ["著作権法・不正競争防止法"]}], "seasons": ["annual"], "yearRange": { start: 2022, end: 2026 }},
   "sokuryoshi": {"code": "sokuryoshi", "nameFull": "測量士", "urlSlug": "sokuryoshi", "level": "specialist", "sessions": [{"session": "am", "urlSlug": "am", "expectedQuestions": 28, "label": "午前", "categories": ["測量法の定義", "ITRFの座標軸", "公共測量の計画と製品仕様", "事故対応と作業安全", "正規分布", "測量の基準", "TSの気象補正と観測点検", "Y座標の誤差伝播", "準天頂衛星と観測衛星数", "GNSS基線解析", "ジオイド傾斜と標高比較", "水準観測と器械誤差", "水準環の閉合差", "現地測量と地形描画", "GNSSによる現地測量", "地上レーザ測量", "UAV写真の重複度", "衛星リモートセンシング", "UAV写真・レーザ測量", "三次元点群の作成", "地形図判読", "地図投影のひずみ", "防災GIS", "基盤地図情報", "クロソイドの交角", "用地測量と仮杭", "境界点の座標と面積", "河川・海浜測量の用語", "ITRFと測地系", "精度管理と成果検定", "現場安全と法令遵守", "二次元回転", "斜距離の基準面への補正", "TS基準点測量の規定", "GNSS観測と誤差", "楕円体高と標高", "水準測量", "GNSS標高測量", "標尺補正と重量平均", "現地測量のGNSS・TS", "高低差の誤差伝播", "地上レーザ計測", "航空写真のコース重複度", "写真地図とDTM", "航空レーザの走査間隔", "UAVレーザ測量", "地図投影法", "DTMの利用", "地図編集の作業工程", "基本型クロソイドの路線長", "用地測量", "等積による境界整正", "河川測量"]}, {"session": "pm", "urlSlug": "pm", "expectedQuestions": 5, "label": "午後（記述・作図の自己確認）", "categories": ["測量法と技術者の責務", "TS・電子基準点・水準点管理", "航空写真・UAV・車載レーザ", "地図編集・図郭・GIS機能", "路線設計と用地測量", "測量法・公共測量の制度と管理", "基準点・GNSS・水準測量", "現地・写真・点群測量", "地図編集・投影・GIS", "路線・用地・河川測量"]}], "seasons": ["annual"], "yearRange": { start: 2022, end: 2026 }},
   "dokugeki-chiba": {"code": "dokugeki-chiba", "nameFull": "毒物劇物取扱者", "urlSlug": "dokugeki-chiba", "level": "specialist", "sessions": [{"session": "dokugeki-ippan", "urlSlug": "dokugeki-ippan", "expectedQuestions": 80, "label": "一般", "categories": ["毒物及び劇物に関する法規", "基礎化学", "毒物及び劇物の性質及び貯蔵その他取扱方法", "毒物及び劇物の識別及び取扱方法"]}, {"session": "dokugeki-nougyou", "urlSlug": "dokugeki-nougyou", "expectedQuestions": 80, "label": "農業用品目", "categories": ["毒物及び劇物に関する法規", "基礎化学", "毒物及び劇物の性質及び貯蔵その他取扱方法", "毒物及び劇物の識別及び取扱方法"]}, {"session": "dokugeki-tokutei", "urlSlug": "dokugeki-tokutei", "expectedQuestions": 80, "label": "特定品目", "categories": ["毒物及び劇物に関する法規", "基礎化学", "毒物及び劇物の性質及び貯蔵その他取扱方法", "毒物及び劇物の識別及び取扱方法"]}], "seasons": ["annual"], "yearRange": { start: 2022, end: 2026 }},
   "jokaso-setsubishi": {"code": "jokaso-setsubishi", "nameFull": "浄化槽設備士（学科）", "urlSlug": "jokaso-setsubishi", "level": "specialist", "sessions": [{"session": "gakka", "urlSlug": "gakka", "expectedQuestions": 50, "label": "学科", "categories": ["浄化槽設備士学科"]}], "seasons": ["annual"], "yearRange": { start: 2025, end: 2026 }},
@@ -1188,7 +1188,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
   "hoshasen-2": {"code":"hoshasen-2","nameFull":"第二種放射線取扱主任者","urlSlug":"hoshasen-2","level":"specialist","sessions":[{"session":"gakka","urlSlug":"gakka","expectedQuestions":139,"label":"学科","categories":["生物学","化学","物理学","実務","法令"]}],"seasons":["annual"],"yearRange":{ start: 2022, end: 2026 }},
   "khk-kikai-kou": {"code":"khk-kikai-kou","nameFull":"高圧ガス製造保安責任者 甲種機械","urlSlug":"khk-kikai-kou","level":"specialist","sessions":[{"session":"hoki","urlSlug":"hoki","expectedQuestions":20,"label":"法令","categories":["法令"]},{"session":"hoan","urlSlug":"hoan","expectedQuestions":15,"label":"保安管理技術","categories":["保安管理技術"]},{"session":"gakushiki","urlSlug":"gakushiki","expectedQuestions":5,"label":"学識","categories":["学識"]}],"seasons":["annual"],"yearRange":{ start: 2024, end: 2026 }},
   "khk-kikai-otsu": {"code":"khk-kikai-otsu","nameFull":"高圧ガス製造保安責任者 乙種機械","urlSlug":"khk-kikai-otsu","level":"specialist","sessions":[{"session":"hoki","urlSlug":"hoki","expectedQuestions":20,"label":"法令","categories":["法令"]},{"session":"hoan","urlSlug":"hoan","expectedQuestions":15,"label":"保安管理技術","categories":["保安管理技術"]},{"session":"gakushiki","urlSlug":"gakushiki","expectedQuestions":15,"label":"学識","categories":["学識"]}],"seasons":["annual"],"yearRange":{ start: 2022, end: 2026 }},
-  "energy-kanri": {"code":"energy-kanri","nameFull":"エネルギー管理士","urlSlug":"energy-kanri","level":"specialist","sessions":[{"session":"kyotsu","urlSlug":"kyotsu","expectedQuestions":42,"label":"学科","categories":["エネルギー管理法規","エネルギー情勢・政策、エネルギー概論","エネルギー管理技術の基礎"]},{"session":"senmon","urlSlug":"senmon","expectedQuestions":371,"label":"学科","categories":["電気及び電子理論","自動制御及び情報処理","電気計測","工場配電","電気機器・変圧器","電気機器","電動力応用","電気加熱","電気化学","照明","空気調和","熱力学の基礎","流体工学の基礎","伝熱工学の基礎","燃料及び燃焼管理","燃焼計算","計測及び制御","ボイラ・蒸気輸送配管","蒸気原動機・内燃機関・ガスタービン","熱交換器・熱回収装置","冷凍・空気調和設備","工業炉・熱設備材料","蒸留・蒸発・濃縮装置、乾燥装置、乾留・ガス化装置"]}],"seasons":["annual"],"yearRange":{ start: 2025, end: 2026 }},
+  "energy-kanri": {"code":"energy-kanri","nameFull":"エネルギー管理士","urlSlug":"energy-kanri","level":"specialist","sessions":[{"session":"kyotsu","urlSlug":"kyotsu","expectedQuestions":42,"label":"学科","categories":["エネルギー管理法規","エネルギー情勢・政策、エネルギー概論","エネルギー管理技術の基礎"]},{"session":"senmon","urlSlug":"senmon","expectedQuestions":371,"label":"学科","categories":["電気及び電子理論","自動制御及び情報処理","電気計測","工場配電","電気機器・変圧器","電気機器","電動力応用","電気加熱","電気化学","照明","空気調和","熱力学の基礎","流体工学の基礎","伝熱工学の基礎","燃料及び燃焼管理","燃焼計算","計測及び制御","ボイラ・蒸気輸送配管","蒸気原動機・内燃機関・ガスタービン","熱交換器・熱回収装置","冷凍・空気調和設備","工業炉・熱設備材料","蒸留・蒸発・濃縮装置、乾燥装置、乾留・ガス化装置"]}],"seasons":["annual"],"yearRange":{ start: 2024, end: 2026 }},
   kanteishi: {
 
     code: "kanteishi", nameFull: "不動産鑑定士試験（短答式）", urlSlug: "kanteishi", level: "specialist",
@@ -1243,7 +1243,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
     seasons: ["autumn"],
 
-    yearRange: { start: 2022, end: 2025 },
+    yearRange: { start: 2021, end: 2025 },
 
 },
   ip: {
@@ -3243,7 +3243,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
 },
   "reform-mgr": { code: "reform-mgr", nameFull: "マンションリフォームマネジャー学科試験", urlSlug: "reform-mgr", level: "specialist", sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 50, label: "学科（未公開）", categories: ["??"] }], seasons: ["annual"], yearRange: { start: 2022, end: 2026 } },
-  "shohi-sodan": { code: "shohi-sodan", nameFull: "消費生活相談員資格試験（マークシート部分）", urlSlug: "shohi-sodan", level: "specialist", sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 160, label: "マークシート式試験", categories: ["消費生活相談"] }], seasons: ["annual"], yearRange: { start: 2022, end: 2025 } },
+  "shohi-sodan": { code: "shohi-sodan", nameFull: "消費生活相談員資格試験（マークシート部分）", urlSlug: "shohi-sodan", level: "specialist", sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 160, label: "マークシート式試験", categories: ["消費生活相談"] }], seasons: ["annual"], yearRange: { start: 2021, end: 2025 } },
   jobpass3: {
     code: "jobpass3", nameFull: "ビジネス能力検定 ジョブパス 3級", urlSlug: "jobpass3", level: "basic",
     sessions: [{ session: "gakka", urlSlug: "gakka", expectedQuestions: 35, label: "3級（ペーパー方式）", categories: ["ビジネス常識", "時事・社会", "組織・業務基本", "コミュニケーション手法"] }],
@@ -3532,7 +3532,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         "annual"
 
     ],
-    "yearRange": { start: 2024, end: 2025 }
+    "yearRange": { start: 2021, end: 2025 }
 },
   "keiryoshi-nodo": {
     "code": "keiryoshi-nodo",
@@ -3619,7 +3619,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         "annual"
 
     ],
-    "yearRange": { start: 2024, end: 2025 }
+    "yearRange": { start: 2021, end: 2025 }
 },
   "keiryoshi-soon": {
     "code": "keiryoshi-soon",
@@ -3706,7 +3706,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         "annual"
 
     ],
-    "yearRange": { start: 2024, end: 2025 }
+    "yearRange": { start: 2021, end: 2025 }
 },
   kenki2: {
 
@@ -3812,7 +3812,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
         { session: "criminal-law", urlSlug: "criminal-law", expectedQuestions: 20, label: "刑法", categories: ["刑法"] },
 
-    ], seasons: ["annual"], yearRange: { start: 2025, end: 2026 },
+    ], seasons: ["annual"], yearRange: { start: 2022, end: 2026 },
 
 },
   "yobi-tanto": {
@@ -4165,7 +4165,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
     { session: "shokumotsu-old2", urlSlug: "shokumotsu-old2", expectedQuestions: 11, label: "旧2級・筆記", categories: ["食品と栄養", "調理", "食品衛生", "食事計画"] },
     ],
     seasons: ["early", "late", "annual",],
-    yearRange: { start: 2024, end: 2025 },
+    yearRange: { start: 2021, end: 2025 },
   },
   "zenkou-pc": {
     code: "zenkou-pc",
@@ -4542,7 +4542,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
             urlSlug: "senmon",
             expectedQuestions: 5,
             label: "教科専門",
-            categories: ["中学校・英語"],
+            categories: ["中学校・英語", "中学校・数学"],
         },
         {
             session: "senmon-ko-eigo",
@@ -4574,7 +4574,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
         },
     ],
     seasons: ["annual"],
-    yearRange: { start: 2022, end: 2025 },
+    yearRange: { start: 2021, end: 2025 },
 },
   "kyoin-hiroshima": {
     code: "kyoin-hiroshima", nameFull: "広島県・広島市公立学校教員採用候補者選考試験", urlSlug: "kyoin-hiroshima", level: "advanced",
@@ -4645,7 +4645,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
       { session: "am", urlSlug: "am", expectedQuestions: 44, label: "一般教養・教職教養（午前の部）", categories: ["国語", "英語", "地理歴史", "公民", "沖縄の歴史・文化", "理科", "算数・数学", "教育法規", "教育課程", "特別支援教育", "沖縄の教育施策", "教育史", "教育心理", "生徒指導"] },
       { session: "pm", urlSlug: "pm", expectedQuestions: 45, label: "一般教養・教職教養（午後の部）", categories: ["国語", "英語", "地理歴史", "公民", "沖縄の歴史・文化", "理科", "算数・数学", "教育法規", "教育課程", "特別支援教育", "沖縄の教育施策", "教育史", "教育心理", "生徒指導"] },
     ],
-    seasons: ["annual"], yearRange: { start: 2025, end: 2026 },
+    seasons: ["annual"], yearRange: { start: 2022, end: 2026 },
   },
   "kyoin-shimane": {
     code: "kyoin-shimane", nameFull: "島根県公立学校教員採用候補者選考試験", urlSlug: "kyoin-shimane", level: "advanced",
@@ -4675,7 +4675,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
       categories: ["畜産・育種", "飼養管理", "畜産行政・統計", "飼料・栄養", "食品・加工", "家畜生理・繁殖", "衛生・防疫"],
     }],
     seasons: ["annual"],
-    yearRange: { start: 2025, end: 2026 },
+    yearRange: { start: 2022, end: 2026 },
   },
   "shokuhin-eisei-kanshiin": {
     code: "shokuhin-eisei-kanshiin", nameFull: "食品衛生監視員採用試験", urlSlug: "shokuhin-eisei-kanshiin", level: "advanced",

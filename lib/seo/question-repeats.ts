@@ -95,6 +95,9 @@ export function repeatedQuestions(questions: readonly Question[], representative
   function priority(q: Question) {
     if (existingTargets.has(q.id) || sharedTargets.has(q.id) ||
         (q.session === "am1" && archiveSlots.has(bookletSlot(q)))) return 2;
+    // Round 36 was first published on the marketing exam's original route.
+    if (q.exam === "zensho-marketing" && q.year === 2021 && q.season === "annual" &&
+        q.session === "gakka" && q.sourcePdfUrl.endsWith("/eco_36_marketing.pdf")) return 2;
     // The 2024 common aptitude booklet was first published under food sanitation.
     if (q.exam === "shokuhin-eisei-kanshiin" && q.year === 2024 && q.session === "kiso" &&
         q.sourcePdfUrl.split("#", 1)[0] === "https://www.jinji.go.jp/content/000007518.pdf") return 2;

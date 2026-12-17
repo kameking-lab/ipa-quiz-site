@@ -125,6 +125,10 @@ if (q.year === 2025 && q.season === "annual" &&
     /^https:\/\/www\.meti\.go\.jp\/policy\/economy\/hyojun\/techno_infra\/00_download\/[1-8]_R07(?:kanka|kanbutsu|kannou|kanon|houki|kanri|ichiki|keishitsu)\.pdf$/.test(q.sourcePdfUrl)) {
     return "第76回（令和7年12月実施）";
 }
+if ((q.exam === "keiryoshi" || q.exam === "keiryoshi-nodo" || q.exam === "keiryoshi-soon") &&
+    q.season === "annual" && q.year >= 2021 && q.year <= 2023) {
+    return `第${q.year - 1949}回（令和${q.year - 2018}年12月実施）`;
+}
   if (q.exam === "chizai2" && q.year === 2026) {
     if (q.season === "spring") return "第53回（2026年3月8日実施）";
     if (q.season === "july") return "第54回（2026年7月12日実施）";

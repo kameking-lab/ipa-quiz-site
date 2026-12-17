@@ -132,7 +132,7 @@ const QuestionSchema = z.object({
   numericAnswer: z.discriminatedUnion("format", [
     z.object({ format: z.literal("scientific"), precision: z.literal(2), unit: z.string().trim().min(1) }),
     z.object({ format: z.literal("integer"), unit: z.string().trim().min(1), fixedSign: z.literal("negative").optional() }),
-    z.object({ format: z.literal("decimal"), precision: z.union([z.literal(1), z.literal(2)]), unit: z.string().trim().min(1), fixedSign: z.literal("negative").optional() }),
+    z.object({ format: z.literal("decimal"), precision: z.union([z.literal(1), z.literal(2)]), unit: z.string().trim().min(1), fixedSign: z.literal("negative").optional(), allowNegative: z.literal(true).optional() }),
   ]).optional(),
   category: z.string().min(1),
   topicTags: z.array(z.string()),

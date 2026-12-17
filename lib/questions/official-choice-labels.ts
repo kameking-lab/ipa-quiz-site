@@ -222,6 +222,10 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.mhlw.go.jp/content/10900000/001663682.pdf": "parenthesized-number",
 
   // JASPA, written examinations
+  "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2021/20220320_1k.pdf": "parenthesized-number",
+  "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2021/20220320_2c.pdf": "parenthesized-number",
+  "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2021/20220320_3n.pdf": "parenthesized-number",
+  "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2021/20220320_el.pdf": "parenthesized-number",
   "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_1k.pdf": "parenthesized-number",
   "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_2c.pdf": "parenthesized-number",
   "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_3n.pdf": "parenthesized-number",
@@ -230,9 +234,15 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf": "parenthesized-number",
 
   // juishi
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-2.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-4.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-12.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-15.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-16.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-24.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-36.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-37.pdf": "number",
+  "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-38.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-126.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-127.pdf": "number",
   "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-128.pdf": "number",
@@ -331,6 +341,10 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.mext.go.jp/content/20260326-mxt_syogai02-mext_000045679_04.pdf": "circled-number",
 
   // kounin-geography
+  "https://www.mext.go.jp/content/20230602-mxt_syogai02-mext_1411255_04Bchiri.pdf": "circled-number",
+  "https://www.mext.go.jp/content/20230703-mxt_syogai02-mext_1411255_chiriA.pdf": "circled-number",
+  "https://www.mext.go.jp/content/20230703-mxt_syogai02-mext_1411255_chiri_A.pdf": "circled-number",
+  "https://www.mext.go.jp/content/20230703-mxt_syogai02-mext_1411255_chiri_B.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240513-mxt_syogai02-mext_00002452_04b_chiri.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240520-mxt_syogai02-mext_000026003_04a_chiri.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240520-mxt_syogai02-mext_000026003_04b_chiri.pdf": "circled-number",
@@ -344,6 +358,8 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.mext.go.jp/content/20260326-mxt_syogai02-mext_000045679_02.pdf": "circled-number",
 
   // kounin-physics
+  "https://www.mext.go.jp/content/20230426-mxt_syogai02-mext_1411255_10buturi.pdf": "circled-number",
+  "https://www.mext.go.jp/content/20230427-mxt_syogai02-mext_1411255_10buturi.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240513-mxt_syogai02-mext_00002452_10buturi.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240520-mxt_syogai02-mext_000026003_10buturi.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240523-mxt_syogai02-mext_000031286_10buturi.pdf": "circled-number",
@@ -353,6 +369,8 @@ export const officialChoiceStyles: Readonly<Partial<Record<string, OfficialChoic
   "https://www.mext.go.jp/content/20260326-mxt_syogai02-mext_000044185_07.pdf": "circled-number",
 
   // kounin-science
+  "https://www.mext.go.jp/content/20230426-mxt_syogai02-mext_1411255_09kajin.pdf": "circled-number",
+  "https://www.mext.go.jp/content/20230703-mxt_syogai02-mext_1411255_kajin.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240513-mxt_syogai02-mext_00002452_09kajin.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240520-mxt_syogai02-mext_000026003_09kajin.pdf": "circled-number",
   "https://www.mext.go.jp/content/20240523-mxt_syogai02-mext_000031286_09kajin.pdf": "circled-number",

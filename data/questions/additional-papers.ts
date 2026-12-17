@@ -6,6 +6,8 @@ const examsWithAdditionalPapers = new Set<ExamCode>([
   "civil2",
   "homusho-senmonshokuin",
   "saibansho-ippan-dai",
+  "benrishi",
+  "energy-kanri",
   "kokka-ippan-kou",
   "aigan-kangoshi",
   "amateur1",

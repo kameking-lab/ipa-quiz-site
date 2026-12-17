@@ -206,9 +206,9 @@ describe("home directory", () => {
   });
 });
 
-it("土地家屋調査士の公開107原問への入口を表示する", () => {
+it("土地家屋調査士の公開111原問への入口を表示する", () => {
   const item = getHomeDirectory().flatMap(d => [...d.featured, ...d.compact]).find(entry => entry.key === "chosashi");
   expect(item?.href).toBe("/chosashi");
-  expect(item?.questionCount).toBe(107);
-  expect(item?.periodLabel).toBe("4期分");
+  expect(item?.questionCount).toBe(111);
+  expect(item?.periodLabel).toBe("5期分");
 });
