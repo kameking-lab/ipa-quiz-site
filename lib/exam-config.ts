@@ -3812,7 +3812,7 @@ export const EXAM_CONFIGS: Record<ExamCode, ExamConfig> = {
 
         { session: "criminal-law", urlSlug: "criminal-law", expectedQuestions: 20, label: "刑法", categories: ["刑法"] },
 
-    ], seasons: ["annual"], yearRange: { start: 2025, end: 2026 },
+    ], seasons: ["annual"], yearRange: { start: 2022, end: 2026 },
 
 },
   "yobi-tanto": {

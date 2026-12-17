@@ -333,7 +333,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
   {"slug": "gijutsushi1-kensetsu", "examCode": "gijutsushi1-kensetsu", "shortName": "技術士第一次試験（建設部門）", "fullName": "技術士第一次試験（建設部門）", "domain": "construction", "administrator": "日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "2021～2025年度の建設部門・専門科目を収録。", "remainingWork": []},
   {"slug": "building-cleaning-1", "examCode": "building-cleaning-1", "shortName": "ビルクリーニング技能検定1級", "fullName": "ビルクリーニング技能検定1級", "domain": "personal-services", "administrator": "全国ビルメンテナンス協会", "officialQuestionsUrl": "https://www.j-bma.or.jp/qualification-training/building-cleaning", "officialReuseTermsUrl": "https://www.j-bma.or.jp/qualification-training/building-cleaning", "status": "live", "reuseSummary": "2024・2025年度の学科試験を計100問収録。", "remainingWork": []},
   {"slug": "gijutsushi1-tekisei", "examCode": "gijutsushi1-tekisei", "shortName": "技術士第一次試験（適性科目）", "fullName": "技術士第一次試験（適性科目）", "domain": "construction", "administrator": "日本技術士会", "officialQuestionsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "officialReuseTermsUrl": "https://www.engineer.or.jp/c_categories/index02021.html", "status": "live", "reuseSummary": "令和3～7年度の適性科目を各15問、計75問収録。", "remainingWork": []},
-  {"slug": "juishi", "examCode": "juishi", "shortName": "獣医師国家試験", "fullName": "獣医師国家試験", "domain": "welfare", "administrator": "農林水産省", "officialQuestionsUrl": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/shiken.html", "officialReuseTermsUrl": "https://www.maff.go.jp/j/use/", "status": "live", "reuseSummary": "第73〜77回の必須問題、第75〜77回の学説試験 問題A・Bを解説付きで収録。", "remainingWork": []},
+  {"slug": "juishi", "examCode": "juishi", "shortName": "獣医師国家試験", "fullName": "獣医師国家試験", "domain": "welfare", "administrator": "農林水産省", "officialQuestionsUrl": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/shiken.html", "officialReuseTermsUrl": "https://www.maff.go.jp/j/use/", "status": "live", "reuseSummary": "第73〜77回の必須問題と学説試験 問題A・Bを解説付きで収録。", "remainingWork": []},
   {
     slug: "dekyo-charge-3",
     examCode: "dekyo-charge-3",
@@ -3251,7 +3251,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "令和8・7年の短答式（憲法・民法・刑法）各77問・109解答欄を公式問題・公式正解どおりに収録。各記述の個別解答・組合せ・順不同2個選択を解答欄単位で再現し、全記述・全選択肢に条文・判例を示した独自解説を付けています。",
+    reuseSummary: "令和4〜8年の短答式（憲法・民法・刑法）を収録。各記述の判定、組合せ、順不同の複数選択を、条文や判例に基づく解説とともに演習できます。",
 
     attributionTemplate: "出典：法務省 令和○年司法試験 短答式試験問題（科目）第○問・同正解及び配点。解説は過去問AIが独自作成。",
 

@@ -2,6 +2,8 @@ import round76 from "@/data/qualification-staging/juishi/2024.json";
 import round77 from "@/data/qualification-staging/juishi/2025.json";
 import type { ChoiceKey, Question, Session } from "@/lib/questions/types";
 import selectedRequiredQuestions from "./2021-2023-required-selected.json";
+import selectedRound73Academic from "./2021-academic-selected.json";
+import selectedRound74Academic from "./2022-academic-selected.json";
 import selectedAcademicQuestions from "./2023-academic-selected.json";
 
 const CHOICES = [["1", "ア"], ["2", "イ"], ["3", "ウ"], ["4", "エ"], ["5", "オ"]] as const;
@@ -48,5 +50,7 @@ const reviewedRounds = [...round77, ...reviewedRound76].map((row): Question => {
 export const JUISHI_QUESTIONS = [
   ...reviewedRounds,
   ...(selectedRequiredQuestions as Question[]),
+  ...(selectedRound73Academic as Question[]),
+  ...(selectedRound74Academic as Question[]),
   ...(selectedAcademicQuestions as Question[]),
 ];
