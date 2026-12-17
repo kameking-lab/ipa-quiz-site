@@ -13,15 +13,19 @@ import { QuestionBody } from "./QuestionBody";
 import { QuestionSourcePresentation } from "./QuestionSourcePresentation";
 import { TTSButton } from "./TTSButton";
 import { cn } from "@/lib/utils";
+import { FrequencyLevel } from "@/components/frequency/QuestionFrequency";
+import type { FrequencyDisplay } from "@/lib/frequency/display";
 
 export function QuestionCard({
   question,
   progress,
   illustrated = false,
+  frequency,
 }: {
   question: Question;
   progress?: { current: number; total: number };
   illustrated?: boolean;
+  frequency?: FrequencyDisplay;
 }) {
   const source = hasUnrenderableContent(question) ? questionSourceLinks(question).question : undefined;
   const progressLabel = progress && `${progress.current + 1}問目 / ${progress.total}問中`;
@@ -47,6 +51,8 @@ export function QuestionCard({
               ? <Badge className="tabular-nums">{progressLabel}</Badge>
               : <span className="ml-auto font-medium text-zinc-600 tabular-nums dark:text-zinc-300">{progressLabel}</span>
           )}
+          {/* Share the metadata row to leave room for the answer choices. */}
+          <FrequencyLevel frequency={frequency} compact />
         </div>
         {illustrated && <P3Mascot exam={question.exam} />}
       </div>

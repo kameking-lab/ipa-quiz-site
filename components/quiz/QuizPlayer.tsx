@@ -27,7 +27,7 @@ import { NumericAnswerInput } from "./NumericAnswerInput";
 import { OrderingAnswerInput } from "./OrderingAnswerInput";
 import { isOrderingAnswerCorrect } from "@/lib/questions/ordering";
 import { isNumericAnswerCorrect } from "@/lib/questions/numeric";
-import { FrequencyEvidence, FrequencyLevel } from "@/components/frequency/QuestionFrequency";
+import { FrequencyEvidence } from "@/components/frequency/QuestionFrequency";
 import { choiceFrequency } from "@/lib/frequency/display";
 import { trackEvent } from "@/lib/analytics/events";
 import { ChoiceButton } from "./ChoiceButton";
@@ -649,12 +649,12 @@ function ScoredQuizPlayer({
           }}
         >
           <div ref={questionStartRef} tabIndex={-1} className="relative mx-auto max-w-2xl scroll-mt-24 space-y-2 outline-none sm:space-y-4">
-            <FrequencyLevel frequency={frequency} />
             <div data-quiz-question>
               <QuestionCard
                 illustrated
                 question={question}
                 progress={{ current: index, total }}
+                frequency={frequency}
               />
             </div>
 

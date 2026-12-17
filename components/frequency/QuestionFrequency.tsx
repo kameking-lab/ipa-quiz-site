@@ -1,10 +1,18 @@
 import { frequencyLevelName, type FrequencyChoice, type FrequencyDisplay } from "@/lib/frequency/display";
 
-export function FrequencyLevel({ frequency }: { frequency?: FrequencyDisplay }) {
+export function FrequencyLevel({ frequency, compact = false }: { frequency?: FrequencyDisplay; compact?: boolean }) {
   if (!frequency?.level) return null;
   const name = frequencyLevelName(frequency.level, frequency.levels);
   if (!name) return null;
   const label = `${frequency.levelLabel} ${name}`;
+  if (compact) {
+    return (
+      <span role="group" aria-label={label} title={label} className="inline-flex flex-wrap items-baseline gap-x-1 rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">
+        <span className="hidden sm:inline">{frequency.levelLabel}</span>
+        <span>{name}</span>
+      </span>
+    );
+  }
   return (
     <p role="group" aria-label={label} className="flex flex-wrap items-baseline gap-x-2 rounded-lg bg-primary-soft px-3 py-2 text-sm font-semibold text-primary">
       <span>{frequency.levelLabel}</span>
