@@ -3,7 +3,8 @@
 S=/tmp/claude-0/s/127184671437/scratchpad; F=$S/freq-v4; Q=$F/bundles5; K=$1; shift; EXAMS="$@"
 L=$S/heavy.lock; W=/home/user/wt/freq; G=scripts/frequency/general
 export TSX_DISABLE_CACHE=1 TSX_TSCONFIG_PATH=scripts/tsconfig.question-corpus.json NODE_OPTIONS=--max-old-space-size=9216
-mkdir -p $Q/done $Q/runlog
+mkdir -p $Q/done $Q/runlog; : > $Q/runlog/streak
+qn() { [ -f $Q/out/$1/$2.jsonl ] && cut -c1-200 $Q/out/$1/$2.jsonl | grep -o '"questionId":"[^"]*"' | sort -u | wc -l || echo 0; }
 cst() { if [ -n "$2" ]; then local need have; need=$(awk -F'\t' -v c="$2" '$1==c{print NF-1}' $Q/plan/$1.txt); have=$( [ -f $Q/out/$1/$2.jsonl ] && cut -c1-200 $Q/out/$1/$2.jsonl | grep -o '"questionId":"[^"]*"' | sort -u | wc -l || echo 0); [ "$have" -ge "$need" ]; else (cd $W && node --import tsx $G/chunk-job.ts status "$1" >/dev/null 2>&1); fi; }
 while true; do
   [ -f $Q/STOP ] && break
@@ -19,8 +20,11 @@ while true; do
       live=1; [ $n -ge $K ] && continue
       brief=$(cd $W && node --import tsx $G/chunk-job.ts brief $e $c 2>>$Q/runlog/plan.log); [ -f "$brief" ] || continue
       echo "start $e $c $(date -u +%FT%T)" >> $Q/runlog/run.log
-      (cd $W && /opt/node22/bin/codex exec -m gpt-6.2-sol --add-dir /home/user/ipa-quiz-site/.git --add-dir $S -C $W -s workspace-write -c model_reasoning_effort=high -o $Q/runlog/$e-$c.final.md "$(cat $brief)" > $Q/runlog/$e-$c.log 2>&1; rc=$?; echo "end $e $c rc=$rc $(date -u +%FT%T)" >> $Q/runlog/run.log
-       [ $rc != 0 ] && tail -c 3000 $Q/runlog/$e-$c.log | grep -qiE "usage limit|rate.?limit|quota|credits|429|insufficient" && { echo "quota $e $c $(date -u +%FT%T)" >> $Q/runlog/run.log; touch $Q/STOP; }) &
+      (h0=$(qn $e $c); cd $W && /opt/node22/bin/codex exec -m gpt-6.2-sol --add-dir /home/user/ipa-quiz-site/.git --add-dir $S -C $W -s workspace-write -c model_reasoning_effort=high -o $Q/runlog/$e-$c.final.md "$(cat $brief)" > $Q/runlog/$e-$c.log 2>&1; rc=$?; echo "end $e $c rc=$rc $(date -u +%FT%T)" >> $Q/runlog/run.log
+       [ $rc != 0 ] && tail -c 3000 $Q/runlog/$e-$c.log | grep -qiE "usage limit|rate.?limit|quota|credits|429|insufficient" && { echo "quota $e $c $(date -u +%FT%T)" >> $Q/runlog/run.log; touch $Q/STOP; }
+       # 歯止め: 異常終了または1問も進まなかった回が3回続いたら全体を止める（成功で数え直し）
+       if [ $rc != 0 ] || [ "$(qn $e $c)" -le "$h0" ]; then echo F >> $Q/runlog/streak; echo "noprogress $e $c rc=$rc $(date -u +%FT%T)" >> $Q/runlog/run.log; else : > $Q/runlog/streak; fi
+       [ "$(grep -c F $Q/runlog/streak 2>/dev/null)" -ge 3 ] && { echo "BREAKER 3回連続で進まず。全体停止 $(date -u +%FT%T)" >> $Q/runlog/run.log; touch $Q/STOP; }) &
       n=$((n+1)); sleep 2
     done
     if [ $alldone = 1 ] && cst $e; then

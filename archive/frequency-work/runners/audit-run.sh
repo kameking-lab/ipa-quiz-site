@@ -26,6 +26,8 @@ while true; do
     echo "astart $aid $ex $(date -u +%FT%T)" >> $Q/audit.log
     (cd /home/user/wt/freq && /opt/node22/bin/codex exec -m gpt-6.3-astra --add-dir /home/user/ipa-quiz-site/.git --add-dir $S -C /home/user/wt/freq -s workspace-write -c model_reasoning_effort=high -o $AUD/$aid.final.md "$(cat $AUD/$aid.md)" > $AUD/$aid.log 2>&1; rc=$?; echo "aend $aid rc=$rc $(date -u +%FT%T)" >> $Q/audit.log
      [ $rc != 0 ] && tail -c 3000 $AUD/$aid.log | grep -qiE "usage limit|rate.?limit|quota|credits|429|insufficient" && { echo "aquota $aid $(date -u +%FT%T)" >> $Q/audit.log; touch $Q/STOP; }
+     if [ $rc != 0 ] || [ ! -s $AUD/$aid.final.md ]; then echo F >> $AUD/streak; else : > $AUD/streak; fi
+     [ "$(grep -c F $AUD/streak 2>/dev/null)" -ge 2 ] && { echo "ABREAKER 検品が2回連続で失敗。全体停止 $(date -u +%FT%T)" >> $Q/audit.log; touch $Q/STOP; }
      for e in $ex; do [ -f $AUD/$e.jsonl ] && { nf=$(fails $AUD/$e.jsonl); [ "$nf" -le 5 ] && echo "PASS $e $nf" >> $Q/result.txt || echo "FAIL $e $nf" >> $Q/result.txt; }; done) &
     n=$((n+1)); sleep 3
   done
