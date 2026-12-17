@@ -395,7 +395,6 @@ export default async function ExamTopPage({
               className="study-focus inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 font-semibold text-primary-foreground">
               頻出順に解く <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
-            <p className="text-sm text-muted-foreground">収録した過去問で繰り返し問われた論点や記述をもとに並べます。</p>
           </div>
         )}
         {showPractice && hasFrequencyRankingPage(code) && (

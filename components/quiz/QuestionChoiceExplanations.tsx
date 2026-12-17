@@ -41,7 +41,7 @@ export function QuestionChoiceExplanations({
                   </h4>
                 )}
                 <QuestionBody text={displayQuestionExplanation(question, question.choiceExplanations?.[key])} linkReferences />
-                {frequency && evidence && <ChoiceFrequency choice={evidence} years={frequency.years} />}
+                {frequency && evidence && <ChoiceFrequency choice={evidence} />}
               </dd>
             </div>
           );

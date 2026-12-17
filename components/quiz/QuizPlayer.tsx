@@ -694,7 +694,7 @@ function ScoredQuizPlayer({
                       imageAlt={choiceImageAlt(question, key)}
                       imageExam={question.exam}
                       imageDimensions={question.figureDimensions?.[question.choiceImageUrls?.[key] ?? ""]}
-                      frequency={frequencyRevealed && evidence ? { choice: evidence, years: frequencyRevealed.years } : undefined}
+                      frequency={evidence}
                       revealed={revealed}
                       selected={multiSelect ? picked.includes(key) : selected === key}
                       correct={isAcceptedAnswer(question.answer, key)}
@@ -721,7 +721,7 @@ function ScoredQuizPlayer({
             {(revealed || preparedExplanationId === question.id) && (
               <div key={`explanation:${question.id}`} ref={answerResultRef} tabIndex={-1} aria-hidden={!revealed} inert={!revealed}
                 className={`scroll-mt-24 space-y-4 outline-none${revealed ? "" : " invisible pointer-events-none absolute inset-x-0 top-0 h-0 overflow-hidden"}`} aria-label="解答結果">
-                {frequencyRevealed && <FrequencyEvidence frequency={frequencyRevealed} prompt={question.question} />}
+                {frequencyRevealed && <FrequencyEvidence frequency={frequencyRevealed} />}
                 <ExplanationCard
                   question={question}
                   nativeBResult={nativeBResult}

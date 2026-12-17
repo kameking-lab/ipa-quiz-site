@@ -1,5 +1,5 @@
-// Enable once the full manifest and its audited data are ready.
-export const FREQUENCY_PUBLIC = false;
+// Publication is controlled per exam by the reviewed manifest.
+export const FREQUENCY_PUBLIC = true;
 export const SAFETY_FREQUENCY_EXAM = "rodo-anzen-consultant";
 
 export function isFrequencyExamCode(exam: string) {

@@ -20,7 +20,7 @@ interface Props {
   imageExam?: Question["exam"];
   /** 選択肢が図そのものの場合の代替テキスト。 */
   imageAlt?: string;
-  frequency?: { choice: FrequencyChoice; years: number };
+  frequency?: FrequencyChoice;
   revealed: boolean;
   selected: boolean;
   correct: boolean;
@@ -136,7 +136,7 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
       </span>
     </button>
   );
-  const evidence = revealed && frequency ? <ChoiceFrequency {...frequency} /> : null;
+  const evidence = revealed && frequency ? <ChoiceFrequency choice={frequency} /> : null;
   if (!imageUrl && !evidence) return answer;
   return (
     <div className="min-w-0">

@@ -27,7 +27,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "content_under_review", message: "原典との照合中のため、この問題の演習・採点は停止しています。" }, { status: 409, headers: { "Cache-Control": "no-store" } });
   }
   const shuffle = url.searchParams.get("shuffle") === "1";
-  const frequency = getQuestionFrequency(question);
+  const frequency = await getQuestionFrequency(question);
   const withFrequency = frequency ? { ...question, frequency } : question;
   const payload = shuffle ? shuffleChoices(withFrequency) : withFrequency;
   return NextResponse.json(payload, {

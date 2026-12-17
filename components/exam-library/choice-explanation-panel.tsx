@@ -54,7 +54,7 @@ export function ChoiceExplanationPanel({
                 ) : null}
               </h5>
               <Markdown className="mt-1 [overflow-wrap:anywhere]">{choice.reason}</Markdown>
-              {frequency && evidence && <ChoiceFrequency choice={evidence} years={frequency.years} />}
+              {frequency && evidence && <ChoiceFrequency choice={evidence} />}
             </li>
           );
         })}

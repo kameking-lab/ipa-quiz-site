@@ -121,7 +121,7 @@ export async function practiceQuestion(request: Request, retryIds?: Set<string>)
     const reviewOwner = libraryQuestion ? sessionOwner === undefined ? await optionalBillingIdentity() : sessionOwner : null;
     const frequency = FREQUENCY_PUBLIC && libraryQuestion && paper
       ? (await import("@/lib/frequency/library")).getLibraryQuestionFrequency(paper, libraryQuestion)
-      : ordinaryQuestion ? getQuestionFrequency(ordinaryQuestion) : undefined;
+      : ordinaryQuestion ? await getQuestionFrequency(ordinaryQuestion) : undefined;
     const ordinaryPayload = ordinaryQuestion && frequency ? { ...ordinaryQuestion, frequency } : ordinaryQuestion;
     const payload = cached ? { id, ...(frequency ? { frequency } : {}) }
       : libraryQuestion ? { ...libraryQuestion, ...(frequency ? { frequency } : {}), reviewProof: reviewOwner ? paperReviewProof(reviewOwner, paper!, id) : undefined }

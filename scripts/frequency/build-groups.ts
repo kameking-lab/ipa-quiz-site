@@ -1,5 +1,6 @@
 import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { revisedLegacyExams } from "./revised-exams";
 import { batchDigest, frequencyCommand, type BatchIndex, type Edge, type JudgePair, type JudgeQuestion, type Label } from "./candidates";
 import {
   frequencyQuestions, loadPublicCorpus, recentWindow, type FrequencyExam, type FrequencyQuestion,
@@ -52,7 +53,7 @@ export function validatedLabels(contents: string, pairs: readonly JudgePair[], f
   return labels;
 }
 
-async function loadEdges(dir: string, rows: readonly FrequencyQuestion[]) {
+export async function loadEdges(dir: string, rows: readonly FrequencyQuestion[]) {
   const byId = new Map(rows.map(row => [row.question.id, row]));
   const { from } = recentWindow(rows);
   const seen = new Set<string>();
@@ -347,10 +348,12 @@ if (require.main === module) {
     for (const exam of exams) {
       results.push(await build(exam, scratch, frequencyQuestions(exam, corpus.questionsFor(exam)), stageE));
     }
-    const output = join("data", "frequency");
+    const output = join(scratch, "legacy-data");
+    const current = join("data", "frequency");
+    await mkdir(current, { recursive: true });
     await mkdir(output, { recursive: true });
     for (const { exam, data } of results) {
-      const target = join(output, exam + ".json");
+      const target = join(revisedLegacyExams.some(revised => revised === exam) ? output : current, exam + ".json");
       await writeFile(target + ".tmp", JSON.stringify(data) + "\n");
       await rename(target + ".tmp", target);
     }

@@ -340,7 +340,7 @@ function ScoredQuestionAnswerCard({
               imageAlt={choiceImageAlt(question ?? exam, key)}
               imageExam={exam}
               imageDimensions={imageSizes?.[choiceImageUrls?.[key] ?? ""]}
-              frequency={frequency && evidence ? { choice: evidence, years: frequency.years } : undefined}
+              frequency={evidence}
               revealed={revealed}
               selected={multiSelect ? picked.includes(key) : selected === key}
               correct={isAcceptedAnswer(answerKey, key)}
@@ -355,7 +355,7 @@ function ScoredQuestionAnswerCard({
         })}
       </div>}
 
-      {frequency && question && <FrequencyEvidence frequency={frequency} prompt={question.question} />}
+      {frequency && question && <FrequencyEvidence frequency={frequency} />}
       {!destinations && (!question || (question.type !== "descriptive" && question.type !== "essay")) && <QuestionWeakMark id={questionId} exam={exam} />}
       {native && revealed && !destinations && <NativeBFeedback data={question!.nativeB!} result={nativeBResult} />}
 

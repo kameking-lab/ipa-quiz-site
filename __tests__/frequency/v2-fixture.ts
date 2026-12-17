@@ -10,13 +10,21 @@ export function fixtureData(years = 5, levels: FrequencyDataV2["k"] = 5): Freque
   const last = years - 1;
   const rounds = sittings.map((_, index) => index);
   return {
-    v: 2, revision: REVISION, y: 2026, d5: years, dAll: years, s: sittings,
+    v: 2, revision: REVISION, levelLabel: "この資格の中での出やすさ", order: [QUESTION_ID], y: 2026, d5: years, dAll: years, s: sittings,
     h: [["gakka", rounds]], g: [[last]], tg: [rounds], names: ["道路幅員による容積率の制限"],
     u: [[last - 1, last], [last]],
     f: [[[last - 1, 0], [last, 0]], [[last - 2, 1], [last - 1, 1], [last, 0]], [[last - 1, null], [last, 1]]],
     k: levels, cuts: levels ? Array.from({ length: levels - 1 }, (_, index) => 300 - 50 * index) : [],
     q: { [QUESTION_ID]: { si: last, h: 0, g: 0, tg: 0, p: 218, l: levels || null,
-      b: [["ア", 0, 0, 0], ["イ", 1, 1, 0], ["ウ", null, 2, 1]] } },
+      b: [["ア", 0, 0, 0], ["イ", 1, 1, 0], ["ウ", null, 2, 1]],
+      display: {
+        evidence: { line: "肢イは2025年度 問3 肢アと正誤が反転" },
+        choices: {
+          ア: { line: "同じ記述が2回　×2回" },
+          イ: { line: "同じ判断が3回・正誤の反転あり　○2回・×1回" },
+          ウ: { line: "同じ記述が2回" },
+        },
+      } } },
   };
 }
 

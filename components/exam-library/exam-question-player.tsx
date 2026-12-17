@@ -863,7 +863,7 @@ export function ExamQuestionPlayer({
                         text={parsedChoices?.choices[choice - 1]?.text ?? `図の（${choice}）`}
                         selected={shownChoice === choice}
                         correct={scorable && current.correctChoice === choice}
-                        frequency={frequencyRevealed && evidence ? { choice: evidence, years: frequencyRevealed.years } : undefined}
+                        frequency={evidence}
                         revealed={submitted && scorable}
                         disabled={submitted}
                         shortcutIndex={choice}
@@ -962,9 +962,7 @@ export function ExamQuestionPlayer({
                   ) : null}
                 </div>
 
-                {frequencyRevealed && <div className="mt-3">
-                  <FrequencyEvidence frequency={frequencyRevealed} prompt={parsedChoices?.prompt ?? current.text} />
-                </div>}
+                {frequencyRevealed && <FrequencyEvidence frequency={frequencyRevealed} />}
                 <div className="mt-4 border-t border-current/25 pt-3">
                   <h4 className="font-semibold">{current.answerAuthority === "descriptive" ? "模範解答・解説（学習用）" : scorable ? "AIによる学習用解説" : "参考解説（採点なし）"}</h4>
                   {current.choiceExplanation || current.explanation ? <p className="mt-1 text-xs leading-5">{answerPage ? "公式の正答・正答例を参照して、このサイトが学習用に整理した解答と解説です。公式原文とは表現や計算の丸め方が異なる場合があります。" : current.answerAuthority === "descriptive" ? "このサイトが作成した模範解答例です。公式の正答例ではありません。別の適切な答え方もあり、法令は出題時点で確認してください。" : "公式解説ではありません。法令の時点や出典も確認しながら学習してください。"}</p> : null}

@@ -195,7 +195,6 @@ export default async function QualificationHubPage({ params, searchParams }: Qua
             <Button asChild variant="outline" size="lg">
               <Link href={frequentPracticePath(hub.slug)} prefetch={false}>頻出順に解く</Link>
             </Button>
-            <p className="text-sm text-muted-foreground">収録した過去問で繰り返し問われた論点や記述をもとに並べます。</p>
           </div>
         )}
         {hub.scheduleUrl && <RegionalExamScheduleLink href={hub.scheduleUrl} />}

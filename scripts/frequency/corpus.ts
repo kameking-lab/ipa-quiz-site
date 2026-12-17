@@ -41,6 +41,26 @@ export async function loadPublicCorpus() {
   return { exams: getAvailableExams().sort(), questionsFor: getQuestionsByExamStrict };
 }
 
+export async function loadRevisedLegacyCorpus() {
+  const [
+    { AP_QUESTIONS }, { KIKAI_HOZEN3_QUESTIONS }, { KIKAI_HOZEN_DENKI3_QUESTIONS },
+    { loadAdditionalPapers }, { appendReplenishedQuestions, publishedQuestions }, { isPracticeReadyQuestion },
+  ] = await Promise.all([
+    import("@/data/questions/ap"), import("@/data/questions/kikai-hozen3"), import("@/data/questions/kikai-hozen-denki3"),
+    import("@/data/questions/additional-papers"), import("@/data/questions/published"), import("@/lib/questions/filter"),
+  ]);
+  const sources = {
+    ap: AP_QUESTIONS, "kikai-hozen3": KIKAI_HOZEN3_QUESTIONS, "kikai-hozen-denki3": KIKAI_HOZEN_DENKI3_QUESTIONS,
+  };
+  return {
+    questionsFor(exam: keyof typeof sources) {
+      const additional = loadAdditionalPapers(exam);
+      const questions = additional ? appendReplenishedQuestions(sources[exam], [additional]) : sources[exam];
+      return publishedQuestions(questions).filter(isPracticeReadyQuestion);
+    },
+  };
+}
+
 export function sessionLabel(questions: readonly Question[]): string {
   return [...new Set(questions.map(questionPracticeSessionLabel))].sort().join(" / ");
 }

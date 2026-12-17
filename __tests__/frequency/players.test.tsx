@@ -7,6 +7,8 @@ import { QuizSession } from "@/app/quiz/QuizSession";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { QuestionPageAnswerCard } from "@/components/quiz/QuestionAnswerCard";
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
+import { FrequencyLevel } from "@/components/frequency/QuestionFrequency";
+import { shuffleChoices } from "@/lib/questions/filter";
 import { projectQuestionFrequency } from "@/lib/frequency/data";
 import { readFrequentPosition, writeFrequentPosition } from "@/lib/frequency/resume";
 import { fixtureData, fixtureQuestion, QUESTION_ID, REVISION } from "./v2-fixture";
@@ -62,9 +64,14 @@ it.each([true, false])("通常資格の頻出順で厳格ゲートのときだ�
 });
 
 it("通常の問題ページは正答を見る操作で根拠を出さず、解答を確定すると出す", () => {
-  const mount = () => render(<QuestionPageAnswerCard question={question} explanation="解説" explanationSupplement={null}
-    source={null} destinations={{ nextHref: "/kenchikushi1" }} />);
+  const mount = () => render(<>
+    <FrequencyLevel frequency={question.frequency} />
+    <QuestionPageAnswerCard question={question} explanation="解説" explanationSupplement={null}
+      source={null} destinations={{ nextHref: "/kenchikushi1" }} />
+  </>);
   const before = mount();
+  expect(screen.getByRole("group", { name: "この資格の中での出やすさ 特によく出る" })).toBeVisible();
+  expect(screen.queryByText(/正誤の反転あり/)).toBeNull();
   expect(screen.queryByRole("region", { name: "頻出度の根拠" })).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "採点せずに答えだけ見る" }));
   expect(screen.queryByRole("region", { name: "頻出度の根拠" })).toBeNull();
@@ -72,25 +79,56 @@ it("通常の問題ページは正答を見る操作で根拠を出さず、解�
   mount();
   fireEvent.click(screen.getByRole("radio", { name: /記述その二/ }));
   expect(screen.getByRole("region", { name: "頻出度の根拠" })).toBeVisible();
-  expect(screen.getAllByText("○2回・×1回").some(element => !element.closest("details"))).toBe(true);
+  expect(screen.getAllByText(/○2回・×1回/u).length > 0).toBe(true);
 });
 
 it("QuizPlayer では解答前のDOMにヒントが存在せず、数字キーで確定すると表示する", () => {
   const view = render(<QuizPlayer question={question} index={0} total={2} mode="frequent" exam={question.exam}
     backHref="/kenchikushi1" onNext={() => {}} />);
-  expect(screen.getByRole("group", { name: /この資格での頻出レベル/ })).toBeVisible();
-  expect(view.container).not.toHaveTextContent("正誤の入れ替えあり");
-  expect(view.container).not.toHaveTextContent(frequency.topic);
+  expect(screen.getByRole("group", { name: /この資格の中での出やすさ/ })).toBeVisible();
+  expect(view.container).not.toHaveTextContent("正誤の反転あり");
+  expect(view.container).not.toHaveTextContent(frequency.evidence!);
   fireEvent.keyDown(screen.getByRole("radio", { name: /記述その二/ }), { key: "2" });
   expect(screen.getByRole("region", { name: "頻出度の根拠" })).toBeVisible();
-  expect(view.container).toHaveTextContent("正誤の入れ替えあり");
+  expect(view.container).toHaveTextContent("正誤の反転あり");
+});
+
+it("並べ替え後の演習では元の肢と根拠が対応する", () => {
+  vi.spyOn(Math, "random").mockReturnValue(0);
+  const shuffled = shuffleChoices({ ...question, exam: "ap" });
+  const key = Object.entries(shuffled.choices!).find(([, text]) => text === question.choices!.イ)![0];
+  render(<QuizPlayer question={shuffled} index={0} total={2} mode="random" exam="ap" backHref="/ap" onNext={() => {}} />);
+  expect(screen.queryByText(/正誤の反転あり/)).toBeNull();
+  const choice = screen.getByRole("radio", { name: /記述その二/ });
+  fireEvent.click(choice);
+  expect(screen.getByRole("radio", { name: /記述その二/ }).parentElement).toHaveTextContent(/同じ判断が3回・正誤の反転あり\s+○2回・×1回/u);
+  expect(screen.getByText(`肢${key}は2025年度 問3 肢アと正誤が反転`)).toBeVisible();
+});
+
+it("○×問題も原記述の頻出度は解答後に一度だけ出す。空なら段階だけ出す", () => {
+  const line = "同じ記述が2回　○2回";
+  const binary = { ...question, exam: "kikai-hozen3" as const, choices: { ア: "○", イ: "×" },
+    frequency: { ...frequency, evidence: undefined, choices: { stem: { line } } } };
+  const view = render(<QuizPlayer question={binary} index={0} total={2} mode="year" exam={binary.exam} backHref="/kikai-hozen3" onNext={() => {}} />);
+  expect(screen.queryByText(/同じ記述が2回.*○2回/u)).toBeNull();
+  fireEvent.click(screen.getAllByRole("radio")[0]);
+  expect(screen.getAllByText(/同じ記述が2回.*○2回/u)).toHaveLength(1);
+  view.unmount();
+  render(<QuizPlayer question={{ ...binary, frequency: { ...binary.frequency, choices: {} } }} index={1} total={2}
+    mode="year" exam={binary.exam} backHref="/kikai-hozen3" onNext={() => {}} />);
+  fireEvent.click(screen.getAllByRole("radio")[0]);
+  expect(screen.queryByRole("region", { name: "頻出度の根拠" })).toBeNull();
+  expect(screen.getByRole("group", { name: /この資格の中での出やすさ/ })).toBeVisible();
 });
 
 it.each(["guest", "pass"] as const)("通常資格の頻出順は表示中の1問だけ開き、版別に再開する (%s)", async kind => {
   const exam = fixtureQuestion.exam;
   window.history.replaceState(null, "", `/quiz?mode=frequent&exam=${exam}`);
   const ids = [1, 2, 3].map(qNumber => QUESTION_ID.replace(/q1$/u, `q${qNumber}`));
-  const variants = ids.map((id, i) => ({ ...question, id, qNumber: i + 1, question: `頻出順の問題その${i + 1}` }));
+  const variants = ids.map((id, i) => ({
+    ...question, id, qNumber: i + 1, question: `頻出順の問題その${i + 1}`,
+    frequency: { ...frequency, evidence: `頻出根拠その${i + 1}` },
+  }));
   writeFrequentPosition(exam, "old", ids[2]);
   if (kind === "pass") writeFrequentPosition(exam, REVISION, ids[1]);
   const requests: { id: string; shuffle: boolean }[] = [];
@@ -107,10 +145,18 @@ it.each(["guest", "pass"] as const)("通常資格の頻出順は表示中の1問
   const start = kind === "guest" ? 0 : 1;
   await screen.findByText(variants[start].question);
   expect(requests).toEqual([{ id: ids[start], shuffle: false }]);
+  expect(screen.queryByText(variants[start].frequency.evidence)).toBeNull();
   fireEvent.click(screen.getByRole("radio", { name: /記述その二/ }));
+  expect(screen.getByText(variants[start].frequency.evidence)).toBeVisible();
   fireEvent.click(screen.getAllByRole("button", { name: "次の問題へ" })[0]);
   if (kind === "guest") await screen.findByRole("heading", { name: "今日の無料10問はここまで" });
-  else await screen.findByText(variants[start + 1].question);
+  else {
+    await screen.findByText(variants[start + 1].question);
+    expect(screen.queryByText(variants[start + 1].frequency.evidence)).toBeNull();
+    expect(screen.queryByText(variants[start].frequency.evidence)).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: /記述その二/ }));
+    expect(screen.getByText(variants[start + 1].frequency.evidence)).toBeVisible();
+  }
   expect(requests).toEqual([{ id: ids[start], shuffle: false }, { id: ids[start + 1], shuffle: false }]);
   expect(readFrequentPosition(exam, REVISION)).toBe(ids[start + 1]);
 });
@@ -123,7 +169,7 @@ const items = papers.map((paperId, i) => ({
 const rows: ExamQuestion[] = items.map((item, i) => ({
   id: item.id, text: `問題本文 ${i + 1}`, number: item.number, images: [], correctChoice: 2,
   choiceCount: item.choiceCount, answerAuthority: "official",
-  frequency: { ...frequency, topic: `根拠 ${i + 1}`, choices: { "2": frequency.choices["イ"] } },
+  frequency: { ...frequency, evidence: `根拠 ${i + 1}`, choices: { "2": frequency.choices["イ"] } },
 }));
 
 function libraryGrants(kind: "guest" | "pass", remaining: number) {
@@ -194,7 +240,7 @@ it("共通の認可済みモバイル表示でも、問題取得後の解答確�
   render(<AuthorizedContent paper={item.paperId} items={[{ id: item.id, title: "問1" }]}
     paperIndex={[{ ...item, scorable: true }]} />);
   expect(screen.queryByText("根拠 1")).toBeNull();
-  await screen.findByRole("group", { name: /この資格での頻出レベル/ });
+  await screen.findByRole("group", { name: /この資格の中での出やすさ/ });
   expect(screen.queryByText("根拠 1")).toBeNull();
   fireEvent.click(screen.getByRole("radio", { name: /^選択肢 2:/ }));
   expect(screen.getByText("根拠 1")).toBeVisible();

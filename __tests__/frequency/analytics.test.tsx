@@ -58,8 +58,9 @@ it("頻出順演習の開始を両方に1回送り、次の問題は移動時に
   expect(capture.mock.calls).toEqual([["frequent_mode_started", { exam: "ap" }]]);
 });
 
-it("公開フラグ無効時は頻出順の流入元を付けない", () => {
-  expect(frequencyCheckoutSource("/quiz?mode=frequent&exam=ap&question=ap-2025a-am-q1")).toBeUndefined();
+it("公開中の資格の頻出順だけ流入元を付ける", () => {
+  expect(frequencyCheckoutSource("/quiz?mode=frequent&exam=ap&question=ap-2025a-am-q1")).toBe("frequent");
+  expect(frequencyCheckoutSource("/quiz?mode=frequent&exam=kenchikushi2")).toBeUndefined();
   expect(frequencyCheckoutSource("/quiz?mode=year&exam=ap&question=ap-2025a-am-q1")).toBeUndefined();
   expect(frequencyCheckoutSource("/quiz?mode=frequent&exam=fe&question=fe-q1")).toBeUndefined();
   expect(frequencyCheckoutSource("//other.invalid/quiz?mode=frequent&exam=ap&question=sample")).toBeUndefined();

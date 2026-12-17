@@ -182,7 +182,7 @@ export default async function QuestionPage({
   const practiceReady = isPracticeReadyQuestion(q);
   if (!practiceReady && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
 
-  const frequency = practiceReady && q.type !== "descriptive" && q.type !== "essay" ? getQuestionFrequency(q) : undefined;
+  const frequency = practiceReady && q.type !== "descriptive" && q.type !== "essay" ? await getQuestionFrequency(q) : undefined;
   const imageSizes = await questionPageImageSizes(q);
   const questionNumber = questionNumberForLearner(q);
   const questionContext = questionHeadingContext(q);
