@@ -37,6 +37,8 @@ import { EXAM_CODE_ALIASES } from "@/lib/questions/exam-aliases";
 import { kishoPracticalSitemapPaths } from "./kisho-practical";
 import { isExamPublished } from "@/lib/qualifications/catalog";
 import { DENKO2_CANONICAL_SKILL_PROBLEMS } from "@/lib/denko2/skills";
+import { frequencyRankingPath } from "@/lib/frequency/config";
+import { frequencyRankingExams } from "@/lib/frequency/ranking";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 
 // Hub blog article slugs from PR #241 — receive elevated priority 0.8
@@ -388,6 +390,7 @@ export function renderExamsSitemapXml(): string {
     ...denken3NativeQuestionPaths(),
     ...kishoPracticalSitemapPaths(),
     ...skillPaths,
+    ...frequencyRankingExams().map(frequencyRankingPath),
   ].map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly" as const, priority: 0.6 }));
   return renderUrlSet([...getExamHubRoutes().filter(entry => !entry.inPrioritySitemap), ...sentakuSitemapPaths().map(path => ({ url: `${SITE_BASE_URL}${path}`, changeFrequency: "yearly", priority: 0.6 })), ...nativeRoutes]);
 }

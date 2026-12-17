@@ -17,9 +17,11 @@ import type { StudyReviewReason } from "@/lib/sharing/milestones";
 export type AnalyticsEvent =
   | { name: "share"; kind: "card" | "question" }
   | { name: "review_prompt"; reason: StudyReviewReason }
+  | { name: "frequency_ranking_viewed" | "frequent_mode_started"; exam: string }
   | { name: "quiz_start"; exam: string; mode: string }
-  | { name: "quiz_answer"; exam: string; correct: boolean }
-  | { name: "quiz_complete"; exam: string; total: number; accuracy: number }
+  | { name: "quiz_answer"; exam: string; correct: boolean; mode?: "frequent" }
+  | { name: "quiz_complete"; exam: string; total: number; accuracy: number; mode?: "frequent" }
+  | { name: "practice_limit_viewed"; exam?: string; mode: "frequent" }
   | { name: "copilot_send"; exam: string; premium: boolean; actionId?: string }
   | { name: "copilot_limit_reached"; remaining: 0 }
   | { name: "pricing_view"; source: "home" | "upsell" | "direct" }
@@ -39,15 +41,15 @@ export type AnalyticsEvent =
       placement: "recommended_books_page" | "quiz_inline_hint";
     }
   // ----- CVR funnel -----
-  | { name: "practice_paywall"; step: PaywallStep; paywall_version: string }
+  | { name: "practice_paywall"; step: PaywallStep; paywall_version: string; mode?: "frequent" }
   | { name: "signin_started"; provider: "google" | "github" | "apple" | "email"; source?: string; paywall_version?: string }
   | { name: "signin_completed"; provider: string; firstTime?: boolean }
   | {
       name: "checkout_started";
-      plan: "premium" | "team";
-      source: "pricing" | "upsell" | "account";
+      plan: "premium" | "team" | "monthly";
+      source: "pricing" | "upsell" | "account" | "frequent";
     }
-  | { name: "checkout_completed"; plan: "premium" | "team"; sessionId?: string }
+  | { name: "checkout_completed"; plan: "premium" | "team" | "monthly"; sessionId?: string; source?: "frequent" }
   | { name: "checkout_canceled"; plan?: "premium" | "team"; source?: string }
   | { name: "billing_portal_opened"; plan: string };
 

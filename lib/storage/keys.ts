@@ -79,6 +79,7 @@ export const LS_KEYS = {
   reviewScheduleBackup: "ipa-quiz:review-backup:v1",
   reviewSeen: "ipa-quiz:review-seen:v1",
   explanationContinuation: "ipa-quiz:explanation-continuation:v1",
+  frequentPosition: "ipa-quiz:frequent-position:v2:",
   activeQuizPool: "ipa-quiz:active-pool:v1:",
   quizSession: "ipa-quiz:session:current:v1",
   weaknessWeek: "ipa-quiz:weakness-week:v1:",

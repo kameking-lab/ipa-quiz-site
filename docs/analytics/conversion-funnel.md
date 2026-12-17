@@ -67,3 +67,9 @@
 | copilot_question_example_clicked | `lib/posthog.ts` の型定義のみ | 呼び出し元なし。定義があっても数字は出ない |
 
 既存KV `funnel:v1` は無料上限の**画面表示**をfree_limit_reachedと命名しており、サーバーでの429とは異なる。ブラウザ側とKV側で日別に重複抑止するため、表示回数／押下回数の延べ数には使えない。checkout_startedは利用者単位、checkout_completedはsession単位で単位も異なる。旧KVのcheckout_completedはsubscriptionのstatus=completeを条件とし、payment_status=paidの条件がない。新⑦はpaidを要求する。新指標は旧指標と足さず、別系列として読む。
+
+## 頻出論点・問題ランキングと頻出順演習
+
+- `frequency_ranking_viewed` はランキングが表示されたときに、`frequent_mode_started` は頻出順演習の最初の問題を開けたときに、Vercel Analytics と PostHog に `exam` 付きで送る。問題を切り替えても同じ演習内で開始を重複送信しない。
+- 頻出順演習で共通の無料枠に達した場合、PostHog の `practice_free_limit_reached`、`practice_limit_viewed`、`practice_upgrade_clicked` と、Vercel Analytics の `practice_limit_viewed`、`practice_paywall` の表示・操作に `mode=frequent` が付く。
+- 頻出順演習への戻り先を持つウェブ申込では、新規 Checkout 作成時の `checkout_started` と購入・利用権の確認時の `checkout_completed` に `source=frequent` が付く。PostHog の開始イベントでは `checkout_trigger` でボタン操作とトライアル自動開始を区別する。Vercel Analytics の申込イベントは本番決済モードで送る。開始の計測は通常演習と頻出順で同じ日次記録を使う。イベントのプロパティに注文番号、問題ID、戻り先URLを含めない。

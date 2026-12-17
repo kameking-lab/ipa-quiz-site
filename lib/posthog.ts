@@ -30,6 +30,8 @@ export const POSTHOG_CONFIG = {
 // Vercel Analytics 既存イベント (lib/analytics/events.ts) とは独立に
 // PostHog 単体でも分析できるよう、ファネル別の名称を素直に揃える。
 export type PostHogEventName =
+  | "frequency_ranking_viewed"
+  | "frequent_mode_started"
   | "practice_limit_viewed"
   | "practice_feedback_submitted"
   | "practice_feedback_bonus_used"
@@ -101,7 +103,8 @@ const checkoutTTL = 24 * 60 * 60 * 1000;
 // key or arbitrary sessionStorage contents to capture().
 function checkoutProps(props: PostHogEventProps): PostHogEventProps {
   const result: PostHogEventProps = { plan: props.plan === "monthly" ? "monthly" : "pass", test_mode: props.test_mode === true };
-  if (props.source === "plan_button" || props.source === "trial_auto") result.source = props.source;
+  if (props.source === "plan_button" || props.source === "trial_auto" || props.source === "frequent") result.source = props.source;
+  if (props.checkout_trigger === "plan_button" || props.checkout_trigger === "trial_auto") result.checkout_trigger = props.checkout_trigger;
   if (props.platform === "web") result.platform = "web";
   if (props.paywall_version === PRACTICE_PAYWALL_VERSION) result.paywall_version = props.paywall_version;
   if (props.default_plan === "exam" || props.default_plan === null) result.default_plan = props.default_plan;

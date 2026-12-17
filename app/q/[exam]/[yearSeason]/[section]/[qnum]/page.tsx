@@ -56,6 +56,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
 import { P3Mascot, questionHeroClassName } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
+import { FrequencyLevel } from "@/components/frequency/QuestionFrequency";
+import { getQuestionFrequency } from "@/lib/frequency/data";
 import { QuestionBody } from "@/components/quiz/QuestionBody";
 import { QuestionChoiceExplanations } from "@/components/quiz/QuestionChoiceExplanations";
 import { QuestionSourcePresentation, QuestionSupplementaryExplanation } from "@/components/quiz/QuestionSourcePresentation";
@@ -180,6 +182,7 @@ export default async function QuestionPage({
   const practiceReady = isPracticeReadyQuestion(q);
   if (!practiceReady && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
 
+  const frequency = practiceReady && q.type !== "descriptive" && q.type !== "essay" ? await getQuestionFrequency(q) : undefined;
   const imageSizes = await questionPageImageSizes(q);
   const questionNumber = questionNumberForLearner(q);
   const questionContext = questionHeadingContext(q);
@@ -433,6 +436,7 @@ export default async function QuestionPage({
           </p>
         )}
         <QuestionSourcePresentation question={q} phase="before" compactSource />
+        <FrequencyLevel frequency={frequency} />
         <QuestionBody text={q.question} />
         {q.questionAudioUrl ? (
           <audio key={q.id} src={q.questionAudioUrl} controls preload="none" aria-label="聞き取り音声" className="my-3 w-full" />
@@ -447,7 +451,7 @@ export default async function QuestionPage({
       {hasAnswerCard && (
         <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-3" data-auto-ad-keep-clear="question-choices">
           <h2 className="mb-1.5 text-lg font-bold">{q.type === "native-b" ? "五つの空欄" : q.type === "numeric" ? "数値記入" : "選択肢"}</h2>
-          <QuestionPageAnswerCard key={q.id} question={q} imageSizes={imageSizes} explanation={explanation} explanationSupplement={explanationSupplement}
+          <QuestionPageAnswerCard key={q.id} question={frequency ? { ...q, frequency } : q} imageSizes={imageSizes} explanation={explanation} explanationSupplement={explanationSupplement}
             source={source} reason={reason} destinations={destinations} />
         </section>
       )}

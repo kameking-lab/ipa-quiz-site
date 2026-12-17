@@ -1,4 +1,8 @@
 import { gzipSync } from "node:zlib";
+import { SAFETY_FREQUENCY_EXAM } from "@/lib/frequency/config";
+import { getLibraryFrequency, getLibraryFrequencyMode } from "@/lib/frequency/library";
+import type { LibraryFrequencyItem } from "@/lib/frequency/library-session";
+import { getOrdinaryFrequencyMode, ordinaryFrequencyModes, questionFrequencyRows } from "@/lib/frequency/pool";
 import { ALL_QUIZ_EXAM_CODES } from "@/lib/exam-config";
 import { answerInputIssue } from "@/lib/questions/answer-input";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
@@ -8,6 +12,7 @@ import { narrowQuizPool, projectQuizPool, quizPoolRevision } from "@/lib/questio
 import { PACKED_POOL_SUFFIX, QUIZ_POOL_YEARS, SEARCH_POOL, type QuizPoolIndex, type QuizPoolVariant } from "@/lib/questions/quiz-pool-index";
 import type { ExamCode, Question } from "@/lib/questions/types";
 
+export const runtime = "nodejs";
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
@@ -18,9 +23,12 @@ function variants(exam: string): QuizPoolVariant[] {
 
 export function generateStaticParams() {
   const revision = quizPoolRevision();
-  return [...ALL_QUIZ_EXAM_CODES, SEARCH_POOL].flatMap(exam => variants(exam).flatMap(variant => [
-    { revision, pool: exam + variant }, { revision, pool: exam + variant + PACKED_POOL_SUFFIX },
-  ]));
+  const pools = [
+    ...[...ALL_QUIZ_EXAM_CODES, SEARCH_POOL].flatMap(exam => variants(exam).map(variant => exam + variant)),
+    ...Object.keys(ordinaryFrequencyModes()).map(exam => exam + ".frequent"),
+    ...(getLibraryFrequencyMode() ? [SAFETY_FREQUENCY_EXAM + ".frequent"] : []),
+  ];
+  return pools.flatMap(pool => [{ revision, pool }, { revision, pool: pool + PACKED_POOL_SUFFIX }]);
 }
 
 async function searchIds() {
@@ -58,12 +66,27 @@ export async function GET(_request: Request, { params }: { params: Promise<{ rev
   const key = compressed ? filename.slice(0, -PACKED_POOL_SUFFIX.length) : filename;
   const pool = key.split(".", 1)[0];
   const variant = key.slice(pool.length) as QuizPoolVariant;
-  if (revision !== quizPoolRevision() || (pool !== SEARCH_POOL && !ALL_QUIZ_EXAM_CODES.includes(pool as ExamCode)) ||
-    !variants(pool).includes(variant)) {
+  const library = pool === SAFETY_FREQUENCY_EXAM && variant === ".frequent";
+  if (revision !== quizPoolRevision() || (!library && pool !== SEARCH_POOL && !ALL_QUIZ_EXAM_CODES.includes(pool as ExamCode))) {
     return new Response(null, { status: 404 });
   }
-  const base = await getPoolIndex(pool);
-  const index = Array.isArray(base) ? base : narrowQuizPool(base, variant);
+  let index: QuizPoolIndex | string[] | { libraryItems: LibraryFrequencyItem[] };
+  if (library) {
+    const data = getLibraryFrequencyMode() && getLibraryFrequency();
+    if (!data?.rows.length) return new Response(null, { status: 404 });
+    index = { libraryItems: data.rows.map(row => row.item) };
+  } else if (variant === ".frequent") {
+    const exam = pool as ExamCode;
+    const source = getOrdinaryFrequencyMode(exam);
+    if (!source) return new Response(null, { status: 404 });
+    const rows = questionFrequencyRows(exam, source.data, await getQuestionsForExam(exam));
+    if (!rows.length) return new Response(null, { status: 404 });
+    index = rows.map(row => row.id);
+  } else {
+    if (!variants(pool).includes(variant)) return new Response(null, { status: 404 });
+    const base = await getPoolIndex(pool);
+    index = Array.isArray(base) ? base : narrowQuizPool(base, variant);
+  }
   const headers = {
     "Cache-Control": revision === "local" ? "public, max-age=0, must-revalidate" : "public, max-age=31536000, immutable",
     "X-Robots-Tag": "noindex",

@@ -8,6 +8,12 @@ import Link from "@/components/navigation/IntentLink";
 import { useQuestionActivity } from "@/lib/study-plan/use-question-activity";
 import { createHistoryStore } from "@/lib/storage/history";
 import { WeakMark } from "@/components/quiz/WeakMark";
+import { FrequencyEvidence, FrequencyLevel } from "@/components/frequency/QuestionFrequency";
+import { libraryChoiceFrequency } from "@/lib/frequency/display";
+import type { LibraryFrequencyItem } from "@/lib/frequency/library-session";
+import { writeFrequentPosition } from "@/lib/frequency/resume";
+import { trackFrequencyEvent } from "@/lib/analytics/frequency";
+import { trackEvent } from "@/lib/analytics/events";
 import { PracticeDailyLimit } from "@/components/quiz/PracticeTransition";
 import { PracticeRequestError } from "@/lib/billing/guest-client";
 import { MEMBERSHIP_CHECK_PENDING, MEMBERSHIP_CHECK_PENDING_MESSAGE } from "@/lib/billing/domain";
@@ -93,6 +99,7 @@ interface ExamQuestionPlayerProps {
   allowFeedback?: boolean;
   resolveQuestion?: (id: string, signal: AbortSignal) => Promise<ExamQuestion>;
   resolveResults?: (answers: {id:string;choice:number|null;proof?:string}[], signal:AbortSignal) => Promise<{id:string;choice:number|null;result:"correct"|"incorrect"|"unscored"}[]>;
+  frequencySession?: { revision: string; byId: ReadonlyMap<string, LibraryFrequencyItem> };
   paceSession?: { exam: string; onComplete: (answered: number, correct: number) => void };
 }
 
@@ -171,6 +178,7 @@ export function ExamQuestionPlayer({
   resolveResults,
   allowFeedback,
   paceSession,
+  frequencySession,
 }: ExamQuestionPlayerProps) {
   // The paper's complete ID set owns progress; granted bodies are a separate cache.
   const [granted, setGranted] = useState<Record<string, ExamQuestion>>({});
@@ -243,15 +251,25 @@ export function ExamQuestionPlayer({
   const nativePermission = useNativeQuestionGrant(resolveQuestion ? undefined : current?.id, examId);
   const currentAnswer = currentId ? answers[currentId] : undefined;
   const referenceOnly = Boolean(current && isExamReferenceOnly(current));
+  const paper = currentId ? frequencySession?.byId.get(currentId) : undefined;
+  const currentPaperId = paper?.paperId ?? examId;
+  const currentPaperTitle = paper?.paperTitle ?? examTitle;
+  const currentPdfUrl = paper?.pdfUrl ?? pdfUrl;
+  const currentIndexUrl = paper?.indexUrl ?? indexUrl;
   const contentPending = !!resolveQuestion && view === "question" && !!currentId && !granted[currentId];
   const startedExam = useRef<string | null>(null);
   useEffect(() => {
     if (!current || referenceOnly || contentPending || view !== "question" || startedExam.current === examId) return;
     startedExam.current = examId;
-    const entry = findExamEntry(examId);
-    posthogCapture("quiz_started", { exam: entry?.subject ?? examId, examId,
+    const entry = findExamEntry(currentPaperId);
+    if (frequencySession) {
+      trackFrequencyEvent("frequent_mode_started", examId);
+      trackEvent({ name: "quiz_start", exam: examId, mode: "frequent" });
+    }
+    posthogCapture("quiz_started", { exam: frequencySession ? examId : entry?.subject ?? examId, examId: currentPaperId,
+      ...(frequencySession ? { mode: "frequent" } : {}),
       player: "exam_library", year: entry?.date.slice(0, 4), hubSlug, total: practiceQuestions.length, question_displayed: true });
-  }, [current, referenceOnly, contentPending, view, examId, hubSlug, practiceQuestions.length]);
+  }, [current, referenceOnly, contentPending, view, examId, currentPaperId, hubSlug, practiceQuestions.length, frequencySession]);
   const submitted = !referenceOnly && Boolean(currentAnswer?.submitted);
   const { recordAnswer: recordPaceAnswer, recordExplanation: recordPaceExplanation, endRef: paceEndRef } = useQuestionActivity(
     current && isScorableQuestion(current) && (!resolveQuestion || granted[current.id])
@@ -286,7 +304,8 @@ export function ExamQuestionPlayer({
     const url = new URL(location.href);
     url.searchParams.set("question", currentId);
     window.history.replaceState(window.history.state, "", url);
-  }, [currentId, paceSession]);
+    if (frequencySession) writeFrequentPosition(paceSession.exam, frequencySession.revision, currentId);
+  }, [currentId, paceSession, frequencySession]);
   useEffect(() => {
     if (!resolveQuestion || !neededKey) return;
     const controller = new AbortController();
@@ -405,14 +424,15 @@ export function ExamQuestionPlayer({
     if (!isScorableQuestion(question) || choice === null) return;
     const correct = gradeExamAnswer(question, choice) === "correct";
     const at = Date.now();
-    if (paceSession) recordSessionAnswer({ id: question.id, correct, at, category: examTitle });
-    const entry = findExamEntry(examId);
+    if (paceSession) recordSessionAnswer({ id: question.id, correct, at, category: currentPaperTitle });
+    if (frequencySession) trackEvent({ name: "quiz_answer", exam: examId, correct, mode: "frequent" });
+    const entry = findExamEntry(currentPaperId);
     const qualification = paceSession?.exam ?? hubSlug ?? (entry ? `${entry.group}-${entry.subject}` : "");
     if (qualification) recordMoment(qualification, question.id, correct, at);
     if (!persisted || !readSettings().recordHistory) return;
     createHistoryStore().record({ id: question.id, selected: String(choice), correct, at });
     recordPaceAnswer(correct, at);
-  }, [examId, examTitle, hubSlug, paceSession, recordPaceAnswer, recordMoment]);
+  }, [examId, currentPaperId, currentPaperTitle, hubSlug, paceSession, frequencySession, recordPaceAnswer, recordMoment]);
 
   const selectChoice = useCallback(
     (choice: number) => {
@@ -421,17 +441,17 @@ export function ExamQuestionPlayer({
         ...answersRef.current,
         [current.id]: { choice, memo: currentAnswer?.memo ?? "", submitted: true, reviewProof: (current as ExamQuestion & {reviewProof?:string}).reviewProof },
       }, current.id);
-      const entry = findExamEntry(examId);
-      recordStudyReward({ scope: `library:${examId}`, questionId: current.id, exam: entry ? `library:${entry.subject}` : "unknown", label: entry?.subject ?? "学習のひと休み" });
+      const entry = findExamEntry(currentPaperId);
+      recordStudyReward({ scope: `library:${currentPaperId}`, questionId: current.id, exam: entry ? `library:${entry.subject}` : "unknown", label: entry?.subject ?? "学習のひと休み" });
       setDraftChoice(choice);
       recordScoredAnswer(current, choice, persisted);
       reportStudyAnswer(paceSession?.exam ?? hubSlug);
-      posthogCapture("exam_library_answered", { examId, hubSlug: hubSlug ?? undefined });
+      posthogCapture("exam_library_answered", { examId: currentPaperId, hubSlug: hubSlug ?? undefined, ...(frequencySession ? { mode: "frequent" } : {}) });
       sendConversion("guest_answered");
       observeJourney({ qualification: hubSlug ?? undefined, answer: true });
       focusLater(feedbackRef);
     },
-    [commit, current, currentAnswer?.memo, examId, hubSlug, contentPending, paceSession, recordScoredAnswer],
+    [commit, current, currentAnswer?.memo, currentPaperId, hubSlug, contentPending, paceSession, frequencySession, recordScoredAnswer],
   );
 
   const submitAnswer = useCallback(() => {
@@ -616,6 +636,7 @@ export function ExamQuestionPlayer({
   </nav>;
   if (contentPending && contentError === "daily_limit") return <>
     <PracticeDailyLimit allowFeedback={allowFeedback} resumeHref={location.pathname + location.search} exam={paceSession?.exam ?? hubSlug} freeDaily={freeDaily}
+      sessionRemaining={frequencySession ? roundIds.length - index : undefined} mode={frequencySession ? "frequent" : undefined}
       onUnlocked={() => setContentAttempt(n => n + 1)} />
     {!paceSession && <div className="study-column pb-6">{blockedNavigation}</div>}
   </>;
@@ -626,7 +647,7 @@ export function ExamQuestionPlayer({
   </section>;
   if (contentPending) return <section className="space-y-4" aria-live="polite">
     {contentError ? <p role="alert">{contentError === "sign_in_required" ? accountStatus === "unauthenticated" ? "無料枠を端末間で共有するためログインが必要です。" : "利用状態を確認できません。もう一度お試しください。" : contentError}</p> : <p role="status">利用枠と回答済みの問題を確認しています…</p>}
-    {contentError && <><button type="button" onClick={()=>setContentAttempt(n=>n+1)}>再確認</button><p><SignedOutOnly><SiteAnchor href={`/auth/signin?callbackUrl=${encodeURIComponent(`/e-learning/exams/${examId}?question=${currentId ?? ""}`)}`}>ログイン・本人確認</SiteAnchor> · </SignedOutOnly><Link href="/billing">有料会員・購入復元</Link></p></>}
+    {contentError && <><button type="button" onClick={()=>setContentAttempt(n=>n+1)}>再確認</button><p><SignedOutOnly><SiteAnchor href={`/auth/signin?callbackUrl=${encodeURIComponent(frequencySession ? location.pathname + location.search : `/e-learning/exams/${examId}?question=${currentId ?? ""}`)}`}>ログイン・本人確認</SiteAnchor> · </SignedOutOnly><Link href="/billing">有料会員・購入復元</Link></p></>}
     {blockedNavigation}
   </section>;
   if (questions.length === 0) return null;
@@ -634,9 +655,11 @@ export function ExamQuestionPlayer({
   const scoredAnswered = summary.correct + summary.incorrect;
   const shownChoice = submitted ? (currentAnswer?.choice ?? null) : draftChoice;
   const scorable = current ? isScorableQuestion(current) : false;
+  const frequency = scorable && !referenceOnly && !contentPending ? current?.frequency : undefined;
+  const frequencyRevealed = submitted && currentAnswer?.choice != null ? frequency : undefined;
   const parsedChoices = current ? (current.presentation ?? extractExamChoices(current.text, current.choiceCount)) : null;
   const sourcePage = current?.sourcePages?.[0];
-  const answerPage = current ? boilerAnswerPage(examId, current.number) : undefined;
+  const answerPage = current ? boilerAnswerPage(currentPaperId, current.number) : undefined;
   const showRestore =
     saved !== null && savedSubmittedCount > 0 && !saveEnabled && !restoreHandled;
 
@@ -806,17 +829,19 @@ export function ExamQuestionPlayer({
             >
               問{current.number}
               {current.sourceQuestionNumber && current.sourceQuestionNumber !== current.number ? <span className="ml-2 text-sm font-normal">（原文の問{current.sourceQuestionNumber}）</span> : null}
-              <span className="sr-only">（{examTitle}）</span>
+              <span className="sr-only">（{currentPaperTitle}）</span>
             </h2>
 
-            <div className="mt-3">
+            <div className="mt-3 space-y-2">
+              {paper && <p className="text-sm text-muted-foreground">{currentPaperTitle}</p>}
+              <FrequencyLevel frequency={frequency} />
               <ExamQuestionFigure question={current} exam={hubSlug ?? examId} prompt={parsedChoices?.prompt} />
             </div>
 
             {referenceOnly ? (
               <div className="mt-5">
                 <SurveyAssistantReferencePanel notice={current.referenceNotice ?? "参照専用です。採点・履歴・復習には算入しません。"} explanation={current.explanation ?? ""} reasons={current.referenceReasons ?? []} officialKey={current.officialKey} />
-                <a href={officialPdfPageUrl(current.originalPdf ?? pdfUrl, sourcePage)} target="_blank" rel="noopener noreferrer" className={linkClass}>原本問題PDFを確認</a>
+                <a href={officialPdfPageUrl(current.originalPdf ?? currentPdfUrl, sourcePage)} target="_blank" rel="noopener noreferrer" className={linkClass}>原本問題PDFを確認</a>
                 {current.answerPdf ? <a href={current.answerPdf} target="_blank" rel="noopener noreferrer" className={linkClass}>公式解答PDFの記録を確認</a> : null}
               </div>
             ) : current.choiceCount > 0 ? (
@@ -827,28 +852,33 @@ export function ExamQuestionPlayer({
                   <span className="hidden sm:inline"> 数字キー1〜{current.choiceCount}でも選べます。</span>
                 </p>
                 <div className="mt-3 grid gap-3" role="radiogroup" aria-label="選択肢">
-                  {Array.from({ length: current.choiceCount }, (_, offset) => offset + 1).map((choice) => (
-                    <ChoiceButton
-                      key={choice}
-                      ref={choice === 1 ? firstChoiceRef : undefined}
-                      choiceKey={`${choice}`}
-                      text={parsedChoices?.choices[choice - 1]?.text ?? `図の（${choice}）`}
-                      selected={shownChoice === choice}
-                      correct={scorable && current.correctChoice === choice}
-                      revealed={submitted && scorable}
-                      disabled={submitted}
-                      shortcutIndex={choice}
-                      onClick={() => selectChoice(choice)}
-                      onKeyDown={(event) => {
-                        if (submitted || !["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
-                        event.preventDefault();
-                        event.stopPropagation();
-                        const radios = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="radio"]');
-                        const offset = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1;
-                        radios?.[(choice - 1 + offset + current.choiceCount) % current.choiceCount]?.focus();
-                      }}
-                    />
-                  ))}
+                  {Array.from({ length: current.choiceCount }, (_, offset) => offset + 1).map((choice) => {
+                    const evidence = !current.choiceExplanation?.choices.some(item => item.number === choice)
+                      ? libraryChoiceFrequency(frequencyRevealed, choice) : undefined;
+                    return (
+                      <ChoiceButton
+                        key={choice}
+                        ref={choice === 1 ? firstChoiceRef : undefined}
+                        choiceKey={`${choice}`}
+                        text={parsedChoices?.choices[choice - 1]?.text ?? `図の（${choice}）`}
+                        selected={shownChoice === choice}
+                        correct={scorable && current.correctChoice === choice}
+                        frequency={evidence}
+                        revealed={submitted && scorable}
+                        disabled={submitted}
+                        shortcutIndex={choice}
+                        onClick={() => selectChoice(choice)}
+                        onKeyDown={(event) => {
+                          if (submitted || !["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
+                          event.preventDefault();
+                          event.stopPropagation();
+                          const radios = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="radio"]');
+                          const offset = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1;
+                          radios?.[(choice - 1 + offset + current.choiceCount) % current.choiceCount]?.focus();
+                        }}
+                      />
+                    );
+                  })}
                 </div>
               </fieldset>
             ) : (
@@ -932,6 +962,7 @@ export function ExamQuestionPlayer({
                   ) : null}
                 </div>
 
+                {frequencyRevealed && <FrequencyEvidence frequency={frequencyRevealed} />}
                 <div className="mt-4 border-t border-current/25 pt-3">
                   <h4 className="font-semibold">{current.answerAuthority === "descriptive" ? "模範解答・解説（学習用）" : scorable ? "AIによる学習用解説" : "参考解説（採点なし）"}</h4>
                   {current.choiceExplanation || current.explanation ? <p className="mt-1 text-xs leading-5">{answerPage ? "公式の正答・正答例を参照して、このサイトが学習用に整理した解答と解説です。公式原文とは表現や計算の丸め方が異なる場合があります。" : current.answerAuthority === "descriptive" ? "このサイトが作成した模範解答例です。公式の正答例ではありません。別の適切な答え方もあり、法令は出題時点で確認してください。" : "公式解説ではありません。法令の時点や出典も確認しながら学習してください。"}</p> : null}
@@ -939,6 +970,7 @@ export function ExamQuestionPlayer({
                     <ChoiceExplanationPanel
                       explanation={current.choiceExplanation}
                       selectedChoice={currentAnswer?.choice}
+                      frequency={frequencyRevealed}
                     />
                   ) : current.explanation ? (
                     <Markdown className="mt-1 min-w-0 [overflow-wrap:anywhere] leading-7 [&_p]:whitespace-pre-line [&_a]:text-blue-700 [&_a]:underline dark:[&_a]:text-blue-300">{current.explanation}</Markdown>
@@ -956,14 +988,14 @@ export function ExamQuestionPlayer({
                   <div className="mt-1 flex flex-wrap gap-x-4">
                     {current.answerPdf ? <a href={current.answerPdf} target="_blank" rel="noopener noreferrer" className={linkClass}>公式解答PDFを確認</a> : null}
                     {answerPage ? (
-                      <a href={officialPdfPageUrl(pdfUrl, answerPage)} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                      <a href={officialPdfPageUrl(currentPdfUrl, answerPage)} target="_blank" rel="noopener noreferrer" className={linkClass}>
                         公式の正答・正答例を確認（PDF {answerPage}ページ）
                         <span className="sr-only">（新しいタブで開きます）</span>
                         <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                       </a>
                     ) : null}
                     <a
-                      href={officialPdfPageUrl(current.originalPdf ?? pdfUrl, sourcePage)}
+                      href={officialPdfPageUrl(current.originalPdf ?? currentPdfUrl, sourcePage)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={linkClass}
@@ -973,7 +1005,7 @@ export function ExamQuestionPlayer({
                       <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </a>
                     {!scorable && current.answerAuthority !== "descriptive" ? (
-                      <a href={indexUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                      <a href={currentIndexUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
                         公表ページを開く
                         <span className="sr-only">（新しいタブで開きます）</span>
                         <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -983,11 +1015,11 @@ export function ExamQuestionPlayer({
                 </div>
 
                 {currentAnswer?.submitted && <AnswerStudyShare moment={moment} id={current.id}
-                  path={libraryQuestionSharePath(examId, current.id)} title={questionShareTitle(current.text)} />}
+                  path={libraryQuestionSharePath(currentPaperId, current.id)} title={questionShareTitle(current.text)} />}
                 {paceSession && <span ref={paceEndRef} aria-hidden="true" />}
                 <ExamLibraryCopilot
                   key={current.id}
-                  examId={examId}
+                  examId={currentPaperId}
                   questionId={current.id}
                   selectedChoice={currentAnswer?.choice ?? null}
                 />

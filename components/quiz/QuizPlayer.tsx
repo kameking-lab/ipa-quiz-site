@@ -27,6 +27,9 @@ import { NumericAnswerInput } from "./NumericAnswerInput";
 import { OrderingAnswerInput } from "./OrderingAnswerInput";
 import { isOrderingAnswerCorrect } from "@/lib/questions/ordering";
 import { isNumericAnswerCorrect } from "@/lib/questions/numeric";
+import { FrequencyEvidence } from "@/components/frequency/QuestionFrequency";
+import { choiceFrequency } from "@/lib/frequency/display";
+import { trackEvent } from "@/lib/analytics/events";
 import { ChoiceButton } from "./ChoiceButton";
 import { AfternoonEssayHint } from "./AfternoonEssayHint";
 import { useQuizChoiceRoving } from "@/lib/a11y/use-quiz-choice-roving";
@@ -64,7 +67,7 @@ const ComboCounter = dynamic(() => import("@/components/motivation/ComboCounter"
 const AchievementToast = dynamic(() => import("@/components/motivation/AchievementToast").then(module => module.AchievementToast), { ssr: false });
 
 export function quizModeLabel(mode: string): string {
-  const labels: Record<string, string> = { random: "ランダム", year: "年度別", topic: "分野別", review: "復習", starred: "あとで復習", mock: "模試", sequential: "順番に解く", unanswered: "未回答" };
+  const labels: Record<string, string> = { random: "ランダム", year: "年度別", topic: "分野別", review: "復習", starred: "あとで復習", mock: "模試", sequential: "順番に解く", unanswered: "未回答", frequent: "頻出順" };
   return labels[mode] ?? "過去問演習";
 }
 
@@ -85,6 +88,7 @@ interface Props {
   onNext: () => void;
   onPrevious?: () => void;
   onFinish?: () => void;
+  onFrequencyComplete?: () => void;
   showPlanInstall?: boolean;
   onReviewed?: (id: string, correct: boolean, at: number) => void;
   quiet?: boolean;
@@ -116,6 +120,7 @@ function ScoredQuizPlayer({
   onNext,
   onPrevious,
   onFinish,
+  onFrequencyComplete,
   showPlanInstall,
   onReviewed,
   quiet = false,
@@ -131,9 +136,9 @@ function ScoredQuizPlayer({
   const questionId = question?.id;
   const [answers, setAnswers] = React.useState<Record<string, {
     selected?: ChoiceKey; picked?: ChoiceKey[]; numericSelected?: string;
-    orderedSelected?: ChoiceKey[]; nativeBResult?: NativeBGrade; revealed?: boolean;
+    orderedSelected?: ChoiceKey[]; nativeBResult?: NativeBGrade; revealed?: boolean; finalized?: boolean;
   }>>({});
-  const { selected, picked = [], numericSelected, orderedSelected, nativeBResult, revealed = false } = answers[questionId ?? ""] ?? {};
+  const { selected, picked = [], numericSelected, orderedSelected, nativeBResult, revealed = false, finalized = false } = answers[questionId ?? ""] ?? {};
   const updateAnswer = React.useCallback((patch: Partial<(typeof answers)[string]>) => {
     if (questionId) setAnswers(previous => ({ ...previous, [questionId]: { ...previous[questionId], ...patch } }));
   }, [questionId]);
@@ -200,6 +205,7 @@ function ScoredQuizPlayer({
       mode,
       total,
     });
+    if (mode === "frequent") trackEvent({ name: "quiz_start", exam: question.exam, mode });
   }, [question, mode, total]);
 
   React.useEffect(() => {
@@ -247,6 +253,7 @@ function ScoredQuizPlayer({
     }
     if (index + 1 >= total) {
       onFinish?.();
+      onFrequencyComplete?.();
       setCompleted(true);
       window.scrollTo?.({ top: 0, behavior: "instant" });
       return;
@@ -260,21 +267,23 @@ function ScoredQuizPlayer({
       }
     }
     onNext();
-  }, [answerPending, breakScore, index, total, onNext, onFinish, recordExplanation, practiceBreaks, revealed, stats.answered, breakAds, explanationDestinations, router, sessionNextQuestionId, questionId, question?.exam, exam]);
+  }, [answerPending, breakScore, index, total, onNext, onFinish, onFrequencyComplete, recordExplanation, practiceBreaks, revealed, stats.answered, breakAds, explanationDestinations, router, sessionNextQuestionId, questionId, question?.exam, exam]);
 
   const commitAnswer = React.useCallback(
     (selection: string, correct: boolean, petAnswer: Extract<PetLearningSubmission, { source: "question" }>["answer"], nativeBResult?: NativeBGrade) => {
       if (!question || answerPending || finalizedAttempts.current.has(question.id)) return;
       // Click, shortcut and form events can share the same ungraded render.
       finalizedAttempts.current.set(question.id, correct);
-      updateAnswer({ revealed: true });
+      updateAnswer({ revealed: true, finalized: true });
       const now = Date.now();
       recordActivityAnswer(correct, now);
       posthogCapture("question_answered", {
         questionId: question.id,
         exam: question.exam,
         correct,
+        ...(mode === "frequent" ? { mode } : {}),
       });
+      if (mode === "frequent") trackEvent({ name: "quiz_answer", exam: question.exam, correct, mode });
       observeJourney({ qualification: question.exam, answer: true });
       if (!nativeBResult || nativeBResult.slotResults.every(slot => Boolean(slot.selectedCandidateId))) {
         recordStudyReward({ scope: `quiz:${question.exam}`, questionId: question.id, exam: question.exam, label: examLabel(question.exam) });
@@ -314,7 +323,7 @@ function ScoredQuizPlayer({
         setBurst({ level, nonce: Date.now() });
       }
     },
-    [question, answerPending, updateAnswer, history, onReviewed, combo, pendingAchievement, pet, recordActivityAnswer, recordMoment],
+    [question, answerPending, updateAnswer, history, onReviewed, combo, pendingAchievement, pet, recordActivityAnswer, recordMoment, mode],
   );
 
   const onNativeBAnswer = React.useCallback((selections: NativeBSelections) => {
@@ -569,6 +578,8 @@ function ScoredQuizPlayer({
     : isAcceptedAnswer(question.answer, selected);
   const selectionLabel = native ? nativeBResult?.slotResults.map((slot) => `${slot.label}: ${slot.selectedCandidateId ?? "未回答"}`).join(" / ") : ordering ? (orderedSelected?.filter(Boolean).join("→")) : numeric ? numericSelected : multiSelect ? (picked.length > 0 ? formatSelection(picked) : undefined) : selected;
   const accuracy = stats.answered > 0 ? Math.round((stats.correct / stats.answered) * 100) : null;
+  const frequency = answerPending ? undefined : question.frequency;
+  const frequencyRevealed = revealed && finalized ? frequency : undefined;
 
   return (
     <div className="p3-page p3-quiz flex min-h-[calc(100dvh-3.5rem)] flex-col bg-background" data-revealed={revealed || undefined}>
@@ -643,6 +654,7 @@ function ScoredQuizPlayer({
                 illustrated
                 question={question}
                 progress={{ current: index, total }}
+                frequency={frequency}
               />
             </div>
 
@@ -669,27 +681,31 @@ function ScoredQuizPlayer({
               className="space-y-2"
             >
               {question.choices &&
-                getChoiceKeys(question.choices).map((key, idx) => (
-                  <ChoiceButton
-                    key={key}
-                    paper
-                    choiceKey={key}
-                    displayLabel={choiceDisplayLabel(question, key)}
-                    text={question.choices![key]!}
-                    imageUrl={question.choiceImageUrls?.[key]}
-                    imageAlt={choiceImageAlt(question, key)}
-                    imageExam={question.exam}
-                    imageDimensions={question.figureDimensions?.[question.choiceImageUrls?.[key] ?? ""]}
-                    revealed={revealed}
-                    selected={multiSelect ? picked.includes(key) : selected === key}
-                    correct={isAcceptedAnswer(question.answer, key)}
-                    disabled={revealed || answerPending}
-                    onClick={() => onSelect(key)}
-                    shortcutIndex={idx < 10 ? (idx + 1) % 10 : null}
-                    multiSelect={multiSelect}
-                    {...choiceRoving.getRadioProps(idx)}
-                  />
-                ))}
+                getChoiceKeys(question.choices).map((key, idx) => {
+                  const evidence = choiceFrequency(frequencyRevealed, key);
+                  return (
+                    <ChoiceButton
+                      key={key}
+                      paper
+                      choiceKey={key}
+                      displayLabel={choiceDisplayLabel(question, key)}
+                      text={question.choices![key]!}
+                      imageUrl={question.choiceImageUrls?.[key]}
+                      imageAlt={choiceImageAlt(question, key)}
+                      imageExam={question.exam}
+                      imageDimensions={question.figureDimensions?.[question.choiceImageUrls?.[key] ?? ""]}
+                      frequency={evidence}
+                      revealed={revealed}
+                      selected={multiSelect ? picked.includes(key) : selected === key}
+                      correct={isAcceptedAnswer(question.answer, key)}
+                      disabled={revealed || answerPending}
+                      onClick={() => onSelect(key)}
+                      shortcutIndex={idx < 10 ? (idx + 1) % 10 : null}
+                      multiSelect={multiSelect}
+                      {...choiceRoving.getRadioProps(idx)}
+                    />
+                  );
+                })}
             </div>}
 
             <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
@@ -705,6 +721,7 @@ function ScoredQuizPlayer({
             {(revealed || preparedExplanationId === question.id) && (
               <div key={`explanation:${question.id}`} ref={answerResultRef} tabIndex={-1} aria-hidden={!revealed} inert={!revealed}
                 className={`scroll-mt-24 space-y-4 outline-none${revealed ? "" : " invisible pointer-events-none absolute inset-x-0 top-0 h-0 overflow-hidden"}`} aria-label="解答結果">
+                {frequencyRevealed && <FrequencyEvidence frequency={frequencyRevealed} />}
                 <ExplanationCard
                   question={question}
                   nativeBResult={nativeBResult}
@@ -824,11 +841,17 @@ export function QuizCompleteScreen({
   showPlanInstall?: boolean;
 }) {
   const resultHeadingRef = React.useRef<HTMLHeadingElement>(null);
+  const frequencyCompletionTracked = React.useRef(false);
   React.useEffect(() => { resultHeadingRef.current?.focus({ preventScroll: true }); resultHeadingRef.current?.scrollIntoView?.({ block: "center", behavior: "instant" }); }, []);
   const hasScore = stats.answered > 0;
   const accuracy = hasScore ? Math.round((stats.correct / stats.answered) * 100) : 0;
 
   React.useEffect(() => {
+    if (mode === "frequent") {
+      if (frequencyCompletionTracked.current) return;
+      frequencyCompletionTracked.current = true;
+      trackEvent({ name: "quiz_complete", exam, mode, total: stats.answered, accuracy });
+    }
     posthogCapture("quiz_completed", {
       exam,
       mode,

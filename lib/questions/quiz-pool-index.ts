@@ -1,4 +1,5 @@
 import { ALL_EXAM_CODES, ALL_QUIZ_EXAM_CODES, EXAM_CONFIGS } from "@/lib/exam-config";
+import { requestedFrequentExam } from "@/lib/frequency/config";
 import { allowsAnnualQuiz, requiresAnnualQuiz } from "./annual-quiz";
 import { canonicalExamCode } from "./exam-aliases";
 import { parseExplicitPoolIds } from "./explicit-pool";
@@ -9,7 +10,7 @@ import type { ExamCode, QuizFilter, QuizMode, Season, Session } from "./types";
 export const QUIZ_POOL_PATH = "/assets/quiz/pools";
 export const SEARCH_POOL = "search-ids";
 export const PACKED_POOL_SUFFIX = ".gz";
-export type QuizPoolVariant = "" | ".trial" | ".calculation" | `.year-${number}`;
+export type QuizPoolVariant = "" | ".frequent" | ".trial" | ".calculation" | `.year-${number}`;
 export const QUIZ_POOL_YEARS: Readonly<Record<string, number[]>> = Object.fromEntries(ALL_EXAM_CODES.map(exam => {
   const { yearRange, legacyYearRange, cbtYearRange } = EXAM_CONFIGS[exam];
   const years = [yearRange, legacyYearRange, cbtYearRange].flatMap(range => range
@@ -22,6 +23,7 @@ export function quizPoolVariant(query: URLSearchParams, exam: string, yearsByExa
   const years = yearsByExam[exam];
   const mode = query.get("mode");
   const source = query.get("source");
+  if (mode === "frequent") return ".frequent";
   if (!years || query.get("examGroup") || mode === "weakness" || source === "search" || source === "weakness") return "";
   if (query.get("calc") === "1") return ".calculation";
   const year = query.get("year");
@@ -53,15 +55,29 @@ const MODE_LABELS: Record<QuizMode, string> = {
   review: "復習",
   unanswered: "未回答",
   weakness: "苦手",
+  frequent: "頻出順",
 };
 
 const isQuizExam = (code: string): code is ExamCode => ALL_QUIZ_EXAM_CODES.includes(code as ExamCode);
 
-export function parseQuizPoolQuery(query: URLSearchParams) {
+export function parseQuizPoolQuery(query: URLSearchParams, frequencyModes: Readonly<Record<string, string>> = {}) {
   const get = (key: string) => query.get(key) ?? undefined;
   const examParam = get("exam");
   const exam = examParam && isQuizExam(examParam) ? examParam : "ap";
   const modeParam = get("mode");
+  if (modeParam === "frequent") {
+    const enabled = requestedFrequentExam(query) === exam && examParam === exam && Object.hasOwn(frequencyModes, exam);
+    const filter: QuizFilter = { mode: "frequent", exam };
+    return {
+      exam, filter, ids: [], limit: 0, yearParam: undefined,
+      isSearchPool: false, isWeaknessPool: false, isExplicitPool: false,
+      redirectHref: enabled ? undefined : examParam === exam ? `/${exam}` : "/",
+      backHref: `/${exam}`,
+      backLabel: enabled ? "資格トップに戻る" : undefined,
+      heading: `${EXAM_CONFIGS[exam].nameFull} 頻出順過去問演習`,
+      wrongOnly: false, excludeQuestionId: undefined, mockResultId: undefined,
+    };
+  }
   const isWeaknessPool = get("source") === "weakness";
   const isSearchPool = get("source") === "search";
   const isExplicitPool = isWeaknessPool || isSearchPool;
@@ -118,6 +134,10 @@ export function quizPoolSources(query: QuizPoolQuery): string[] {
 }
 
 export function selectQuizPool(query: QuizPoolQuery, indexes: ReadonlyMap<string, QuizPoolIndex | string[]>) {
+  if (query.filter.mode === "frequent") {
+    const ids = indexes.get(query.exam);
+    return { poolIds: !query.redirectHref && Array.isArray(ids) ? ids : [], sessions: [], categoryById: undefined };
+  }
   const getIndex = (exam: string) => indexes.get(exam) as QuizPoolIndex | undefined;
   const { exam, filter } = query;
   const examIndex = getIndex(exam);

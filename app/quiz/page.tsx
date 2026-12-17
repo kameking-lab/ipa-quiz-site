@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { practiceGateEnabled } from "@/lib/billing/practice-access";
+import { SAFETY_FREQUENCY_EXAM } from "@/lib/frequency/config";
+import { getLibraryFrequencyMode } from "@/lib/frequency/library";
+import { ordinaryFrequencyModes } from "@/lib/frequency/pool";
+import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { quizPoolRevision } from "@/lib/questions/quiz-pool-build";
 import { quizPoolBootstrapScript } from "./pool-bootstrap";
 import { QuizFromUrl } from "./QuizFromUrl";
@@ -27,10 +31,13 @@ export const metadata: Metadata = {
 
 export default function QuizPage() {
   const revision = quizPoolRevision();
+  const frequencyModes = ordinaryFrequencyModes();
+  const library = getLibraryFrequencyMode();
+  if (library) frequencyModes[SAFETY_FREQUENCY_EXAM] = library.entry.revision;
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: quizPoolBootstrapScript(revision) }} />
-      <QuizFromUrl revision={revision} billingGateEnabled={practiceGateEnabled()} />
+      <script dangerouslySetInnerHTML={{ __html: quizPoolBootstrapScript(revision, frequencyModes) }} />
+      <QuizFromUrl revision={revision} frequencyModes={frequencyModes} billingGateEnabled={practiceGateEnabled()} strictContentGate={strictContentGateEnabled()} />
     </>
   );
 }

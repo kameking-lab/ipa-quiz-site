@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { ChoiceFrequency } from "@/components/frequency/QuestionFrequency";
+import type { FrequencyChoice } from "@/lib/frequency/display";
 import { cn } from "@/lib/utils";
 import { Check, X } from "lucide-react";
 import type { ChoiceKey, Question, QuestionImageSizes } from "@/lib/questions/types";
@@ -18,6 +20,7 @@ interface Props {
   imageExam?: Question["exam"];
   /** 選択肢が図そのものの場合の代替テキスト。 */
   imageAlt?: string;
+  frequency?: FrequencyChoice;
   revealed: boolean;
   selected: boolean;
   correct: boolean;
@@ -46,6 +49,7 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
     imageDimensions,
     imageExam,
     imageAlt,
+    frequency,
     revealed,
     selected,
     correct,
@@ -132,12 +136,14 @@ export const ChoiceButton = React.forwardRef<HTMLButtonElement, Props>(function 
       </span>
     </button>
   );
-  if (!imageUrl) return answer;
+  const evidence = revealed && frequency ? <ChoiceFrequency choice={frequency} /> : null;
+  if (!imageUrl && !evidence) return answer;
   return (
     <div className="min-w-0">
       {answer}
-      <QuestionFigure src={imageUrl} alt={figureAlt} exam={imageExam} placement="choice_figure"
-        showThumbnail={!imageInAnswer} {...imageDimensions} />
+      {imageUrl && <QuestionFigure src={imageUrl} alt={figureAlt} exam={imageExam} placement="choice_figure"
+        showThumbnail={!imageInAnswer} {...imageDimensions} />}
+      {evidence}
     </div>
   );
 });

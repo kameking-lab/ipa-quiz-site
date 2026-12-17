@@ -70,6 +70,7 @@ export interface ExamChoiceExplanation {
 }
 
 export interface ExamQuestion {
+  frequency?: import("@/lib/frequency/display").FrequencyDisplay;
   officialAllCandidatesCorrect?: true;
   referenceOnly?: boolean;
   referenceNotice?: string;

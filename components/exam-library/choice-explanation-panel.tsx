@@ -1,3 +1,5 @@
+import { ChoiceFrequency } from "@/components/frequency/QuestionFrequency";
+import { libraryChoiceFrequency, type FrequencyDisplay } from "@/lib/frequency/display";
 import { CheckCircle2, ExternalLink, XCircle } from "lucide-react";
 import { Markdown } from "@/components/ui/markdown";
 import type { ExamChoiceExplanation } from "@/lib/exam-library-model";
@@ -6,12 +8,14 @@ import { isGovernmentPrimarySourceUrl } from "@/lib/exam-library-choice-explanat
 interface ChoiceExplanationPanelProps {
   explanation: ExamChoiceExplanation;
   selectedChoice?: number | null;
+  frequency?: FrequencyDisplay;
 }
 
 /** 公式正答と全誤答を同じ順序・同じ粒度で表示する。 */
 export function ChoiceExplanationPanel({
   explanation,
   selectedChoice,
+  frequency,
 }: ChoiceExplanationPanelProps) {
   const governmentOnly = explanation.sources.every(source => isGovernmentPrimarySourceUrl(source.url));
   return (
@@ -26,6 +30,7 @@ export function ChoiceExplanationPanel({
         {explanation.choices.map((choice) => {
           const correct = choice.verdict === "correct";
           const selected = choice.number === selectedChoice;
+          const evidence = libraryChoiceFrequency(frequency, choice.number);
           return (
             <li
               key={choice.number}
@@ -49,6 +54,7 @@ export function ChoiceExplanationPanel({
                 ) : null}
               </h5>
               <Markdown className="mt-1 [overflow-wrap:anywhere]">{choice.reason}</Markdown>
+              {frequency && evidence && <ChoiceFrequency choice={evidence} />}
             </li>
           );
         })}

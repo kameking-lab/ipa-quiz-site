@@ -7,6 +7,8 @@ import { finishExplanationContinuation } from "@/lib/analytics/explanation-conti
 import { questionPracticeIndex, type TopicContinuation } from "@/lib/questions/question-topic-practice";
 import type { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import type { Question, QuizMode } from "@/lib/questions/types";
+import { trackFrequencyEvent } from "@/lib/analytics/frequency";
+import { clearFrequentPosition, readFrequentPosition, writeFrequentPosition } from "@/lib/frequency/resume";
 import { startSession } from "@/lib/motivation/session";
 import { LS_KEYS } from "@/lib/storage/keys";
 import { PracticeDailyLimit, PracticeLoading } from "@/components/quiz/PracticeTransition";
@@ -23,9 +25,9 @@ import { practiceExam } from "@/lib/billing/practice-exam";
 const MAX_POOL = 80;
 import { getMockExamHistory } from "@/lib/mock-exam/storage";
 
-async function fetchQuestion(id: string, shuffle: boolean, start: boolean, signal: AbortSignal): Promise<{ question: Question; access: PracticeAccess | null }> {
+async function fetchQuestion(id: string, shuffle: boolean, start: boolean, signal: AbortSignal, mode: QuizMode): Promise<{ question: Question; access: PracticeAccess | null }> {
   if (start) {
-    return fetchPracticeQuestion(id, shuffle, signal);
+    return fetchPracticeQuestion(id, shuffle, signal, undefined, mode === "frequent" ? mode : undefined);
   }
   const qs = new URLSearchParams({ id });
   if (shuffle) qs.set("shuffle", "1");
@@ -47,9 +49,11 @@ export function QuizSession({
   initialQuestionId,
   followQuestionUrl = false,
   billingGateEnabled = false,
+  strictContentGate = false,
   fixedBatch = false,
   showPlanInstall = false,
   resolveTopic,
+  frequencyRevision,
 }: {
   Player: React.ComponentType<React.ComponentProps<typeof QuizPlayer>>;
   poolIds: string[];
@@ -63,9 +67,11 @@ export function QuizSession({
   initialQuestionId?: string;
   followQuestionUrl?: boolean;
   billingGateEnabled?: boolean;
+  strictContentGate?: boolean;
   fixedBatch?: boolean;
   showPlanInstall?: boolean;
   resolveTopic?: (question: Question) => Promise<TopicContinuation>;
+  frequencyRevision?: string;
 }) {
   const [sessionIds, setSessionIds] = React.useState<string[] | null>(null);
   const [index, setIndex] = React.useState(0);
@@ -83,10 +89,16 @@ export function QuizSession({
   const [accessError, setAccessError] = React.useState<string | null>(null);
   const accountStatus = useAccountStatus(!!accessError);
   const [access, setAccess] = React.useState<PracticeAccess | null>(null);
+  const frequentStarted = React.useRef(false);
+  React.useEffect(() => {
+    if (mode !== "frequent" || !current || frequentStarted.current) return;
+    frequentStarted.current = true;
+    trackFrequencyEvent("frequent_mode_started", current.exam);
+  }, [current, mode]);
   const latestAccess = React.useRef<PracticeAccess | null>(null);
   const [invalidQuestionId, setInvalidQuestionId] = React.useState(false);
   const [retryCount, setRetryCount] = React.useState(0);
-  const requiresGrant = nativeClient() || billingGateEnabled;
+  const requiresGrant = mode === "frequent" || nativeClient() || billingGateEnabled;
   const cache = React.useRef<Map<string, Question>>(new Map());
   const grants = React.useRef(new Map<string, PracticeAccess | null>());
   const [grantGeneration, setGrantGeneration] = React.useState(0);
@@ -141,7 +153,7 @@ export function QuizSession({
   }, [index, current, loadError]);
   const initializedPool = React.useRef<string | null>(null);
   const writtenQuestionId = React.useRef<string | undefined>(undefined);
-  const sessionSignature = JSON.stringify([mode, wrongOnly, poolIds, followQuestionUrl ? undefined : initialQuestionId, mockResultId, fixedBatch]);
+  const sessionSignature = JSON.stringify([mode, wrongOnly, poolIds, followQuestionUrl ? undefined : initialQuestionId, mockResultId, fixedBatch, frequencyRevision]);
 
   // Derive session pool once on mount (needs localStorage for history modes).
   React.useLayoutEffect(() => {
@@ -171,6 +183,18 @@ export function QuizSession({
       return;
     }
     url.searchParams.delete("question");
+    if (mode === "frequent") {
+      const saved = frequencyRevision && readFrequentPosition(exam, frequencyRevision);
+      const start = currentId ?? saved;
+      setSessionIds(deriveSessionPool(poolIds, mode));
+      setIndex(start ? Math.max(0, poolIds.indexOf(start)) : 0);
+      setLoadError(false);
+      cache.current.clear();
+      grants.current.clear();
+      latestAccess.current = null;
+      startSession(mode);
+      return;
+    }
     const sessionKey = `${LS_KEYS.activeQuizPool}${url.pathname}${url.search}`;
     let ids = mockResultId
       ? (getMockExamHistory().find((result) => result.id === mockResultId)?.wrongQuestionIds ?? [])
@@ -210,16 +234,16 @@ export function QuizSession({
     grants.current.clear();
     latestAccess.current = null;
     startSession(mode);
-  }, [poolIds, mode, categoryById, wrongOnly, initialQuestionId, mockResultId, fixedBatch, followQuestionUrl, sessionSignature]);
+  }, [poolIds, mode, categoryById, wrongOnly, initialQuestionId, mockResultId, fixedBatch, followQuestionUrl, sessionSignature, exam, frequencyRevision]);
 
   React.useEffect(() => {
-    if (fixedBatch || !sessionIds?.length) return;
+    if (fixedBatch || mode === "frequent" || !sessionIds?.length) return;
     const url = new URL(window.location.href);
     url.searchParams.delete("question");
     try {
       window.sessionStorage.setItem(`${LS_KEYS.activeQuizPool}${url.pathname}${url.search}`, JSON.stringify(sessionIds));
     } catch { /* Practice remains usable without session storage. */ }
-  }, [sessionIds, fixedBatch]);
+  }, [sessionIds, fixedBatch, mode]);
 
   // Prefetch the next question only while the practice gate is off.
   React.useLayoutEffect(() => {
@@ -230,6 +254,7 @@ export function QuizSession({
     url.searchParams.set("question", currentId);
     writtenQuestionId.current = currentId;
     window.history.replaceState(null, "", url);
+    if (mode === "frequent" && frequencyRevision) writeFrequentPosition(exam, frequencyRevision, currentId);
 
     const controller = new AbortController();
     activeRequest.current = controller;
@@ -246,7 +271,7 @@ export function QuizSession({
         return;
       }
       try {
-        const result = await fetchQuestion(id, shuffle, setActive && requiresGrant, controller.signal);
+        const result = await fetchQuestion(id, shuffle, setActive && requiresGrant, controller.signal, mode);
         if (controller.signal.aborted) return;
         if (setActive && result.access?.feedbackBonus?.newlyUsed) posthogCapture("practice_feedback_bonus_used", { remaining: result.access.feedbackBonus.remaining });
         cache.current.set(id, result.question);
@@ -286,7 +311,7 @@ export function QuizSession({
       controller.abort();
       activeRequest.current = null;
     };
-  }, [sessionIds, index, mode, retryCount, requiresGrant, grantGeneration]);
+  }, [sessionIds, index, mode, retryCount, requiresGrant, grantGeneration, exam, frequencyRevision]);
 
   const navigate = React.useCallback((offset: number) => {
     const targetIndex = index + offset;
@@ -325,7 +350,8 @@ export function QuizSession({
     if (accessError === "daily_limit") {
       return <div data-quiz-limit ref={transitionHost} tabIndex={-1} aria-label="本日の無料演習の終了" className="min-h-[100dvh] scroll-mt-24 outline-none">
         <PracticeDailyLimit resumeHref={window.location.pathname + window.location.search} exam={practiceExam(sessionIds[index], exam) ?? (exam === "search" ? null : exam)}
-          sessionRemaining={sessionIds.length - index} freeDaily={access?.freeDaily} onUnlocked={retryQuestion} />
+          sessionRemaining={sessionIds.length - index} mode={mode === "frequent" ? mode : undefined} freeDaily={access?.freeDaily}
+          allowFeedback={!strictContentGate} onUnlocked={retryQuestion} />
       </div>;
     }
     const checkingMembership = accessError === MEMBERSHIP_CHECK_PENDING;
@@ -377,6 +403,7 @@ export function QuizSession({
           onNext={handleNext}
           onPrevious={handlePrevious}
           onFinish={fixedBatch ? clearBatchQuestion : undefined}
+          onFrequencyComplete={mode === "frequent" && frequencyRevision ? () => clearFrequentPosition(exam, frequencyRevision) : undefined}
           showPlanInstall={showPlanInstall}
           sessionNextQuestionId={sessionIds[index + 1]}
           topicContinuation={current ? (topic?.id === current.id ? topic.destination : questionPracticeIndex(current)) : undefined}

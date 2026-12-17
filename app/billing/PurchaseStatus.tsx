@@ -6,6 +6,9 @@ import { billingCard, billingPrimary, billingSurface, billingTitle } from "@/com
 import { PRICE_PAGE_LINK } from "@/lib/billing/price-page-link";
 import { QuizResumeLinks } from "./QuizResumeLinks";
 import { ManageSubscriptionButton } from "./ManageSubscriptionButton";
+import { hasReferralStage, markReferralStage } from "@/lib/analytics/referral";
+import { trackEvent } from "@/lib/analytics/events";
+import { frequencyCheckoutSource } from "@/lib/analytics/frequency";
 import { posthogCapture } from "@/lib/posthog";
 import { markPaidReviewReturn, readQuizReturn, safeQuizReturn, takeLimitReturn } from "@/lib/billing/quiz-return";
 import { sendFunnelEvent } from "@/lib/billing/funnel-client";
@@ -96,8 +99,17 @@ export function PurchaseStatus({ order, canceled = false, closeCheckout = false,
   useEffect(() => {
     if (!complete || reported.current === order) return;
     reported.current = order;
-    posthogCapture("checkout_completed", { plan: status?.billingModel === "subscription" ? "monthly" : "pass", test_mode: testMode }, order);
-  }, [complete, order, status?.billingModel, testMode]);
+    const source = frequencyCheckoutSource(purchaseReturn);
+    const attributionKey = `order:${order}`;
+    if (source && !testMode && status?.billingModel === "subscription" &&
+        !hasReferralStage(attributionKey, "vercel_checkout_completed")) {
+      trackEvent({ name: "checkout_completed", plan: "monthly", source });
+      markReferralStage(attributionKey, "vercel_checkout_completed");
+    }
+    posthogCapture("checkout_completed", {
+      plan: status?.billingModel === "subscription" ? "monthly" : "pass", test_mode: testMode, ...(source ? { source } : {}),
+    }, order);
+  }, [complete, order, purchaseReturn, status?.billingModel, testMode]);
   useEffect(() => {
     // Only a confirmed, closed Checkout can return to the original practice
     // gate. Pending, paid and unrelated orders keep their status flow.
