@@ -85,6 +85,10 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
   const [manualDate, setManualDate] = useState(initialExamDate ?? "");
   const [earliestDate, setEarliestDate] = useState(firstExamDate);
   const [quote, setQuote] = useState(quotedAt ? new Date(quotedAt) : null);
+  // 無料体験の引き継ぎに失敗して手動になった場合は、ボタンを1画面目に置く（1タップで決済へ）。
+  // 上限画面で試験日を選んで来た場合も、確認後1タップで進めるようボタンを先に置く。
+  const [quickTrial] = useState(() => (trialRequest && trialDays > 0 && initialRenewal === "monthly")
+    || (intent === "exam" && initialRenewal === "exam" && !!initialExamDate));
   const [monthlyNotice, setMonthlyNotice] = useState(() => initialRenewal === "monthly" ? monthlyChargeNotice(trialDays) : "");
   const [paused, setPaused] = useState(!examSignupsOpen);
   const [error, setError] = useState<{ message: string; signIn?: boolean } | null>(null);
@@ -303,24 +307,12 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
   const trial = renewal === "exam" && examFullMonth ? 0 : trialDays;
   const notice = renewal === "monthly" ? monthlyNotice
     : quote && nextChargeNotice(Math.floor(quote.getTime() / 1000), trial, examEnd ?? undefined, examFullMonth);
-  return <form onSubmit={submit} className={`p3-page p3-limit mx-auto w-full max-w-lg space-y-3 sm:space-y-4 sm:py-4 ${billingSurface}`}>
-    <div className="flex flex-wrap items-baseline justify-between gap-x-1 gap-y-1 [&>p]:text-[13px] [&_strong]:mx-0.5 [&_strong]:text-[28px] sm:[&_strong]:text-[32px]">
-      <h1 className={billingTitle}>{openingTrial ? "無料体験のお申し込み" : "使う期間を選ぶ"}</h1>
-      <MonthlyPrice compact />
-    </div>
-    {openingTrial && <p role="status" className="text-sm">決済画面を開いています…</p>}
-    {trialPhase === "checking" && <p role="status" className="text-sm">申込内容を確認しています…</p>}
-    {trialPhase === "manual" && <>
-    {trialRequest && trialDays <= 0 && <p role="status" className="text-sm">このアカウントは無料体験の対象外です。申込前に料金をご確認ください。</p>}
-    {trialRequest && trialDays > 0 && renewal === "monthly" && <p role="status" className="text-sm">ログインできました。内容を確認して、下のボタンから無料体験を始めてください。</p>}
-    <ExamEndFields today={earliestDate} exam={dates ? dates.exam : exam} planDate={planDate} sessions={sessions} allowExam={!paused}
-      renewal={renewal} onRenewal={chooseRenewal} dateOption={dateOption} onDateOption={setChosenDateOption}
-      manualDate={manualDate} onManualDate={setManualDate} disabled={pending} loading={!ready}
-      examTerms={examPaymentTerms(offeredDate, quote, examFullMonth, trialDays)} monthlyTerms={trialTerms} />
+  const checkoutBlock = <>
     {hasSelection && <div id="checkout-summary" aria-live="polite" className="space-y-1 text-[13px] leading-[1.7] text-pretty text-muted-foreground aria-hidden:invisible"
       aria-hidden={!ready} inert={!ready}>
       <p className="text-sm font-bold text-[#1E2A24] dark:text-[#E9EEEA]">{renewal === "exam" ? "期間で自動終了" : "解約まで毎月自動更新"} · 月額{monthlyAmount}（税込）{renewal === "exam" && examFullMonth && "・無料期間なし"}</p>
-      {notice && <p>{trial > 0 && "無料期間が適用される場合、"}{notice}</p>}
+      {quickTrial && renewal === "exam" ? <p className="font-semibold text-[#1E2A24] dark:text-[#E9EEEA]">{examPaymentTerms(offeredDate, quote, examFullMonth, trialDays)}</p>
+        : notice && <p>{trial > 0 && "無料期間が適用される場合、"}{notice}</p>}
       {trial > 0 && renewal === "exam" && <p>以前に無料期間を使ったカードでは、申込時に{monthlyAmount}を請求します。</p>}
       <p>契約管理の「更新設定を変更・解約」からいつでも解約できます。現在の期間末まで利用できます。</p>
     </div>}
@@ -338,6 +330,23 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
             : renewal === "monthly" && trialDays > 0 ? `${trialDays}日間無料で始める（カード登録へ）` : "決済へ進む"}
         </Button>}
     </>}
+  </>;
+  return <form onSubmit={submit} className={`p3-page p3-limit mx-auto w-full max-w-lg space-y-3 sm:space-y-4 sm:py-4 ${billingSurface}`}>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-1 gap-y-1 [&>p]:text-[13px] [&_strong]:mx-0.5 [&_strong]:text-[28px] sm:[&_strong]:text-[32px]">
+      <h1 className={billingTitle}>{openingTrial ? "無料体験のお申し込み" : "使う期間を選ぶ"}</h1>
+      <MonthlyPrice compact />
+    </div>
+    {openingTrial && <p role="status" className="text-sm">決済画面を開いています…</p>}
+    {trialPhase === "checking" && <p role="status" className="text-sm">申込内容を確認しています…</p>}
+    {trialPhase === "manual" && <>
+    {trialRequest && trialDays <= 0 && <p role="status" className="text-sm">このアカウントは無料体験の対象外です。申込前に料金をご確認ください。</p>}
+    {trialRequest && trialDays > 0 && renewal === "monthly" && <p role="status" className="text-sm">ログインできました。内容を確認して、下のボタンから無料体験を始めてください。</p>}
+    {quickTrial && <>{checkoutBlock}<p className="pt-2 text-sm font-bold">{renewal === "exam" ? "受験日・ほかの期間を変える" : "ほかの期間を選ぶ"}</p></>}
+    <ExamEndFields today={earliestDate} exam={dates ? dates.exam : exam} planDate={planDate} sessions={sessions} allowExam={!paused}
+      renewal={renewal} onRenewal={chooseRenewal} dateOption={dateOption} onDateOption={setChosenDateOption}
+      manualDate={manualDate} onManualDate={setManualDate} disabled={pending} loading={!ready}
+      examTerms={examPaymentTerms(offeredDate, quote, examFullMonth, trialDays)} monthlyTerms={trialTerms} />
+    {!quickTrial && checkoutBlock}
     <MonthlyLegalLinks />
     {ready && error && !error.signIn && <Link href={fallback} className="study-link">料金・契約の画面へ</Link>}
     </>}
