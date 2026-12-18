@@ -123,6 +123,7 @@ for (const [length, path] of [
 
 test("FP3 question has a readable explanation and links to the next original", async ({ page }) => {
   await page.goto("/q/fp3/2026-published/gakka/q11");
+  await page.getByRole("button", { name: "採点せずに答えだけ見る" }).click();
   const explanation = page.getByRole("region", { name: "解説", exact: true });
   await expect(explanation).toContainText("売りオペ");
   const next = page.getByRole("navigation", { name: "解説のあとに学ぶ" }).getByRole("link", { name: "次の問題へ" });

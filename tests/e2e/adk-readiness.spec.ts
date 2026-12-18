@@ -59,6 +59,7 @@ test("fresh visitors can read the problem, reasoning and privacy contact without
   const page = await context.newPage();
   expect((await page.goto("/q/fe/2025-cbt/kamoku-b/q1"))?.status()).toBe(200);
   await expect(page.locator("main h1")).toBeVisible();
+  await page.getByRole("button", { name: "採点せずに答えだけ見る" }).click();
   const explanation = page.getByRole("region", { name: "解説", exact: true });
   await expect(explanation).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);

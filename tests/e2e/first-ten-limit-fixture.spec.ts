@@ -6,6 +6,8 @@ test.setTimeout(90_000);
 test("quota UI fixture: ten uninterrupted answers, then the plan offer and free exit", async ({ page }, testInfo) => {
   await page.route("https://**", route => route.abort());
   await page.route("**/api/auth/session", route => route.fulfill({ json: null }));
+  // Billing is dormant locally, so the exam plan would be withheld; this UI fixture shows both offers.
+  await page.route("**/api/billing/exam-signups", route => route.fulfill({ json: { open: true } }));
   // Local billing is deliberately dormant. Enable only the serialized client
   // prop in this response and stub grants below; no account, DB, quota policy,
   // deployment setting or product source is changed by this UI fixture.
