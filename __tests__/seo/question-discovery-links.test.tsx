@@ -216,7 +216,7 @@ it("points the weather exam study reader at the published copy of the same quest
   expect((await studyMetadata({ params: Promise.resolve({ id: q.id }) })).alternates?.canonical).toBe(questionPagePath(q));
 });
 
-it("serves the original numbered sitemap directly and advertises only current chunks", async () => {
+it("serves the original numbered sitemap directly and lists it after the current chunks", async () => {
   const response = await unstable_getResponseFromNextConfig({ url: SITE_BASE_URL + "/sitemap/questions/0.xml", nextConfig });
   expect(response.status).toBe(200);
   expect(getRedirectUrl(response)).toBeNull();
@@ -228,7 +228,8 @@ it("serves the original numbered sitemap directly and advertises only current ch
   expect((await legacy.text()).match(/<url>/g)).toHaveLength(10_000);
   const xml = await (await sitemapIndex()).text();
   expect(xml).toMatch(/<loc>[^<]+\/sitemap\/questions\/[a-z0-9-]+-1\.xml<\/loc>/);
-  expect(xml).not.toContain("/sitemap/questions/0.xml");
+  // 12/3 以前に送信済みの旧形式も、Google の再取得のため試験別の後ろに載せる。
+  expect(xml.indexOf("/sitemap/questions/0.xml")).toBeGreaterThan(xml.search(/\/sitemap\/questions\/[a-z0-9-]+-1\.xml/));
 });
 
 it("records the source of a click without adding tracking parameters to the link", () => {
