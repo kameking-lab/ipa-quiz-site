@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { LEGACY_QUESTION_SITEMAP_SIZE, priorityQuestionSitemapEntries, questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
+import { LEGACY_QUESTION_SITEMAP_SIZE, legacyQuestionSitemapIds, priorityQuestionSitemapEntries, questionSitemapChunks } from "@/lib/seo/question-sitemap-chunks";
 import { describe, expect, it, vi } from "vitest";
 import { GET as getPrioritySitemap, generateStaticParams as priorityParams } from "@/app/sitemap/priority/[id]/route";
 import { GET as getQuestionSitemap, generateStaticParams as questionParams } from "@/app/sitemap/questions/[id]/route";
@@ -121,9 +121,12 @@ describe("renderSitemapIndexXml", () => {
   });
 
   it("lists every qualification chunk once, in discovery order", () => {
-    expect(indexLocs.filter(path => path.startsWith("/sitemap/questions/"))).toEqual(
-      questionSitemapChunks().map(({ id }) => `/sitemap/questions/${id}`),
-    );
+    // 試験別の後ろに、12/3 以前に送信済みの旧形式（0.xml〜）を番号順に載せる。
+    expect(indexLocs.filter(path => path.startsWith("/sitemap/questions/"))).toEqual([
+      ...questionSitemapChunks().map(({ id }) => `/sitemap/questions/${id}`),
+      ...legacyQuestionSitemapIds().map(id => `/sitemap/questions/${id}`),
+    ]);
+    expect(legacyQuestionSitemapIds().slice(0, 3)).toEqual(["0.xml", "1.xml", "2.xml"]);
   });
 
   it("lists every priority sitemap first and serves each listed chunk", async () => {
@@ -189,7 +192,7 @@ describe("sitemap index ↔ 配信ルートの存在対応", () => {
     .map((r) => r.loc);
 
   function isQuestionChunk(loc: string): boolean {
-    return /^\/sitemap\/questions\/[a-z0-9-]+-\d+\.xml$/.test(loc);
+    return /^\/sitemap\/questions\/(?:[a-z0-9-]+-)?\d+\.xml$/.test(loc);
   }
 
   function isPriorityChunk(loc: string): boolean {
@@ -316,7 +319,10 @@ describe("renderQuestionsSitemapChunkXml pagination", () => {
     const legacy = Array.from({ length: Math.ceil(expected.length / LEGACY_QUESTION_SITEMAP_SIZE) }, (_, i) => `${i}.xml`);
     expect(legacy).toEqual(expect.arrayContaining(["0.xml", "1.xml", "2.xml"]));
     const ids = (await questionParams()).map(({ id }) => id);
-    expect(ids.toSorted()).toEqual([...indexed, ...legacy].toSorted());
+    // 旧形式（0.xml〜）も親 index に載せ、試験別と合わせて配信分すべてを列挙する。
+    expect(indexed).toEqual(expect.arrayContaining(legacy));
+    expect(ids.toSorted()).toEqual(indexed.toSorted());
+    expect(renderSitemapIndexXml()).toMatch(/\/sitemap\/questions\/[^<]+-\d+\.xml<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
 
     const parser = new DOMParser();
     const ns = "http://www.sitemaps.org/schemas/sitemap/0.9";

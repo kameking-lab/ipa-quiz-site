@@ -15,7 +15,7 @@ import {
   groupByCategory,
   groupByYearSeason,
 } from "./exam-meta";
-import { priorityQuestionSitemapEntries, questionSitemapChunks, questionSitemapFiles } from "./question-sitemap-chunks";
+import { priorityQuestionSitemapEntries, legacyQuestionSitemapIds, questionSitemapChunks, questionSitemapFiles } from "./question-sitemap-chunks";
 import { SITEMAP_CHUNK_SIZE } from "./sitemap-pagination";
 import { isPrioritySitemapEntry } from "./sitemap-priority";
 import { getAllTopics } from "./topics";
@@ -345,11 +345,14 @@ export function renderSitemapIndexXml(): string {
     // /sitemap/essays.xml と /sitemap/success-stories.xml は意図的に外す:
     // 配下ページは noindex（致命傷③）であり、sitemap 掲載は矛盾シグナルになる。
   ];
-  entries.push(...questionSitemapChunks().map(chunk => `${SITE_BASE_URL}/sitemap/questions/${chunk.id}`));
-  const items = entries
-    .map(
-      (loc) =>
-        `  <sitemap><loc>${xmlEscape(loc)}</loc></sitemap>`,
+  const items = [
+    ...entries.map(loc => ({ loc, lastmod: undefined as string | undefined })),
+    // 試験別は lastmod 付き。Google が更新のある子から取りに来られるようにする。
+    ...questionSitemapChunks().map(chunk => ({ loc: `${SITE_BASE_URL}/sitemap/questions/${chunk.id}`, lastmod: chunk.modified })),
+    ...legacyQuestionSitemapIds().map(id => ({ loc: `${SITE_BASE_URL}/sitemap/questions/${id}`, lastmod: undefined })),
+  ]
+    .map(({ loc, lastmod }) =>
+      `  <sitemap><loc>${xmlEscape(loc)}</loc>${lastmod ? `<lastmod>${xmlEscape(lastmod)}</lastmod>` : ""}</sitemap>`,
     )
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>

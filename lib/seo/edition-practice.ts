@@ -4,6 +4,7 @@ import { practiceSessionCoverageLabel } from "@/lib/questions/practice-session";
 import { editionEntries, entrySessionOrder } from "./edition-entry-data";
 import { entryTopicSessionLabel, orderedEntrySessions } from "./entry-edition";
 import { isIpaTop } from "./ipa-top";
+import { mergedTopic } from "./topic-destinations";
 
 export interface EditionPracticeLink {
   href: string;
@@ -67,7 +68,8 @@ export function editionPracticeLinks(pool: readonly Question[], returnTo: string
     }
     return quizLink(items, label, returnTo);
   });
-  const required = exam === "kangoshi" && pool.some(q => q.category === "必修問題")
+  // 統合済み（301）の分野ページにはリンクしない。
+  const required = exam === "kangoshi" && pool.some(q => q.category === "必修問題") && !mergedTopic(exam, "必修問題")
     ? [{ href: `/${exam}/topic/${encodeURIComponent("必修問題")}`, label: "必修問題" }]
     : [];
   return [...required, ...sessions];
