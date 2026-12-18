@@ -2,10 +2,10 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type FormEvent } from "react";
 import Link from "@/components/navigation/IntentLink";
 import { planStartHref, saveQuizReturn, type CheckoutIntent } from "@/lib/billing/quiz-return";
-import { consumeTrialCheckout } from "@/lib/billing/trial-checkout-client";
+import { consumeTrialCheckout, type TrialHandoff } from "@/lib/billing/trial-checkout-client";
 import { hasRegionalSchedule } from "@/lib/billing/paywall-countdown";
 import { trackPaywall } from "@/lib/analytics/paywall-client";
-import { LIMIT_DEFAULT_PLAN, PRACTICE_PAYWALL_VERSION, type LimitSource } from "@/lib/billing/paywall";
+import { PRACTICE_PAYWALL_VERSION, type LimitSource, type PaywallPlan } from "@/lib/billing/paywall";
 import { trackDailyFunnel } from "@/lib/analytics/daily-funnel-client";
 import { posthogCapture } from "@/lib/posthog";
 import { flushJourney, observeJourney } from "@/lib/billing/journey-client";
@@ -78,12 +78,14 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
   const [trialPhase, setTrialPhase] = useState<"checking" | "opening" | "manual">(trialCheckoutHref ? "checking" : "manual");
   const [dates, setDates] = useState<{ exam?: string | null; planDate?: string | null; sessions: PublishedExamDates } | null>(null);
   const trialRequest = intent === "trial" || !!trialCheckoutHref;
-  const [renewal, setRenewal] = useState<RenewalChoice | null>(examSignupsOpen && !trialRequest ? "exam" : null);
+  // Keep the plan chosen before sign-in. A trial that cannot open by itself is one tap away.
+  const initialRenewal: RenewalChoice | null = trialRequest || intent === "monthly" ? "monthly" : examSignupsOpen ? "exam" : null;
+  const [renewal, setRenewal] = useState<RenewalChoice | null>(initialRenewal);
   const [chosenDateOption, setChosenDateOption] = useState<string | null>(initialExamDate ? "manual" : null);
   const [manualDate, setManualDate] = useState(initialExamDate ?? "");
   const [earliestDate, setEarliestDate] = useState(firstExamDate);
   const [quote, setQuote] = useState(quotedAt ? new Date(quotedAt) : null);
-  const [monthlyNotice, setMonthlyNotice] = useState("");
+  const [monthlyNotice, setMonthlyNotice] = useState(() => initialRenewal === "monthly" ? monthlyChargeNotice(trialDays) : "");
   const [paused, setPaused] = useState(!examSignupsOpen);
   const [error, setError] = useState<{ message: string; signIn?: boolean } | null>(null);
   useEffect(() => {
@@ -163,7 +165,20 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
   const ready = !!dates || paused;
   const hasSelection = renewal === "monthly" || renewal === "exam" && valid;
   const canSubmit = ready && hasSelection;
-  const defaultPlan = examSignupsOpen && !trialRequest ? LIMIT_DEFAULT_PLAN : null;
+  const defaultPlan = initialRenewal;
+  const handoffSent = useRef(false);
+  const reportHandoff = useCallback((result: "opening" | "manual", reason: string, locks?: boolean) => {
+    if (!fromCurrentOffer || testMode || handoffSent.current) return;
+    handoffSent.current = true;
+    const plan: PaywallPlan = trialRequest ? "trial" : intent === "exam" ? "exam" : intent === "monthly" ? "monthly" : "choose";
+    trackPaywall("handoff", false, null, { plan, result, reason, ...(locks === undefined ? {} : { locks }) });
+    posthogCapture("checkout_handoff", { plan, result, reason, ...(locks === undefined ? {} : { locks }), platform: "web", paywall_version: PRACTICE_PAYWALL_VERSION });
+  }, [fromCurrentOffer, intent, testMode, trialRequest]);
+  useEffect(() => {
+    // Without a saved attempt there is nothing to consume: report the one-tap form once.
+    if (trialCheckoutHref) return;
+    reportHandoff("manual", trialRequest ? "no_attempt" : intent === "exam" ? "exam" : "plan_choice");
+  }, [intent, reportHandoff, trialCheckoutHref, trialRequest]);
   useEffect(() => {
     if (trialPhase !== "manual" || !limitSource || viewed.current) return;
     viewed.current = true;
@@ -173,7 +188,8 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
 
   async function openCheckout(renewal: RenewalChoice, source: "plan_button" | "trial_auto") {
     if (started.current || leaving.current) return;
-    if (source === "plan_button" && fromCurrentOffer && !testMode) trackPaywall("checkout_click");
+    const plan: PaywallPlan = renewal === "exam" ? "exam" : trialDays > 0 ? "trial" : "monthly";
+    if (source === "plan_button" && fromCurrentOffer && !testMode) trackPaywall("checkout_click", false, null, { plan });
     const examDate = renewal === "exam" ? selectedDate : null;
     started.current = true;
     setPending(true);
@@ -222,7 +238,7 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
         return;
       }
       if (!testMode) {
-        if (fromCurrentOffer) trackPaywall("checkout");
+        if (fromCurrentOffer) trackPaywall("checkout", false, null, { plan, result: source === "trial_auto" ? "opening" : "manual" });
         await trackDailyFunnel("checkout_started");
       }
       if (leaving.current) return;
@@ -253,12 +269,14 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
     }
   }
   const openTrial = useEffectEvent(async (href: string, signal: AbortSignal) => {
-    const requested = await consumeTrialCheckout(href, signal);
+    const handoff: TrialHandoff = await consumeTrialCheckout(href, signal);
     if (signal.aborted) return;
-    if (!requested || trialDays <= 0) {
+    if (!handoff.ok || trialDays <= 0) {
+      reportHandoff("manual", handoff.ok ? "ineligible" : handoff.reason, handoff.locks);
       setTrialPhase("manual");
       return;
     }
+    reportHandoff("opening", "matched", handoff.locks);
     setTrialPhase("opening");
     void openCheckout("monthly", "trial_auto");
   });
@@ -294,7 +312,7 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
     {trialPhase === "checking" && <p role="status" className="text-sm">申込内容を確認しています…</p>}
     {trialPhase === "manual" && <>
     {trialRequest && trialDays <= 0 && <p role="status" className="text-sm">このアカウントは無料体験の対象外です。申込前に料金をご確認ください。</p>}
-    {trialRequest && trialDays > 0 && !renewal && <p role="status" className="text-sm">無料体験の申込を引き継げませんでした。契約内容を確認し、使う期間を選び直してください。</p>}
+    {trialRequest && trialDays > 0 && renewal === "monthly" && <p role="status" className="text-sm">ログインできました。内容を確認して、下のボタンから無料体験を始めてください。</p>}
     <ExamEndFields today={earliestDate} exam={dates ? dates.exam : exam} planDate={planDate} sessions={sessions} allowExam={!paused}
       renewal={renewal} onRenewal={chooseRenewal} dateOption={dateOption} onDateOption={setChosenDateOption}
       manualDate={manualDate} onManualDate={setManualDate} disabled={pending} loading={!ready}

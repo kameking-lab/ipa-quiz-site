@@ -44,6 +44,7 @@ test("quota UI fixture: ten uninterrupted answers, then the plan offer and free 
   await expect(plan).toHaveAttribute("href", /returnTo=/);
   await expect(page.getByText(/何問でも.*広告なし。/)).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.locator('section[aria-labelledby="practice-limit-title"] [data-monthly-plan]')).toHaveCount(1);
+  await expect(page.locator('section[aria-labelledby="practice-limit-title"] [data-paywall-plan]')).toHaveCount(2);
+  await expect(page.getByRole("link", { name: /試験日まで使う$/ })).toHaveAttribute("href", /intent=exam/);
   await testInfo.attach("quota-wall-mobile", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
 });

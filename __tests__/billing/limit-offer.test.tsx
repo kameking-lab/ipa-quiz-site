@@ -42,14 +42,14 @@ it("measures a direct denial before rendering the offer, without waiting for dat
     ? Response.json({ error: "daily_limit", access }, { status: 429 }) : Response.json({})));
   const gate = <StrictMode><QuestionPracticeGate id="ap-2023h-am-q4" exam="ap" enabled>本文</QuestionPracticeGate></StrictMode>;
   const view = render(gate);
-  const plan = await screen.findByRole("link", { name: "月額プランで続きを解く" });
+  const plan = await screen.findByRole("link", { name: "7日間無料で始める（自動更新）" });
   view.rerender(gate);
   plan.addEventListener("click", event => event.preventDefault());
   fireEvent.click(plan);
   expect(capture.mock.calls).toEqual([
     ["practice_free_limit_reached", { exam: "ap", free_daily: 10, reset_at: access.resetAt, reason: "denied" }],
     ["practice_limit_viewed", { freeDaily: 10, platform: "web", exam_date_known: false, paywall_version: "trial_first_v1", default_plan: "exam" }],
-    ["practice_upgrade_clicked", { source: "daily_limit", platform: "web", paywall_version: "trial_first_v1", default_plan: "exam", exam_date_known_at_view: false, exam_date_known: false }],
+    ["practice_upgrade_clicked", { source: "daily_limit", platform: "web", paywall_version: "trial_first_v1", default_plan: "exam", plan: "trial", first_plan: "trial", exam_date_known_at_view: false, exam_date_known: false }],
   ]);
 });
 
@@ -59,12 +59,12 @@ it("keeps the view cohort when a published date arrives before the click", async
       sourceUrl: official.sourceUrl, examDate: "2099-04-12" }] }) : Response.json({})));
   render(<PracticeDailyLimit exam="ap" resumeHref={resume} />);
   expect(await screen.findByText("公式試験日 4月12日")).toBeVisible();
-  const link = screen.getByRole("link", { name: "月額プランで続きを解く" });
+  const link = screen.getByRole("link", { name: "7日間無料で始める（自動更新）" });
   link.addEventListener("click", event => event.preventDefault());
   fireEvent.click(link);
   expect(funnel.mock.calls).toEqual([["free_limit_reached", "web_unknown"], ["paywall_plan_click", "web_unknown"]]);
   expect(capture).toHaveBeenCalledWith("practice_upgrade_clicked", {
-    source: "daily_limit", platform: "web", paywall_version: "trial_first_v1", default_plan: "exam", exam_date_known_at_view: false, exam_date_known: true,
+    source: "daily_limit", platform: "web", paywall_version: "trial_first_v1", default_plan: "exam", plan: "trial", first_plan: "trial", exam_date_known_at_view: false, exam_date_known: true,
   });
 });
 

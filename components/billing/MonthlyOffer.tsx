@@ -3,7 +3,7 @@ import { SiteAnchor } from "@/components/navigation/SiteLink";
 import { ArrowRight } from "lucide-react";
 import { billingPress, billingPrimary } from "./billingStyles";
 import type { MouseEventHandler, ReactNode } from "react";
-import type { LimitSource } from "@/lib/billing/paywall";
+import type { LimitSource, PaywallPlan } from "@/lib/billing/paywall";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { examEndTimestamp, fullMonthExamFixedDates } from "@/lib/billing/exam-end";
 import { planStartHref } from "@/lib/billing/quiz-return";
@@ -45,12 +45,17 @@ export function DailyLimitActions({ children, free }: { children: ReactNode; fre
   </div>;
 }
 
-export function MonthlyPlanLink({ returnTo, onClick, label, describedBy = "monthly-price-amount monthly-terms", keepClickInApp, limitSource, startTrial, featured }: {
+export function MonthlyPlanLink({ returnTo, onClick, label, describedBy = "monthly-price-amount monthly-terms", keepClickInApp, limitSource, startTrial, featured, intent, examDate, plan, children }: {
   returnTo: string; onClick?: MouseEventHandler<HTMLAnchorElement>; label?: string; describedBy?: string; keepClickInApp?: boolean; limitSource?: LimitSource; startTrial?: boolean; featured?: boolean;
+  /** An exam-end plan from the limit screen. A trial link uses startTrial instead. */
+  intent?: "exam"; examDate?: string | null; plan?: PaywallPlan; children?: ReactNode;
 }) {
-  return <SiteAnchor data-monthly-plan={startTrial ? undefined : ""} data-paywall-action={limitSource ? "upgrade" : undefined} data-keep-click-in-app={keepClickInApp ? "" : undefined} href={planStartHref(returnTo, limitSource, { intent: startTrial ? "trial" : undefined })} onClick={onClick} aria-label={label ?? "月額プランに申し込む"} aria-describedby={describedBy}
-    className={featured ? billingPrimary : monthlyActionClass + " bg-primary text-primary-foreground hover:bg-primary-hover"}>
+  const selection = startTrial ? { intent: "trial" as const } : intent ? { intent, examDate } : undefined;
+  return <SiteAnchor data-monthly-plan={startTrial || intent ? undefined : ""} data-paywall-action={limitSource ? "upgrade" : undefined} data-paywall-plan={plan}
+    data-keep-click-in-app={keepClickInApp ? "" : undefined} href={planStartHref(returnTo, limitSource, selection)} onClick={onClick} aria-label={label ?? "月額プランに申し込む"} aria-describedby={describedBy}
+    className={featured ? billingPrimary : monthlyActionClass + " bg-primary text-primary-foreground hover:bg-primary-hover" + (children ? " flex-col gap-0.5 leading-tight" : "")}>
     {label ?? "申し込む"}
+    {children}
     {featured && <ArrowRight aria-hidden="true" className="size-5" />}
   </SiteAnchor>;
 }

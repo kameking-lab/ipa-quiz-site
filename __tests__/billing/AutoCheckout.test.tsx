@@ -43,9 +43,10 @@ it("shows and measures the limit default once while the exam schedule is pending
   expect(loadingExam).toBeChecked();
   expect(loadingExam).toBeDisabled();
   expect(screen.getByRole("status")).toHaveTextContent("使う期間を読み込んでいます");
-  expect(capture).toHaveBeenCalledExactlyOnceWith("checkout_plan_viewed", {
+  expect(capture.mock.calls.filter(([name]) => name !== "checkout_handoff")).toEqual([["checkout_plan_viewed", {
     default_plan: "exam", platform: "web", paywall_version: "trial_first_v1", test_mode: false,
-  });
+  }]]);
+  expect(capture).toHaveBeenCalledWith("checkout_handoff", expect.objectContaining({ plan: "choose", result: "manual", reason: "plan_choice" }));
   expect(fetcher).not.toHaveBeenCalledWith("/api/billing/checkout", expect.anything());
   finishSchedule(Response.json({ sessions: [] }));
   const monthly = await screen.findByRole("radio", { name: "自動更新（いつでも解約できる）" });
@@ -59,7 +60,7 @@ it("shows and measures the limit default once while the exam schedule is pending
   await waitFor(() => expect(screen.getByRole("radio", { name: "期間で自動終了" })).toBeEnabled());
   fireEvent.click(screen.getByRole("radio", { name: "期間で自動終了" }));
   expect(screen.getByLabelText("受験日")).toBeVisible();
-  expect(capture).toHaveBeenCalledOnce();
+  expect(capture.mock.calls.filter(([name]) => name !== "checkout_handoff")).toHaveLength(1);
 });
 
 it("prefills the published date for a regular checkout without counting a limit impression", () => {

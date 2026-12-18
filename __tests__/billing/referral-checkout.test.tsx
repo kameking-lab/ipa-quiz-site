@@ -46,9 +46,11 @@ it.each([false, true])("counts a live paywall checkout only when a new session i
   fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
   await waitFor(() => expect(location.replace).toHaveBeenCalledOnce());
   const steps = track.mock.calls.map(([event]) => event);
-  expect(steps).toEqual((recovered ? ["checkout_click"] : ["checkout_click", "checkout"]).map(step => ({
-    name: "practice_paywall", step, paywall_version: "trial_first_v1",
-  })));
+  expect(steps).toEqual([
+    { name: "practice_paywall", step: "handoff", paywall_version: "trial_first_v1", plan: "choose", result: "manual", reason: "plan_choice" },
+    { name: "practice_paywall", step: "checkout_click", paywall_version: "trial_first_v1", plan: "trial" },
+    ...recovered ? [] : [{ name: "practice_paywall", step: "checkout", paywall_version: "trial_first_v1", plan: "trial", result: "manual" }],
+  ]);
 });
 
 it("records the default for a pre-rollout link without assigning an offer version", async () => {

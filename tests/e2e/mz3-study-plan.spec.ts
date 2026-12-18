@@ -188,7 +188,7 @@ test("the 10th answer is normal and only the next blocked question presents the 
   await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
   await expect(apply).toHaveAttribute("href", /returnTo=/);
   expect(grants).toEqual([catalog[0].id]);
-  const monthly = page.getByRole("link", { name: "月額プランで続きを解く", exact: true });
+  const monthly = page.getByRole("link", { name: /試験日まで使う$/ });
   const dimensions = await Promise.all([monthly, apply, stop].map(link => link.evaluate(el => {
     const { width, height } = el.getBoundingClientRect();
     return { width, height, fontSize: getComputedStyle(el).fontSize };

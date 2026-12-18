@@ -28,15 +28,17 @@ it("shows both exits immediately and adds the official date and terms without a 
   expect(screen.getByText("公式試験日 1月31日")).toBeVisible();
   expect(screen.queryByText("試験日で自動終了")).toBeNull();
   await act(async () => finishSignups(Response.json({ open: true })));
-  expect(screen.getByRole("link", { name: "1月31日の試験後に自動終了するプランを見る" })).toHaveAttribute("href",
-    "/billing/start?returnTo=%2Fquiz%3Fexam%3Dkaigo%26question%3Dq1&from=limit&paywall_version=trial_first_v1&intent=exam");
+  expect(screen.getByRole("link", { name: "1月31日の試験日まで使う" })).toHaveAttribute("href",
+    "/billing/start?returnTo=%2Fquiz%3Fexam%3Dkaigo%26question%3Dq1&from=limit&paywall_version=trial_first_v1&intent=exam&examDate=2099-01-31");
   expect(screen.getByText("試験日で自動終了")).toBeVisible();
   expect(screen.getByText(/解説.*AIに質問/)).toBeVisible();
-  expect(screen.getByRole("link", { name: "月額プランで続きを解く" })).toBe(plan);
+  // Once the guest status is known the generic plan link becomes the free trial, next to the exam-end plan.
+  const trial = screen.getByRole("link", { name: "7日間無料で始める（自動更新）" });
+  expect(plan).not.toBeInTheDocument();
   expect(capture.mock.calls.filter(([event]) => event === "practice_limit_viewed")).toHaveLength(1);
   expect(screen.getByText("何問でも解けて、広告なし。")).toBeVisible();
-  plan.addEventListener("click", event => event.preventDefault());
-  fireEvent.click(plan);
+  trial.addEventListener("click", event => event.preventDefault());
+  fireEvent.click(trial);
   expect(capture).toHaveBeenCalledWith("practice_upgrade_clicked", expect.objectContaining({
     exam_date_known_at_view: false, exam_date_known: true,
   }));
@@ -58,15 +60,17 @@ it("puts the plan first and the feedback bonus second, accepts multiple choices,
   expect(purchase.classList.contains("bg-primary")).toBe(true);
   expect(screen.getByRole("link", { name: "条件・特商法表示" })).toHaveAttribute("target", "_blank");
   // Offer, disclosure and policies share the original return-to-question flow.
-  expect(screen.getAllByRole("link").map(link => link.textContent)).toEqual(["月額プランで続きを解く", "7日間無料で始める（自動更新）", "明日また無料で10問", "試験後に自動終了するプランを見る", "条件・特商法表示", "利用規約", "プライバシーポリシー"]);
+  // Two plans side by side: without a known or near exam date, the free trial comes first.
+  expect(screen.getAllByRole("link").map(link => link.getAttribute("aria-label") ?? link.textContent)).toEqual(["7日間無料で始める（自動更新）", "試験日まで使う", "明日また無料で10問", "条件・特商法表示", "利用規約", "プライバシーポリシー"]);
   const exit = screen.getByRole("link", { name: "明日また無料で10問" });
   expect(exit).toHaveAttribute("href", "/");
-  expect(purchase.nextElementSibling).toBe(exit);
-  expect([purchase.tabIndex, exit.tabIndex]).toEqual([0, 0]);
-  const monthly = screen.getByRole("link", { name: "月額プランで続きを解く" });
-  expect(monthly.nextElementSibling).toBe(purchase);
+  const exam = screen.getByRole("link", { name: "試験日まで使う" });
+  expect(purchase.nextElementSibling).toBe(exam);
+  expect(exam.nextElementSibling).toBe(exit);
+  expect([purchase.tabIndex, exam.tabIndex, exit.tabIndex]).toEqual([0, 0, 0]);
+  expect(exam).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/quiz?mode=year&question=q1") + "&from=limit&paywall_version=trial_first_v1&intent=exam");
   expect(exit.parentElement).toHaveClass("grid", "auto-rows-fr");
-  for (const action of [monthly, purchase, exit]) {
+  for (const action of [exam, purchase, exit]) {
     expect(action).toHaveClass("w-full", "min-h-12", "text-base", "font-semibold");
     expect(action).not.toHaveClass("text-sm");
   }
