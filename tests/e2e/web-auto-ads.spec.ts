@@ -101,7 +101,7 @@ test("the question page uses auto ads and shows three related questions above th
   for (const link of await inlineLinks.all()) await expect(link).toBeVisible();
 
   const related = page.locator("main details").filter({
-    has: page.locator("summary", { hasText: /^関連資料（似た問題・分野・学習ガイド）$/ }),
+    has: page.locator("summary", { hasText: /^同じ分野の問題$/ }),
   });
   const link = related.locator('a[href^="/q/"]').first();
   await expect(related).toHaveJSProperty("open", false);

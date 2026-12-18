@@ -179,6 +179,8 @@ test("the 10th answer is normal and only the next blocked question presents the 
   await page.route("**/api/auth/session", route => route.fulfill({ json: null }));
   await enableGate(page);
   const grants = await mockQuiz(page, 9);
+  // Billing is dormant locally, so the exam plan would be withheld; show both offers.
+  await page.route("**/api/billing/exam-signups", route => route.fulfill({ json: { open: true } }));
   await page.goto("/quiz/today?plan=mz3");
   await page.getByRole("radio", { name: /正しい選択肢/ }).click();
   await expect(page.getByText("今日の無料10問はここまで")).toHaveCount(0);
@@ -188,7 +190,7 @@ test("the 10th answer is normal and only the next blocked question presents the 
   await expect(page.getByRole("heading", { name: "今日の無料10問はここまで" })).toBeVisible();
   await expect(apply).toHaveAttribute("href", /returnTo=/);
   expect(grants).toEqual([catalog[0].id]);
-  const monthly = page.getByRole("link", { name: "月額プランで続きを解く", exact: true });
+  const monthly = page.getByRole("link", { name: /試験日まで使う$/ });
   const dimensions = await Promise.all([monthly, apply, stop].map(link => link.evaluate(el => {
     const { width, height } = el.getBoundingClientRect();
     return { width, height, fontSize: getComputedStyle(el).fontSize };

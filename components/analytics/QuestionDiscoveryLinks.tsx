@@ -28,13 +28,13 @@ export function RelatedQuestionResources({ children }: { children: ReactNode }) 
   const variant = "related_resources_collapsed";
 
   return (
-    <details className="my-6 border-y border-hairline print:hidden" onToggle={event => {
+    <details className="mt-4 mb-6 border-y border-hairline print:hidden" onToggle={event => {
       if (event.target === event.currentTarget && event.currentTarget.open) {
         posthogCapture("question_discovery_resources_opened", { variant });
       }
     }}>
-      <summary className="study-focus min-h-11 cursor-pointer py-3 font-semibold">関連資料（似た問題・分野・学習ガイド）</summary>
-      <QuestionDiscoveryLinks variant={variant} className="space-y-5 pb-4 text-sm">{children}</QuestionDiscoveryLinks>
+      <summary className="study-focus min-h-11 cursor-pointer py-3 font-semibold">同じ分野の問題</summary>
+      <QuestionDiscoveryLinks variant={variant} className="space-y-4 pb-4 text-sm">{children}</QuestionDiscoveryLinks>
     </details>
   );
 }

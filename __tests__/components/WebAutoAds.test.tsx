@@ -320,7 +320,8 @@ describe("WebAutoAds", () => {
 
     await advance(1);
     expect(request).toHaveBeenCalledTimes(2);
-    expect(root).toHaveAttribute(WEB_ADS_PAUSED);
+    // A routine recheck of a confirmed free visit does not hide the ads already shown.
+    expect(root).not.toHaveAttribute(WEB_ADS_PAUSED);
     expect(reload).toHaveBeenCalledTimes(1);
     await advance(120_000);
     expect(request).toHaveBeenCalledTimes(2);
@@ -348,8 +349,9 @@ describe("WebAutoAds", () => {
     focus();
     expect(request).toHaveBeenCalledTimes(2);
     expect(request.mock.calls[1][1]?.signal?.aborted).toBe(false);
-    expect(root).toHaveAttribute(WEB_ADS_PAUSED);
-    expect(root).not.toHaveAttribute(WEB_ADS_READY);
+    // Returning to the tab keeps the free visit's ads visible while the check runs.
+    expect(root).not.toHaveAttribute(WEB_ADS_PAUSED);
+    expect(root).toHaveAttribute(WEB_ADS_READY);
 
     await act(async () => { confirmPurchase(Response.json({ entitled: true })); });
     expect(reload).toHaveBeenCalledOnce();

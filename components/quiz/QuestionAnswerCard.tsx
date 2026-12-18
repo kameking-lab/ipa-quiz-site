@@ -300,7 +300,7 @@ function ScoredQuestionAnswerCard({
     : formatAcceptedAnswers(answerKey);
 
   return (
-    <div data-study-presence-exam={exam} data-question-answered={answered || undefined} data-question-revealed={revealed || undefined} className="space-y-3">
+    <div data-question-card="" data-study-presence-exam={exam} data-question-answered={answered || undefined} data-question-revealed={revealed || undefined} className="space-y-3">
       {question?.acceptedAnswerCombinations && !revealed && (
         <Button className="min-h-12" disabled={picked.length < 1 || picked.length > requiredSelections}
           onClick={() => recordOutcome(formatSelection(picked), isCompleteSelectionCorrect(answerKey, picked, requiredSelections, question.acceptedAnswerCombinations), { kind: "multiple-choice", selected: [...picked] })}>

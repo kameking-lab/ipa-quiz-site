@@ -7,7 +7,7 @@ import { getSitemapQuestions, SITEMAP_CHUNK_SIZE } from "./sitemap-pagination";
 import { isPrioritySitemapEntry } from "./sitemap-priority";
 
 type Entry = { path: string; date?: string; added?: string };
-type Chunk = { id: string; exam: string; entries: Entry[]; latest: string };
+type Chunk = { id: string; exam: string; entries: Entry[]; latest: string; modified?: string };
 type SearchSignals = Record<string, { notIndexed?: number; impressions?: number }>;
 
 // Families identified in the December indexing review. Use the observed cohort
@@ -102,15 +102,28 @@ export function questionSitemapChunks(): Chunk[] {
   if (data.chunks) return data.chunks;
   const chunks: Chunk[] = [];
   for (const [id, file] of data.files) {
-    // 旧 URL は過去の送信分の再取得専用で、現行 index には試験別のみを載せる。
+    // 旧形式は legacyQuestionSitemapIds() で別に載せる。
     if (!file.exam) continue;
     const entries = file.entries();
-    chunks.push({ id, exam: file.exam, entries, latest: entries[0].added ?? "" });
+    // 親 index の lastmod 用。掲載 URL の最新の更新日（追加日を含む）。
+    const modified = entries.reduce<string | undefined>((max, e) => {
+      for (const day of [e.date, e.added]) if (day && (!max || day > max)) max = day;
+      return max;
+    }, undefined);
+    chunks.push({ id, exam: file.exam, entries, latest: entries[0].added ?? "", modified });
   }
   // Optional private, build-time Search Console aggregates; never put metrics in XML.
   const signals: SearchSignals = JSON.parse(process.env.SEO_SITEMAP_SIGNALS || "{}");
   data.chunks = orderQuestionChunks(chunks, signals);
   return data.chunks;
+}
+
+// 12/3 以前に送信済みの旧形式（0.xml〜）。Google の再取得のため親 index にも載せる。
+// サイトマップのファイル名は今後変えない（旧・試験別とも）。
+export function legacyQuestionSitemapIds(): string[] {
+  if (strictContentGateEnabled()) return [];
+  return Array.from(questionSitemapEntries().files, ([id, file]) => (file.exam ? null : id))
+    .filter((id): id is string => id !== null);
 }
 
 export function questionSitemapFiles(): ReadonlyMap<string, SitemapFile> {

@@ -22,7 +22,18 @@ export const PAYWALL_ACTIONS = [
   "membership", "account_signin", "access_recheck", "feedback_submit", "feedback_recheck", "feedback_resume",
 ] as const;
 
-export type PaywallStep = typeof PAYWALL_ACTIONS[number] | "view" | "checkout" | "checkout_click" | "signin";
+export type PaywallStep = typeof PAYWALL_ACTIONS[number] | "view" | "checkout" | "checkout_click" | "signin" | "handoff";
+
+/** Plans offered on the limit screen and chosen on /billing/start. */
+export type PaywallPlan = "exam" | "trial" | "monthly" | "choose";
+
+/** Extra web eventData for practice_paywall: the plan and, on /billing/start, whether checkout opened by itself. */
+export interface PaywallData {
+  plan?: PaywallPlan;
+  result?: "opening" | "manual";
+  reason?: string;
+  locks?: boolean;
+}
 
 export function nativePaywallEvent(action: PaywallStep) {
   return `native_paywall_${action}_${PRACTICE_PAYWALL_VERSION}` as const;

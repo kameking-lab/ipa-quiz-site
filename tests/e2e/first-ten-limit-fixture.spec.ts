@@ -6,6 +6,8 @@ test.setTimeout(90_000);
 test("quota UI fixture: ten uninterrupted answers, then the plan offer and free exit", async ({ page }, testInfo) => {
   await page.route("https://**", route => route.abort());
   await page.route("**/api/auth/session", route => route.fulfill({ json: null }));
+  // Billing is dormant locally, so the exam plan would be withheld; this UI fixture shows both offers.
+  await page.route("**/api/billing/exam-signups", route => route.fulfill({ json: { open: true } }));
   // Local billing is deliberately dormant. Enable only the serialized client
   // prop in this response and stub grants below; no account, DB, quota policy,
   // deployment setting or product source is changed by this UI fixture.
@@ -44,6 +46,7 @@ test("quota UI fixture: ten uninterrupted answers, then the plan offer and free 
   await expect(plan).toHaveAttribute("href", /returnTo=/);
   await expect(page.getByText(/何問でも.*広告なし。/)).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.locator('section[aria-labelledby="practice-limit-title"] [data-monthly-plan]')).toHaveCount(1);
+  await expect(page.locator('section[aria-labelledby="practice-limit-title"] [data-paywall-plan]')).toHaveCount(2);
+  await expect(page.getByRole("link", { name: /試験日まで使う$/ })).toHaveAttribute("href", /intent=exam/);
   await testInfo.attach("quota-wall-mobile", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
 });

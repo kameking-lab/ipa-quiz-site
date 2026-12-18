@@ -32,7 +32,7 @@ for (const fromLimit of [true, false]) {
     if (fromLimit) {
       await page.goto("/mock-exam?exam=ip&count=10");
       await page.getByRole("button", { name: "模試を開始する" }).click();
-      await page.getByRole("link", { name: /試験後に自動終了するプランを見る/ }).click();
+      await page.getByRole("link", { name: /試験日まで使う$/ }).click();
     } else {
       await page.goto("/billing/start");
     }

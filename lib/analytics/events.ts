@@ -11,7 +11,7 @@
 
 import { inject, track } from "@vercel/analytics";
 import { nativeClient } from "@/mobile/shared/contracts";
-import type { PaywallStep } from "@/lib/billing/paywall";
+import type { PaywallData, PaywallStep } from "@/lib/billing/paywall";
 import type { StudyReviewReason } from "@/lib/sharing/milestones";
 
 export type AnalyticsEvent =
@@ -39,7 +39,7 @@ export type AnalyticsEvent =
       placement: "recommended_books_page" | "quiz_inline_hint";
     }
   // ----- CVR funnel -----
-  | { name: "practice_paywall"; step: PaywallStep; paywall_version: string }
+  | ({ name: "practice_paywall"; step: PaywallStep; paywall_version: string } & PaywallData)
   | { name: "signin_started"; provider: "google" | "github" | "apple" | "email"; source?: string; paywall_version?: string }
   | { name: "signin_completed"; provider: string; firstTime?: boolean }
   | {

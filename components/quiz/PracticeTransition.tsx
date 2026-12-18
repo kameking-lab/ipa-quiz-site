@@ -6,9 +6,8 @@ import { QrCode } from "lucide-react";
 import { billingCard, billingSurface, billingTitle } from "@/components/billing/billingStyles";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { QuestionSkeleton } from "./QuestionSkeleton";
-import { planStartHref, saveQuizReturn } from "@/lib/billing/quiz-return";
+import { saveQuizReturn } from "@/lib/billing/quiz-return";
 import { createTrialCheckoutHref } from "@/lib/billing/trial-checkout-client";
-import { SiteAnchor } from "@/components/navigation/SiteLink";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { sendFunnelEvent } from "@/lib/billing/funnel-client";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
@@ -22,16 +21,19 @@ import { findQualificationHub } from "@/lib/exam-qualification-hubs";
 import { useJapanDate } from "@/hooks/useJapanDate";
 import { jstDateString } from "@/lib/streak/core";
 import { latestAnswers } from "@/lib/study-plan/pace";
-import { examDateLabel, firstCheckoutExamDate, publishedExamSessions } from "@/lib/billing/exam-end";
+import { examDateLabel, examEndTimestamp, firstCheckoutExamDate, fullMonthExamFixedDates, publishedExamSessions } from "@/lib/billing/exam-end";
 import { fetchExamSessions, readCheckoutExamPlan } from "@/lib/billing/exam-end-client";
 import dynamic from "next/dynamic";
 import { trackPaywall } from "@/lib/analytics/paywall-client";
-import { LIMIT_DEFAULT_PLAN, PAYWALL_ACTIONS, PRACTICE_PAYWALL_VERSION } from "@/lib/billing/paywall";
+import { LIMIT_DEFAULT_PLAN, PAYWALL_ACTIONS, PRACTICE_PAYWALL_VERSION, type PaywallPlan } from "@/lib/billing/paywall";
 import { paywallDevice, paywallQrHref } from "@/lib/billing/paywall-handoff";
 import { APP_STORE } from "@/lib/app-store";
 import { hasRegionalSchedule, paywallCountdown } from "@/lib/billing/paywall-countdown";
+import { dateCountdown } from "@/lib/study-plan/countdown";
 import type { ExamScheduleSession } from "@/lib/study-plan/schedule";
 import { FreePracticeReminder } from "./FreePracticeReminder";
+const EXAM_FIRST_DAYS = 120;
+const PAYWALL_PLANS = ["exam", "trial", "monthly", "choose"] as const satisfies readonly PaywallPlan[];
 const PaywallQr = dynamic(() => import("@/components/billing/PaywallQr").then(m => m.PaywallQr), { ssr: false });
 const FeedbackUnlock = dynamic(() => import("./FeedbackUnlock").then(m => m.FeedbackUnlock), { ssr: false });
 
@@ -143,6 +145,19 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
   const currentDay = useJapanDate();
   const countdown = paywallCountdown(exam, currentDay ?? today, planDate, sessions);
   const device = typeof navigator === "undefined" ? null : paywallDevice(navigator, native);
+  // Two plans side by side. A known exam date, or an exam within EXAM_FIRST_DAYS, puts the exam-end plan first.
+  const offerExam = !native && examSignupsOpen !== false;
+  const examDays = dateCountdown(checkoutDate, currentDay ?? today)?.days;
+  const examFirst = !!checkoutPlanDate || (examDays !== undefined && examDays <= EXAM_FIRST_DAYS) || !!countdown;
+  const plans: PaywallPlan[] = native ? ["choose"]
+    : [...(offerExam ? ["exam" as const] : []), startTrial ? "trial" as const : "choose" as const]
+      .sort((a, b) => examFirst ? 0 : (a === "exam" ? 1 : 0) - (b === "exam" ? 1 : 0));
+  const firstPlan = plans[0];
+  // The exam-end plan always states what is paid and how it ends: once if the exam
+  // ends within the first paid month, otherwise every month until the exam.
+  const examEnd = examFullMonth && checkoutDate ? examEndTimestamp(checkoutDate, now, true) : null;
+  const singleCharge = examEnd !== null && fullMonthExamFixedDates(now.getTime() / 1000, examEnd, PLAN_OFFER.priceYen)?.renewal === null;
+  const examTerms = `${singleCharge ? "" : "月"}${PLAN_OFFER.priceYen.toLocaleString("ja-JP")}円・試験後に自動終了`;
   useEffect(() => {
     if (native) return;
     const controller = new AbortController();
@@ -184,22 +199,23 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
   }, [cohort, checkoutPlanDate, exam, free, native]);
 
   function trackAction(event: MouseEvent<HTMLElement>) {
-    const label = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-paywall-action]")?.dataset.paywallAction : null;
-    const action = PAYWALL_ACTIONS.find(name => name === label);
+    const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-paywall-action]") : null;
+    const action = PAYWALL_ACTIONS.find(name => name === target?.dataset.paywallAction);
     if (!action) return;
-    trackPaywall(action, native, exam);
+    const plan = PAYWALL_PLANS.find(name => name === target?.dataset.paywallPlan);
+    trackPaywall(action, native, exam, plan ? { plan } : {});
   }
-  const start = () => {
+  const start = (plan: PaywallPlan) => {
     if (!native) sendConversion("plan_clicked");
     sendFunnelEvent("paywall_plan_click", cohort);
     posthogCapture("practice_upgrade_clicked", {
       source: "daily_limit", platform: native ? "ios" : "web", exam_date_known_at_view: !!checkoutPlanDate, exam_date_known: !!checkoutDate, paywall_version: PRACTICE_PAYWALL_VERSION,
-      ...(!native ? { default_plan: LIMIT_DEFAULT_PLAN } : {}),
+      ...(!native ? { default_plan: LIMIT_DEFAULT_PLAN, plan, first_plan: firstPlan } : {}),
     });
     try { saveQuizReturn(window.sessionStorage, resumeHref); } catch { /* The link itself carries the return path. */ }
   };
   function startMonthly(event: MouseEvent<HTMLAnchorElement>) {
-    start();
+    start("trial");
     if (!startTrial || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const fallback = event.currentTarget.href;
@@ -228,22 +244,29 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
         <div id="daily-limit-summary" className="space-y-1">
           <MonthlyPrice compact />
           <p className="text-lg font-bold">何問でも解けて、広告なし。</p>
-          <p className="text-base leading-relaxed text-pretty text-muted-foreground">解説を読んで、わからない選択肢はAIに質問できます。</p>
-          {!native && <MonthlyTrialSummary trial={trial} />}
+          <p className="text-base leading-relaxed text-pretty text-muted-foreground max-sm:hidden">解説を読んで、わからない選択肢はAIに質問できます。</p>
+          {/* The trial button states its own terms; keep the summary only where no button does. */}
+          {!native && !plans.includes("trial") && <MonthlyTrialSummary trial={trial} />}
           {!native && device === "desktop" && <p>このPCで申し込めます。</p>}
         </div>
         <DailyLimitActions free={free}>
-          <MonthlyPlanLink returnTo={resumeHref} onClick={start} label="月額プランで続きを解く" limitSource={PRACTICE_PAYWALL_VERSION} keepClickInApp />
-          {startTrial && <MonthlyPlanLink returnTo={resumeHref} onClick={startMonthly}
-            label={`${PLAN_OFFER.trialDays}日間無料で始める（自動更新）`} startTrial
-            describedBy="daily-limit-summary monthly-terms" limitSource={PRACTICE_PAYWALL_VERSION} keepClickInApp />}
+          {plans.map((plan, index) => plan === "exam"
+            ? <MonthlyPlanLink key={plan} returnTo={resumeHref} onClick={() => start("exam")} intent="exam" examDate={checkoutDate} plan="exam" outline={index > 0}
+              label={checkoutDate ? `${examDateLabel(checkoutDate)}の試験日まで使う` : "試験日まで使う"} describedBy="daily-limit-summary monthly-terms"
+              limitSource={PRACTICE_PAYWALL_VERSION} keepClickInApp>
+              <span className="text-[13px] font-medium opacity-90">{examTerms}</span>
+            </MonthlyPlanLink>
+            : plan === "trial"
+              ? <MonthlyPlanLink key={plan} returnTo={resumeHref} onClick={startMonthly} plan="trial" outline={index > 0}
+                label={`${PLAN_OFFER.trialDays}日間無料で始める（自動更新）`} startTrial
+                describedBy="daily-limit-summary monthly-terms" limitSource={PRACTICE_PAYWALL_VERSION} keepClickInApp>
+                <span className="text-[13px] font-medium opacity-90">その後は毎月{PLAN_OFFER.priceYen.toLocaleString("ja-JP")}円・いつでも解約可</span>
+              </MonthlyPlanLink>
+              : <MonthlyPlanLink key={plan} returnTo={resumeHref} onClick={() => start("choose")} plan="choose" outline={index > 0}
+                label="月額プランで続きを解く" limitSource={PRACTICE_PAYWALL_VERSION} keepClickInApp />)}
         </DailyLimitActions>
       </div>
     </div>
-    {!native && examSignupsOpen === true && <SiteAnchor href={planStartHref(resumeHref, PRACTICE_PAYWALL_VERSION, { intent: "exam" })}
-      data-paywall-action="upgrade" onClick={start} className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">
-      {checkoutDate ? `${examDateLabel(checkoutDate)}の試験後に自動終了するプランを見る` : "試験後に自動終了するプランを見る"}
-    </SiteAnchor>}
     <DailyLimitConditions showTrial={trial === "available"} native={native} examFullMonth={examFullMonth}
       signupsOpen={examSignupsOpen} examDate={exam ? date : null} quotedAt={now} />
     {device === "desktop" && <div className="rounded-xl border border-border px-4">

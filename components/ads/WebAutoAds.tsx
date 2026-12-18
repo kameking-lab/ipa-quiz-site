@@ -92,22 +92,25 @@ export function WebAutoAds() {
       pendingCheck = undefined;
     }
 
-    function scheduleMembership(attempt: number, delay: number) {
+    function scheduleMembership(attempt: number, delay: number, keepVisible = false) {
       const timer = window.setTimeout(() => {
         pendingCheck = undefined;
-        checkMembership(attempt);
+        checkMembership(attempt, keepVisible);
       }, delay);
       pendingCheck = { timer, attempt };
     }
 
-    function checkMembership(attempt: number) {
+    // A routine recheck (load, tab return, focus) keeps ads that a confirmed free
+    // visit already shows: hiding them on every return cut viewability. A purchase
+    // notice, session change or unknown result still hides them first.
+    function checkMembership(attempt: number, keepVisible = false) {
       if (!eligible() || document.readyState !== "complete") return;
       cancelLoad?.();
       cancelMembership();
-      pauseAds();
+      if (!keepVisible || access !== "free") pauseAds();
       const wait = retryAfterAt.current - Date.now();
       if (wait > 0) {
-        scheduleMembership(attempt, wait);
+        scheduleMembership(attempt, wait, keepVisible);
         return;
       }
       const controller = new AbortController();
@@ -163,14 +166,14 @@ export function WebAutoAds() {
 
     const recheck = () => {
       if (request || !eligible()) return;
-      checkMembership(pendingCheck?.attempt ?? 0);
+      checkMembership(pendingCheck?.attempt ?? 0, true);
     };
     const recheckOnFocusOrOnline = () => {
       if (request || pendingCheck || !eligible()) return;
       const freeCheckWait = lastFreeCheckAt + FREE_RECHECK_INTERVAL_MS - Date.now();
       if (access === "free" && freeCheckWait > 0) {
         // A purchase elsewhere may not send a notification to this tab.
-        scheduleMembership(0, freeCheckWait);
+        scheduleMembership(0, freeCheckWait, true);
         return;
       }
       recheck();

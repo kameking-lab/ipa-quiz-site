@@ -1,3 +1,4 @@
+import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { billingHref, readTrialAttempt, safeQuizReturn } from "@/lib/billing/quiz-return";
 import { PRACTICE_PAYWALL_VERSION, readLimitSource } from "@/lib/billing/paywall";
 import { MonthlyTrialDetails, MonthlyTrialSummary } from "@/components/billing/MonthlyOffer";
@@ -79,17 +80,25 @@ export default async function SignInPage({
 
       <div className="relative w-full max-w-md">
         {/* Hero */}
-        <div className={fromLimit ? "mb-5 text-center" : "mb-8 text-center"}>
+        <div className={fromLimit ? "mb-3 text-center" : "mb-8 text-center"}>
           {forPurchase && <><PurchaseSignInBeacon /><span data-purchase-focus hidden /></>}
           <h1 className="text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {switchAccount ? "もう一度ログイン" : fromLimit ? "ログインして続ける" : forPurchase ? "ログインして決済へ" : reauthenticate ? "もう一度ログイン" : "過去問AIにログイン"}
           </h1>
-          {fromLimit && <div className="mt-2 space-y-1 text-sm text-muted-foreground">
-            {intent === "exam" ? <p>ログイン後に、試験日までのプランの料金と終了日を確認できます。</p>
-              : <><MonthlyTrialSummary /><MonthlyTrialDetails /></>}
-            {startsTrial && <p>ログイン後に決済画面へ進みます。</p>}
-            <p>ログインだけでは請求されません。</p>
-            <Link href="/billing/terms" className="inline-block py-1 underline underline-offset-4">条件・特商法表示</Link>
+          {/* One line of terms keeps the sign-in buttons in the first screen on a phone. */}
+          {fromLimit && <div className="mt-1.5 space-y-0.5 text-[13px] leading-snug text-muted-foreground">
+            {intent === "exam" ? <p>試験日までのプラン・月額{PLAN_OFFER.priceYen.toLocaleString("ja-JP")}円（税込）。料金と終了日はログイン後に確認できます。</p>
+              : <MonthlyTrialSummary />}
+            <details className="group">
+              <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1 underline underline-offset-4 [&::-webkit-details-marker]:hidden">
+                ログインだけでは請求されません・条件の詳細
+              </summary>
+              <div className="space-y-1 pb-1 text-left">
+                {intent !== "exam" && <MonthlyTrialDetails />}
+                {startsTrial && <p>ログイン後に決済画面へ進みます。</p>}
+                <Link href="/billing/terms" className="inline-block py-1 underline underline-offset-4">条件・特商法表示</Link>
+              </div>
+            </details>
           </div>}
         </div>
 

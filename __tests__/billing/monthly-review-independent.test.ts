@@ -5,6 +5,8 @@ import { monthlyTerms } from "@/lib/billing/subscription/service";
 import { AutoCheckout } from "@/app/billing/start/AutoCheckout";
 import { monthlyStripeFixture } from "@/__tests__/billing/monthly-stripe-fixture";
 afterEach(() => { cleanup(); vi.useRealTimers(); });
+// The submit button reads "決済へ進む", or "N日間無料で始める（カード登録へ）" for a trial.
+const CHECKOUT_BUTTON = /^(決済へ進む|\d+日間無料で始める（カード登録へ）)$/;
 it("keeps the review open after the 780-yen refund until the 200-yen invoice credit is restored", async () => {
   const cutoff = sec("2027-02-28T00:00Z");
   const end = sec("2027-03-31T00:00Z");
@@ -58,7 +60,7 @@ it("the monthly offer uses the end of the trial even if the subscription starts 
   fireEvent.click(screen.getByRole("radio",{name:"自動更新（いつでも解約できる）"}));
   expect(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" })).toHaveAccessibleDescription(/無料が終わる日に\s*980円/);
   const notice = "次回請求日 2月7日（1月31日申込の場合）。次回請求日 2月8日（2月1日申込の場合）。";
-  expect(screen.getByRole("button", { name: "決済へ進む" })).toHaveAccessibleDescription(expect.stringContaining(notice));
+  expect(screen.getByRole("button", { name: CHECKOUT_BUTTON })).toHaveAccessibleDescription(expect.stringContaining(notice));
   const f = await monthlyStripeFixture({ trialDays: 7, startedAt: quotedAt });
   const sessions = () => vi.mocked(f.fetcher).mock.calls
     .filter(([url, opt]) => String(url).endsWith("/checkout/sessions") && opt?.method === "POST")
@@ -71,8 +73,8 @@ it("the monthly offer uses the end of the trial even if the subscription starts 
   f.setClock(new Date(startedAt));
   vi.setSystemTime(new Date(startedAt));
   fireEvent(window, new Event("pageshow"));
-  expect(screen.getByRole("button", { name: "決済へ進む" })).toHaveAccessibleDescription(/次回請求日 2月8日（2月1日申込の場合）。次回請求日 2月9日（2月2日申込の場合）。/);
-  expect(screen.getByRole("button", { name: "決済へ進む" })).not.toHaveAccessibleDescription(/2月7日/);
+  expect(screen.getByRole("button", { name: CHECKOUT_BUTTON })).toHaveAccessibleDescription(/次回請求日 2月8日（2月1日申込の場合）。次回請求日 2月9日（2月2日申込の場合）。/);
+  expect(screen.getByRole("button", { name: CHECKOUT_BUTTON })).not.toHaveAccessibleDescription(/2月7日/);
   expect(await resume()).toMatchObject({ orderId: f.result.orderId, url: f.result.url });
   expect(f.store.accounts.get("stripe-test:alice")!.signups[f.result.orderId].state).toBe("pending");
   expect(sessions()).toHaveLength(1);
