@@ -13,6 +13,18 @@ ins.adsbygoogle[data-ad-status="unfilled"],
   display: none !important;
 }
 
+/* 画面の下に貼りつく広告（アンカー）の高さぶん本文の下に余白を足し、
+   自前の下部バーを広告の上へ上げる。高さは lib/ads/anchor-space.ts が測る。 */
+html {
+  scroll-padding-bottom: var(--ad-anchor-bottom, 0px);
+}
+body {
+  padding-bottom: var(--ad-anchor-bottom, 0px);
+}
+.mobile-bottom-nav {
+  bottom: var(--ad-anchor-bottom, 0px);
+}
+
 @font-face {
   font-family: "Noto Serif JP Display";
   src: url("/fonts/noto-serif-jp-display.woff2") format("woff2");

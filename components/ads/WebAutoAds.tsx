@@ -9,8 +9,9 @@ import {
   discardWebAds, isProductionAdBrowser, isWebAdPath, readWebAdRetryAfterAt, rememberWebAdRetryAfterAt,
   webAdAccess, WEB_ADS_ERROR_PAGE_ID,
   WEB_ADS_MEMBERSHIP_CHANNEL, WEB_ADS_PAUSED, WEB_ADS_READY, WEB_ADS_RELOADING,
-  WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_LOADED, WEB_ADS_SCRIPT_URL,
+  WEB_ADS_OVERLAYS, WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_LOADED, WEB_ADS_SCRIPT_URL,
 } from "@/lib/ads/web-ads";
+import { watchBottomAnchor } from "@/lib/ads/anchor-space";
 
 const MEMBERSHIP_RETRY_DELAYS_MS = [1_000, 2_000];
 const FREE_RECHECK_INTERVAL_MS = 60_000;
@@ -154,6 +155,7 @@ export function WebAutoAds() {
           script.async = true;
           script.crossOrigin = "anonymous";
           script.setAttribute("fetchpriority", "low");
+          script.setAttribute("data-overlays", WEB_ADS_OVERLAYS);
           script.addEventListener("load", () => {
             script.setAttribute(WEB_ADS_SCRIPT_LOADED, "");
             markAdsReady(script);
@@ -240,6 +242,12 @@ export function WebAutoAds() {
   }, [excluded]);
 
   useEffect(() => { recheckOnNavigation.current?.(); }, [pathname]);
+
+  // Reserve room for the bottom anchor ad so it never covers content or our bottom bars.
+  useEffect(() => {
+    if (!isProductionAdBrowser() || nativeClient()) return;
+    return watchBottomAnchor();
+  }, []);
 
   return null;
 }

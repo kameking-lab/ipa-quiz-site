@@ -4,7 +4,7 @@ import Script from "next/script";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { nativeClient } from "@/mobile/shared/contracts";
 import { getNativeAdsServerState, getNativeAdsState, startNativeAds, subscribeNativeAds } from "@/lib/ads/native-consent";
-import { isProductionAdBrowser, WEB_ADSENSE_CLIENT } from "@/lib/ads/web-ads";
+import { isProductionAdBrowser, WEB_ADS_OVERLAYS, WEB_ADSENSE_CLIENT } from "@/lib/ads/web-ads";
 import { onBrowserIdle } from "@/lib/performance/browser-idle";
 
 declare global {
@@ -104,6 +104,7 @@ function NativeContentEndAd({ client, slot }: { client: string; slot: string }) 
         src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
         strategy="lazyOnload"
         crossOrigin="anonymous"
+        data-overlays={WEB_ADS_OVERLAYS}
         onReady={handleScriptReady}
         onError={() => setStatus("unfilled")}
       />}
