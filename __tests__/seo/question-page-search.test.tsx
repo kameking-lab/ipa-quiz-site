@@ -28,7 +28,7 @@ function props(q: Question) {
 
 function relatedMaterials(doc: Document) {
   return [...doc.querySelectorAll("details")].find(
-    details => details.querySelector("summary")?.textContent === "関連資料（似た問題・分野・学習ガイド）",
+    details => details.querySelector("summary")?.textContent === "同じ分野の問題",
   );
 }
 

@@ -85,7 +85,7 @@ for (const [length, path] of [
     await page.route("**/api/billing/exam-signups", route => route.fulfill({ json: { open: false } }));
     const checking = page.waitForRequest("**/api/billing/question");
     await page.goto(path);
-    const related = page.locator("main summary").filter({ hasText: /^関連資料（似た問題・分野・学習ガイド）$/ });
+    const related = page.locator("main summary").filter({ hasText: /^同じ分野の問題$/ });
     const next = page.getByRole("navigation", { name: "問題ナビ" }).getByRole("link", { name: "次の問題へ" });
     const position = () => related.evaluate(el => ({ y: el.getBoundingClientRect().y, scrollY: window.scrollY }));
     try {
@@ -181,7 +181,7 @@ test("dental and land-surveyor pages distinguish originals and independent expla
   await page.goto("/q/shika-ishi/2026-annual/mondai-a/q5");
   expect(await page.locator('main img[src*="shika-ishi"]').count()).toBeGreaterThan(0);
   await expect(page.locator('footer a[href="/license"]', { hasText: "著作権・出典" })).toBeVisible();
-  const related = page.locator("main details").filter({ has: page.locator("summary", { hasText: /^関連資料（似た問題・分野・学習ガイド）$/ }) });
+  const related = page.locator("main details").filter({ has: page.locator("summary", { hasText: /^同じ分野の問題$/ }) });
   await expect(related).not.toContainText("歯科医師・第119回");
 });
 

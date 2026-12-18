@@ -6,6 +6,13 @@ html:is([data-web-ads-paused], [data-web-ads-reloading], :has(#web-ads-excluded-
   visibility: hidden !important;
 }
 
+/* 配信のなかった広告枠は高さを残さない（Google 推奨の非表示方法）。
+   自動広告の外枠ごと畳み、問題ページ下部などに空白が残らないようにする。 */
+ins.adsbygoogle[data-ad-status="unfilled"],
+.google-auto-placed:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none !important;
+}
+
 @font-face {
   font-family: "Noto Serif JP Display";
   src: url("/fonts/noto-serif-jp-display.woff2") format("woff2");

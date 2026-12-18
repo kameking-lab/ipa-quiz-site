@@ -4,7 +4,7 @@ import QuestionPage from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
 import ExamYearSeasonPage from "@/app/[exam]/[yearSeason]/page";
 
 // 検索結果や保存済みリンクからの #explanation を引き続き受け付ける。
-it("sticky header の下に解説アンカーを表示し、次問、原典、関連資料の順に案内する", async () => {
+it("sticky header の下に解説アンカーを表示し、次問、原典、同じ分野の問題の順に案内する", async () => {
   const page = await QuestionPage({ params: Promise.resolve({ exam: "ap", yearSeason: "2025-autumn", section: "am", qnum: "q12" }) });
   const html = new DOMParser().parseFromString(renderToStaticMarkup(page), "text/html");
   const explanation = html.querySelector<HTMLElement>("#explanation")!;
@@ -22,7 +22,7 @@ it("sticky header の下に解説アンカーを表示し、次問、原典、�
   expect(sourceDetails.querySelector('a[href*=".pdf"]')?.textContent).toContain("公式正答PDF");
   expect(next.compareDocumentPosition(source) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(next.getAttribute("href")).toBe("/q/ap/2025-autumn/am/q13");
-  const related = [...html.querySelectorAll("details")].find((element) => element.querySelector("summary")?.textContent === "関連資料（似た問題・分野・学習ガイド）")!;
+  const related = [...html.querySelectorAll("details")].find((element) => element.querySelector("summary")?.textContent === "同じ分野の問題")!;
   expect(source.compareDocumentPosition(related) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(related.open).toBe(false);
   expect(related.querySelector('a[href^="/q/"]')).not.toBeNull();

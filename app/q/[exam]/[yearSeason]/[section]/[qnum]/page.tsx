@@ -157,6 +157,26 @@ function findFallbackQuestion(p: QuestionRouteParams, examPool: Question[]): Que
   );
 }
 
+// 年度と問番号（例: 令和6年度 問26）。関連問題の一覧で先頭に出す。
+function shortQuestionLabel(question: Question) {
+  const edition = questionSourceEdition(question).split("（", 1)[0];
+  const printedNumber = questionNumberForLearner(question);
+  // Some printed labels include the full subject name before the number.
+  const number = printedNumber.length <= 12 ? printedNumber :
+    printedNumber.match(/(?:第[0-9０-９]+問|大?問[0-9０-９]+)(?:\s*[(（][0-9０-９a-zａ-ｚぁ-んァ-ヶ]+[)）])?/iu)?.[0] ??
+    questionNumberForLearner({ qNumber: question.qNumber, part: question.part });
+  return `${edition} ${number}`;
+}
+
+// 他試験の問題は級・区分を先に出す。今の試験と共通の名前（例: 機械保全技能士）は省く。
+function otherExamLabel(current: Question, other: Question) {
+  const mine = questionSourceExam(current);
+  const theirs = questionSourceExam(other);
+  if (mine === theirs) return "";
+  const shared = mine.split(" ")[0];
+  return mine.includes(" ") && theirs.startsWith(shared + " ") ? theirs.slice(shared.length + 1) : theirs;
+}
+
 export default async function QuestionPage({
   params,
 }: {
@@ -266,15 +286,9 @@ export default async function QuestionPage({
     const href = questionPagePath(question);
     if (href === topicQuestionPath || inlineRelatedPaths.has(href)) continue;
     inlineRelatedPaths.add(href);
-    const edition = questionSourceEdition(question).split("（", 1)[0];
-    const printedNumber = questionNumberForLearner(question);
-    // Some printed labels include the full subject name before the number.
-    const number = printedNumber.length <= 12 ? printedNumber :
-      printedNumber.match(/(?:第[0-9０-９]+問|大?問[0-9０-９]+)(?:\s*[(（][0-9０-９a-zａ-ｚぁ-んァ-ヶ]+[)）])?/iu)?.[0] ??
-      questionNumberForLearner({ qNumber: question.qNumber, part: question.part });
     relatedQuestions.push({
       href,
-      label: `${edition} ${number}`,
+      label: shortQuestionLabel(question),
       excerpt: searchExcerpt(questionFormatCopy(questionSearchText(question)), 40),
     });
     if (relatedQuestions.length === 3) break;
@@ -470,12 +484,22 @@ export default async function QuestionPage({
       </QuestionPracticeGate>
 
       <RelatedQuestionResources>
-        <ul className="space-y-2">
-          {topicPageExists && <li><Link href={categoryHref} prefetch={false} className="underline">{categoryLabel}</Link></li>}
-          {[...topicLinks].map(([href, tag]) => (
-            <li key={href}><Link href={href} prefetch={false} className="underline">#{questionFormatCopy(tag, { question: q })}</Link></li>
-          ))}
-        </ul>
+        {/* 分野とタグは小さく1行に。分野名と同じタグは「全試験」として分野の隣に置き、リンク先は残す。 */}
+        {(topicPageExists || topicLinks.size > 0) && <ul aria-label="分野とタグ" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 text-xs whitespace-nowrap [scrollbar-width:none]">
+          {(() => {
+            const tags = [...topicLinks].map(([href, tag]) => ({ href, label: questionFormatCopy(tag, { question: q }) }));
+            const same = topicPageExists ? tags.find(tag => tag.label === categoryLabel) : undefined;
+            return <>
+              {topicPageExists && <li className="flex shrink-0 items-stretch overflow-hidden rounded-full border border-primary/40">
+                <Link href={categoryHref} prefetch={false} className="flex min-h-8 items-center px-3 font-semibold text-primary hover:bg-primary-soft">{categoryLabel}</Link>
+                {same && <Link href={same.href} prefetch={false} className="flex min-h-8 items-center border-l border-primary/40 px-2.5 text-muted-foreground hover:bg-muted">全試験</Link>}
+              </li>}
+              {tags.filter(tag => tag !== same).map(({ href, label }) => (
+                <li key={href} className="shrink-0"><Link href={href} prefetch={false} className="flex min-h-8 items-center rounded-full border border-hairline px-3 text-muted-foreground hover:bg-muted">#{label}</Link></li>
+              ))}
+            </>;
+          })()}
+        </ul>}
         {categoryLabel && <CategoryStudyTip category={q.category} exam={q.exam} topicTags={visibleTags} hasTopicPage={topicPageExists} />}
         <AfternoonEssayHint exam={q.exam} />
         <KamokuBStudyHint exam={q.exam} session={q.session} />
@@ -488,24 +512,27 @@ export default async function QuestionPage({
           title, questions: questions.filter(question => !inlineRelatedPaths.has(questionPageCanonicalPath(question))),
         })).map(({ title, questions }) => questions.length > 0 && (
           <section key={title}>
-            <h3 className="mb-2 font-semibold">{title}</h3>
-            <ul className="space-y-2">
-              {questions.map((r) => (
-                <li key={r.id}>
-                  <Link href={questionPageCanonicalPath(r)} prefetch={false} className="underline underline-offset-4">
-                    {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionNumberForLearner(r)} {searchExcerpt(questionFormatCopy(questionSearchText(r)), 80)}
+            <h3 className="mb-1 text-[13px] font-semibold text-muted-foreground">{title}</h3>
+            {/* 1件1行。年度と問番号（他試験は級・区分も）を先に、問題文は1行で切る。全文は HTML に残す。 */}
+            <ul className="divide-y divide-hairline border-t border-hairline">
+              {questions.map((r) => {
+                const exam = otherExamLabel(q, r);
+                return <li key={r.id}>
+                  <Link href={questionPageCanonicalPath(r)} prefetch={false} className="flex min-h-11 items-center gap-2 py-2 hover:bg-muted">
+                    <span className="shrink-0 font-semibold text-primary">{exam && <>{exam} </>}{shortQuestionLabel(r)}{r.session !== q.session && <> {sessionLabel(r.session, r.exam)}</>}</span>
+                    <span className="min-w-0 truncate text-muted-foreground">{searchExcerpt(questionFormatCopy(questionSearchText(r)), 80)}</span>
                   </Link>
-                </li>
-              ))}
+                </li>;
+              })}
             </ul>
           </section>
         ))}
         {relatedBlogPosts.length > 0 && (
           <section>
-            <h3 className="mb-2 font-semibold">{questionSourceExam(q)} の学習ガイド</h3>
-            <ul className="space-y-2">
+            <h3 className="mb-1 text-[13px] font-semibold text-muted-foreground">{questionSourceExam(q)} の学習ガイド</h3>
+            <ul className="divide-y divide-hairline border-t border-hairline">
               {relatedBlogPosts.map((post) => (
-                <li key={post.slug}><Link href={'/blog/' + post.slug} prefetch={false} className="underline underline-offset-4">{post.title}</Link></li>
+                <li key={post.slug}><Link href={'/blog/' + post.slug} prefetch={false} className="flex min-h-11 items-center py-2 text-primary hover:bg-muted"><span className="min-w-0 truncate">{post.title}</span></Link></li>
               ))}
             </ul>
           </section>
