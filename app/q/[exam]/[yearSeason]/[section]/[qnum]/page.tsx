@@ -322,6 +322,8 @@ export default async function QuestionPage({
       )}
     <main data-offline-assets={practiceReady ? questionAssets(q) : undefined} data-study-presence-exam={q.exam} className={`${styles.questionPage} p3-page p3-question study-column`}>
       <JsonLd data={jsonLd} />
+      {/* Without JavaScript the answer card cannot reveal the explanation, so show it. */}
+      <noscript><style>{"#explanation{display:block!important}"}</style></noscript>
       <ViewTracker key={`view-${q.id}`} event="question_page_viewed" props={{ exam: q.exam, questionId: q.id, layout_variant: "compact_question_v1" }} />
 
       {/* Breadcrumb — no viewport prefetch: rarely clicked, and each prefetch
