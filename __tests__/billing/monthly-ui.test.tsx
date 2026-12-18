@@ -7,6 +7,8 @@ import { SubscriptionEnding } from "@/app/billing/SubscriptionEnding";
 import { ManageSubscriptionButton } from "@/app/billing/ManageSubscriptionButton";
 import { readQuizReturn } from "@/lib/billing/quiz-return";
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); sessionStorage.clear(); localStorage.clear(); });
+// The submit button reads "決済へ進む", or "N日間無料で始める（カード登録へ）" for a trial.
+const CHECKOUT_BUTTON = /^(決済へ進む|\d+日間無料で始める（カード登録へ）)$/;
 describe("monthly purchase copy and status", () => {
   it("keeps renewal opt-in when the exam offer is unavailable at page load", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
@@ -17,7 +19,7 @@ describe("monthly purchase copy and status", () => {
     expect(monthly).not.toBeChecked();
     expect(screen.getByRole("button", { name: "期間を選んでください" })).toBeDisabled();
     fireEvent.click(monthly);
-    const button = screen.getByRole("button", { name: "決済へ進む" });
+    const button = screen.getByRole("button", { name: CHECKOUT_BUTTON });
     expect(button).toHaveAccessibleDescription(/解約まで毎月自動更新.*月額\s*980円\s*（税込）.*次回請求日 2月28日.*更新設定を変更・解約/);
   });
   it.each(["midnight", "pageshow", "visibilitychange", "focus", "submit"])("refreshes the recurring charge date on %s before checkout", async trigger => {
@@ -28,7 +30,7 @@ describe("monthly purchase copy and status", () => {
     vi.stubGlobal("fetch", fetcher);
     render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2027-01-03" quotedAt={quotedAt} />);
     fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
-    const button = screen.getByRole("button", { name: "決済へ進む" });
+    const button = screen.getByRole("button", { name: CHECKOUT_BUTTON });
     expect(button).toHaveAccessibleDescription(/次回請求日 1月10日（1月3日申込の場合）。次回請求日 1月11日（1月4日申込の場合）。/);
     if (trigger === "midnight") {
       vi.setSystemTime(new Date("2027-01-03T23:59:00+09:00"));
@@ -88,8 +90,8 @@ describe("monthly purchase copy and status", () => {
     expect(screen.getByText("初回7日間無料", { selector: "strong" })).toBeVisible();
     expect(monthly).toHaveAccessibleDescription(/初回7日間無料\s（アカウント・カード\s*各1回\s*）。\s*無料が終わる日に\s*980円\s*、以後毎月\s*980円\s*を自動更新。期間内の解約は請求なし。/);
     expect(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" })).not.toBeChecked();
-    expect(screen.getByRole("button", { name: "決済へ進む" })).toHaveAccessibleDescription(/期間で自動終了.*次回請求なし.*更新設定を変更・解約/);
-    fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+    expect(screen.getByRole("button", { name: CHECKOUT_BUTTON })).toHaveAccessibleDescription(/期間で自動終了.*次回請求なし.*更新設定を変更・解約/);
+    fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
     await waitFor(() => expect(replace).toHaveBeenCalledWith("https://checkout.stripe.com/c/pay/cs_test_fixture"));
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith("/api/billing/checkout", expect.objectContaining({ method: "POST",
@@ -102,7 +104,7 @@ describe("monthly purchase copy and status", () => {
     vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: "subscription_exists" }, { status: 409 })));
     render(<AutoCheckout terms={"a".repeat(64)} returnTo={null} fallback="/billing" today="2026-11-19" />);
     fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
-    fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+    fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
     expect(await screen.findByRole("alert")).toHaveTextContent("契約済みか、支払確認中の申込があります。");
     expect(screen.getByRole("link", { name: "料金・契約の画面へ" })).toHaveAttribute("href", "/billing");
   });
@@ -117,7 +119,7 @@ describe("monthly purchase copy and status", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2027-01-31" exam="kaigo"
       quotedAt="2027-01-30T23:59:00Z" officialDates={[{ key: "boundary", date: "2027-02-28", label: "試験日", sourceUrl: "https://example.invalid/exam" }]} />);
-    fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+    fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
     expect(await screen.findByRole("alert")).toHaveTextContent("終了予定日と支払総額が更新されました");
     expect(screen.getByRole("radio", { name: "期間で自動終了" })).toHaveAccessibleDescription(/今日\s*980円\s*、2月28日に\s*980円\s*（合計1,960円）\s*。\s*試験後の\s*3月31日\s*に自動終了。/);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -127,7 +129,7 @@ describe("monthly purchase copy and status", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2027-01-31" exam="kaigo"
       officialDates={[{ key: "boundary", date: "2027-02-28", label: "試験日", sourceUrl: "https://example.invalid/exam" }]} />);
-    fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+    fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
     expect(await screen.findByRole("alert")).toHaveTextContent("受付を休止しています");
     expect(screen.queryByRole("radio", { name: "期間で自動終了" })).toBeNull();
     expect(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" })).not.toBeChecked();
@@ -146,7 +148,7 @@ describe("monthly purchase copy and status", () => {
     vi.stubGlobal("fetch", vi.fn(async()=>Response.json({error:code},{status:409})));
     render(<AutoCheckout terms={"a".repeat(64)} returnTo={null} fallback="/billing" today="2026-11-19" />);
     fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
-    fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+    fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
     expect(await screen.findByRole("alert")).toHaveTextContent(`このメールアドレスの別のアカウント（${provider}）で購入済みです。そちらでログインしてください。`);
   });
   it("shows period-end cancellation and management without claiming no auto-renewal", async () => {

@@ -6,6 +6,8 @@ import { AutoCheckout } from "@/app/billing/start/AutoCheckout";
 import { PurchaseStatus } from "@/app/billing/PurchaseStatus";
 vi.mock("@/app/billing/QuizResumeLinks", () => ({ QuizResumeLinks: () => null }));
 vi.mock("@/app/billing/ManageSubscriptionButton", () => ({ ManageSubscriptionButton: () => null }));
+// The submit button reads "決済へ進む", or "N日間無料で始める（カード登録へ）" for a trial.
+const CHECKOUT_BUTTON = /^(決済へ進む|\d+日間無料で始める（カード登録へ）)$/;
 const capture = vi.fn().mockReturnValue({});
 const track = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/analytics/events", () => ({ trackEvent: track }));
@@ -24,7 +26,7 @@ it.each(["exam", "monthly"])("records %s once without sending the order ID or ex
   expect(screen.getByRole("radio", { name: "期間で自動終了" })).toBeChecked();
   if (renewal === "monthly") fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
   else fireEvent.change(screen.getByLabelText("受験日"), { target: { value: "2026-12-27" } });
-  fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+  fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
   await waitFor(() => expect(capture.mock.calls.some(call => call[0] === "checkout_started")).toBe(true));
   const events = capture.mock.calls.filter(call => call[0] === "checkout_started");
   expect(events).toHaveLength(1);
@@ -43,7 +45,7 @@ it.each([false, true])("counts a live paywall checkout only when a new session i
   vi.stubGlobal("location", { ...window.location, replace: vi.fn() });
   render(<AutoCheckout terms="terms" today="2026-12-11" returnTo={null} fallback="/billing" examSignupsOpen={false} limitSource="trial_first_v1" />);
   fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
-  fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+  fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
   await waitFor(() => expect(location.replace).toHaveBeenCalledOnce());
   const steps = track.mock.calls.map(([event]) => event);
   expect(steps).toEqual([
@@ -58,7 +60,7 @@ it("records the default for a pre-rollout link without assigning an offer versio
   vi.stubGlobal("location", { ...window.location, replace: vi.fn() });
   render(<AutoCheckout terms="terms" today="2026-12-11" returnTo={null} fallback="/billing" limitSource="limit" />);
   fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
-  fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+  fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
   await waitFor(() => expect(location.replace).toHaveBeenCalledOnce());
   expect(track).not.toHaveBeenCalled();
   const checkout = capture.mock.calls.find(([name]) => name === "checkout_started")?.[1];
@@ -70,7 +72,7 @@ it("does not count a failed checkout", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: "sign_in_required" }, { status: 401 })));
   render(<AutoCheckout terms="test" returnTo={null} fallback="/billing" today="2026-11-19" />);
   fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
-  fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+  fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
   await screen.findByRole("alert");
   expect(capture.mock.calls.some(call => call[0] === "checkout_started")).toBe(false);
 });
@@ -106,7 +108,7 @@ it("records the exam default when the learner switches back to the exam date", a
   expect(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" })).toBeChecked();
   fireEvent.click(exam);
   expect(screen.getByRole("combobox", { name: "試験の回" })).toHaveValue("winter");
-  fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+  fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
   await waitFor(() => expect(location.replace).toHaveBeenCalledOnce());
   expect(fetcher).toHaveBeenCalledWith("/api/billing/checkout", expect.objectContaining({
     body: JSON.stringify({ terms: "terms", renewal: "exam", examDate: "2027-01-31", exam: "ap" }),

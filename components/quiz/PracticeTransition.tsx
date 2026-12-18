@@ -21,7 +21,7 @@ import { findQualificationHub } from "@/lib/exam-qualification-hubs";
 import { useJapanDate } from "@/hooks/useJapanDate";
 import { jstDateString } from "@/lib/streak/core";
 import { latestAnswers } from "@/lib/study-plan/pace";
-import { examDateLabel, firstCheckoutExamDate, publishedExamSessions } from "@/lib/billing/exam-end";
+import { examDateLabel, examEndTimestamp, firstCheckoutExamDate, fullMonthExamFixedDates, publishedExamSessions } from "@/lib/billing/exam-end";
 import { fetchExamSessions, readCheckoutExamPlan } from "@/lib/billing/exam-end-client";
 import dynamic from "next/dynamic";
 import { trackPaywall } from "@/lib/analytics/paywall-client";
@@ -153,6 +153,11 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
     : [...(offerExam ? ["exam" as const] : []), startTrial ? "trial" as const : "choose" as const]
       .sort((a, b) => examFirst ? 0 : (a === "exam" ? 1 : 0) - (b === "exam" ? 1 : 0));
   const firstPlan = plans[0];
+  // The exam-end plan always states what is paid and how it ends: once if the exam
+  // ends within the first paid month, otherwise every month until the exam.
+  const examEnd = examFullMonth && checkoutDate ? examEndTimestamp(checkoutDate, now, true) : null;
+  const singleCharge = examEnd !== null && fullMonthExamFixedDates(now.getTime() / 1000, examEnd, PLAN_OFFER.priceYen)?.renewal === null;
+  const examTerms = `${singleCharge ? "" : "月"}${PLAN_OFFER.priceYen.toLocaleString("ja-JP")}円・試験後に自動終了`;
   useEffect(() => {
     if (native) return;
     const controller = new AbortController();
@@ -239,24 +244,25 @@ function DailyLimitOffer({ resumeHref, exam, freeDaily = PLAN_OFFER.freeDaily, o
         <div id="daily-limit-summary" className="space-y-1">
           <MonthlyPrice compact />
           <p className="text-lg font-bold">何問でも解けて、広告なし。</p>
-          <p className="text-base leading-relaxed text-pretty text-muted-foreground">解説を読んで、わからない選択肢はAIに質問できます。</p>
-          {!native && <MonthlyTrialSummary trial={trial} />}
+          <p className="text-base leading-relaxed text-pretty text-muted-foreground max-sm:hidden">解説を読んで、わからない選択肢はAIに質問できます。</p>
+          {/* The trial button states its own terms; keep the summary only where no button does. */}
+          {!native && !plans.includes("trial") && <MonthlyTrialSummary trial={trial} />}
           {!native && device === "desktop" && <p>このPCで申し込めます。</p>}
         </div>
         <DailyLimitActions free={free}>
-          {plans.map(plan => plan === "exam"
-            ? <MonthlyPlanLink key={plan} returnTo={resumeHref} onClick={() => start("exam")} intent="exam" examDate={checkoutDate} plan="exam"
+          {plans.map((plan, index) => plan === "exam"
+            ? <MonthlyPlanLink key={plan} returnTo={resumeHref} onClick={() => start("exam")} intent="exam" examDate={checkoutDate} plan="exam" outline={index > 0}
               label={checkoutDate ? `${examDateLabel(checkoutDate)}の試験日まで使う` : "試験日まで使う"} describedBy="daily-limit-summary monthly-terms"
               limitSource={PRACTICE_PAYWALL_VERSION} keepClickInApp>
-              <span className="text-[13px] font-medium opacity-90">{examFullMonth ? `試験後に自動終了・申込時に${PLAN_OFFER.priceYen.toLocaleString("ja-JP")}円` : "試験後に自動終了"}</span>
+              <span className="text-[13px] font-medium opacity-90">{examTerms}</span>
             </MonthlyPlanLink>
             : plan === "trial"
-              ? <MonthlyPlanLink key={plan} returnTo={resumeHref} onClick={startMonthly} plan="trial"
+              ? <MonthlyPlanLink key={plan} returnTo={resumeHref} onClick={startMonthly} plan="trial" outline={index > 0}
                 label={`${PLAN_OFFER.trialDays}日間無料で始める（自動更新）`} startTrial
                 describedBy="daily-limit-summary monthly-terms" limitSource={PRACTICE_PAYWALL_VERSION} keepClickInApp>
                 <span className="text-[13px] font-medium opacity-90">その後は毎月{PLAN_OFFER.priceYen.toLocaleString("ja-JP")}円・いつでも解約可</span>
               </MonthlyPlanLink>
-              : <MonthlyPlanLink key={plan} returnTo={resumeHref} onClick={() => start("choose")} plan="choose"
+              : <MonthlyPlanLink key={plan} returnTo={resumeHref} onClick={() => start("choose")} plan="choose" outline={index > 0}
                 label="月額プランで続きを解く" limitSource={PRACTICE_PAYWALL_VERSION} keepClickInApp />)}
         </DailyLimitActions>
       </div>

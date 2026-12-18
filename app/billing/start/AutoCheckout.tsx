@@ -334,7 +334,8 @@ export function AutoCheckout({ terms, returnTo, fallback, today, firstExamDate =
         : <Button type="submit" disabled={pending || !canSubmit}
           aria-describedby={renewal ? `${renewal}-billing-summary${canSubmit ? " checkout-summary" : ""}` : undefined}
           size="xl" className={checkoutButton + " disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"}>
-          {pending ? "決済画面へ移動しています…" : !renewal ? "期間を選んでください" : !canSubmit ? "受験日を選んでください" : "決済へ進む"}
+          {pending ? "決済画面へ移動しています…" : !renewal ? "期間を選んでください" : !canSubmit ? "受験日を選んでください"
+            : renewal === "monthly" && trialDays > 0 ? `${trialDays}日間無料で始める（カード登録へ）` : "決済へ進む"}
         </Button>}
     </>}
     <MonthlyLegalLinks />

@@ -3,6 +3,8 @@ import { StrictMode } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { AutoCheckout } from "@/app/billing/start/AutoCheckout";
 
+// The submit button reads "決済へ進む", or "N日間無料で始める（カード登録へ）" for a trial.
+const CHECKOUT_BUTTON = /^(決済へ進む|\d+日間無料で始める（カード登録へ）)$/;
 const capture = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/posthog", () => ({ posthogCapture: capture }));
 
@@ -22,7 +24,7 @@ it.each([0, 7])("requires explicit monthly renewal from the daily limit when tri
   expect(monthly).toHaveAccessibleDescription(trialDays ? /初回7日間無料.*使用済みのカードでは申込時に980円（税込）/ : /申込時に\s*980円/);
   if (!trialDays) expect(monthly).not.toHaveAccessibleDescription(/日間無料/);
   expect(fetcher).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+  fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
   await screen.findByRole("alert");
   expect(fetcher).toHaveBeenCalledWith("/api/billing/checkout", expect.objectContaining({
     body: JSON.stringify({ terms: "terms", renewal: "monthly", examDate: null }),
@@ -52,7 +54,7 @@ it("shows and measures the limit default once while the exam schedule is pending
   const monthly = await screen.findByRole("radio", { name: "自動更新（いつでも解約できる）" });
   expect(monthly).not.toBeChecked();
   fireEvent.click(monthly);
-  fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+  fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
   await screen.findByRole("alert");
   expect(fetcher).toHaveBeenCalledWith("/api/billing/checkout", expect.objectContaining({
     body: JSON.stringify({ terms: "terms", renewal: "monthly", examDate: null, returnTo: "/q/ap/2023-spring/am/q12" }),
@@ -76,7 +78,7 @@ it.each(["purchase_email_unverified", "duplicate_purchase_google", "duplicate_pu
   const returnTo = "/q/ap/2023-spring/am/q12";
   render(<AutoCheckout terms="terms" returnTo={returnTo} fallback="/billing" today="2026-11-19" />);
   fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
-  fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+  fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
   expect(await screen.findByRole("alert")).toHaveTextContent(/ログイン/);
   const link = await screen.findByRole("link", { name: "ログインし直す" });
   const href = new URL(link.getAttribute("href")!, window.location.origin);
@@ -89,7 +91,7 @@ it("keeps the plan fallback for a checkout service error", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: "purchase_check_unavailable" }, { status: 503 })));
   render(<AutoCheckout terms="terms" returnTo={null} fallback="/billing" today="2026-11-19" />);
   fireEvent.click(screen.getByRole("radio", { name: "自動更新（いつでも解約できる）" }));
-  fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+  fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
   expect(await screen.findByRole("link", { name: "料金・契約の画面へ" })).toHaveAttribute("href", "/billing");
   expect(screen.queryByRole("link", { name: "ログインし直す" })).toBeNull();
 });
@@ -103,7 +105,7 @@ it("refreshes the earliest exam date if checkout crosses the booking cutoff", as
   expect(screen.getByRole("button", { name: "受験日を選んでください" })).toBeDisabled();
   expect(date).toHaveAttribute("min", "2026-11-19");
   fireEvent.change(date, { target: { value: "2026-11-19" } });
-  fireEvent.click(screen.getByRole("button", { name: "決済へ進む" }));
+  fireEvent.click(screen.getByRole("button", { name: CHECKOUT_BUTTON }));
   expect(await screen.findByRole("alert")).toHaveTextContent("11月19日を受験日とする申込受付は終了しました");
   expect(await screen.findByLabelText("受験日")).toHaveAttribute("min", "2026-11-20");
 });

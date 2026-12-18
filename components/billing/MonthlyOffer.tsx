@@ -45,15 +45,19 @@ export function DailyLimitActions({ children, free }: { children: ReactNode; fre
   </div>;
 }
 
-export function MonthlyPlanLink({ returnTo, onClick, label, describedBy = "monthly-price-amount monthly-terms", keepClickInApp, limitSource, startTrial, featured, intent, examDate, plan, children }: {
+export function MonthlyPlanLink({ returnTo, onClick, label, describedBy = "monthly-price-amount monthly-terms", keepClickInApp, limitSource, startTrial, featured, intent, examDate, plan, children, outline }: {
   returnTo: string; onClick?: MouseEventHandler<HTMLAnchorElement>; label?: string; describedBy?: string; keepClickInApp?: boolean; limitSource?: LimitSource; startTrial?: boolean; featured?: boolean;
   /** An exam-end plan from the limit screen. A trial link uses startTrial instead. */
   intent?: "exam"; examDate?: string | null; plan?: PaywallPlan; children?: ReactNode;
+  /** The second of two plans: an outlined button, so the first (filled) one reads as the default. */
+  outline?: boolean;
 }) {
   const selection = startTrial ? { intent: "trial" as const } : intent ? { intent, examDate } : undefined;
   return <SiteAnchor data-monthly-plan={startTrial || intent ? undefined : ""} data-paywall-action={limitSource ? "upgrade" : undefined} data-paywall-plan={plan}
     data-keep-click-in-app={keepClickInApp ? "" : undefined} href={planStartHref(returnTo, limitSource, selection)} onClick={onClick} aria-label={label ?? "月額プランに申し込む"} aria-describedby={describedBy}
-    className={featured ? billingPrimary : monthlyActionClass + " bg-primary text-primary-foreground hover:bg-primary-hover" + (children ? " flex-col gap-0.5 leading-tight" : "")}>
+    className={featured ? billingPrimary : monthlyActionClass + (outline
+      ? " border-2 border-primary bg-card text-primary hover:bg-primary-soft"
+      : " bg-primary text-primary-foreground hover:bg-primary-hover") + (children ? " flex-col gap-0.5 leading-tight" : "")}>
     {label ?? "申し込む"}
     {children}
     {featured && <ArrowRight aria-hidden="true" className="size-5" />}
