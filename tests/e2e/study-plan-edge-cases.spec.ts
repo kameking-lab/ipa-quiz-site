@@ -317,7 +317,7 @@ for (const native of [false, true]) {
     await expect(page.getByRole("radio")).toHaveCount(0);
     expect(grants).toBeGreaterThan(0);
     await expect(page.getByText(/何問でも.*広告なし。/)).toBeVisible();
-    await expect(page.getByText(/初回7日間無料/)).toBeVisible({ visible: !native });
+    await expect(page.getByText(/その後は毎月980円・いつでも解約可/)).toBeVisible({ visible: !native });
     restored = true;
     await page.evaluate(() => window.dispatchEvent(new Event("mobile:entitlement-changed")));
     await expect(page.getByRole("radio").first()).toBeVisible();

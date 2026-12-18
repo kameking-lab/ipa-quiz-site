@@ -87,7 +87,12 @@ test.describe("user journey: quiz page content", () => {
     // The standalone 「正解」 reveal section was folded into the interactive
     // 「選択肢と解答」 card (answering reveals correct/incorrect in place).
     await expect(page.locator("[aria-label='選択肢と解答']")).toBeVisible();
-    await expect(page.locator("[aria-label='解説']")).toBeVisible();
+    // 解説は HTML に含めたまま、解答するか答えだけ見るまで隠す。
+    const explanation = page.locator("[aria-label='解説']");
+    await expect(explanation).toBeAttached();
+    await expect(explanation).toBeHidden();
+    await page.getByRole("button", { name: "採点せずに答えだけ見る" }).click();
+    await expect(explanation).toBeVisible();
   });
 
   test("question page has adjacent question navigation", async ({ page }) => {
