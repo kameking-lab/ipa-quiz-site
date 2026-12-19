@@ -13,7 +13,7 @@
 - 従来の掲載タグ: ja掲載文・ストア画像・明示した既存buildの選択。
 - 審査連絡先・コード・Notes: ASC_REVIEW_INFO_READY=true時の既存ASC再利用、または従来のCodemagic秘密変数environment経路。画面入力は必須ではない。実値をチャット/リポジトリ/成果物に保存せず、本番ログイン・期限は別途確認する。
 - **catalog準備タグ**: グループ、kakomon_proの新規自動更新商品、ja表示名/説明、審査メモ、1か月980円の価格、日本での販売。別の既存Product IDを自動置換しない。ASC1では権利IDのみ確認されていたが、ASC5ではユーザーが新規Product IDとして指定。MOBILE_RC_PRODUCT_ID・RevenueCatと一致すると確認してから実行する。
-- **iapshot準備タグ**: 実際の購入画面のPNGを、予約→PUT→MD5commit→COMPLETE確認で添付。実画像の別撮影とRevenueCat設定が必要。匿名5画面は購入画面の代わりにならない。
+- **iapshot準備タグ**: 実際の購入画面のPNGを、予約→PUT→MD5commit→COMPLETE確認で添付。実画像の別撮影とRevenueCat設定が必要。掲載用の匿名画像は購入画面の代わりにならない。
 - **settings準備タグ**: 年齢質問票、Content Rights、ja、アプリ本体無料、日本配信、明示したbuildへの免除暗号申告。全回答の確認フラグが必要。4+や暗号分類を自動推測しない。既存価格/配信国が案と異なる場合は止め、技術担当がAPIで調整方針を決める。
 - **iapreview準備タグ**: App版 + subscriptionVersion + subscriptionGroupVersionを同一ドラフトへ追加。snapshot作成後の元情報変更を避け、未添付の古いsnapshotは明示停止して照合する。
 - 既存submitタグ: app/IAP/groupの3件・ID・状態・選択build・レビュー情報・MANUAL公開設定を検証して提出。専用webhook、ready、copyright、ASC_PREREQUISITES_CONFIRMED=trueの従来ガードを維持。新規準備タグは提出も公開もしない。詳細は [setup-README.md](setup-README.md)。
@@ -26,7 +26,7 @@
 - Sign in with Appleの本番設定、IOS3審査コードの有効化と審査中の期限確保。
 - RevenueCat/StoreKit商品・サーバー権利・購入復元・オフライン保存の実機確認。
 - ADS1 ATT/CMP同意前後の実通信。拒否時も学習できること。
-- 掲載画像は実行時のWeb/Simulator。対象Archiveとの機能・表示一致を担当者が確認する。05は学習リマインダー代替で、保存・オフライン動作の撮影済みとは扱わない。
+- [1.0.6 の掲載画像](repository-screenshots.md)は Simulator で撮影した7場面・14枚。対象Archiveとの機能・表示一致を担当者が確認する。
 
 ## 一次資料
 

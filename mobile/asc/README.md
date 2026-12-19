@@ -2,9 +2,9 @@
 
 ASC11の認証方式・公式仕様・診断手順は [authentication.md](authentication.md) を参照。
 
-**ASC9で撮影方式を変更した。[リポジトリ画像の運用](repository-screenshots.md)を優先する。**
-掲載workflowはSimulatorで撮影せず、Git管理した10枚を検証してアップロードする。
-下記のSimulator撮影説明は旧方式・手動診断のために残す。
+**iOS 1.0.6 の掲載とアプリ単独申請は[リポジトリ画像の運用](repository-screenshots.md)を参照する。**
+掲載workflowはSimulatorで撮影せず、Git管理した7場面×2サイズの14枚を検証してアップロードする。
+以下は初回申請と旧方式の診断の記録。
 
 ASC5の商品作成・審査画像・年齢/価格/地域/暗号設定・初回IAPドラフトは
 [setup-README.md](setup-README.md)を参照。submitタグはREADY_FOR_REVIEWの
@@ -17,7 +17,7 @@ ClaudeはAPIキー・Codemagicトークン・審査コードを取得・入力�
 通常ブランチpushは従来のTestFlightビルドだけ。ASC workflowは `tag` イベントだけを監視する。
 タグpushには既存CodemagicアプリのGit webhookが必要。登録状況・実起動はWindows静的検証の対象外。
 
-## タグ起動
+## 初回申請のタグ起動
 
 対象版のIPAを通常workflowでアップロードし、ASCで処理済みの**実在するビルド番号**を確認する。
 タグには `asc-kakomon-[submit-]vVERSION-bBUILD-rRUN` を使う。
@@ -32,7 +32,7 @@ git push origin refs/tags/asc-kakomon-v1.0.0-b17-r20261105-01
 ```
 
 `kakomon-asc-metadata` がリポジトリ画像を検証し、掲載情報と画像をアップロードする。審査提出はfalse。
-成果物の10枚、manifest、`result.json` を確認し、画像と提出対象Archiveの機能・表示が一致することを確認する。
+成果物の画像一式、manifest、`result.json` を確認し、画像と提出対象Archiveの機能・表示が一致することを確認する。
 同じ版・番号を再実行する場合はRUNを変え、新しいタグを使う。タグを移動・強制pushしない。
 
 提出条件が揃ったときだけ別タグをpushする。
@@ -48,7 +48,9 @@ git push origin refs/tags/asc-kakomon-submit-v1.0.0-b17-r20261105-01
 `cancel_previous_builds=false` だが、同一アプリの掲載更新と提出を同時に走らせない。
 提出後にASCの実状態を確認して成功を記録し、公開方式は手動のまま。
 
-## 匿名の5画面
+## 旧版の撮影と診断
+
+旧版の匿名撮影は `capture.json` の `legacyScreens` を参照する。
 
 1. 資格選択（IT分野・IPA）
 2. 応用情報の資格詳細（`/ap`）
@@ -58,14 +60,14 @@ git push origin refs/tags/asc-kakomon-submit-v1.0.0-b17-r20261105-01
 
 ASC4は**無料枠を使わない代替構成を常に使用**する。1日10問のIP単位枠は、Simulatorを
 作り直しても回復しない。残数を消費せず安全に確認できる匿名APIはこの撮影実装では使わず、
-既に枠切れでも撮影できる同じ5画面を選ぶ。`/quiz` だけでなく `/q/*` もネイティブでは
+既に枠切れでも撮影できる上記の画面を選ぶ。`/quiz` だけでなく `/q/*` もネイティブでは
 問題取得による枠消費があるため開かない。撮影コードのナビゲーション許可リストでも拒否する。
 問題・解説や3問の実績の撮影と誤認させないよう、ファイル名とmanifestの `capture_plan`、
 `quota_grants: 0` に構成を明記する。空の復習・履歴は実際の状態であり、履歴は追加しない。
 新しいSimulatorを機種ごとに作成し、ログイン・AI質問・追加10問・会員権利の偽装は行わない。
 `ASC_SCREENSHOT_REVIEW_CODE` は不要で、撮影・ログインには使わない。
 権利・履歴・応答の偽造はしない。05は保存・オフライン権利の証明ではない。
-iPhone 16 Pro（1206×2622）と16 Pro Max（1320×2868）の各5枚、合計10枚。
+iPhone 16 Pro（1206×2622）と16 Pro Max（1320×2868）を使用する。
 原寸PNGをJPEGへ変換し、寸法・枚数・SHA-256を送信前に検証する。画像の引き伸ばしはしない。
 Mac/Xcode・該当Simulator・公開Web接続と既存 `MOBILE_RC_IOS_PUBLIC_KEY` は必要。
 ASC7はAppium・XCUITest・WebDriverAgent・WebView inspectionを使わず、
@@ -125,6 +127,7 @@ Claudeは入力しない。新規運用では既存ASC情報の再利用を使�
 ## Windows検証
 
 ```powershell
+python -m pip install -r mobile/asc/auth-requirements.txt -r mobile/asc/capture-requirements.txt
 python mobile/scripts/asc_validate.py
 python -m unittest discover -s mobile/scripts -p "asc*test.py" -v
 ruby mobile/scripts/asc_config_test.rb

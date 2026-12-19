@@ -28,7 +28,8 @@ module Spaceship
     end
     class Build
       def self.all(**options)
-        raise "Unsafe lookup" unless options[:build_number] == "17" && options[:version] == "1.0.0" && options[:processing_states] == "VALID"
+        expected = { "1.0.0" => "17", "1.0.6" => "26" }
+        raise "Unsafe lookup" unless expected.fetch(options[:version]) == options[:build_number] && options[:processing_states] == "VALID"
         ConnectAPI.builds
       end
     end
@@ -43,21 +44,32 @@ module Open3
   end
 end
 class LaneHarness
-  attr_reader :options
+  attr_reader :options, :review_called
   attr_accessor :return_without_submission
   def default_platform(*); end
   def platform(*); yield; end
   def desc(*); end
   def lane(*, &block); @lane = block; end
-  def sh(_python, script, _flag)
+  def sh(python, script, flag = nil)
     raise "Wrong validation path under fastlane cwd" unless File.file?(script)
+    if File.basename(script) == "asc_ios104_review.py"
+      raise "Wrong review interpreter" unless python == "test-python" && flag.nil?
+      @review_called = true
+      raise UploadBoundary if @options && return_without_submission
+    elsif flag != "--screenshots" && !script.end_with?("asc_setup.py")
+      raise "Unexpected lane command"
+    end
   end
   def deliver(**options)
     @options = options
     raise UploadBoundary unless return_without_submission
   end
   def sleep(_seconds); end
-  def run; @lane.call; end
+  def run
+    @review_called = false
+    @options = nil
+    @lane.call
+  end
 end
 ReviewRecord = Struct.new(:contact_first_name, :contact_last_name, :contact_phone, :contact_email,
                          :demo_account_name, :demo_account_password, :demo_account_required, :updates) do
@@ -146,5 +158,23 @@ Dir.chdir(File.join(root, "fastlane")) do
   raise "Staged submission changed build/notes" if v.selected || v.review.updates
   raise "Wrong token adapter" unless Spaceship::ConnectAPI.token.is_a?(AscCodemagicToken)
   raise "Private key reached Spaceship" if Spaceship::ConnectAPI.token.key_raw
+  ENV.update("CM_TAG" => "asc-kakomon-ios106-submit-v1.0.6-b26-rtest", "ASC_REVIEW_INFO_READY" => "false")
+  h.run
+  raise "App-only submission reached the upload lane" unless h.review_called && !h.options && !v.selected
+
+  ENV.update("CM_TAG" => "asc-kakomon-v1.0.6-b26-rtest", "SUBMIT_FOR_REVIEW" => "false")
+  v.version_string = "1.0.6"
+  v.app_version_state = "PREPARE_FOR_SUBMISSION"
+  def v.update(attributes:)
+    raise "Expected automatic release" unless attributes == { releaseType: "AFTER_APPROVAL" }
+  end
+  app = Spaceship::ConnectAPI.app
+  def app.fetch_edit_app_info; self; end
+  def app.fetch_age_rating_declaration; Struct.new(:advertising).new(true); end
+  Spaceship::ConnectAPI.builds = [BuildRecord.new("b26", false)]
+  begin; h.run; rescue UploadBoundary; end
+  raise "Missing listing readback" unless h.review_called && v.selected == "b26"
+  raise "Wrong update flags" unless h.options[:automatic_release] && !h.options[:submit_for_review] && !h.options[:precheck_include_in_app_purchases]
+  raise "Unexpected contact override" unless v.review.updates.keys == [:notes] && !h.options.key?(:app_review_information)
 end
 puts "ASC Fastfile directory, build-selection and upload-boundary checks PASS"

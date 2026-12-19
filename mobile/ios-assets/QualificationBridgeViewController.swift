@@ -11,27 +11,20 @@ class QualificationBridgeViewController: CAPBridgeViewController {
     #if ASC_CAPTURE && DEBUG && targetEnvironment(simulator)
     private var ascCapture: ASCCapture?
     #endif
+    private var updateNotice: AppUpdateNotice?
     #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)
     private let adPanel = UIView()
     private var adPanelHeight: NSLayoutConstraint?
     private var adPanelReserved = false
 
-    private func installAdPanel() {
-        guard NativeBannerAds.configured, let webView = webView else { return }
-        let container = UIView()
-        view = container
+    private func installAdPanel(in container: UIView, for webView: WKWebView) {
         adPanel.backgroundColor = .secondarySystemBackground
         adPanel.isHidden = true
-        for child in [webView as UIView, adPanel] {
-            child.translatesAutoresizingMaskIntoConstraints = false
-            container.addSubview(child)
-        }
+        adPanel.translatesAutoresizingMaskIntoConstraints = false
+        container.addSubview(adPanel)
         let height = adPanel.heightAnchor.constraint(equalToConstant: 0)
         adPanelHeight = height
         NSLayoutConstraint.activate([
-            webView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
-            webView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
-            webView.topAnchor.constraint(equalTo: container.topAnchor),
             webView.bottomAnchor.constraint(equalTo: adPanel.topAnchor),
             adPanel.leadingAnchor.constraint(equalTo: container.leadingAnchor),
             adPanel.trailingAnchor.constraint(equalTo: container.trailingAnchor),
@@ -100,14 +93,64 @@ class QualificationBridgeViewController: CAPBridgeViewController {
     // LaunchScreen -> bundled splash -> web home never flashes white/black.
     override func viewDidLoad() {
         super.viewDidLoad()
-        #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)
-        installAdPanel()
-        #endif
+        installContentLayout()
         let background = UIColor(named: "LaunchBackground")
             ?? UIColor(red: 0.969, green: 0.953, blue: 0.914, alpha: 1)
         view.backgroundColor = background
         webView?.backgroundColor = background
         webView?.scrollView.backgroundColor = background
+    }
+
+    private func installContentLayout() {
+        guard let webView else { return }
+        let container = UIView()
+        view = container
+        webView.translatesAutoresizingMaskIntoConstraints = false
+        container.addSubview(webView)
+        NSLayoutConstraint.activate([
+            webView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            webView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+        ])
+        let top = webView.topAnchor.constraint(equalTo: container.topAnchor)
+        top.isActive = true
+        #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)
+        if NativeBannerAds.configured {
+            installAdPanel(in: container, for: webView)
+        } else {
+            webView.bottomAnchor.constraint(equalTo: container.bottomAnchor).isActive = true
+        }
+        #else
+        webView.bottomAnchor.constraint(equalTo: container.bottomAnchor).isActive = true
+        #endif
+        guard let installed = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+              !ASCCaptureGate.isActive else { return }
+        let notice: AppUpdateNotice
+        #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
+        if Ios104Simulation.isActive {
+            guard let fixture = Ios104Simulation.updateFixture(installed: installed) else { return }
+            notice = fixture
+        } else {
+            notice = AppUpdateNotice(installed: installed)
+        }
+        #else
+        notice = AppUpdateNotice(installed: installed)
+        #endif
+        updateNotice = notice
+        notice.translatesAutoresizingMaskIntoConstraints = false
+        container.addSubview(notice)
+        NSLayoutConstraint.activate([
+            notice.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            notice.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            notice.topAnchor.constraint(equalTo: container.safeAreaLayoutGuide.topAnchor),
+            notice.heightAnchor.constraint(equalToConstant: 44),
+        ])
+        let belowNotice = webView.topAnchor.constraint(equalTo: notice.bottomAnchor)
+        notice.onVisibilityChange = { [weak self] visible in
+            let (current, next) = visible ? (top, belowNotice) : (belowNotice, top)
+            current.isActive = false
+            next.isActive = true
+            self?.publishWebInsets()
+        }
     }
 
     override func capacitorDidLoad() {
@@ -138,18 +181,26 @@ class QualificationBridgeViewController: CAPBridgeViewController {
 
     #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
     private var openedFixture = false
+    #endif
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        updateNotice?.refresh()
+        #if IOS104_SIM && DEBUG && targetEnvironment(simulator)
         let maxText = traitCollection.preferredContentSizeCategory == .accessibilityExtraExtraExtraLarge ||
             ProcessInfo.processInfo.arguments.contains("-ios104-max-text")
-        let resize = maxText ? "?textScale=max" : ""
+        var url = URLComponents(string: "capacitor://localhost/ios104/index.html")!
+        var options = maxText ? [URLQueryItem(name: "textScale", value: "max")] : []
+        if ProcessInfo.processInfo.arguments.contains("-ios105-cors-probe") {
+            options.append(URLQueryItem(name: "lookupProbe", value: "1"))
+        }
+        if !options.isEmpty { url.queryItems = options }
         guard Ios104Simulation.isActive, !openedFixture,
-              let url = URL(string: "capacitor://localhost/ios104/index.html" + resize) else { return }
+              let fixtureURL = url.url else { return }
         openedFixture = true
-        webView?.load(URLRequest(url: url))
+        webView?.load(URLRequest(url: fixtureURL))
+        #endif
     }
-    #endif
 
     // The WebView is edge-to-edge (contentInset "never"). Publish the real
     // status bar / Dynamic Island and home-indicator insets to CSS as
@@ -160,10 +211,15 @@ class QualificationBridgeViewController: CAPBridgeViewController {
         #if canImport(GoogleMobileAds) && canImport(UserMessagingPlatform)
         sizeAdPanel()
         #endif
+        publishWebInsets()
+    }
+
+    private func publishWebInsets() {
         guard let webView = webView else { return }
         let insets = view.safeAreaInsets
+        let top = updateNotice?.isHidden == false ? 0 : Int(insets.top.rounded())
         let source = "(function(){function f(){var r=document.documentElement;if(!r){return false;}"
-            + "r.style.setProperty('--native-safe-top','\(Int(insets.top.rounded()))px');"
+            + "r.style.setProperty('--native-safe-top','\(top)px');"
             + "r.style.setProperty('--native-safe-bottom','\(Int(insets.bottom.rounded()))px');return true;}"
             + "if(!f()){document.addEventListener('readystatechange',f);}})();"
         // Runs for every later document (local shell and www.kakomon-ai.jp)...
@@ -237,6 +293,10 @@ enum ASCCaptureGate {
 #if ASC_CAPTURE && DEBUG && targetEnvironment(simulator)
 private final class ASCCapture {
     static let routes = ["/", "/ap", "/review", "/account/dashboard", "reminder"]
+    static let shotRoutes = [
+        "shot-01-explanation", "shot-02-listening", "shot-03-ai", "shot-04-free",
+        "shot-05-review", "shot-06-record", "shot-07-catalog"
+    ]
     static let request: (route: String, token: String)? = {
         let arguments = ProcessInfo.processInfo.arguments
         // simctl passes application arguments after the bundle ID: -key value.
@@ -249,7 +309,7 @@ private final class ASCCapture {
             return arguments[index + 1]
         }
         guard let route = value("-ascCaptureRoute"), let token = value("-ascCaptureToken") else { return nil }
-        guard ASCCapture.routes.contains(route), UUID(uuidString: token) != nil else { return nil }
+        guard ASCCapture.routes.contains(route) || ASCCapture.shotRoutes.contains(route), UUID(uuidString: token) != nil else { return nil }
         return (route, token)
     }()
     static var isActive: Bool { request != nil }
@@ -302,7 +362,7 @@ private final class ASCCapture {
             return
         }
         evaluating = true
-        if !navigated {
+        if !navigated && !Self.shotRoutes.contains(request.route) {
             // Wait for privacy blocking, public SDK config, React and actual
             // anonymous local history restoration before any online navigation.
             webView.evaluateJavaScript("location.origin === 'capacitor://localhost' && !!document.querySelector('#root main[data-mobile-ready=true]')") { [weak self] result, _ in
@@ -330,6 +390,10 @@ private final class ASCCapture {
                 self.finished = true
                 self.emit("READY", request.route)
                 self.timer?.invalidate()
+            } else if result as? String == "scene-failed" {
+                self.finished = true
+                self.emit("FAILED", "scene-failed")
+                self.timer?.invalidate()
             } else if self.ticks % 20 == 0 {
                 self.emit("STATE", (result as? String) ?? (error == nil ? "pending" : "javascript-error"))
             }
@@ -339,6 +403,14 @@ private final class ASCCapture {
     // ASC_CAPTURE_PAGE_SCRIPT: evaluated only by the gated simulator helper.
     static let pageScript = #"""
 const route = captureRequest.route;
+if (route.startsWith('shot-')) {
+  if (location.origin !== 'capacitor://localhost' || document.readyState !== 'complete') return 'waiting for local app';
+  const state = document.documentElement.dataset;
+  const scene = route.slice(5);
+  if (!state.scene) state.scene = scene;
+  if (state.failed || state.scene !== scene) return 'scene-failed';
+  return state.ready === scene ? 'ready' : 'waiting for scene';
+}
 const local = route === 'reminder';
 if (location.origin !== (local ? 'capacitor://localhost' : 'https://www.kakomon-ai.jp') ||
     (!local && location.pathname !== route)) return 'waiting for expected URL';

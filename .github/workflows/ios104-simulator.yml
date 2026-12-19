@@ -1,4 +1,4 @@
-name: iOS 1.0.4 Simulator QA
+name: iOS Simulator QA and 1.0.6 screenshots
 
 on:
   workflow_dispatch:
@@ -9,7 +9,9 @@ on:
         options: [macos-26, xcode-27]
         default: macos-26
   push:
-    branches: ['qa/ios104-*']
+    branches: ['qa/ios104-*', 'cx/ios106-shots-*']
+    # Keep shots outside the asc-kakomon-* Codemagic metadata trigger.
+    tags: ['kakomon-ios106-shots-v1.0.6-*']
 
 permissions:
   contents: read
@@ -137,4 +139,87 @@ jobs:
           path: |
             mobile/build/ios104-simulator/${{ matrix.size }}/journey.mp4
             mobile/build/ios104-simulator/${{ matrix.size }}/*.xcresult/
+          retention-days: 7
+
+  shots106:
+    if: startsWith(github.ref, 'refs/tags/kakomon-ios106-shots-v1.0.6-') || startsWith(github.ref, 'refs/heads/cx/ios106-shots-')
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            app
+            components
+            hooks
+            lib
+            mobile
+            test-stubs
+            data/exam-library
+            data/qualification-staging/khk-kagaku
+            data/mobile
+            data/questions/ahaki
+            data/questions/corrections
+            data/questions/denken1
+            data/questions/denken3
+            data/questions/denko2
+            data/questions/fp2
+            data/questions/fp3
+            data/questions/ip/by-year
+            data/questions/sharoushi/sentaku
+            data/youtube
+            docs/question-sources
+            public/brand
+            public/fonts
+            public/mascot
+            public/images/home/event-scenes
+            public/images/home/room-chihuahuas
+            public/images/home/study-room-mascots
+            public/images/pet-v1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify tagged commit and required 1.0.6 screens
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 mobile/scripts/asc_capture.py --check-shots106-sources
+      - name: Install screenshot dependencies
+        run: |
+          npx --yes pnpm@10.33.0 install --frozen-lockfile --ignore-scripts
+          npm --prefix mobile ci --no-audit --no-fund
+          python3 -m pip install -r mobile/asc/capture-requirements.txt
+      - name: Capture seven scenes on two unsigned iPhone simulators
+        working-directory: mobile
+        run: |
+          python3 -m unittest discover -s scripts -p 'asc_capture_test.py'
+          python3 -m unittest discover -s scripts -p 'asc_compose_test.py'
+          node node_modules/vite/bin/vite.js build --config tests/ios106-shots/vite.config.mts
+          test ! -e dist
+          mv build/ios106-web dist
+          npm run ios:prepare
+          bash scripts/asc_capture.sh --shots106
+          test "$(find build/ios106-shots/raw -name '*.png' | wc -l)" -eq 14
+          test "$(find build/ios106-shots/ja -name '*.jpg' | wc -l)" -eq 14
+      - name: Save raw frames, JPEGs and pending review checklist
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios106-shots
+          path: mobile/build/ios106-shots/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Save capture diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios106-diagnostics
+          path: |
+            mobile/build/asc/diagnostics/
+            mobile/build/asc/simulator-build.log
           retention-days: 7

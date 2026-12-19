@@ -78,7 +78,7 @@ try {
     const page = await context.newPage();
     currentPage = page;
     page.on('pageerror', error => errors.push(error.message));
-    for (const [index, screen] of config.screens.entries()) {
+    for (const [index, screen] of config.legacyScreens.entries()) {
       const reminder = index === 4;
       const url = reminder ? local : config.origin + routes[index];
       await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });

@@ -29,6 +29,20 @@ const simulator = registerPlugin<{
 }>("Ios104Simulation");
 const screenshot = new URL(location.href).searchParams.has("screenshot");
 const actualFetch = window.fetch.bind(window);
+if (new URL(location.href).searchParams.has("lookupProbe")) {
+  const status = document.createElement("p");
+  status.textContent = "Lookup CORS: pending";
+  document.body.prepend(status);
+  void actualFetch("https://itunes.apple.com/lookup?bundleId=jp.kakomon-ai.app&country=jp", {
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    signal: AbortSignal.timeout(12_000),
+  }).then(async (response) => {
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    status.textContent = Array.isArray(data.results) ? "Lookup CORS: readable" : "Lookup CORS: invalid body";
+  }).catch(() => { status.textContent = "Lookup CORS: unavailable"; });
+}
 window.fetch = async (input, init) => {
   const url = new URL(input instanceof Request ? input.url : String(input), location.href);
   if (url.pathname === "/api/mobile/study-features") {

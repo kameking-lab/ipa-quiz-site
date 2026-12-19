@@ -1,4 +1,4 @@
-"""Capture actual anonymous UI; no login, AI, quota grants or seeded history."""
+"""Capture anonymous UI. The opt-in 1.0.6 plan uses only bundled scenes and local examples."""
 import hashlib
 import json
 from pathlib import Path
@@ -49,7 +49,8 @@ def run(*args, timeout=120):
 
 
 # This is the ASC4 quota-free plan. Never add question, AI, auth or grant routes.
-CAPTURE_ROUTES = dict(zip(CONFIG["screens"], ("/", "/ap", "/review", "/account/dashboard", "reminder"), strict=True))
+CAPTURE_ROUTES = dict(zip(CONFIG["legacyScreens"], ("/", "/ap", "/review", "/account/dashboard", "reminder"), strict=True))
+SHOT_ROUTES = {name: "shot-" + name for name in CONFIG["shots106"]}
 ALLOWED_ROUTES = frozenset(("/", "/ap", "/review", "/account/dashboard", "reminder"))
 
 
@@ -110,11 +111,31 @@ class CaptureLog:
     def wait_ready(self, route, seconds=READY_SECONDS):
         STATE["waiting_for"] = "ASC_CAPTURE_READY " + route
         operation("wait for app readiness log")
-        deadline = time.monotonic() + seconds
-        next_snapshot = time.monotonic() + 15
+        start = time.monotonic()
+        deadline = start + seconds
+        next_snapshot = start + 15
+        next_receipt = start + 2
+        source = None
         expected = f"ASC_CAPTURE_READY {self.token} {route}"
         failure = f"ASC_CAPTURE_FAILED {self.token} "
-        while time.monotonic() < deadline:
+        while (now := time.monotonic()) < deadline:
+            # Swift atomically replaces STARTED/STATE with READY or FAILED.
+            # Poll even on a busy stream, resolving the data container only once.
+            if now >= next_receipt:
+                if source is None:
+                    try:
+                        source = receipt_path(self.udid, self.token, timeout=min(3, deadline - now))
+                    except (RuntimeError, OSError) as error:
+                        log("Receipt location unavailable: " + str(error))
+                if source is not None:
+                    try:
+                        if read_receipt(source, self.token, route, allow_pending=True):
+                            STATE["waiting_for"] = None
+                            return "receipt+pixels"
+                    except FileNotFoundError:
+                        pass  # The app may still be starting.
+                next_receipt = time.monotonic() + 2
+                continue
             try:
                 line = self.events.get(timeout=min(1, max(0.001, deadline - time.monotonic())))
             except queue.Empty:
@@ -130,11 +151,11 @@ class CaptureLog:
             log("APP " + line.rstrip())
             if line.rstrip().endswith(expected):
                 STATE["waiting_for"] = None
-                return True
+                return "log"
             if failure in line:
                 raise RuntimeError("App capture readiness failed; see " + str(self.path))
         log(f"No ready log after {seconds}s; require native READY receipt + pixel validation. See {self.path}")
-        return False
+        return None
 
     def close(self):
         if self.process is not None and self.process.poll() is None:
@@ -150,14 +171,20 @@ class CaptureLog:
             raise RuntimeError("simctl log reader did not stop")
 
 
-def native_receipt(udid, token, route):
-    container = run("xcrun", "simctl", "get_app_container", udid, CONFIG["bundleId"], "data", timeout=15)
-    source = Path(container) / "Library/Caches" / ("asc-capture-" + token + ".json")
+def receipt_path(udid, token, timeout=15):
+    container = run("xcrun", "simctl", "get_app_container", udid, CONFIG["bundleId"], "data", timeout=timeout)
+    return Path(container) / "Library/Caches" / ("asc-capture-" + token + ".json")
+
+
+def read_receipt(source, token, route, allow_pending=False):
     receipt = json.loads(source.read_text(encoding="utf-8"))
+    matches = receipt.get("token") == token and receipt.get("route") == route
+    if allow_pending and matches and receipt.get("event") in ("STARTED", "STATE"):
+        return None
     destination = DIAGNOSTICS / STATE["device"] / (STATE["screen"] + "-receipt.json")
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(redact(json.dumps(receipt, ensure_ascii=False)), encoding="utf-8")
-    if receipt.get("token") != token or receipt.get("route") != route or receipt.get("event") != "READY" or receipt.get("detail") != route:
+    if not matches or receipt.get("event") != "READY" or receipt.get("detail") != route:
         raise RuntimeError("Native receipt is not READY for this launch/route: " + str(destination))
     return receipt
 
@@ -184,7 +211,7 @@ def checked_screenshot(udid, png, device, fallback):
 
 
 def launch_screen(udid, name, route, device):
-    if CAPTURE_ROUTES.get(name) != route or route not in ALLOWED_ROUTES:
+    if SHOT_ROUTES.get(name) != route and (CAPTURE_ROUTES.get(name) != route or route not in ALLOWED_ROUTES):
         raise ValueError("Capture route is not quota-free: " + route)
     STATE["screen"] = name
     token = str(uuid.uuid4())
@@ -196,16 +223,18 @@ def launch_screen(udid, name, route, device):
         run("xcrun", "simctl", "launch", "--terminate-running-process", udid, CONFIG["bundleId"],
             "-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP",
             "-ascCaptureRoute", route, "-ascCaptureToken", token, timeout=60)
-        ready = stream.wait_ready(route)
-        if not ready:
+        readiness = stream.wait_ready(route)
+        if not readiness:
             try:
-                native_receipt(udid, token, route)
+                read_receipt(receipt_path(udid, token), token, route)
+                readiness = "receipt+pixels"
             except Exception as error:
                 raise RuntimeError("No ready log and no valid native READY receipt (check Debug ASC_CAPTURE flags, arguments and app state): " + str(error)) from error
-        STATE.update(readiness="log" if ready else "receipt+pixels", waiting_for=None)
+        STATE.update(readiness=readiness, waiting_for=None)
         png = DIAGNOSTICS / STATE["device"] / (name + "-candidate.png")
-        pixels = checked_screenshot(udid, png, device, fallback=not ready)
-        if not ready:
+        fallback = readiness == "receipt+pixels"
+        pixels = checked_screenshot(udid, png, device, fallback=fallback)
+        if fallback:
             png = png.with_name(png.stem + "-settled.png")
         return png, {"readiness": STATE["readiness"], "pixels": pixels}
     finally:
@@ -279,6 +308,11 @@ def capture_device(device, app, output, routes=CAPTURE_ROUTES):
         run("xcrun", "simctl", "install", udid, str(app))
         for name, route in routes.items():
             png, verification = launch_screen(udid, name, route, device)
+            if SHOT_ROUTES.get(name) == route:
+                dest = output / f"{name}-{device['slug']}.png"
+                dest.write_bytes(png.read_bytes())
+                images.append({"raw_file": dest.name, "simulator": selection, **verification})
+                continue
             operation("convert verified screenshot " + name)
             dest = output / f"{name}-{device['slug']}.jpg"
             run("sips", "-s", "format", "jpeg", str(png), "--out", str(dest))
@@ -298,12 +332,65 @@ def capture_device(device, app, output, routes=CAPTURE_ROUTES):
                     log("Simulator cleanup: " + str(error))
 
 
+SHOT_SOURCES = {
+    "components/quiz/QuizPlayer.tsx": ("data-quiz-question", 'aria-label="問題の移動"'),
+    "app/quiz/QuizSession.tsx": ("onPrevious=",),
+    "components/quiz/QuestionAiFollowup.tsx": ("p3-followup",),
+    "components/copilot/CopilotPanel.tsx": ("全画面で表示", "data-copilot-sheet"),
+    "app/p3.css": (".p3-followup",),
+    "app/layout.tsx": ("<SiteHeader", "<MobileBottomNav", "--font-geist-sans", "--font-geist-mono"),
+    "app/[exam]/page.tsx": ("p3-exam-hero", "学科を解く", "<StudyListeningEntry"),
+    "mobile/src/main.tsx": ("pick-title", "資格名で探す", "ログイン不要で1日10問（全資格共通"),
+    "components/exam/StudyListeningEntry.tsx": ("study-listening-title", "再生速度", "再生位置"),
+    "data/mobile/listening-audio.json": ("fp2-2025j-gakka-full",),
+}
+
+
+def check_shot_sources(root):
+    missing = []
+    for path, markers in SHOT_SOURCES.items():
+        source = root / path
+        content = source.read_text(encoding="utf-8") if source.is_file() else ""
+        missing.extend(f"{path}: {marker}" for marker in markers if marker not in content)
+    if missing:
+        raise RuntimeError("Missing required 1.0.6 screenshot sources:\n" + "\n".join(missing))
+
+
+def capture_listing(app, devices):
+    # Pillow is only required for this workflow. Preserve the existing smoke build.
+    from asc_compose import MASTER, SCENES, render
+    if list(SCENES) != list(SHOT_ROUTES):
+        raise ValueError("Capture and artwork order differ")
+    directory = ROOT / "build/ios106-shots"
+    raw = directory / "raw"
+    raw.mkdir(parents=True, exist_ok=False)
+    evidence = {}
+    for device in devices:
+        for entry in capture_device(device, app, raw, SHOT_ROUTES):
+            evidence[entry["raw_file"]] = entry
+    records = render(raw, directory / "ja")
+    for record in records:
+        record.update(evidence[record["raw_file"]])
+    manifest = {
+        "version": "1.0.6", "git_commit": run("git", "rev-parse", "HEAD"),
+        "capture_engine": "iOS Simulator", "style": MASTER,
+        "authentication": "anonymous", "quota_grants": 0,
+        "examples": "撮影用の端末内再生位置・学習履歴と問59の解説に基づく回答例。AI通信なし。",
+        "images": records,
+    }
+    (directory / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    log(f"Captured {len(records)} frames for visual review in {directory}")
+
+
 def main():
+    if sys.argv[1:] == ["--check-shots106-sources"]:
+        check_shot_sources(ROOT.parent)
+        return
     if platform.system() != "Darwin":
         raise RuntimeError("Capture requires macOS + Xcode")
     arguments = sys.argv[1:]
-    if len(set(arguments)) != len(arguments) or set(arguments) - {"--check-simulators", "--smoke"}:
-        raise ValueError("Usage: asc_capture.py [--check-simulators] [--smoke]")
+    if len(set(arguments)) != len(arguments) or set(arguments) - {"--check-simulators", "--smoke", "--shots106"} or {"--smoke", "--shots106"} <= set(arguments):
+        raise ValueError("Usage: asc_capture.py [--check-simulators] [--smoke | --shots106]")
     smoke = "--smoke" in arguments
     devices = CONFIG["devices"][:1] if smoke else CONFIG["devices"]
     if "--check-simulators" in arguments:
@@ -314,6 +401,9 @@ def main():
     app = ROOT / "build/asc-simulator/Build/Products/Debug-iphonesimulator/App.app"
     if not app.is_dir():
         raise RuntimeError("Build the Debug simulator .app first using asc_capture.sh")
+    if "--shots106" in arguments:
+        capture_listing(app, devices)
+        return
     if smoke:
         output = ROOT / "build/asc/smoke"
         output.mkdir(parents=True, exist_ok=True)

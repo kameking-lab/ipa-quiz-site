@@ -19,6 +19,19 @@ final class Ios104Simulation: CAPPlugin, CAPBridgedPlugin, FullScreenContentDele
         CAPPluginMethod(name: "network", returnType: CAPPluginReturnPromise)
     ]
     static var isActive: Bool { ProcessInfo.processInfo.arguments.contains("-ios104-simulator") }
+    @MainActor static func updateFixture(installed: String) -> AppUpdateNotice? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let scenario = ["newer", "same", "failure", "layout"].first(where: { arguments.contains("-ios105-\($0)") }),
+              let defaults = UserDefaults(suiteName: "ios105.fixture.\(scenario)") else { return nil }
+        return AppUpdateNotice(installed: installed, defaults: defaults) {
+            if scenario == "failure" { throw URLError(.notConnectedToInternet) }
+            let version = scenario == "same" ? installed : "1.0.10"
+            let payload = """
+                {"resultCount":1,"results":[{"bundleId":"jp.kakomon-ai.app","trackId":6830358918,"version":"\(version)"}]}
+                """
+            return (200, Data(payload.utf8))
+        }
+    }
     static func isFixture(_ url: URL?) -> Bool {
         isActive && url?.scheme == "capacitor" && url?.host == "localhost" && url?.path == "/ios104/index.html"
     }
@@ -54,18 +67,53 @@ final class Ios104Simulation: CAPPlugin, CAPBridgedPlugin, FullScreenContentDele
             sdk.requestConfiguration.publisherPrivacyPersonalizationState = .disabled
             sdk.disableMediationInitialization()
             _ = await sdk.start()
+            let extras = Extras()
+            extras.additionalParameters = ["npa": "1"]
+            let request = Request()
+            request.register(extras)
+            let ad: InterstitialAd
             do {
-                let extras = Extras()
-                extras.additionalParameters = ["npa": "1"]
-                let request = Request()
-                request.register(extras)
-                let ad = try await loadTestAd(request)
+                ad = try await loadTestAd(request)
+            } catch {
+                if ProcessInfo.processInfo.arguments.contains("-ios105-layout") {
+                    showLayoutAd(from: host)
+                } else {
+                    endAd(false, error: error)
+                }
+                return
+            }
+            do {
                 previewAd = ad
                 ad.fullScreenContentDelegate = self
                 try ad.canPresent(from: host)
                 ad.present(from: host)
             } catch { endAd(false, error: error) }
         }
+    }
+
+    @MainActor private func showLayoutAd(from host: UIViewController) {
+        let ad = UIViewController()
+        ad.modalPresentationStyle = .fullScreen
+        ad.view.backgroundColor = .systemBackground
+        let title = UILabel()
+        title.text = "レイアウト確認用の広告"
+        title.font = .preferredFont(forTextStyle: .headline)
+        let close = UIButton(type: .system, primaryAction: UIAction(title: "広告を閉じる") { [weak self, weak ad] _ in
+            ad?.dismiss(animated: true) { self?.endAd(true) }
+        })
+        let content = UIStackView(arrangedSubviews: [title, close])
+        content.axis = .vertical
+        content.alignment = .center
+        content.spacing = 24
+        content.translatesAutoresizingMaskIntoConstraints = false
+        ad.view.addSubview(content)
+        NSLayoutConstraint.activate([
+            content.centerXAnchor.constraint(equalTo: ad.view.centerXAnchor),
+            content.centerYAnchor.constraint(equalTo: ad.view.centerYAnchor),
+            close.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
+        ])
+        displayed.append(now)
+        host.present(ad, animated: true)
     }
 
     @MainActor private func loadTestAd(_ request: Request) async throws -> InterstitialAd {

@@ -39,10 +39,11 @@ it("every SDK call the app makes is a declared native method of the same JS plug
 it("the custom bridge controller keeps Capacitor's automatic plugin registration", () => {
   const controller = readFileSync(join(mobile, "ios-assets/QualificationBridgeViewController.swift"), "utf8");
   // Keep packageClassList plugins (RevenueCat, Preferences, Browser…) and
-  // install the ad container only after Capacitor has built the bridge.
+  // install the native content layout only after Capacitor has built the bridge.
   expect(controller).not.toMatch(/autoRegisterPlugins|instanceDescriptor\(\)/);
   expect(controller).not.toMatch(/override func loadView\(/);
-  expect(controller).toMatch(/super\.viewDidLoad\(\)\s*#if [^\n]+\s+installAdPanel\(\)/);
+  expect(controller).toMatch(/super\.viewDidLoad\(\)\s*installContentLayout\(\)/);
+  expect(controller).toMatch(/if NativeBannerAds\.configured \{\s+installAdPanel\(in: container, for: webView\)/);
   expect(controller).toMatch(/override func capacitorDidLoad\(\)/);
   const configure = readFileSync(join(mobile, "scripts/configure-ios.rb"), "utf8");
   // configure-ios.rb rewrites capacitor.config.json; it must keep packageClassList.

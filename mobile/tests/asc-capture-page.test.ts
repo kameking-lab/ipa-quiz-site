@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { expect, it, vi } from "vitest";
+import { PLAN_OFFER } from "../../lib/billing/plan-offer";
+import { AI_QUOTA_COPY_SHORT } from "../../lib/constants/ai-quota";
+import { devices, screens, shots106 } from "../asc/capture.json";
+import { images } from "../fastlane/screenshots/manifest.json";
 
 const controller = readFileSync(new URL("../ios-assets/QualificationBridgeViewController.swift", import.meta.url), "utf8");
 const script = controller.match(/static let pageScript = #"""\n([\s\S]*?)\n"""#/)![1];
@@ -170,4 +174,35 @@ it("keeps all launch parsing and automation inside the dedicated simulator compi
   const gate = controller.slice(controller.indexOf("enum ASCCaptureGate"), controller.indexOf("private final class ASCCapture"));
   expect(gate).toContain("#else\n        return false\n        #endif");
   for (const forbidden of ['fetch(', 'XMLHttpRequest', 'setItem(', 'requestPermission', 'requestPermissions', '/api/', '/q/', '/quiz']) expect(script).not.toContain(forbidden);
+});
+
+it("lists all seven scenes in capture order with the current free allowances on both devices", () => {
+  expect(screens).toEqual(shots106);
+  expect(screens).toHaveLength(7);
+  expect(images).toHaveLength(14);
+  for (const device of devices) {
+    const listing = images.filter(image => image.file.endsWith(`-${device.slug}.jpg`));
+    expect(listing.map(image => image.scene)).toEqual(screens);
+    expect(listing.find(image => image.scene === "03-ai")?.bubble).toBe(AI_QUOTA_COPY_SHORT);
+    expect(listing.find(image => image.scene === "04-free")?.headline).toEqual([
+      `まずは1日${PLAN_OFFER.freeDaily}問`, "無料で解ける",
+    ]);
+  }
+});
+
+it.each(shots106)("requires the exact local receipt for %s", scene => {
+  const f = fixture("shot-" + scene);
+  const dataset: Record<string, string> = {};
+  Object.assign(f.context.document, { documentElement: { dataset } });
+  expect(f.tick()).toBe("waiting for local app");
+  expect(dataset.scene).toBeUndefined();
+  f.context.location.origin = "capacitor://localhost";
+  expect(f.tick()).toBe("waiting for scene");
+  expect(dataset.scene).toBe(scene);
+  dataset.ready = "another-scene";
+  expect(f.tick()).toBe("waiting for scene");
+  dataset.ready = dataset.scene;
+  expect(f.tick()).toBe("ready");
+  dataset.failed = dataset.scene;
+  expect(f.tick()).toBe("scene-failed");
 });
