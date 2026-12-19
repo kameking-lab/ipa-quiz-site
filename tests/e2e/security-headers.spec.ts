@@ -25,7 +25,17 @@ test.describe("security response headers", () => {
     const res = await request.get("/about");
     const h = res.headers();
     expect(h["x-content-type-options"]).toBe("nosniff");
-    expect(h["x-frame-options"]).toBe("DENY");
     expect(h["content-security-policy"]).toContain("default-src 'self'");
+    // Public pages: only the AdSense settings preview may frame them.
+    expect(h["x-frame-options"]).toBeUndefined();
+    expect(h["content-security-policy"]).toContain("frame-ancestors 'self' https://adsense.google.com https://www.google.com");
+  });
+
+  test("sign-in and billing pages can never be framed", async ({ request }) => {
+    for (const path of ["/auth/signin", "/billing"]) {
+      const h = (await request.get(path, { maxRedirects: 0 })).headers();
+      expect(h["x-frame-options"], path).toBe("DENY");
+      expect(h["content-security-policy"], path).toContain("frame-ancestors 'none'");
+    }
   });
 });

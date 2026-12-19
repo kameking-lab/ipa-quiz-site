@@ -389,6 +389,9 @@ export default async function QuestionPage({
         </ol>
       </nav>
 
+      {/* One block from the heading through the question, choices and explanation,
+          so the AdSense "Excluded areas" setting keeps in-page ads out of it by this id. */}
+      <div id="question-answer-area">
       {/* Header */}
       <header className={`${questionHeroClassName} p3-question-hero mb-2 sm:mb-3`} data-auto-ad-keep-clear="question-hero">
         <div className="min-w-0 self-center">
@@ -437,9 +440,6 @@ export default async function QuestionPage({
         offlineLink={practiceReady ? offlineQuestionLink(q) : undefined}
         reserveHeight
       >
-      {/* One block for the question and its choices, so the AdSense "Excluded
-          areas" setting can keep in-page ads out from between them by this id. */}
-      <div id="question-answer-area">
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"
@@ -470,7 +470,6 @@ export default async function QuestionPage({
             source={source} reason={reason} destinations={destinations} />
         </section>
       )}
-      </div>
 
       {selfReviewed && (
         <div className="mt-5">
@@ -486,6 +485,7 @@ export default async function QuestionPage({
         {source}
       </>}
       </QuestionPracticeGate>
+      </div>
 
       <RelatedQuestionResources>
         {/* 分野とタグは小さく1行に。分野名と同じタグは「全試験」として分野の隣に置き、リンク先は残す。 */}

@@ -24,7 +24,7 @@ const gatedAliases: Record<string, string> = process.env.WEB_STRICT_CONTENT_GATE
   "@/lib/exam-library/reference-aware-grading-index": "./mobile/shared/granted-paper-grading.ts",
 } : {};
 
-const cspDirectives = [
+const cspBaseDirectives = [
   "default-src 'self'",
   // unsafe-inline required for theme bootstrap script in layout.tsx
   // cdn.jsdelivr.net required for Swagger UI on /api-docs
@@ -45,11 +45,19 @@ const cspDirectives = [
   // connect-src: Gemini API + Vercel Live + PostHog + Sentry + Vercel Analytics + Speed Insights + AdSense
   "connect-src 'self' https://generativelanguage.googleapis.com https://vercel.live wss://ws-us3.pusher.com wss://ws-eu.pusher.com https://us.i.posthog.com https://us-assets.i.posthog.com https://o4511300167860224.ingest.us.sentry.io https://va.vercel-scripts.com https://vitals.vercel-insights.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com",
   "frame-src https://vercel.live https://challenges.cloudflare.com https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com https://fundingchoicesmessages.google.com https://www.youtube-nocookie.com",
-  "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
   "upgrade-insecure-requests",
-].join("; ");
+];
+
+// Public pages may be framed only by the AdSense site settings preview (used to
+// pick "Excluded areas"). Every other origin still cannot frame them.
+const ADSENSE_PREVIEW_FRAME_ANCESTORS = "frame-ancestors 'self' https://adsense.google.com https://www.google.com";
+const cspDirectives = [...cspBaseDirectives, ADSENSE_PREVIEW_FRAME_ANCESTORS].join("; ");
+// Sign-in, billing, account and API responses are never framed by anyone.
+const cspNoFrameDirectives = [...cspBaseDirectives, "frame-ancestors 'none'"].join("; ");
+// The same segments that never show ads (lib/ads/web-ads.ts) never need the preview.
+const NO_FRAME_SOURCE = "/:segment(quiz|account|auth|login|logout|signin|signout|signup|me|settings|billing|checkout|admin|api|api-docs|offline|search|modes)/:path*";
 
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
@@ -57,7 +65,6 @@ const securityHeaders = [
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
   },
-  { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
@@ -314,6 +321,14 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        // Later entries override the same header key, so these routes keep DENY.
+        source: NO_FRAME_SOURCE,
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: cspNoFrameDirectives },
+        ],
       },
       {
         source: "/icon-:size.svg",
