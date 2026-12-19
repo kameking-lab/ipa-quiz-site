@@ -9,11 +9,35 @@ import { EXAM_REVIEW_GUIDES, EXAM_TOP_GUIDES } from "./exam-top-guide";
 import { examCoverageYears } from "./exam-year-coverage";
 import { answerInputIssue } from "@/lib/questions/answer-input";
 
+export const EXAM_SEARCH_PHRASES: Partial<Record<ExamCode, {
+  name: string;
+  suffix?: string;
+  qualification: string;
+  subject?: string;
+  official?: string;
+}>> = {
+  "kikai-hozen3": { name: "機械保全 3級", suffix: "（機械系）", qualification: "技能検定" },
+  "kikai-hozen-denki3": { name: "機械保全 3級 電気系", qualification: "機械保全技能検定" },
+  sequence3: { name: "シーケンス制御 3級", qualification: "技能検定", subject: "学科" },
+  "kenchiku-daiku2": { name: "建築大工 2級", qualification: "技能検定", subject: "学科" },
+  "reito-seko2": { name: "冷凍空調 2級", qualification: "冷凍空気調和機器施工", official: "冷凍空気調和機器施工技能士" },
+};
+
 export function examSearchMetadata(exam: ExamCode, count: number, coverageDescription = examMetaDescription(exam, count)) {
   const questions = getQuestionsByExamStrict(exam);
   const years = examCoverageYears(exam === "ip" ? questions.filter(q => !answerInputIssue(q)) : questions);
   const coverageYearCount = years.length;
   const yearCountText = coverageYearCount ? `${coverageYearCount}年度分・` : "";
+  const phrase = EXAM_SEARCH_PHRASES[exam];
+  if (phrase) {
+    const { name, suffix = "", qualification, subject = "" } = phrase;
+    const official = phrase.official ?? (qualification === "技能検定" ? "" : qualification);
+    const size = (coverageYearCount ? `${coverageYearCount}年分` : "") + count.toLocaleString("ja-JP") + "問";
+    const { description } = formatExamSearchMetadata(`${name}${suffix}${official && `（${official}）`}`, count, years, {
+      coverage: coverageDescription, exam,
+    });
+    return { title: `${name} 過去問${suffix}｜${qualification} ${subject}${size}・解説`, description };
+  }
   const languageGuide = languageExamGuides[exam];
   if (languageGuide && count > 0) {
     const size = count.toLocaleString("ja-JP");

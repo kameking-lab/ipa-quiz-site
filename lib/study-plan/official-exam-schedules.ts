@@ -1,3 +1,4 @@
+import { ginouKenteiSchedules } from "./ginou-kentei-schedules";
 import { DENKO2_2026_SKILL } from "@/lib/denko2/skill-entry";
 
 interface ExamDateWindow {
@@ -40,6 +41,7 @@ const advancedIpa: OfficialExamSchedule = {
 };
 
 export const officialExamSchedules: Readonly<Partial<Record<string, OfficialExamSchedule>>> = {
+  ...ginouKenteiSchedules,
   denko2: {
     name: "令和8年度下期",
     sourceUrl: DENKO2_2026_SKILL.scheduleUrl,

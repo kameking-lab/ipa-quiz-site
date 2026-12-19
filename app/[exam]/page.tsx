@@ -5,6 +5,7 @@ import { questionFormatCopy } from "@/lib/questions/format-copy";
 import { qualificationOgImage } from "@/lib/seo/og-image";
 import { mergedTopic } from "@/lib/seo/topic-destinations";
 import { NextExamSchedule } from "@/components/exam/NextExamSchedule";
+import { ExamFamilyLinks } from "@/components/exam/ExamFamilyLinks";
 import { RegionalExamScheduleLink } from "@/components/exam/RegionalExamScheduleLink";
 import { HYGIENE_SCHEDULE_URL } from "@/lib/exam-qualification-hubs";
 import { EditionPracticeLinks } from "@/components/exam/EditionPracticeLinks";
@@ -55,7 +56,7 @@ import { ExamTopGuide } from "@/components/exam/ExamTopGuide";
 import { ExamPastQuestionGuide } from "@/components/exam/ExamPastQuestionGuide";
 import { ExamCbtFaq } from "@/components/exam/ExamCbtGuide";
 import { isExamEntryCode } from "@/lib/seo/exam-entry";
-import { examSearchMetadata } from "@/lib/seo/exam-search-metadata";
+import { EXAM_SEARCH_PHRASES, examSearchMetadata } from "@/lib/seo/exam-search-metadata";
 import { examCoverageYears, examYearCoverageLabel } from "@/lib/seo/exam-year-coverage";
 import { EXAM_TOP_GUIDES, getExamTopGuide } from "@/lib/seo/exam-top-guide";
 import { KanriCoverageNote } from "@/components/exam/KanriCoverageNote";
@@ -153,6 +154,8 @@ export default async function ExamTopPage({
     ...listExamListeningVideos(code),
   ];
   const name = entryExamName(code);
+  const phrase = EXAM_SEARCH_PHRASES[code];
+  const heading = phrase ? phrase.name + (phrase.suffix ?? "") : name;
   const rigakuCoverage = code === "rigaku-ryohoshi" ? {
     sixtyFirstAm: questions.filter((question) => question.year === 2026 && question.session === "am").length,
     sixtyFirstPm: questions.filter((question) => question.year === 2026 && question.session === "pm").length,
@@ -263,9 +266,10 @@ export default async function ExamTopPage({
           <div className="p3-landscape p3-hero p3-exam-hero" data-auto-ad-keep-clear="exam-hero">
             <div className="min-w-0 self-center">
               <h1 className="study-title wrap-anywhere">
-                <span className="block text-balance break-keep">{name}{code === "junkango-kansai" && "（関西広域連合）"}</span>{" "}
+                <span className="block text-balance break-keep">{heading}{code === "junkango-kansai" && "（関西広域連合）"}</span>{" "}
                 <span className="mt-1 block text-lg">{!showPractice ? "試験ガイド" : code === "literas" ? "公式例題・解説" : "過去問・解説"}</span>
               </h1>
+              {phrase && <p className="mt-1 text-xs">{externalQualification?.fullName ?? name}</p>}
               {yearCoverage && <p className="mt-2 text-[13px] font-medium">{yearCoverage}</p>}
               <p className="mt-2 text-[13px] leading-relaxed">{showPractice
                 ? `${years[0]?.label ?? ""} ／ 収録${publishedOriginalCount.toLocaleString("ja-JP")}問。${hasStudyGuide ? "演習は" : "登録なしで"}1日${PLAN_OFFER.freeDaily}問まで無料。`
@@ -334,6 +338,7 @@ export default async function ExamTopPage({
           <ExamListeningLink exam={code} listedYoutubeIds={videos.map((video) => video.youtubeId)} />
           {latest && hygiene && <ul className="mt-3" aria-label="最新の公表問題"><ExamYearLink item={latest} exam={code} /></ul>}
           {!regionalScheduleUrl && <NextExamSchedule exam={code} withCbtGuide />}
+          <ExamFamilyLinks exam={code} />
           {code === "denko2" && (
             <Button asChild variant="outline" className="mt-3 min-h-11 h-auto whitespace-normal py-2.5">
               <Link href={DENKO2_2026_SKILL.href}>{DENKO2_2026_SKILL.title} <ChevronRight className="h-4 w-4" /></Link>
