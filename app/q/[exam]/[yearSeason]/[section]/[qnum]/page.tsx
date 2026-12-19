@@ -437,6 +437,9 @@ export default async function QuestionPage({
         offlineLink={practiceReady ? offlineQuestionLink(q) : undefined}
         reserveHeight
       >
+      {/* One block for the question and its choices, so the AdSense "Excluded
+          areas" setting can keep in-page ads out from between them by this id. */}
+      <div id="question-answer-area">
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"
@@ -467,6 +470,7 @@ export default async function QuestionPage({
             source={source} reason={reason} destinations={destinations} />
         </section>
       )}
+      </div>
 
       {selfReviewed && (
         <div className="mt-5">

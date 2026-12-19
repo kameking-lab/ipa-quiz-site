@@ -70,6 +70,8 @@ describe("WebAutoAds", () => {
     expect(script()).toBeNull();
     flushIdle();
     expect(script()).toHaveAttribute("src", WEB_ADS_SCRIPT_URL);
+    // Anchor ads only at the bottom, never over the site header.
+    expect(script()).toHaveAttribute("data-overlays", "bottom");
     await act(async () => { window.dispatchEvent(new Event(SYNC_SESSION_CHANGED)); });
     flushIdle();
     expect(document.querySelectorAll(`script[src="${WEB_ADS_SCRIPT_URL}"]`)).toHaveLength(1);

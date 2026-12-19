@@ -3,6 +3,8 @@ export const WEB_ADS_SCRIPT_ID = "web-adsense";
 export const WEB_ADS_SCRIPT_FAILED = "data-web-ads-failed";
 export const WEB_ADS_SCRIPT_LOADED = "data-web-ads-loaded";
 export const WEB_ADS_SCRIPT_URL = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${WEB_ADSENSE_CLIENT}`;
+// AdSense: keep anchor ads at the bottom so they never cover the site header (support.google.com/adsense/answer/7478225).
+export const WEB_ADS_OVERLAYS = "bottom";
 export const WEB_ADS_ERROR_PAGE_ID = "web-ads-excluded-page";
 export const WEB_ADS_MEMBERSHIP_CHANNEL = "kakomon:ads-membership-changed";
 export const WEB_ADS_READY = "data-web-ads-ready";
